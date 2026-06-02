@@ -25,7 +25,7 @@
     "zod": "^3.24.0"
   },
   "peerDependencies": {
-    "loopzero": ">=0.2.2"
+    "loopzero": ">=0.2.1"
   },
   "devDependencies": {
     "loopzero": "link:../../../loopzero/packages/loopzero"

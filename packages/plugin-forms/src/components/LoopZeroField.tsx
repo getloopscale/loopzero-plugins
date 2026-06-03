@@ -20,7 +20,12 @@
  *     <FormField.Error />
  *   </LoopZeroField>
  */
-import { FormField } from "@getloopscale/loopzero-ui/form-field";
+// IMPORTANT: import from main barrel "@getloopscale/loopzero-ui" (NOT sub-path
+// "@getloopscale/loopzero-ui/form-field"). The sub-path bypasses Vite's optimizeDeps
+// bundling, while consumers typically import via main barrel; mixing
+// produces two FormFieldContext instances at runtime and useFormField()
+// reads null inside <FormField.Control>. Documented as v0.1.2 hotfix.
+import { FormField } from "@getloopscale/loopzero-ui";
 import { createContext, useContext, type ReactNode } from "react";
 import { type FieldValues } from "react-hook-form";
 import { useLoopZeroField, type UseLoopZeroFieldResult } from "../hooks/useLoopZeroField.js";

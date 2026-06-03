@@ -17,6 +17,5 @@ export default defineConfig({
     "loopzero",
     "@getloopscale/loopzero-react",
     "@getloopscale/loopzero-ui",
-    "@getloopscale/loopzero-ui/form-field",
   ],
 });

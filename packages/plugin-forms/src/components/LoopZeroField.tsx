@@ -1,9 +1,17 @@
 /**
  * Phase 4 / T4.2 — <LoopZeroField name="..."> styled tier component.
  *
- * Per plan p4-plugin-forms v1.1 ADR D6 (styled tier + optional `@getloopscale/loopzero-ui` peer).
+ * Per plan p4-plugin-forms v1.1 ADR D6 (styled tier wrapping @getloopscale/loopzero-ui FormField).
  *
- * Composition (v0.1):
+ * v0.1.1 change (P#4 EC-10 hardening):
+ *   Previous v0.1.0 used `(globalThis as {require?...}).require?.(...)` lazy
+ *   loader that ALWAYS fails in browser ESM context (globalThis.require is
+ *   undefined). Switched to a static ESM import — clearer failure mode:
+ *   importing <LoopZeroField> without `@getloopscale/loopzero-ui` installed produces a module-
+ *   resolution error at load time, not a render-time throw. Consumers without
+ *   @getloopscale/loopzero-ui MUST use `useLoopZeroField()` headless hook (still works peer-free).
+ *
+ * Composition (v0.1.x):
  *   <LoopZeroField name="email">
  *     <FormField.Label>Email</FormField.Label>
  *     <FormField.Control>
@@ -11,54 +19,11 @@
  *     </FormField.Control>
  *     <FormField.Error />
  *   </LoopZeroField>
- *
- * Wiring:
- *   1. useLoopZeroField(name) reads RHF state (value, error, register)
- *   2. <FormField invalid={isInvalid}> from @getloopscale/loopzero-ui (lazy peer-dep)
- *   3. Children read register via `useLoopZeroFieldRegister()` exported hook
- *      (no cloneElement magic; consumer pulls the props explicitly)
- *
- * Why explicit hook over cloneElement: keeps the data flow visible; avoids
- * brittle tree-walking when consumers wrap inputs in extra divs. Mirrors
- * Radix's "headless primitives + consumer-controlled rendering" philosophy.
  */
+import { FormField } from "@getloopscale/loopzero-ui/form-field";
 import { createContext, useContext, type ReactNode } from "react";
 import { type FieldValues } from "react-hook-form";
 import { useLoopZeroField, type UseLoopZeroFieldResult } from "../hooks/useLoopZeroField.js";
-
-// Lazy resolve @getloopscale/loopzero-ui FormField (optional peer-dep per D6 / EC-10).
-type FormFieldComponent = React.ComponentType<{
-  invalid?: boolean;
-  children: ReactNode;
-}>;
-
-let FormFieldImpl: FormFieldComponent | null = null;
-let FormFieldImplFailed = false;
-
-function loadFormField(): FormFieldComponent | null {
-  if (FormFieldImpl !== null) return FormFieldImpl;
-  if (FormFieldImplFailed) return null;
-  try {
-    // Synchronous CJS-style require via createRequire would be ideal but ESM
-    // forbids it. We use a static dynamic-import marker resolved at first call.
-    // For v0.1 we assume @getloopscale/loopzero-ui IS installed when LoopZeroField is imported.
-    // Consumers without it: use useLoopZeroField() headless hook instead.
-    // Bundlers (Vite) resolve this at build time via tree-shaking.
-    // eslint-disable-next-line @typescript-eslint/no-require-imports, @typescript-eslint/no-var-requires
-    const mod = (globalThis as { require?: (id: string) => unknown }).require?.(
-      "@getloopscale/loopzero-ui/form-field",
-    ) as { FormField: FormFieldComponent } | undefined;
-    if (mod === undefined) {
-      FormFieldImplFailed = true;
-      return null;
-    }
-    FormFieldImpl = mod.FormField;
-    return FormFieldImpl;
-  } catch {
-    FormFieldImplFailed = true;
-    return null;
-  }
-}
 
 /**
  * Internal Context — supplies the current field's useLoopZeroField result to
@@ -115,14 +80,6 @@ export function LoopZeroField<_TInput extends FieldValues = FieldValues>(
 ): React.JSX.Element {
   const { name, children } = props;
   const field = useLoopZeroField(name);
-  const FormField = loadFormField();
-  if (FormField === null) {
-    throw new Error(
-      "<LoopZeroField> requires @getloopscale/loopzero-ui — install with: pnpm add @getloopscale/loopzero-ui. " +
-        "Or use the headless useLoopZeroField() hook for non-@getloopscale/loopzero-ui consumers.",
-    );
-  }
-
   return (
     <LoopZeroFieldScopeContext.Provider value={field}>
       <FormField invalid={field.isInvalid}>{children}</FormField>

@@ -1,0 +1,93 @@
+/**
+ * Phase 4 / T4.2 — <LoopZeroField name="..."> styled tier component.
+ *
+ * Per plan p4-plugin-forms v1.1 ADR D6 (styled tier wrapping @getloopscale/loopzero-ui FormField).
+ *
+ * v0.1.1 change (P#4 EC-10 hardening):
+ *   Previous v0.1.0 used `(globalThis as {require?...}).require?.(...)` lazy
+ *   loader that ALWAYS fails in browser ESM context (globalThis.require is
+ *   undefined). Switched to a static ESM import — clearer failure mode:
+ *   importing <LoopZeroField> without `@getloopscale/loopzero-ui` installed produces a module-
+ *   resolution error at load time, not a render-time throw. Consumers without
+ *   @getloopscale/loopzero-ui MUST use `useLoopZeroField()` headless hook (still works peer-free).
+ *
+ * Composition (v0.1.x):
+ *   <LoopZeroField name="email">
+ *     <FormField.Label>Email</FormField.Label>
+ *     <FormField.Control>
+ *       <Input {...useLoopZeroFieldRegister()} />
+ *     </FormField.Control>
+ *     <FormField.Error />
+ *   </LoopZeroField>
+ */
+// IMPORTANT: import from main barrel "@getloopscale/loopzero-ui" (NOT sub-path
+// "@getloopscale/loopzero-ui/form-field"). The sub-path bypasses Vite's optimizeDeps
+// bundling, while consumers typically import via main barrel; mixing
+// produces two FormFieldContext instances at runtime and useFormField()
+// reads null inside <FormField.Control>. Documented as v0.1.2 hotfix.
+import { FormField } from "@getloopscale/loopzero-ui";
+import { createContext, useContext, type ReactNode } from "react";
+import { type FieldValues } from "react-hook-form";
+import { useLoopZeroField, type UseLoopZeroFieldResult } from "../hooks/useLoopZeroField.js";
+
+/**
+ * Internal Context — supplies the current field's useLoopZeroField result to
+ * descendants. Consumer's `<Input {...useLoopZeroFieldRegister()}/>` reads from
+ * this Context to get the register props for the current LoopZeroField scope.
+ */
+const LoopZeroFieldScopeContext = createContext<UseLoopZeroFieldResult | null>(null);
+
+/**
+ * Hook for descendants of <LoopZeroField> to pull RHF register props.
+ * Spread onto your input: `<input {...useLoopZeroFieldRegister()} />`.
+ * Throws when used outside a <LoopZeroField name="..."> wrapper.
+ */
+export function useLoopZeroFieldRegister(): UseLoopZeroFieldResult["register"] {
+  const ctx = useContext(LoopZeroFieldScopeContext);
+  if (ctx === null) {
+    throw new Error(
+      "useLoopZeroFieldRegister() must be called from a descendant of <LoopZeroField>. " +
+        "Wrap your input scope with <LoopZeroField name=\"...\"> first.",
+    );
+  }
+  return ctx.register;
+}
+
+/**
+ * Hook for descendants of <LoopZeroField> to read the field's full state
+ * (value, error, isInvalid, setValue). Useful for custom error rendering.
+ * Throws when used outside a <LoopZeroField>.
+ */
+export function useLoopZeroFieldScope(): UseLoopZeroFieldResult {
+  const ctx = useContext(LoopZeroFieldScopeContext);
+  if (ctx === null) {
+    throw new Error(
+      "useLoopZeroFieldScope() must be called from a descendant of <LoopZeroField>. " +
+        "Wrap your input scope with <LoopZeroField name=\"...\"> first.",
+    );
+  }
+  return ctx;
+}
+
+export interface LoopZeroFieldProps {
+  /** Dot-notation full path matching the form schema (e.g. "user.address.zip"). */
+  name: string;
+  /**
+   * Children compose `<FormField.Label>`, `<FormField.Control>`,
+   * `<FormField.Hint>`, `<FormField.Error>` from `@getloopscale/loopzero-ui`.
+   * Input inside `<FormField.Control>` should spread `useLoopZeroFieldRegister()`.
+   */
+  children: ReactNode;
+}
+
+export function LoopZeroField<_TInput extends FieldValues = FieldValues>(
+  props: LoopZeroFieldProps,
+): React.JSX.Element {
+  const { name, children } = props;
+  const field = useLoopZeroField(name);
+  return (
+    <LoopZeroFieldScopeContext.Provider value={field}>
+      <FormField invalid={field.isInvalid}>{children}</FormField>
+    </LoopZeroFieldScopeContext.Provider>
+  );
+}

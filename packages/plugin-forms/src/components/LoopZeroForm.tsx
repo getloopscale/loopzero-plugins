@@ -1,0 +1,187 @@
+/**
+ * Phase 4 / T4.1 — <LoopZeroForm action={actions.X}> root component.
+ *
+ * Per plan p4-plugin-forms v1.1 ADR D1 (component, not render-prop) + D2
+ * (schema from actions.X.__zodSchema) + D4 (useAction.isPending primary) +
+ * D5 (JSON+devalue wire only).
+ *
+ * Composition:
+ *   <LoopZeroForm action={actions.saveMemory}>
+ *     <LoopZeroForm.Field name="conversationId">...</LoopZeroForm.Field>
+ *     <LoopZeroForm.Field name="content">...</LoopZeroForm.Field>
+ *     <button type="submit">Save</button>
+ *   </LoopZeroForm>
+ *
+ * Internal wiring:
+ *   - useAction(action) for mutate + pending + error
+ *   - useForm({resolver: zodResolver(action.__zodSchema)}) for RHF state
+ *   - FormProvider so descendants useFormContext()
+ *   - LoopZeroFormContext.Provider so descendants useLoopZeroFormState()
+ *   - handleValid passes RHF-validated input to useAction.mutateAsync;
+ *     on ActionInputError-shape error → applyActionErrorsToForm bridges to RHF
+ */
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useAction } from "@getloopscale/loopzero-react";
+import { forwardRef, type ReactNode, useCallback } from "react";
+import {
+  FormProvider,
+  type FieldValues,
+  type Resolver,
+  type UseFormReturn,
+  useForm,
+} from "react-hook-form";
+import { applyActionErrorsToForm } from "../adapter/applyActionErrorsToForm.js";
+import {
+  LoopZeroFormContext,
+  type LoopZeroFormContextValue,
+  type LoopZeroFormErrorLike,
+} from "../context/LoopZeroFormContext.js";
+import { LoopZeroField } from "./LoopZeroField.js";
+
+/**
+ * Shape of the action callable returned by `@loopzero/actions` virtual module proxy.
+ * Hard-typed callable + optional `__zodSchema` field per plan T1.1.
+ *
+ * Action is invoked with `mutateAsync(input)` — input MUST match `z.infer<__zodSchema>`.
+ */
+export interface LoopZeroFormAction<TInput extends FieldValues = FieldValues, TData = unknown> {
+  (input: TInput): Promise<
+    { data: TData; error: undefined } | { data: undefined; error: LoopZeroFormErrorLike }
+  >;
+  readonly __zodSchema?: {
+    parse?: (input: unknown) => TInput;
+    safeParse?: (input: unknown) => { success: boolean; data?: TInput; error?: unknown };
+  };
+}
+
+export interface LoopZeroFormProps<TInput extends FieldValues = FieldValues, TData = unknown> {
+  action: LoopZeroFormAction<TInput, TData>;
+  /**
+   * Initial values for the form. When omitted, RHF starts with empty/undefined.
+   * Type-checked against `z.infer<typeof action.__zodSchema>` when schema present.
+   */
+  defaultValues?: Partial<TInput>;
+  /**
+   * Schema escape hatch — when `action.__zodSchema` is undefined (consumer did
+   * NOT follow shared-schema convention), pass schema explicitly here. When
+   * both omitted, RHF runs without a resolver (client-side validation OFF;
+   * server-side ActionInputError still hydrates via the adapter).
+   */
+  schema?: LoopZeroFormAction<TInput, TData>["__zodSchema"];
+  /**
+   * Optional callback fired AFTER successful submit (post-mutate). Useful for
+   * navigation, toast, etc. Receives the server response data.
+   */
+  onSuccess?: (data: TData) => void;
+  /**
+   * Children compose form fields, submit buttons, etc. Use `<LoopZeroForm.Field>`
+   * (styled tier) or `useLoopZeroField(name)` (headless) to wire inputs.
+   */
+  children: ReactNode;
+  /** Additional class names for the <form> element. */
+  className?: string;
+}
+
+/**
+ * Object.assign sub-parts pattern per ADR D1, mirroring loopzero-ui FormField at
+ * form-field.tsx:209-214. Consumers may write `<LoopZeroForm.Field>` or the flat
+ * `<LoopZeroField>` import — they are the same component.
+ */
+function LoopZeroFormRootInner<TInput extends FieldValues, TData>(
+  props: LoopZeroFormProps<TInput, TData>,
+  ref: React.ForwardedRef<HTMLFormElement>,
+): React.JSX.Element {
+  const { action, defaultValues, schema, onSuccess, children, className } = props;
+  const action_ = useAction<TInput, TData>(action);
+  // Schema priority: explicit prop > convention-attached __zodSchema > none
+  const resolvedSchema = schema ?? action.__zodSchema;
+  const resolver = resolvedSchema?.parse ? (zodResolver(resolvedSchema as never) as Resolver<TInput>) : undefined;
+  const form: UseFormReturn<TInput> = useForm<TInput>({
+    defaultValues: defaultValues as never,
+    ...(resolver ? { resolver } : {}),
+  });
+
+  const handleValid = useCallback(
+    async (values: TInput) => {
+      try {
+        const data = await action_.mutateAsync(values);
+        onSuccess?.(data);
+      } catch (err) {
+        // Map ActionInputError.fields into RHF setError calls so <LoopZeroField>
+        // sub-parts surface field-level errors. Only fires when error has the
+        // duck-typed `fields` shape (G3 ActionInputError contract).
+        const fields = extractFieldsFromError(err);
+        if (fields !== undefined) {
+          // Cast: RHF's UseFormSetError has a narrower string-literal-union
+          // on the name param (Path<TInput>), but the adapter accepts plain
+          // string. The adapter is duck-typed by design (works with any RHF
+          // form, not just one with known schema keys).
+          applyActionErrorsToForm(
+            form.setError as unknown as (n: string, e: { type: string; message: string }) => void,
+            fields,
+          );
+        }
+        // Non-validation errors bubble via useAction.error (Context value).
+      }
+    },
+    [action_, form.setError, onSuccess],
+  );
+
+  const ctxValue: LoopZeroFormContextValue = {
+    isPending: action_.isPending,
+    isSuccess: action_.isSuccess,
+    isError: action_.isError,
+    error: action_.error,
+    data: action_.data,
+    reset: () => {
+      action_.reset();
+      form.reset();
+    },
+  };
+
+  return (
+    <FormProvider {...form}>
+      <LoopZeroFormContext.Provider value={ctxValue}>
+        <form
+          ref={ref}
+          onSubmit={form.handleSubmit(handleValid)}
+          method="post"
+          encType="application/x-www-form-urlencoded"
+          {...(className !== undefined ? { className } : {})}
+        >
+          {children}
+        </form>
+      </LoopZeroFormContext.Provider>
+    </FormProvider>
+  );
+}
+
+const LoopZeroFormRoot = forwardRef(LoopZeroFormRootInner) as <
+  TInput extends FieldValues = FieldValues,
+  TData = unknown,
+>(
+  props: LoopZeroFormProps<TInput, TData> & { ref?: React.ForwardedRef<HTMLFormElement> },
+) => React.JSX.Element;
+
+/**
+ * <LoopZeroForm> with sub-parts attached per ADR D1.
+ * Consumers may use either:
+ *   <LoopZeroForm.Field name="x">...</LoopZeroForm.Field>
+ *   <LoopZeroField name="x">...</LoopZeroField>  (named import, same component)
+ */
+export const LoopZeroForm = Object.assign(LoopZeroFormRoot, {
+  Field: LoopZeroField,
+});
+
+/**
+ * Duck-type detection of ActionInputError-shape error. We do NOT import the
+ * `ActionInputError` class from loopzero/server to keep this peer-dep-free.
+ * Per `loopzero/packages/loopzero/src/core/contracts/action-protocol.ts:149-175`:
+ *   ActionInputError { code, status, type:'LoopZeroActionInputError', fields, issues }
+ */
+function extractFieldsFromError(err: unknown): Record<string, string[]> | undefined {
+  if (err === null || typeof err !== "object") return undefined;
+  const obj = err as Record<string, unknown>;
+  if (obj.fields === null || typeof obj.fields !== "object") return undefined;
+  return obj.fields as Record<string, string[]>;
+}

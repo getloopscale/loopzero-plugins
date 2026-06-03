@@ -1,5 +1,5 @@
 /**
- * @getloopscale/plugin-openapi options — Zod single source of truth.
+ * @getloopscale/loopzero-plugin-openapi options — Zod single source of truth.
  *
  * Per P#3 plan v1.3 T2.2 + type-safety.md.
  *
@@ -78,7 +78,7 @@ export function validateOpenApiOptions(opts: OpenApiOptions = {}): ValidatedOpen
       .map((i) => `${i.path.join('.') || '<root>'}: ${i.message}`)
       .join('; ')
     throw new OpenApiPluginConfigError(
-      `Invalid @getloopscale/plugin-openapi options: ${summary}`,
+      `Invalid @getloopscale/loopzero-plugin-openapi options: ${summary}`,
       result.error,
     )
   }

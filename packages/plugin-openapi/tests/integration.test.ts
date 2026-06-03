@@ -72,12 +72,12 @@ describe('T3.3 — registration', () => {
   it('default export is a function returning a LoopZeroPlugin', () => {
     const plugin = openApiPlugin()
     expect(typeof plugin.register).toBe('function')
-    expect(plugin.name).toBe('@getloopscale/plugin-openapi')
+    expect(plugin.name).toBe('@getloopscale/loopzero-plugin-openapi')
   })
 
   it('registers with PluginRunner without throwing', async () => {
     const runner = await makeRunnerWith()
-    expect(runner.has('@getloopscale/plugin-openapi')).toBe(true)
+    expect(runner.has('@getloopscale/loopzero-plugin-openapi')).toBe(true)
   })
 
   it('duplicate registration throws DuplicatePluginError', async () => {

@@ -1,5 +1,5 @@
 /**
- * Fixture (T3.1) — minimal LoopZero app demonstrating @getloopscale/plugin-cors
+ * Fixture (T3.1) — minimal LoopZero app demonstrating @getloopscale/loopzero-plugin-cors
  * wired into loopzero.config.ts > plugins[].
  *
  * Cross-repo workspace per ADR D7 (loopzero available via `link:` in plugin

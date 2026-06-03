@@ -1,5 +1,5 @@
 /**
- * Integration test — exercises @getloopscale/plugin-cors against the REAL
+ * Integration test — exercises @getloopscale/loopzero-plugin-cors against the REAL
  * PluginRunner from `loopzero/server` (cross-repo via D7).
  *
  * Uses minimal IncomingMessage/ServerResponse mocks to drive hooks without

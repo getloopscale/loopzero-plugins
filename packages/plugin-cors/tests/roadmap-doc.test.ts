@@ -25,20 +25,20 @@ describe('T6.1 — loopzero-plugins/ROADMAP.md', () => {
 
   it('lists 3 committed plugins (cors + sentry + i18n)', () => {
     const content = readFileSync(ROADMAP_PATH, 'utf8')
-    expect(content).toContain('@getloopscale/plugin-cors')
-    expect(content).toContain('@getloopscale/plugin-sentry')
-    expect(content).toContain('@getloopscale/plugin-i18n')
+    expect(content).toContain('@getloopscale/loopzero-plugin-cors')
+    expect(content).toContain('@getloopscale/loopzero-plugin-sentry')
+    expect(content).toContain('@getloopscale/loopzero-plugin-i18n')
   })
 
   it('lists 6 demand-gated plugins with 0 evidence', () => {
     const content = readFileSync(ROADMAP_PATH, 'utf8')
     for (const name of [
-      '@getloopscale/plugin-otel',
-      '@getloopscale/plugin-resend',
-      '@getloopscale/plugin-stripe-webhooks',
-      '@getloopscale/plugin-clerk',
-      '@getloopscale/plugin-feature-flags',
-      '@getloopscale/plugin-inngest',
+      '@getloopscale/loopzero-plugin-otel',
+      '@getloopscale/loopzero-plugin-resend',
+      '@getloopscale/loopzero-plugin-stripe-webhooks',
+      '@getloopscale/loopzero-plugin-clerk',
+      '@getloopscale/loopzero-plugin-feature-flags',
+      '@getloopscale/loopzero-plugin-inngest',
     ]) {
       expect(content, `${name} must appear in demand-gated table`).toContain(name)
     }

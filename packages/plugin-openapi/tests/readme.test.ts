@@ -22,7 +22,7 @@ describe('T2.3 — README hygiene', () => {
 
   it('has openApiPlugin import snippet referencing the @getloopscale scope', () => {
     expect(README).toMatch(
-      /import openApiPlugin from ['"]@getloopscale\/plugin-openapi['"]/,
+      /import openApiPlugin from ['"]@getloopscale\/loopzero-plugin-openapi['"]/,
     )
   })
 })

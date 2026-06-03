@@ -1,13 +1,13 @@
-# @getloopscale/plugin-cors
+# @getloopscale/loopzero-plugin-cors
 
 > CORS (Cross-Origin Resource Sharing) plugin for [LoopZero](https://github.com/getloopscale/loopzero). Implements the W3C CORS spec — preflight short-circuit, dynamic origin matching, `Vary: Origin` for caching correctness.
 
 ## Installation
 
 ```bash
-pnpm add @getloopscale/plugin-cors
-# or: npm install @getloopscale/plugin-cors
-# or: yarn add @getloopscale/plugin-cors
+pnpm add @getloopscale/loopzero-plugin-cors
+# or: npm install @getloopscale/loopzero-plugin-cors
+# or: yarn add @getloopscale/loopzero-plugin-cors
 ```
 
 Requires `loopzero >= 0.1.0-alpha.5` as a peer dependency.
@@ -17,7 +17,7 @@ Requires `loopzero >= 0.1.0-alpha.5` as a peer dependency.
 ```ts
 // loopzero.config.ts
 import { defineConfig } from 'loopzero'
-import cors from '@getloopscale/plugin-cors'
+import cors from '@getloopscale/loopzero-plugin-cors'
 
 export default defineConfig({
   plugins: [
@@ -76,7 +76,7 @@ The plugin **throws at construction time** if you pass both:
 
 ```ts
 cors({ origin: '*', credentials: true })
-// throws: [@getloopscale/plugin-cors] Invalid options: `origin: '*'` with `credentials: true`
+// throws: [@getloopscale/loopzero-plugin-cors] Invalid options: `origin: '*'` with `credentials: true`
 // is forbidden by the CORS spec (browsers will reject the response). Use a
 // specific origin string, an allowlist array, or `(origin) => true` predicate
 // to echo the request origin.
@@ -102,7 +102,7 @@ If your predicate throws (e.g., due to a typo or runtime error), the plugin trea
 
 ## Migrating from Express `cors`
 
-| Express `cors` option                | `@getloopscale/plugin-cors` equivalent     | Notes                                         |
+| Express `cors` option                | `@getloopscale/loopzero-plugin-cors` equivalent     | Notes                                         |
 | ------------------------------------ | ------------------------------------- | --------------------------------------------- |
 | `origin: '*'`                        | `origin: '*'`                         | Same. Forbidden with credentials.             |
 | `origin: 'https://a.com'`            | `origin: 'https://a.com'`             | Same.                                         |
@@ -120,7 +120,7 @@ If your predicate throws (e.g., due to a typo or runtime error), the plugin trea
 ## Architecture & decisions
 
 - [ADR-0008 (LoopZero core)](https://github.com/getloopscale/loopzero/blob/main/docs/adr/0008-loopzeroplugin-is-the-canonical-sdk.md) — `LoopZeroPlugin` is the canonical SDK
-- [ADR-0011 (LoopZero core)](https://github.com/getloopscale/loopzero/blob/main/docs/adr/0011-moderate-plugin-roadmap-strategy.md) — moderate plugin roadmap; `@getloopscale/plugin-cors` is the first shipping plugin
+- [ADR-0011 (LoopZero core)](https://github.com/getloopscale/loopzero/blob/main/docs/adr/0011-moderate-plugin-roadmap-strategy.md) — moderate plugin roadmap; `@getloopscale/loopzero-plugin-cors` is the first shipping plugin
 
 ## License
 

@@ -1,4 +1,4 @@
-# @getloopscale/plugin-openapi
+# @getloopscale/loopzero-plugin-openapi
 
 > OpenAPI docs UI for LoopZero. Mounts [Scalar](https://github.com/scalar/scalar) at `/api/docs` reading the `.loopscale/openapi.json` emitted by `loopzero build` (or `loopzero dev` after P#3 ships).
 
@@ -7,7 +7,7 @@ Zero npm runtime deps on `@scalar/*` — the UI loads from `https://cdn.jsdelivr
 ## Install
 
 ```bash
-pnpm add @getloopscale/plugin-openapi
+pnpm add @getloopscale/loopzero-plugin-openapi
 ```
 
 Requires `loopzero >= 0.2.2` (peerDep). Earlier loopzero versions don't emit `.loopscale/openapi.json` automatically in dev mode.
@@ -18,7 +18,7 @@ In your `loopzero.config.ts`:
 
 ```ts
 import { defineConfig } from 'loopzero'
-import openApiPlugin from '@getloopscale/plugin-openapi'
+import openApiPlugin from '@getloopscale/loopzero-plugin-openapi'
 
 export default defineConfig({
   // Opt into G2's OpenAPI emit

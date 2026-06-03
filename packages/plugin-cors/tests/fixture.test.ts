@@ -12,9 +12,9 @@ describe('T3.1 — cors-app fixture (real LoopZero boot via D7 cross-repo)', () 
     expect((fixtureConfig.plugins ?? []).length).toBeGreaterThan(0)
   })
 
-  it('fixture plugin is the @getloopscale/plugin-cors LoopZeroPlugin shape', () => {
+  it('fixture plugin is the @getloopscale/loopzero-plugin-cors LoopZeroPlugin shape', () => {
     const plugins = (fixtureConfig.plugins ?? []) as { name?: string; register?: unknown }[]
-    const cors = plugins.find((p) => p?.name === '@getloopscale/plugin-cors')
+    const cors = plugins.find((p) => p?.name === '@getloopscale/loopzero-plugin-cors')
     expect(cors).toBeDefined()
     expect(typeof cors?.register).toBe('function')
   })

@@ -234,7 +234,7 @@ describe('T2.3 — corsPlugin wired as LoopZeroPlugin', () => {
   describe('plugin shape', () => {
     it('returns a LoopZeroPlugin with correct name', () => {
       const plugin = corsPlugin({})
-      expect(plugin.name).toBe('@getloopscale/plugin-cors')
+      expect(plugin.name).toBe('@getloopscale/loopzero-plugin-cors')
       expect(typeof plugin.register).toBe('function')
     })
 

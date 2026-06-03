@@ -1,4 +1,4 @@
-import { Button, DropdownMenu } from '@getloopscale/ui'
+import { Button, DropdownMenu } from '@getloopscale/loopzero-ui'
 import { useCallback, useMemo } from 'react'
 
 import type { Artifact } from '../schema.js'

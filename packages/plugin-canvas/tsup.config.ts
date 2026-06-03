@@ -11,5 +11,5 @@ export default defineConfig({
   clean: true,
   sourcemap: true,
   target: 'es2022',
-  external: ['react', 'react-dom', '@getloopscale/ui', '@getloopscale/sdk', 'mermaid', 'loopzero'],
+  external: ['react', 'react-dom', '@getloopscale/loopzero-ui', '@getloopscale/loopzero-sdk', 'mermaid', 'loopzero'],
 })

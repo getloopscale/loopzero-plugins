@@ -1,5 +1,5 @@
 /**
- * @getloopscale/plugin-voice — voice (STT + TTS) plugin for LoopZero.
+ * @getloopscale/loopzero-plugin-voice — voice (STT + TTS) plugin for LoopZero.
  *
  * Architecture (0.5.0 — corrected after T3.5 dogfood):
  *
@@ -79,7 +79,7 @@ export default function voicePlugin(options: VoiceOptions = {}): LoopZeroPlugin 
   // EC-6: validate synchronously — boot-time crash beats mid-request 500.
   validateVoiceOptions(options)
   return defineLoopZeroPlugin({
-    name: '@getloopscale/plugin-voice',
+    name: '@getloopscale/loopzero-plugin-voice',
     register() {
       // intentionally empty — see file docstring
     },

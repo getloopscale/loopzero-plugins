@@ -8,14 +8,14 @@ import openApiPlugin, {
   OpenApiPluginConfigError,
 } from '../src/index.js'
 
-describe('@getloopscale/plugin-openapi index smoke', () => {
+describe('@getloopscale/loopzero-plugin-openapi index smoke', () => {
   it('default export is a function', () => {
     expect(typeof openApiPlugin).toBe('function')
   })
 
   it('default export returns a LoopZeroPlugin with name + register', () => {
     const p = openApiPlugin()
-    expect(p.name).toBe('@getloopscale/plugin-openapi')
+    expect(p.name).toBe('@getloopscale/loopzero-plugin-openapi')
     expect(typeof p.register).toBe('function')
   })
 

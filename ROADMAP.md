@@ -6,9 +6,9 @@
 
 | Plugin                   | Status               | Target                                           | ADR                                                                                                           |
 | ------------------------ | -------------------- | ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------- |
-| `@getloopscale/plugin-cors`   | ✅ Shipping (v0.1.0) | 2026-Q3                                          | [ADR-0011](https://github.com/getloopscale/loopzero/blob/main/docs/adr/0011-moderate-plugin-roadmap-strategy.md) |
-| `@getloopscale/plugin-sentry` | 🟡 Proposed          | Start ≤ 2 weeks after cors release; ship 2026-Q3 | [ADR-0012](./docs/adr/0012-plugin-sentry-proposed.md)                                                         |
-| `@getloopscale/plugin-i18n`   | 🟡 Proposed          | Start ≤ 6 weeks after cors release; ship 2026-Q4 | [ADR-0013](./docs/adr/0013-plugin-i18n-proposed.md)                                                           |
+| `@getloopscale/loopzero-plugin-cors`   | ✅ Shipping (v0.1.0) | 2026-Q3                                          | [ADR-0011](https://github.com/getloopscale/loopzero/blob/main/docs/adr/0011-moderate-plugin-roadmap-strategy.md) |
+| `@getloopscale/loopzero-plugin-sentry` | 🟡 Proposed          | Start ≤ 2 weeks after cors release; ship 2026-Q3 | [ADR-0012](./docs/adr/0012-plugin-sentry-proposed.md)                                                         |
+| `@getloopscale/loopzero-plugin-i18n`   | 🟡 Proposed          | Start ≤ 6 weeks after cors release; ship 2026-Q4 | [ADR-0013](./docs/adr/0013-plugin-i18n-proposed.md)                                                           |
 
 Temporal gates from ADR-0011 D4 — slipping these triggers an explicit follow-up ADR (downgrade "moderate" → "conservative" OR explain the delay).
 
@@ -24,12 +24,12 @@ Gates per plugin (ALL must hold):
 
 | Plugin                                         | Demand evidence today | Why considered (eventually)                                                                                      |
 | ---------------------------------------------- | --------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| `@getloopscale/plugin-otel`                         | 0 apps / 0 requests   | LoopZero has trace context (`x-trace-id` propagation) but no OpenTelemetry exporter — bridge would close that gap |
-| `@getloopscale/plugin-resend`                       | 0 / 0                 | Common SaaS need (transactional email); SDK wrapping pattern                                                     |
-| `@getloopscale/plugin-stripe-webhooks`              | 0 / 0                 | Sugar over `defineWebhook` adding Stripe signature verification ergonomics                                       |
-| `@getloopscale/plugin-clerk` / `-auth0` / `-workos` | 0 / 0 (each)          | Hosted auth bridges; LoopZero ships session + RFC primitives, not vendor bridges                                  |
-| `@getloopscale/plugin-feature-flags`                | 0 / 0                 | GrowthBook / LaunchDarkly / Posthog bridges                                                                      |
-| `@getloopscale/plugin-inngest` / `-trigger-dev`     | 0 / 0                 | Workflow engine bridges; LoopZero has `defineJob` + outbox, not workflow orchestration                            |
+| `@getloopscale/loopzero-plugin-otel`                         | 0 apps / 0 requests   | LoopZero has trace context (`x-trace-id` propagation) but no OpenTelemetry exporter — bridge would close that gap |
+| `@getloopscale/loopzero-plugin-resend`                       | 0 / 0                 | Common SaaS need (transactional email); SDK wrapping pattern                                                     |
+| `@getloopscale/loopzero-plugin-stripe-webhooks`              | 0 / 0                 | Sugar over `defineWebhook` adding Stripe signature verification ergonomics                                       |
+| `@getloopscale/loopzero-plugin-clerk` / `-auth0` / `-workos` | 0 / 0 (each)          | Hosted auth bridges; LoopZero ships session + RFC primitives, not vendor bridges                                  |
+| `@getloopscale/loopzero-plugin-feature-flags`                | 0 / 0                 | GrowthBook / LaunchDarkly / Posthog bridges                                                                      |
+| `@getloopscale/loopzero-plugin-inngest` / `-trigger-dev`     | 0 / 0                 | Workflow engine bridges; LoopZero has `defineJob` + outbox, not workflow orchestration                            |
 
 ## Exclusions — already in core (don't propose these as plugins)
 
@@ -55,13 +55,13 @@ Per ADR-0011 D5 + edge-case EC-13, every plugin declares an explicit LoopZero pe
 
 | Plugin version               | LoopZero range tested | Notes                                     |
 | ---------------------------- | -------------------- | ----------------------------------------- |
-| `@getloopscale/plugin-cors@0.1.x` | `>=0.1.0-alpha.5`    | Initial; aligned to current LoopZero alpha |
+| `@getloopscale/loopzero-plugin-cors@0.1.x` | `>=0.1.0-alpha.5`    | Initial; aligned to current LoopZero alpha |
 
-When `@getloopscale/plugin-sentry` and `@getloopscale/plugin-i18n` ship, they extend this table with their own row.
+When `@getloopscale/loopzero-plugin-sentry` and `@getloopscale/loopzero-plugin-i18n` ship, they extend this table with their own row.
 
 ## How to propose a new plugin
 
-For first-party (under `@getloopscale/plugin-*` scope):
+For first-party (under `@getloopscale/loopzero-plugin-*` scope):
 
 1. Open a discussion at https://github.com/getloopscale/loopzero/discussions titled `[plugin proposal] <name>`
 2. Show: real production use case, 3+ requests from others, why it can't be a core primitive

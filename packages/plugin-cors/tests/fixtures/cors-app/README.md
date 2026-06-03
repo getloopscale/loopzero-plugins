@@ -1,6 +1,6 @@
 # Fixture — cors-app
 
-Minimal LoopZero app demonstrating `@getloopscale/plugin-cors` wired into `loopzero.config.ts > plugins[]` (T3.1).
+Minimal LoopZero app demonstrating `@getloopscale/loopzero-plugin-cors` wired into `loopzero.config.ts > plugins[]` (T3.1).
 
 ## Layout
 
@@ -11,7 +11,7 @@ Minimal LoopZero app demonstrating `@getloopscale/plugin-cors` wired into `loopz
 
 The fixture proves that:
 
-1. `@getloopscale/plugin-cors` integrates with the LoopZero boot path (`defineConfig` accepts the plugin in the `plugins[]` array)
+1. `@getloopscale/loopzero-plugin-cors` integrates with the LoopZero boot path (`defineConfig` accepts the plugin in the `plugins[]` array)
 2. The plugin shape (`{ name, register }`) survives the round-trip through `defineConfig`'s normalization
 3. Construction-time validation runs at config load (W3C invalid combos fail-fast)
 

@@ -4,11 +4,11 @@ import { describe, expect, it } from 'vitest'
 
 const README_PATH = resolve(__dirname, '../README.md')
 
-describe('T4.3 — README polish for @getloopscale/plugin-cors', () => {
+describe('T4.3 — README polish for @getloopscale/loopzero-plugin-cors', () => {
   it('has Installation section with package manager examples', () => {
     const content = readFileSync(README_PATH, 'utf8')
     expect(content).toContain('## Installation')
-    expect(content).toContain('pnpm add @getloopscale/plugin-cors')
+    expect(content).toContain('pnpm add @getloopscale/loopzero-plugin-cors')
   })
 
   it('has Quick start with real code example using `cors(`', () => {

@@ -1,4 +1,4 @@
-import { Button, CopyButton, Tooltip } from '@getloopscale/ui'
+import { Button, CopyButton, Tooltip } from '@getloopscale/loopzero-ui'
 import { useCallback, useEffect, useMemo, useRef } from 'react'
 
 import type { Artifact } from '../schema.js'

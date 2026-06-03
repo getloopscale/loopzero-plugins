@@ -1,4 +1,4 @@
-# @getloopscale/plugin-voice
+# @getloopscale/loopzero-plugin-voice
 
 Voice (Speech-to-Text + Text-to-Speech) plugin for [LoopZero](https://github.com/getloopscale/loopzero).
 
@@ -14,7 +14,7 @@ Voice (Speech-to-Text + Text-to-Speech) plugin for [LoopZero](https://github.com
 ## Install
 
 ```sh
-pnpm add @getloopscale/plugin-voice
+pnpm add @getloopscale/loopzero-plugin-voice
 ```
 
 Peer dependencies:
@@ -29,7 +29,7 @@ Peer dependencies:
 ```ts
 // loopzero.config.ts
 import { defineLoopZeroConfig } from 'loopzero/server'
-import voicePlugin from '@getloopscale/plugin-voice'
+import voicePlugin from '@getloopscale/loopzero-plugin-voice'
 
 export default defineLoopZeroConfig({
   plugins: [
@@ -64,8 +64,8 @@ Both paths are configurable via `stt.endpoint` / `tts.endpoint`. They must start
 ```tsx
 // React 18/19 client component
 'use client'
-import { VoiceRecorderBar } from '@getloopscale/plugin-voice/ui'
-import { ChatComposer } from '@getloopscale/ui'
+import { VoiceRecorderBar } from '@getloopscale/loopzero-plugin-voice/ui'
+import { ChatComposer } from '@getloopscale/loopzero-ui'
 
 export function ChatPage() {
   const [value, setValue] = useState('')
@@ -92,7 +92,7 @@ import {
   VoiceNoDeviceError,
   VoicePluginConfigError,
   VoiceProviderError,
-} from '@getloopscale/plugin-voice'
+} from '@getloopscale/loopzero-plugin-voice'
 
 try {
   await recorder.start()

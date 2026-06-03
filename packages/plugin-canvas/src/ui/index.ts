@@ -1,5 +1,5 @@
 /**
- * Browser-only UI surface for @getloopscale/plugin-canvas.
+ * Browser-only UI surface for @getloopscale/loopzero-plugin-canvas.
  *
  * Public API:
  *   - `<ArtifactRenderer>` — dispatcher with renderer registry override

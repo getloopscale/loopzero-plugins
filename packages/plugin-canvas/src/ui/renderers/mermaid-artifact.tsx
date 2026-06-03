@@ -1,4 +1,4 @@
-import { CodeBlock } from '@getloopscale/ui'
+import { CodeBlock } from '@getloopscale/loopzero-ui'
 import { useEffect, useId, useRef, useState } from 'react'
 
 import type { ArtifactRendererProps } from './types.js'

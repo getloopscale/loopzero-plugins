@@ -1,8 +1,8 @@
 import { defineConfig } from 'tsup'
 
 // Two entry points so the server-side plugin and the UI components live in
-// separate dist trees and consumers can `import "@getloopscale/plugin-voice"`
-// (server) vs `import "@getloopscale/plugin-voice/ui"` (browser-only) without
+// separate dist trees and consumers can `import "@getloopscale/loopzero-plugin-voice"`
+// (server) vs `import "@getloopscale/loopzero-plugin-voice/ui"` (browser-only) without
 // pulling React into a Node-only deployment.
 export default defineConfig({
   entry: {

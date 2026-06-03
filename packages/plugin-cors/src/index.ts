@@ -1,5 +1,5 @@
 /**
- * @getloopscale/plugin-cors — CORS middleware for LoopZero.
+ * @getloopscale/loopzero-plugin-cors — CORS middleware for LoopZero.
  *
  * Wires `validateCorsOptions` + `resolveOrigin` + `buildCorsHeaders` into a
  * LoopZeroPlugin. Preflight OPTIONS short-circuits with 204 (configurable via
@@ -30,7 +30,7 @@ export default function corsPlugin(options: CorsOptions = {}): LoopZeroPlugin {
   const preflightContinue = opts.preflightContinue === true
 
   return defineLoopZeroPlugin({
-    name: '@getloopscale/plugin-cors',
+    name: '@getloopscale/loopzero-plugin-cors',
     register(app) {
       // Preflight handler — onRequest, short-circuits with 204 + CORS headers.
       // PluginRunner detects writableEnded/headersSent and stops the hook

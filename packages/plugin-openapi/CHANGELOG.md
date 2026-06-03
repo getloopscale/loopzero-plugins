@@ -1,4 +1,4 @@
-# @getloopscale/plugin-openapi changelog
+# @getloopscale/loopzero-plugin-openapi changelog
 
 All notable changes to this package will be documented in this file.
 

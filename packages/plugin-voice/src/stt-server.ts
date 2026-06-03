@@ -1,5 +1,5 @@
 /**
- * Server-side STT handler for @getloopscale/plugin-voice.
+ * Server-side STT handler for @getloopscale/loopzero-plugin-voice.
  *
  * Accepts an already-parsed `SttInput` (audio blob/buffer + optional
  * language/prompt) and returns a `Response`. The caller is responsible

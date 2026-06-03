@@ -55,7 +55,7 @@ export function resolveOrigin(
         predicateWarnLogged = true
         const msg = err instanceof Error ? err.message : String(err)
         console.warn(
-          `[@getloopscale/plugin-cors] origin predicate threw; treating as no-match (this message logs once per process): ${msg}`,
+          `[@getloopscale/loopzero-plugin-cors] origin predicate threw; treating as no-match (this message logs once per process): ${msg}`,
         )
       }
       return null

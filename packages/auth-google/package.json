@@ -23,11 +23,11 @@
     "typecheck": "tsc --noEmit"
   },
   "peerDependencies": {
-    "@getloopscale/loopzero-sdk": ">=1.5.0",
+    "@getloopscale/loopzero-sdk": ">=1.6.0",
     "loopzero": ">=0.2.4"
   },
   "devDependencies": {
-    "@getloopscale/loopzero-sdk": "1.5.0",
+    "@getloopscale/loopzero-sdk": "npm:@getloopscale/loopzero-sdk@next",
     "loopzero": "link:../../../loopzero/packages/loopzero",
     "tsup": "^8.5.0",
     "typescript": "^5.8.0",

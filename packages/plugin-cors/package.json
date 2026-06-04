@@ -1,7 +1,7 @@
 {
   "name": "@getloopscale/loopzero-plugin-cors",
   "version": "0.1.0",
-  "description": "CORS plugin for LoopZero — handles preflight, origin matching, Vary header per W3C spec",
+  "description": "CORS plugin for LoopZero \u2014 handles preflight, origin matching, Vary header per W3C spec",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -31,7 +31,8 @@
     "loopzero": "link:../../../loopzero/packages/loopzero"
   },
   "publishConfig": {
-    "access": "public"
+    "access": "public",
+    "provenance": true
   },
   "keywords": [
     "loopzero",

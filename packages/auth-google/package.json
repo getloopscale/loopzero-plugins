@@ -1,0 +1,51 @@
+{
+  "name": "@getloopscale/loopzero-auth-google",
+  "version": "0.1.0",
+  "description": "Google OAuth (OIDC) provider for @getloopscale/loopzero-sdk/server/auth. Plugs into defineAuth({ providers: [google({...})] }).",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "@getloopscale/loopzero-sdk": ">=1.6.0",
+    "loopzero": ">=0.2.4"
+  },
+  "devDependencies": {
+    "@getloopscale/loopzero-sdk": "npm:@getloopscale/loopzero-sdk@next",
+    "loopzero": "link:../../../loopzero/packages/loopzero",
+    "tsup": "^8.5.0",
+    "typescript": "^5.8.0",
+    "vitest": "^4.1.8"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "keywords": [
+    "loopzero",
+    "loopzero-plugin",
+    "auth",
+    "oauth",
+    "oidc",
+    "google",
+    "openid-connect"
+  ],
+  "author": "@getloopscale",
+  "loopzero-license": "MIT"
+}

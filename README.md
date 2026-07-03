@@ -90,4 +90,4 @@ MIT — same as the LoopZero core. See [LICENSE](./LICENSE).
 
 - [LoopZero framework](https://github.com/getloopscale/loopzero) — the core
 - [LoopZero SDK](https://github.com/getloopscale/loopzero-sdk) — agent runtime
-- [@getloopscale/loopzero-ui](https://github.com/getloopscale/loopzero-ui) — React component library
+- [@getloopscale/loopzero-ui](https://github.com/getloopscale/loopzero-ui) — AI-native React component library (chat + coding-agent surfaces); depends on [@getloopscale/ui](https://www.npmjs.com/package/@getloopscale/ui) for generic primitives + cloud-ops components

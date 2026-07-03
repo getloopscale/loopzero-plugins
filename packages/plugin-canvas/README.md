@@ -7,14 +7,15 @@ Render 9 artifact kinds (markdown, code, svg, diff, whiteboard-scene, slide-deck
 ## Installation
 
 ```bash
-pnpm add @getloopscale/loopzero-plugin-canvas @getloopscale/loopzero-ui
+pnpm add @getloopscale/loopzero-plugin-canvas @getloopscale/ui @getloopscale/loopzero-ui
 ```
 
 ### Required peer dependencies
 
 | Package | Version | Why |
 |---|---|---|
-| `@getloopscale/loopzero-ui` | `>= 0.13.0` | UI primitives (`Button`, `Card`, `CopyButton`, `Tooltip`, `DropdownMenu`, `Alert`, `CodeBlock`, `DiffViewer`, etc.) |
+| `@getloopscale/ui` | `>= 0.14.0` | Generic UI primitives (`Button`, `Card`, `CopyButton`, `Tooltip`, `DropdownMenu`, `Alert`, `CodeBlock`, etc.) |
+| `@getloopscale/loopzero-ui` | `>= 1.0.0` | AI surfaces + engines (`DiffViewer`, `@getloopscale/loopzero-ui/whiteboard`, `@getloopscale/loopzero-ui/slide-deck`) |
 | `@getloopscale/loopzero-sdk` | `>= 1.0.0` | Agent tool runtime / schema validation |
 | `loopzero` | `>= 0.1.0-alpha.5` | `defineAgentTool`, `defineAgentEndpoint`, route handlers |
 | `react` | `^18 \|\| ^19` | UI components |

@@ -13,7 +13,7 @@
  * useFormStatus would report pending:false under JSON+devalue wire (D5) because
  * submission goes through mutateAsync, not native form action.
  */
-import { createContext, useContext } from "react";
+import { createContext, useContext } from 'react'
 
 /**
  * Minimal error shape consumed by descendants. Compatible with both
@@ -21,12 +21,12 @@ import { createContext, useContext } from "react";
  * (peer-dep avoidance — plugin works with any G3-compatible error envelope).
  */
 export interface LoopZeroFormErrorLike {
-  code: string;
-  message: string;
-  status?: number;
-  fields?: Record<string, string[]>;
-  issues?: unknown[];
-  type?: string;
+  code: string
+  message: string
+  status?: number
+  fields?: Record<string, string[]>
+  issues?: unknown[]
+  type?: string
 }
 
 /**
@@ -35,24 +35,24 @@ export interface LoopZeroFormErrorLike {
  */
 export interface LoopZeroFormContextValue {
   /** True while useAction.mutateAsync is in flight. */
-  isPending: boolean;
+  isPending: boolean
   /** True after last successful submission until reset(). */
-  isSuccess: boolean;
+  isSuccess: boolean
   /** True after last failed submission until reset() / re-submit. */
-  isError: boolean;
+  isError: boolean
   /** Last error from the action call, or undefined. */
-  error: LoopZeroFormErrorLike | undefined;
+  error: LoopZeroFormErrorLike | undefined
   /** Last successful response data, or undefined. */
-  data: unknown;
+  data: unknown
   /** Reset both useAction state AND the RHF form to initial values. */
-  reset: () => void;
+  reset: () => void
 }
 
 /**
  * The Context itself. Default null so misuse throws an actionable error
  * via useLoopZeroFormState (rather than silently returning bogus state).
  */
-export const LoopZeroFormContext = createContext<LoopZeroFormContextValue | null>(null);
+export const LoopZeroFormContext = createContext<LoopZeroFormContextValue | null>(null)
 
 /**
  * Hook consumed by descendants of <LoopZeroForm>. Returns the live form state.
@@ -60,12 +60,12 @@ export const LoopZeroFormContext = createContext<LoopZeroFormContextValue | null
  * mirrors loopzero-ui's `useFormField` enforcement (form-field.tsx:55).
  */
 export function useLoopZeroFormState(): LoopZeroFormContextValue {
-  const ctx = useContext(LoopZeroFormContext);
+  const ctx = useContext(LoopZeroFormContext)
   if (ctx === null) {
     throw new Error(
-      "useLoopZeroFormState() must be called from a descendant of <LoopZeroForm>. " +
-        "Wrap your component tree with <LoopZeroForm action={...}> first.",
-    );
+      'useLoopZeroFormState() must be called from a descendant of <LoopZeroForm>. ' +
+        'Wrap your component tree with <LoopZeroForm action={...}> first.',
+    )
   }
-  return ctx;
+  return ctx
 }

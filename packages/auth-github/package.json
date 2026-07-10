@@ -1,6 +1,6 @@
 {
   "name": "@getloopscale/loopzero-auth-github",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "GitHub OAuth 2.0 provider for @getloopscale/loopzero-sdk/server/auth. Plugs into defineAuth({ providers: [github({...})] }).",
   "type": "module",
   "main": "./dist/index.js",
@@ -23,11 +23,11 @@
     "typecheck": "tsc --noEmit"
   },
   "peerDependencies": {
-    "@getloopscale/loopzero-sdk": ">=1.6.0",
+    "@getloopscale/loopzero-sdk": ">=2.18.0",
     "loopzero": ">=0.2.4"
   },
   "devDependencies": {
-    "@getloopscale/loopzero-sdk": "npm:@getloopscale/loopzero-sdk@next",
+    "@getloopscale/loopzero-sdk": "^2.18.0",
     "loopzero": "link:../../../loopzero/packages/loopzero",
     "tsup": "^8.5.0",
     "typescript": "^5.8.0",

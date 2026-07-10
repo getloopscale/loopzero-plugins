@@ -16,9 +16,12 @@ pnpm add @getloopscale/loopzero-plugin-rate-limit
 pnpm add zod
 # Optional React peer for the /react sub-path:
 pnpm add react react-dom
-# Optional loopzero-ui composites (only when using <CopilotChat /> or
-# the headless hooks alongside @getloopscale/loopzero-ui):
+# Optional UI composites — @getloopscale/loopzero-ui for AI chat surfaces
+# (<CopilotChat /> builds on ChatComposer/ChatMessage/ChatThread);
+# add @getloopscale/ui too if you wire the usage-meter (getUsage) into
+# generic primitives (MetricCard/StatTile), which moved there:
 pnpm add @getloopscale/loopzero-ui
+pnpm add @getloopscale/ui  # only if using generic primitives (usage-meter, etc.)
 # Opt-in capability integrations:
 pnpm add @getloopscale/loopzero-plugin-voice  # voice STT/TTS
 pnpm add @getloopscale/loopzero-plugin-canvas # canvas artifact emission
@@ -199,7 +202,7 @@ Each copilot can declare `budget.perRoom: { perRequestUsd, dailyUsd, monthlyUsd 
 }
 ```
 
-`runtime.getUsage(copilotId)` returns `{ dailyUsedUsd, monthlyUsedUsd }` for loopzero-ui usage-meter integration.
+`runtime.getUsage(copilotId)` returns `{ dailyUsedUsd, monthlyUsedUsd }` for usage-meter integration (`@getloopscale/ui` `MetricCard` / `StatTile`).
 
 ## Custom provider (Liveblocks / PartyKit / Redis / LoopScaleCloud)
 

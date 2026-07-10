@@ -4,15 +4,13 @@
 
 ## Status
 
-**Empty by design.** Per [ADR-0008](https://github.com/getloopscale/loopzero/blob/main/docs/adr/0008-loopzeroplugin-is-the-canonical-sdk.md) and CLAUDE.md macro-roadmap R0.6.5, the LoopZero team waits for genuine community demand before shipping plugins. The first plugin lands when it has **all** of:
-
-- 1+ app in production using it
-- 3+ GitHub issues / discussions requesting it
-- Doesn't duplicate a primitive that already exists in LoopZero core
-- <100 LOC OR <1 week of maintenance per year (single-maintainer reality)
-- Tests + fixture project
-
-This repo is the **container** ready to receive the first plugin when those gates clear. Until then: zero packages, zero promises.
+**11 first-party plugins shipped, aligned to `@getloopscale/loopzero-sdk` 2.18.0** (ecosystem
+milestone M6). Three auth providers (`auth-github`, `auth-google`, `auth-magic-link`)
+plus eight capability plugins (`plugin-canvas`, `plugin-copilot`, `plugin-realtime`,
+`plugin-db-drizzle`, `plugin-email`, `plugin-forms`, `plugin-payments`, `plugin-voice`).
+All build + test green against the hardened M0–M3 Harness (661 tests). See
+[`ROADMAP.md`](./ROADMAP.md) for the full table and the demand-gate criteria that
+still govern **future** plugins beyond these 11.
 
 ## What's already in LoopZero core (don't propose these as plugins)
 
@@ -92,4 +90,4 @@ MIT — same as the LoopZero core. See [LICENSE](./LICENSE).
 
 - [LoopZero framework](https://github.com/getloopscale/loopzero) — the core
 - [LoopZero SDK](https://github.com/getloopscale/loopzero-sdk) — agent runtime
-- [@getloopscale/loopzero-ui](https://github.com/getloopscale/loopzero-ui) — React component library
+- [@getloopscale/loopzero-ui](https://github.com/getloopscale/loopzero-ui) — AI-native React component library (chat + coding-agent surfaces); depends on [@getloopscale/ui](https://www.npmjs.com/package/@getloopscale/ui) for generic primitives + cloud-ops components

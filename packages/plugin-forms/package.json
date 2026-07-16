@@ -24,7 +24,7 @@
   "peerDependencies": {
     "@hookform/resolvers": "^5.0.0",
     "@getloopscale/loopzero-react": ">=1.1.0",
-    "@getloopscale/loopzero-ui": "^0.14.2",
+    "@getloopscale/loopzero-ui": "^1.1.0",
     "react": ">=19.0.0",
     "react-hook-form": "^7.50.0",
     "loopzero": ">=0.2.3",
@@ -39,7 +39,7 @@
     "@hookform/resolvers": "^5.0.0",
     "@testing-library/react": "^16.1.0",
     "@getloopscale/loopzero-react": "^1.1.0",
-    "@getloopscale/loopzero-ui": "^0.14.2",
+    "@getloopscale/loopzero-ui": "^1.1.0",
     "@types/react": "^19.0.0",
     "happy-dom": "^20.9.0",
     "react": "^19.0.0",

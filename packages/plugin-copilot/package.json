@@ -31,7 +31,7 @@
     "@getloopscale/loopzero-sdk": ">=2.18.0",
     "@getloopscale/loopzero-plugin-realtime": ">=0.1.2",
     "zod": "^3.25.0 || ^4.0.0",
-    "@getloopscale/loopzero-ui": "^0.14.2",
+    "@getloopscale/loopzero-ui": "^1.1.0",
     "react": ">=18 || >=19",
     "@types/react": ">=18 || >=19",
     "@getloopscale/loopzero-plugin-canvas": ">=0.3.3",

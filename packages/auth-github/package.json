@@ -46,5 +46,14 @@
     "github"
   ],
   "author": "@getloopscale",
-  "loopzero-license": "Apache-2.0"
+  "loopzero-repository": {
+    "type": "git",
+    "url": "git+https://github.com/getloopscale/loopzero-plugins.git",
+    "directory": "packages/auth-github"
+  },
+  "homepage": "https://github.com/getloopscale/loopzero-plugins/tree/main/packages/auth-github#readme",
+  "bugs": {
+    "url": "https://github.com/getloopscale/loopzero-plugins/issues"
+  },
+  "license": "Apache-2.0"
 }

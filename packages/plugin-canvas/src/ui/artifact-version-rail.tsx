@@ -1,4 +1,4 @@
-import { Button } from '@getloopscale/loopzero-ui'
+import { Button } from '@getloopscale/ui'
 
 import type { Artifact } from '../schema.js'
 

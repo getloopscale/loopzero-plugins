@@ -28,7 +28,7 @@
   },
   "devDependencies": {
     "@getloopscale/loopzero-sdk": "^2.18.0",
-    "loopzero": "link:../../../loopzero/packages/loopzero",
+    "loopzero": "^0.48.7",
     "tsup": "^8.5.0",
     "typescript": "^5.8.0",
     "vitest": "^4.1.8"
@@ -46,5 +46,5 @@
     "passwordless"
   ],
   "author": "@getloopscale",
-  "loopzero-license": "MIT"
+  "loopzero-license": "Apache-2.0"
 }

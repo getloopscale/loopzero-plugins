@@ -1,4 +1,4 @@
-import { Button, CopyButton, Tooltip } from '@getloopscale/loopzero-ui'
+import { Button, CopyButton, Tooltip } from '@getloopscale/ui'
 
 import type { Artifact } from '../schema.js'
 import type { CanvasPanelToolbarAction } from './canvas-panel-actions.js'

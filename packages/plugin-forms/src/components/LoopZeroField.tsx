@@ -1,15 +1,15 @@
 /**
  * Phase 4 / T4.2 — <LoopZeroField name="..."> styled tier component.
  *
- * Per plan p4-plugin-forms v1.1 ADR D6 (styled tier wrapping @getloopscale/loopzero-ui FormField).
+ * Per plan p4-plugin-forms v1.1 ADR D6 (styled tier wrapping the design system's FormField).
  *
  * v0.1.1 change (P#4 EC-10 hardening):
  *   Previous v0.1.0 used `(globalThis as {require?...}).require?.(...)` lazy
  *   loader that ALWAYS fails in browser ESM context (globalThis.require is
  *   undefined). Switched to a static ESM import — clearer failure mode:
- *   importing <LoopZeroField> without `@getloopscale/loopzero-ui` installed produces a module-
+ *   importing <LoopZeroField> without `@getloopscale/ui` installed produces a module-
  *   resolution error at load time, not a render-time throw. Consumers without
- *   @getloopscale/loopzero-ui MUST use `useLoopZeroField()` headless hook (still works peer-free).
+ *   @getloopscale/ui MUST use `useLoopZeroField()` headless hook (still works peer-free).
  *
  * Composition (v0.1.x):
  *   <LoopZeroField name="email">
@@ -20,12 +20,17 @@
  *     <FormField.Error />
  *   </LoopZeroField>
  */
-// IMPORTANT: import from main barrel "@getloopscale/loopzero-ui" (NOT sub-path
-// "@getloopscale/loopzero-ui/form-field"). The sub-path bypasses Vite's optimizeDeps
+// `FormField` comes from `@getloopscale/ui`, not `@getloopscale/loopzero-ui`. The v1 split of
+// `@getloopscale/loopzero-ui` moved the 54 non-AI components — FormField among them — to
+// `@getloopscale/ui`, leaving `@getloopscale/loopzero-ui` AI-exclusive. See that package's
+// wiki/migrations/v1-getloopscale-ui-split.md.
+//
+// IMPORTANT: import from the main barrel "@getloopscale/ui" (NOT sub-path
+// "@getloopscale/ui/form-field"). The sub-path bypasses Vite's optimizeDeps
 // bundling, while consumers typically import via main barrel; mixing
 // produces two FormFieldContext instances at runtime and useFormField()
 // reads null inside <FormField.Control>. Documented as v0.1.2 hotfix.
-import { FormField } from '@getloopscale/loopzero-ui'
+import { FormField } from '@getloopscale/ui'
 import { createContext, useContext, type ReactNode } from 'react'
 import { type FieldValues } from 'react-hook-form'
 import { useLoopZeroField, type UseLoopZeroFieldResult } from '../hooks/useLoopZeroField.js'

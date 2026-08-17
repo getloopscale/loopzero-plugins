@@ -1,4 +1,4 @@
-import { CodeBlock } from '@getloopscale/loopzero-ui'
+import { CodeBlock } from '@getloopscale/ui'
 
 import type { ArtifactRendererProps } from './types.js'
 

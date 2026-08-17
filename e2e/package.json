@@ -13,6 +13,7 @@
     "env:example": "tsx scripts/env-example.ts"
   },
   "devDependencies": {
+    "@getloopscale/loopzero-auth-github": "workspace:*",
     "@getloopscale/loopzero-plugin-copilot": "workspace:*",
     "@getloopscale/loopzero-plugin-email": "workspace:*",
     "@getloopscale/loopzero-plugin-voice": "workspace:*",

@@ -44,6 +44,9 @@ importers:
 
   e2e:
     devDependencies:
+      '@getloopscale/loopzero-auth-github':
+        specifier: workspace:*
+        version: link:../packages/auth-github
       '@getloopscale/loopzero-plugin-copilot':
         specifier: workspace:*
         version: link:../packages/plugin-copilot

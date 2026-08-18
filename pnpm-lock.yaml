@@ -50,6 +50,9 @@ importers:
       '@getloopscale/loopzero-auth-google':
         specifier: workspace:*
         version: link:../packages/auth-google
+      '@getloopscale/loopzero-auth-magic-link':
+        specifier: workspace:^
+        version: link:../packages/auth-magic-link
       '@getloopscale/loopzero-plugin-copilot':
         specifier: workspace:*
         version: link:../packages/plugin-copilot

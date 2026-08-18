@@ -18,6 +18,7 @@
   "devDependencies": {
     "@getloopscale/loopzero-auth-github": "workspace:*",
     "@getloopscale/loopzero-auth-google": "workspace:*",
+    "@getloopscale/loopzero-auth-magic-link": "workspace:^",
     "@getloopscale/loopzero-plugin-copilot": "workspace:*",
     "@getloopscale/loopzero-plugin-email": "workspace:*",
     "@getloopscale/loopzero-plugin-payments": "workspace:*",

@@ -40,6 +40,7 @@
     }
   },
   "devDependencies": {
+    "@getloopscale/loopzero-auth-magic-link": "workspace:^",
     "@types/node": "^22.0.0",
     "resend": "^4.0.0",
     "loopzero": "^0.48.7",

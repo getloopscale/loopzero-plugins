@@ -49,7 +49,7 @@ The list below is **hypothetical**. Each item will only become a real package wh
 
 ## How to propose a plugin
 
-1. Open a discussion at [getloopscale/loopzero](https://github.com/getloopscale/loopzero/discussions) titled `[plugin proposal] <name>`.
+1. Open an issue titled `[plugin proposal] <name>` on [getloopscale/loopzero](https://github.com/getloopscale/loopzero/issues).
 2. Show: real production use case, 3+ requests from others, why it can't be a core primitive.
 3. If accepted, a maintainer creates the package in this repo's `packages/`.
 
@@ -57,7 +57,7 @@ The list below is **hypothetical**. Each item will only become a real package wh
 
 Use the naming convention `@<your-scope>/loopzero-plugin-<name>` (e.g., `@acme/loopzero-plugin-stripe`). Publish wherever. Add a `loopzero-plugin` keyword in `package.json`. Eventually a "community plugins" page in LoopZero docs will link verified ones.
 
-See [`docs/concepts/plugins.md`](https://github.com/getloopscale/loopzero/blob/main/docs/concepts/plugins.md) §7 for the full plugin authoring guide.
+See the [plugin authoring guide](https://getloopscale.com/docs/plugins) for the full contract.
 
 ## Repository layout (when populated)
 

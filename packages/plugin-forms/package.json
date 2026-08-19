@@ -24,17 +24,12 @@
   "peerDependencies": {
     "@hookform/resolvers": "^5.0.0",
     "@getloopscale/loopzero-react": ">=1.1.0",
-    "@getloopscale/loopzero-ui": "^1.1.0",
     "@getloopscale/ui": ">=0.22.0 <1",
     "react": ">=19.0.0",
     "react-hook-form": "^7.50.0",
-    "loopzero": ">=0.2.3",
     "zod": "^3.25.0 || ^4.0.0"
   },
   "peerDependenciesMeta": {
-    "@getloopscale/loopzero-ui": {
-      "optional": true
-    },
     "@getloopscale/ui": {
       "optional": true
     }

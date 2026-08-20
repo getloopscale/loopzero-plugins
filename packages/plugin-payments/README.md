@@ -192,7 +192,8 @@ Nothing was removed or renamed. Every Stripe export moved one import deeper:
 
 ```diff
 -import { payments, defineStripeWebhook, processWebhook } from '@getloopscale/loopzero-plugin-payments'
-+import { payments, defineStripeWebhook, processWebhook } from '@getloopscale/loopzero-plugin-payments/stripe'
++import { payments } from '@getloopscale/loopzero-plugin-payments'
++import { defineStripeWebhook, processWebhook } from '@getloopscale/loopzero-plugin-payments/stripe'
 ```
 
 `createMemoryStore`, `createOrmStore`, `IdempotencyStore`, `formatAmountForStripe` and `formatAmountForDisplay` stay on the top-level import — idempotency and minor-unit arithmetic are not Stripe's.

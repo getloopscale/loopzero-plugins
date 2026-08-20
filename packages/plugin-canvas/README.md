@@ -36,8 +36,8 @@ import {
   streamAgentRun,
   createConversationHistory,
 } from 'loopzero/server'
-import { defineArtifactTool, createArtifactBus } from '@getloopscale/loopzero-plugin-canvas'
-import { createSqliteArtifactStore } from '@getloopscale/loopzero-plugin-canvas'
+import { defineArtifactTool, createSqliteArtifactStore } from '@getloopscale/loopzero-plugin-canvas'
+import { createArtifactBus } from '@getloopscale/loopzero-plugin-canvas/server'
 
 // Module-scope singletons — see "Server-side artifact bus" below
 const store = createSqliteArtifactStore({ db: yourSqliteDb })

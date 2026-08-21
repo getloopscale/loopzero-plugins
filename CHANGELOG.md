@@ -18,6 +18,49 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Security
 
+## [0.7.0] - 2026-08-21
+
+Derivado por `cycle-release.md`: `Added` não-vazio — **minor**. `Removed` também não é vazio,
+o que a regra lê como major; aqui isso significaria `1.0.0`, e três coisas dizem que não é.
+Em `0.x` o slot de breaking é o minor, é o que os releases `0.2.0` e `0.4.0` fizeram com
+`Removed` não-vazio, e uma alegação de `1.0.0` é barrada por `dogfood-golden-rule.md` — não
+existe manifest de dogfood neste repositório, então não há evidência de uso sustentado que a
+sustente.
+
+### Added
+
+- `@getloopscale/loopzero-auth-github`, `@getloopscale/loopzero-auth-google` and `@getloopscale/loopzero-auth-magic-link` accept a Web `Request` wherever they accepted Node's `IncomingMessage`, so the three of them can be wired into a LoopZero route for the first time. The session is created with `createSessionManagerWeb` from `loopzero/server/auth`, keeping the whole flow on Web shapes; the Node-shaped `defineAuth` orchestrator is unchanged (#68)
+
+- Three documentation gates run on every pull request (`pnpm quality:docs`): `check-doc-api-drift.mjs` compiles every `import { … }` in the versioned Markdown and asks the compiler whether the names exist; `check-orphan-docblocks.mjs` finds docblocks stranded above another docblock; `check-doc-coverage.mjs` measures how much of the published surface an editor can actually show, read from the emitted `.d.ts` rather than from source, with a ratchet floor (#67)
+- `@getloopscale/loopzero-plugin-copilot` is now a real LoopZero plugin: `copilot()` returns something `loopzero.config.ts` accepts, publishing read-only spend and copilot data on `ctx.copilot` (#62)
+
+### Changed
+
+- The framework usage examples in eight READMEs and `CONTRIBUTING.md` are written against the API `loopzero@0.48` actually exports, and each one was verified by compiling it. `defineConfig`/`defineLoopZeroConfig` → `config().set({…}).build()`, `definePlugin` → `plugin(name)…build()`, `defineAction` → `action().input(schema).handler(fn).build()`, `defineAgentTool` → `tool(name)…build()`, `useAgentStream` → `useAgent`. Ten documented names existed in none of that version's 24 export subpaths (#67)
+- `@getloopscale/loopzero-auth-google` and `@getloopscale/loopzero-auth-magic-link` document the HTTP wiring on a Node server, which is the only shape that compiles: the auth orchestrator takes `IncomingMessage`/`ServerResponse` and LoopZero's route handler hands a Web `Request` (#68)
+- Every published export of the plugin packages now carries documentation an editor can show; measured coverage went from 63.4% to 100% (356 of 356), and `@getloopscale/loopzero-auth-github` and `@getloopscale/loopzero-auth-google` went from showing nothing at all (#67)
+- `@getloopscale/loopzero-plugin-canvas` README no longer tells the reader to import `createArtifactBus` from the package root — it is exported from `@getloopscale/loopzero-plugin-canvas/server`, so the documented example did not compile (#67)
+- `@getloopscale/loopzero-plugin-payments` "Migrating from 0.2.x" no longer moves `payments` to the `/stripe` subpath, which does not export it. The prose two lines above already said only Stripe exports moved; the example contradicted it (#67)
+- **BREAKING** `@getloopscale/loopzero-plugin-copilot` spend limits are enforced by the SDK's budget engine instead of a local tracker. `monthlyUsd` is now a rolling 30-day window rather than a calendar month; `perRoom.limits` accepts the SDK's own windows (`1h`/`1d`/`1w`/`30d`/`365d`) where the exact boundary matters (#62)
+- `@getloopscale/loopzero-plugin-copilot` reports in-flight spend separately from committed spend in `getUsage`, so a meter can tell money promised from money charged (#62)
+
+### Deprecated
+
+### Removed
+
+- `@getloopscale/loopzero-plugin-forms` no longer declares `loopzero` and `@getloopscale/loopzero-ui` as peer dependencies — neither was imported, and the first made the package impossible to install even with `zod@4` pinned (#64)
+
+- `@getloopscale/loopzero-plugin-copilot` `BudgetBridge.charge()` — fire-and-forget charging that bypassed the reservation accounting (#62)
+
+### Fixed
+
+- `@getloopscale/loopzero-plugin-forms` can now be installed with npm by naming `zod@^4`. The default `npm install` still fails on a zod major split outside this package's control; the README states the exact cause and the one-flag fix (#64)
+
+- `@getloopscale/loopzero-plugin-copilot` charged every invocation at its estimate instead of its real cost, so a spend ceiling never moved no matter how much an agent spent. Cost is now priced from the tokens the SDK reports (#61)
+- `@getloopscale/loopzero-plugin-copilot` typed a streaming `partial` chunk as the complete object, promising consumers fields the stream had not produced yet (#62)
+
+### Security
+
 ## [0.6.1] - 2026-08-19
 
 Derivado por `cycle-release.md`: só entradas em `Fixed` — **patch**.

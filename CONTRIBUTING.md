@@ -90,19 +90,16 @@ Minimum `package.json`:
 Minimum `src/index.ts`:
 
 ```ts
-import { definePlugin, type LoopZeroPlugin } from 'loopzero/server'
+import { plugin, type LoopZeroPlugin } from 'loopzero/server'
 
 export interface MyPluginOptions {
   // user-facing options
 }
 
 export default function myPlugin(options: MyPluginOptions = {}): LoopZeroPlugin {
-  return definePlugin({
-    name: '@getloopscale/loopzero-plugin-<name>',
-    register(app) {
-      // app.addHook(...) / app.decorateRequest(...)
-    },
-  })
+  // `plugin(name)` synthesises `register(app)` from the hooks and decorations you
+  // chain — you never write the imperative body.
+  return plugin('@getloopscale/loopzero-plugin-<name>').decorateRequest('myPlugin', options).build()
 }
 ```
 

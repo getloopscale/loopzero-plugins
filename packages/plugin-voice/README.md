@@ -28,17 +28,19 @@ Peer dependencies:
 
 ```ts
 // loopzero.config.ts
-import { defineLoopZeroConfig } from 'loopzero/server'
 import voicePlugin from '@getloopscale/loopzero-plugin-voice'
+import { config } from 'loopzero'
 
-export default defineLoopZeroConfig({
-  plugins: [
-    voicePlugin({
-      stt: { provider: 'openai' }, // reads OPENAI_API_KEY from env
-      tts: { provider: 'openai', voice: 'alloy' },
-    }),
-  ],
-})
+export default config()
+  .set({
+    plugins: [
+      voicePlugin({
+        stt: { provider: 'openai' }, // reads OPENAI_API_KEY from env
+        tts: { provider: 'openai', voice: 'alloy' },
+      }),
+    ],
+  })
+  .build()
 ```
 
 ### Environment variables

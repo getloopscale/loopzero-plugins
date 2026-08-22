@@ -24,7 +24,7 @@
   },
   "peerDependencies": {
     "@getloopscale/loopzero-sdk": ">=2.18.0",
-    "loopzero": ">=0.2.4"
+    "loopzero": ">=0.48.7"
   },
   "devDependencies": {
     "@getloopscale/loopzero-sdk": "^2.18.0",

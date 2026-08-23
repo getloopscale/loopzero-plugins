@@ -22,10 +22,9 @@
     "test:watch": "vitest"
   },
   "peerDependencies": {
-    "@getloopscale/loopzero-orm": ">=0.1.0-next.1",
     "drizzle-orm": ">=0.37.0",
     "reflect-metadata": "^0.2.0",
-    "loopzero": ">=0.2.3"
+    "loopzero": ">=0.48.7"
   },
   "peerDependenciesMeta": {
     "drizzle-kit": {
@@ -69,5 +68,8 @@
   "bugs": {
     "url": "https://github.com/getloopscale/loopzero-plugins/issues"
   },
-  "license": "Apache-2.0"
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=22.12.0"
+  }
 }

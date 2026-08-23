@@ -80,12 +80,29 @@ The LoopZero Vite plugin detects the convention and exposes the schema at runtim
 ```tsx
 'use client'
 import { actions } from '@loopzero/actions'
-import { LoopZeroForm, LoopZeroField, useLoopZeroFieldRegister } from '@getloopscale/loopzero-plugin-forms'
+import { LoopZeroForm, LoopZeroField, useLoopZeroFieldRegister, useLoopZeroFieldScope } from '@getloopscale/loopzero-plugin-forms'
 import { FormField, Input, Button } from '@getloopscale/ui'
 
-function InputForCurrentField() {
+// `FormField.Control` clones its DIRECT child to inject `id`, `aria-invalid` and
+// `aria-describedby`. So the direct child has to be the real `<Input>`: a component of
+// your own in that slot receives those props and drops them, leaving the label pointing
+// at an id nothing has and the error announced to nobody (#105). Keep `FormField.Control`
+// INSIDE the component that calls the hook.
+function ControlForCurrentField() {
   const register = useLoopZeroFieldRegister()
-  return <Input {...register} placeholder="Type something..." />
+  return (
+    <FormField.Control>
+      <Input {...register} placeholder="Type something..." />
+    </FormField.Control>
+  )
+}
+
+// `FormField.Error` renders its CHILDREN — it does not read the message from anywhere. Left
+// self-closing it shows an empty alert: the field goes `aria-invalid`, the icon appears, and
+// the reason the server gave is dropped (#106). `useLoopZeroFieldScope()` is exported for this.
+function ErrorForCurrentField() {
+  const { error } = useLoopZeroFieldScope()
+  return <FormField.Error>{error?.message}</FormField.Error>
 }
 
 export default function MemoryPage() {
@@ -98,10 +115,8 @@ export default function MemoryPage() {
       <input type="hidden" name="conversationId" value="default" readOnly />
       <LoopZeroField name="content">
         <FormField.Label required>Memory</FormField.Label>
-        <FormField.Control>
-          <InputForCurrentField />
-        </FormField.Control>
-        <FormField.Error />
+        <ControlForCurrentField />
+        <ErrorForCurrentField />
       </LoopZeroField>
       <Button type="submit">Save</Button>
     </LoopZeroForm>

@@ -27,33 +27,21 @@
     "test:watch": "vitest"
   },
   "peerDependencies": {
-    "@getloopscale/loopzero-plugin-canvas": ">=0.3.3",
     "@getloopscale/loopzero-plugin-realtime": ">=0.1.2",
-    "@getloopscale/loopzero-plugin-voice": ">=0.7.3",
-    "@getloopscale/loopzero-sdk": ">=2.18.0",
-    "@getloopscale/loopzero-ui": "^1.1.0",
+    "@getloopscale/loopzero-sdk": "^2.18.0",
     "@types/react": ">=18 || >=19",
     "react": ">=18 || >=19",
-    "loopzero": ">=0.4.0-beta.0",
+    "loopzero": ">=0.48.7",
     "zod": "^3.25.0 || ^4.0.0"
   },
   "peerDependenciesMeta": {
     "zod": {
       "optional": true
     },
-    "@getloopscale/loopzero-ui": {
-      "optional": true
-    },
     "react": {
       "optional": true
     },
     "@types/react": {
-      "optional": true
-    },
-    "@getloopscale/loopzero-plugin-canvas": {
-      "optional": true
-    },
-    "@getloopscale/loopzero-plugin-voice": {
       "optional": true
     }
   },
@@ -95,5 +83,8 @@
   "publishConfig": {
     "access": "public",
     "provenance": true
+  },
+  "engines": {
+    "node": ">=22.12.0"
   }
 }

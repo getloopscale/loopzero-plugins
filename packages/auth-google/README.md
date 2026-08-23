@@ -14,6 +14,8 @@ Peer dependencies: `@getloopscale/loopzero-sdk >= 1.5.0`, `loopzero >= 0.2.4`.
 
 ## Usage
 
+<!-- doc-example: needs="./session.js" -->
+
 ```ts
 // server/auth/index.ts
 import { defineAuth } from '@getloopscale/loopzero-sdk/server/auth'
@@ -44,6 +46,8 @@ Wire into your routes:
 > LoopZero's `route()` handler hands you — so inside LoopZero you drive the provider directly
 > and own the session, as below.
 
+<!-- doc-example: needs="../../../auth/index.js" -->
+
 ```ts
 // server/routes/api/auth/google/start.ts
 import { generateOAuthState, generatePkceChallenge } from 'loopzero/server/auth'
@@ -66,6 +70,8 @@ export const GET = route()
   })
   .build()
 ```
+
+<!-- doc-example: needs="../../../auth/index.js" -->
 
 ```ts
 // server/routes/api/auth/google/callback.ts
@@ -123,13 +129,15 @@ Per plan v1.1 EC-13 (Accepted Risk): the `email_verified` boolean comes directly
 The `google()` factory ships with `openid profile email`. If you need additional scopes (Drive, Gmail, Calendar, etc.), wrap the provider and post-process the URL:
 
 ```ts
-import { google as baseGoogle } from '@getloopscale/loopzero-auth-google'
+import type { OAuthTransaction } from '@getloopscale/loopzero-sdk/server/auth'
 
-function googleWithDriveScope(opts) {
+import { google as baseGoogle, type GoogleProviderOptions } from '@getloopscale/loopzero-auth-google'
+
+function googleWithDriveScope(opts: GoogleProviderOptions) {
   const base = baseGoogle(opts)
   return {
     ...base,
-    async createAuthorizationURL(tx) {
+    async createAuthorizationURL(tx: OAuthTransaction) {
       const url = await base.createAuthorizationURL(tx)
       url.searchParams.set(
         'scope',

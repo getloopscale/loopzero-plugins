@@ -59,6 +59,8 @@ export const schema = z.object({
 
 Then import it from the action handler:
 
+<!-- doc-example: needs="./schemas/save-memory.js" -->
+
 ```ts
 // server/actions/save-memory.ts
 import { action } from 'loopzero/server'
@@ -76,6 +78,8 @@ export const saveMemory = action()
 The LoopZero Vite plugin detects the convention and exposes the schema at runtime as `actions.saveMemory.__zodSchema`. `<LoopZeroForm>` reads it to drive RHF's `zodResolver` — no client re-declaration.
 
 ## Cookbook 1 — basic form with `<LoopZeroForm.Field>` (styled tier)
+
+<!-- doc-example: needs="@loopzero/actions" -->
 
 ```tsx
 'use client'
@@ -155,6 +159,8 @@ function SubmitButton() {
 ## Cookbook 3 — headless `useLoopZeroField` (no `@getloopscale/ui`)
 
 For consumers who don't use `@getloopscale/ui` (shadcn primitives, MUI, raw HTML):
+
+<!-- doc-example: needs="@loopzero/actions" -->
 
 ```tsx
 'use client'

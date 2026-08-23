@@ -34,6 +34,8 @@ export default defineRoom({
 })
 ```
 
+<!-- doc-example: needs="@getloopscale/loopzero-sdk/subscription" needs="./app/rooms/cursor.js" -->
+
 ```ts
 // server bootstrap
 import {
@@ -59,6 +61,8 @@ for (const [roomId, sub] of mounted.subscriptions) {
 ```
 
 ## React hooks (`@getloopscale/loopzero-plugin-realtime/react`)
+
+<!-- doc-example: needs="@getloopscale/loopzero-sdk" -->
 
 ```tsx
 import { RoomProvider, useOthers, useRoom } from '@getloopscale/loopzero-plugin-realtime/react'

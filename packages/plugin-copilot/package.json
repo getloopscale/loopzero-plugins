@@ -1,6 +1,6 @@
 {
   "name": "@getloopscale/loopzero-plugin-copilot",
-  "version": "0.3.2",
+  "version": "0.4.0",
   "description": "AI Copilot plugin for LoopZero — the copilot() LoopZeroPlugin plus the defineCopilot factory, AgentRoomMember and budget enforcement.",
   "type": "module",
   "main": "./dist/index.js",

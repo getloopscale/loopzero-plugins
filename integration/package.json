@@ -14,7 +14,8 @@
     "flow:github": "node scripts/full-flow-github.mjs",
     "flow:stripe-webhook": "node scripts/full-flow-stripe-webhook.mjs",
     "readiness": "vitest run tests/readiness.offline.test.ts",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "flow:google": "node scripts/full-flow-google.mjs"
   },
   "devDependencies": {
     "@getloopscale/loopzero-auth-github": "workspace:*",
@@ -24,6 +25,7 @@
     "@getloopscale/loopzero-plugin-db-drizzle": "workspace:^",
     "@getloopscale/loopzero-plugin-email": "workspace:*",
     "@getloopscale/loopzero-plugin-payments": "workspace:*",
+    "@getloopscale/loopzero-plugin-realtime": "workspace:^",
     "@getloopscale/loopzero-plugin-voice": "workspace:*",
     "@getloopscale/loopzero-sdk": ">=2.18.0 <3.0.0",
     "@types/mailparser": "^3.4.6",
@@ -37,6 +39,7 @@
     "loopzero": "^0.48.7",
     "tsx": "^4.19.0",
     "typescript": "^5.7.0",
-    "vitest": "^4.1.8"
+    "vitest": "^4.1.8",
+    "zod": "^4.4.3"
   }
 }

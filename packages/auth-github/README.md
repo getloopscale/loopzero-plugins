@@ -47,7 +47,7 @@ Wire into your routes:
 <!-- doc-example: needs="../../../auth/index.js" -->
 
 ```ts
-// server/routes/api/auth/github/start.ts
+// server/routes/auth/github/start.ts
 import { generateOAuthState } from 'loopzero/server/auth'
 import { route } from 'loopzero/server'
 import { provider, saveTransaction } from '../../../auth/index.js'
@@ -76,7 +76,7 @@ export const GET = route()
 <!-- doc-example: needs="../../../auth/index.js" -->
 
 ```ts
-// server/routes/api/auth/github/callback.ts
+// server/routes/auth/github/callback.ts
 import { route } from 'loopzero/server'
 import { provider, sessions, loadTransaction } from '../../../auth/index.js'
 

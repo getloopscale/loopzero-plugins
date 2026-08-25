@@ -8,6 +8,25 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
+- **The eleven gate scripts are linted.** `pnpm lint` covered `{packages,integration}` and `.ts`
+  only, so `scripts/` and `tools/` — every quality gate in the repository, plus the shared library
+  three of them build on — were the only code nothing checked. They sit outside every tsconfig, so
+  the type-aware program cannot parse them; a config block scoped to those paths turns the
+  type-aware rules off and keeps the recommended set. `no-dupe-keys` is the reason: a duplicate key
+  in the peer triage map silently dropped an entry, in an object where a missing entry means
+  "nobody looked" reads as "somebody looked". All eleven pass as they are — nothing was wrong, and
+  now something would say so (#168)
+
+- **`plugin-forms` no longer depends on an unmaintainable package.** `LoopZeroForm` took `useAction`
+  from `@getloopscale/loopzero-react` — one version, published once in June, no `repository` field, and a
+  `@getloopscale/loopzero-sdk ^1.1.0` peer against a published 4.x. Requiring it meant a consumer installing forms
+  next to a current SDK got an unmet peer nobody could fix, because the package has no source
+  anybody can reach. The hook now ships in `loopzero/client` itself, so the peer becomes
+  `loopzero >=0.52.1` — which every consumer of a `<LoopZeroForm>` already has, since the `action` it
+  takes comes from loopzero's own `@loopzero/actions` module (getloopscale/loopzero#453)
+
+### Changed
+
 - **The imports-nothing peer rule covers every peer, not only the framework's.** It refused a
   `loopzero` or `@getloopscale/loopzero-*` peer that nothing imported and ignored `stripe`, `drizzle-orm`, `react`,
   `zod` and the rest. Widened, it found eight such peers across five packages — and every one turned

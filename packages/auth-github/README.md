@@ -1,6 +1,6 @@
 # @getloopscale/loopzero-auth-github
 
-GitHub OAuth 2.0 provider for [`@getloopscale/loopzero-sdk`](https://www.npmjs.com/package/@getloopscale/loopzero-sdk) auth orchestrator (`defineAuth`).
+GitHub OAuth 2.0 provider for [`@getloopscale/loopzero-sdk`](https://www.npmjs.com/package/@getloopscale/loopzero-sdk) auth orchestrator (`Auth.create`).
 
 OAuth 2.0 only (GitHub does not expose OIDC discovery and does not implement PKCE). Hardcoded GitHub endpoints; overridable for GitHub Enterprise Server.
 
@@ -18,11 +18,13 @@ Peer dependencies: `@getloopscale/loopzero-sdk >= 1.5.0`, `loopzero >= 0.2.4`.
 
 ```ts
 // server/auth/index.ts
-import { defineAuth } from '@getloopscale/loopzero-sdk/server/auth'
+import { Auth } from '@getloopscale/loopzero-sdk/server/auth'
 import { github, type GitHubProfile } from '@getloopscale/loopzero-auth-github'
 import { sessionManager } from './session.js'
 
-export const auth = defineAuth({
+// `Auth.create`, not `Auth.create`. The function existed in `@getloopscale/loopzero-sdk` 2.x and is gone
+// from 4.x, which is what npm serves; the options are unchanged, only the entry point moved.
+export const auth = Auth.create({
   session: sessionManager,
   providers: [
     github({
@@ -99,7 +101,7 @@ export const GET = route()
 `handleCallback` accepts the Web `Request` a LoopZero route hands you as well as Node's
 `IncomingMessage`, and `sessions` is a `createSessionManagerWeb(...)` from
 `loopzero/server/auth` — it writes the session cookie into a `Headers` you own, so the whole
-flow stays on Web shapes. `defineAuth`'s orchestrator is the other way in and is
+flow stays on Web shapes. `Auth.create`'s orchestrator is the other way in and is
 Node-shaped, so it needs a Node server rather than a route.
 
 ## Required in production: `LOOPZERO_OAUTH_TX_SECRET`

@@ -7,8 +7,14 @@
  * exercise a MISSING peer, because none is ever missing there. Filed separately.
  *
  * This file stages the layout that can: the built `dist` COPIED — never symlinked — into a fixture
- * whose `node_modules` holds React, `react-hook-form`, `zod` and `@getloopscale/loopzero-react`, and deliberately
- * not `@getloopscale/ui`.
+ * whose `node_modules` holds React, `react-hook-form`, `zod` and `loopzero`, and deliberately not
+ * `@getloopscale/ui`.
+ *
+ * `react-router` is staged too, and only because of where `useAction` lives. `loopzero/client` is
+ * the React entry, and it re-exports `Link`, which imports the router — so pulling one hook out of
+ * that barrel pulls the router with it. A real consumer always has it (loopzero declares it a
+ * REQUIRED peer), but this fixture is a bare tmpdir with nothing above it to resolve from, which is
+ * the whole point: it measures a consumer, not the monorepo.
  *
  * The copy is load-bearing. A first probe symlinked the package and reported a clean pass, because
  * Node resolves a symlink to its real path and resolution walked up into the monorepo — measuring
@@ -76,7 +82,10 @@ const PEERS_WITHOUT_UI = [
   ['react-dom@19', 'react-dom'],
   ['react-hook-form@', 'react-hook-form'],
   ['@hookform+resolvers@', '@hookform/resolvers'],
-  ['@getloopscale+loopzero-react@', '@getloopscale/loopzero-react'],
+  // `loopzero` since getloopscale/loopzero#453: `useAction` moved into the framework, out of
+  // `@getloopscale/loopzero-react` — one published version, no repository, an unsatisfiable SDK peer.
+  ['loopzero@0.52', 'loopzero'],
+  ['react-router@', 'react-router'],
   ['zod@4', 'zod'],
 ] as const
 

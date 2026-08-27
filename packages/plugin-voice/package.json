@@ -1,6 +1,6 @@
 {
   "name": "@getloopscale/loopzero-plugin-voice",
-  "version": "0.10.0",
+  "version": "0.10.1",
   "description": "Voice plugin for LoopZero — STT + TTS bridge with browser MediaRecorder helper + UI components.",
   "type": "module",
   "main": "./dist/index.js",
@@ -37,7 +37,7 @@
   "peerDependencies": {
     "react": "^18.0.0 || ^19.0.0",
     "loopzero": ">=0.50.1",
-    "@getloopscale/loopzero-http": ">=1.1.0 <2"
+    "@getloopscale/loopzero-http": ">=1.1.1 <2"
   },
   "peerDependenciesMeta": {
     "react": {

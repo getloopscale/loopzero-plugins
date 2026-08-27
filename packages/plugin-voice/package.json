@@ -1,6 +1,6 @@
 {
   "name": "@getloopscale/loopzero-plugin-voice",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "description": "Voice plugin for LoopZero — STT + TTS bridge with browser MediaRecorder helper + UI components.",
   "type": "module",
   "main": "./dist/index.js",

@@ -1,0 +1,21 @@
+{
+  "mode": "pre",
+  "tag": "next",
+  "initialVersions": {
+    "@getloopscale/loopzero-plugins-integration": "0.0.0",
+    "@getloopscale/loopzero-auth-github": "0.6.0",
+    "@getloopscale/loopzero-auth-google": "0.5.1",
+    "@getloopscale/loopzero-auth-magic-link": "0.6.1",
+    "@getloopscale/loopzero-plugin-canvas": "0.8.0",
+    "@getloopscale/loopzero-plugin-copilot": "0.5.0",
+    "@getloopscale/loopzero-plugin-db-drizzle": "0.6.0",
+    "@getloopscale/loopzero-plugin-email": "0.3.0",
+    "@getloopscale/loopzero-plugin-forms": "0.5.2",
+    "@getloopscale/loopzero-plugin-payments": "0.8.1",
+    "@getloopscale/loopzero-plugin-realtime": "0.2.2",
+    "@getloopscale/loopzero-plugin-voice": "0.11.0"
+  },
+  "changesets": [
+    "http-peer-admits-v2"
+  ]
+}

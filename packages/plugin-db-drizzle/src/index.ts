@@ -1,15 +1,10 @@
 /**
- * @getloopscale/loopzero-plugin-db-drizzle — standalone DB plugin (Form 4 Hybrid).
+ * @getloopscale/loopzero-plugin-db-drizzle — drizzle-kit helpers for LoopZero apps.
  *
- * Per plan p5-plugin-db-drizzle v1.0 + blueprint v1.0 (SHIPPABLE 98.8/100).
- *
- * Wraps @getloopscale/loopzero-orm + drizzle-kit behind a loopzero plugin-shape factory.
- * Re-exports orm's Repository / @InjectRepository / @Transactional / OrmModule
- * for single-import ergonomics. Adds:
- *
- * - `drizzleDb(opts): LoopZeroPlugin` factory with `kind: 'db'`
- * - 7 CLI verbs (`loopzero db <verb>`): generate/migrate/push/studio/reset/seed/check
- * - Devtools-tab opt-in (G4 overlay backward-compat)
+ * `drizzleDb(opts)` resolves the options once; `buildDbCommands`, `renderDrizzleConfig` and
+ * `buildDevtoolsTab` turn them into drizzle-kit command lines, a `drizzle.config.ts` and a studio
+ * tab descriptor for the consumer's own script and overlay. The plugin registers nothing at
+ * runtime (see `register()` below), and it neither depends on nor re-exports `@getloopscale/loopzero-orm`.
  *
  * @public
  */
@@ -46,22 +41,14 @@ export { buildDevtoolsTab, type DrizzleDevtoolsTab } from './devtools.js'
 /**
  * Create a `@getloopscale/loopzero-plugin-db-drizzle` plugin instance.
  *
- * Pass the returned plugin to your `loopzero.config.ts`:
+ * Read `options` from the result and hand it to the builders; `register()` does nothing, so listing
+ * the plugin in `loopzero.config.ts` changes nothing at runtime:
  *
  * ```ts
- * import { drizzleDb } from "@getloopscale/loopzero-plugin-db-drizzle";
- * import { defineConfig } from "loopzero";
+ * import { buildDbCommands, drizzleDb } from "@getloopscale/loopzero-plugin-db-drizzle";
  *
- * export default defineConfig({
- *   plugins: [
- *     drizzleDb({
- *       driver: "postgres",
- *       url: process.env.DATABASE_URL,
- *       schemaPath: "./db/schema.ts",
- *       migrationsPath: "./db/migrations",
- *     }),
- *   ],
- * });
+ * const { options } = drizzleDb({ driver: "postgres", url: process.env.DATABASE_URL });
+ * const commands = buildDbCommands(options);
  * ```
  *
  * @public

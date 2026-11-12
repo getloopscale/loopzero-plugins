@@ -77,10 +77,10 @@ export function createMemoryStore(): MagicLinkStore {
 }
 
 /**
- * Minimal Repository interface that a @getloopscale/loopzero-orm Repository satisfies.
- * Apps using @getloopscale/loopzero-orm pass `orm.getRepository(MagicLinkRow)` directly.
- * The store does NOT depend on @getloopscale/loopzero-orm at type level — any adapter
- * satisfying this surface works (Drizzle, Prisma, hand-rolled SQL).
+ * Minimal repository interface the store needs. The caller writes it over their
+ * own database (Drizzle, Prisma, hand-rolled SQL); the README shows a Drizzle
+ * adapter. `@getloopscale/loopzero-orm`'s `Repository` has no atomic conditional update, so it
+ * cannot implement `consumeAtomically` by itself.
  */
 export interface MagicLinkRepository {
   insert(row: {

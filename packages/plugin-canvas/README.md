@@ -12,13 +12,14 @@ pnpm add @getloopscale/loopzero-plugin-canvas @getloopscale/ui @getloopscale/loo
 
 ### Required peer dependencies
 
-| Package        | Version            | Why                                                                                                           |
-| -------------- | ------------------ | ------------------------------------------------------------------------------------------------------------- |
-| `@getloopscale/ui`  | `>= 0.14.0`        | Generic UI primitives (`Button`, `Card`, `CopyButton`, `Tooltip`, `DropdownMenu`, `Alert`, `CodeBlock`, etc.) |
-| `@getloopscale/loopzero-ui`  | `>= 1.0.0`         | AI surfaces + engines (`DiffViewer`, `@getloopscale/loopzero-ui/whiteboard`, `@getloopscale/loopzero-ui/slide-deck`)                      |
-| `@getloopscale/loopzero-sdk` | `>= 1.0.0`         | Agent tool runtime / schema validation                                                                        |
-| `loopzero`      | `>= 0.1.0-alpha.5` | `defineAgentTool`, `defineAgentEndpoint`, route handlers                                                      |
-| `react`        | `^18 \|\| ^19`     | UI components                                                                                                 |
+| Package                                                                                                                                         | Version            | Why                                                                                                           |
+| ----------------------------------------------------------------------------------------------------------------------------------------------- | ------------------ | ------------------------------------------------------------------------------------------------------------- |
+| `@getloopscale/ui`                                                                                                                                   | `>= 0.14.0`        | Generic UI primitives (`Button`, `Card`, `CopyButton`, `Tooltip`, `DropdownMenu`, `Alert`, `CodeBlock`, etc.) |
+| `@getloopscale/loopzero-ui`                                                                                                                                   | `^1.15.0`          | AI surfaces + engines (`DiffViewer`, `@getloopscale/loopzero-ui/whiteboard`, `@getloopscale/loopzero-ui/slide-deck`)                      |
+| `mdast-util-from-markdown`, `mdast-util-gfm`, `micromark-extension-gfm`, `mdast-util-to-hast`, `hast-util-sanitize`, `hast-util-to-jsx-runtime` | see `package.json` | Needed by the `Markdown` component of `@getloopscale/loopzero-ui`, which renders markdown artifacts                         |
+| `@getloopscale/loopzero-sdk`                                                                                                                                  | `>= 1.0.0`         | Agent tool runtime / schema validation                                                                        |
+| `loopzero`                                                                                                                                       | `>= 0.1.0-alpha.5` | `defineAgentTool`, `defineAgentEndpoint`, route handlers                                                      |
+| `react`                                                                                                                                         | `^18 \|\| ^19`     | UI components                                                                                                 |
 
 ### Optional peer dependencies
 

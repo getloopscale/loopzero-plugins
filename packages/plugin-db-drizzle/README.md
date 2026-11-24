@@ -9,8 +9,31 @@ your own `db` script runs.
 > and mounts no devtools tab. It never opens a connection or spawns a process itself. It also does
 > not depend on, wrap or re-export `@getloopscale/loopzero-orm`.
 >
-> The `loopzero db migrate | generate | seed` commands in the `loopzero` CLI (0.75 and later) are
-> part of LoopZero and do not use this plugin.
+> The `loopzero db` commands in the `loopzero` CLI are part of LoopZero and do not use this plugin.
+
+## Use `loopzero db` first
+
+`loopzero` (0.80.0 and later) ships four database verbs:
+
+```bash
+loopzero db migrate
+loopzero db push
+loopzero db generate
+loopzero db seed
+```
+
+The two tools default to different layouts:
+
+|            | This package                                                    | `loopzero db`                               |
+| ---------- | --------------------------------------------------------------- | ------------------------------------------ |
+| Schema     | `./db/schema.ts`                                                | the one your own `drizzle.config.ts` names |
+| Migrations | `./db/migrations`                                               | the one your own `drizzle.config.ts` names |
+| Config     | synthesized to `./.loopzero/drizzle.config.ts` from your options | your project's own `drizzle.config.ts`     |
+| Seed       | a script you name with `seedScript`                             | `serverDir/db/seed.ts`                     |
+
+`buildDbCommands` is deprecated in favour of `loopzero db`. What this package still offers is
+`renderDrizzleConfig`, `buildDevtoolsTab`, and the three verbs `loopzero db` lacks: `studio`,
+`check` and `reset`. Those three are moving into `loopzero db`.
 
 ## What you get
 

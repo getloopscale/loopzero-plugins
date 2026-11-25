@@ -75,4 +75,8 @@ describe('plugin-db-drizzle README against the shipped package', () => {
     // `reflect-metadata` was declared for `@getloopscale/loopzero-orm` entities this package never touches.
     expect(Object.keys(manifest.peerDependencies)).not.toContain('reflect-metadata')
   })
+
+  it('names loopzero db push, one of the four verbs loopzero db ships', () => {
+    expect(readme).toContain('loopzero db push')
+  })
 })

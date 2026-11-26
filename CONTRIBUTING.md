@@ -107,7 +107,7 @@ Minimum `package.json`:
     "test": "vitest run"
   },
   "peerDependencies": {
-    "loopzero": ">=0.5.0"
+    "@getloopscale/loopzero": ">=0.5.0"
   },
   "publishConfig": {
     "access": "public"
@@ -118,7 +118,7 @@ Minimum `package.json`:
 Minimum `src/index.ts`:
 
 ```ts
-import { plugin, type LoopZeroPlugin } from 'loopzero/server'
+import { plugin, type LoopZeroPlugin } from '@getloopscale/loopzero/server'
 
 export interface MyPluginOptions {
   // user-facing options

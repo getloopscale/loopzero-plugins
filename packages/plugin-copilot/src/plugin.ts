@@ -11,7 +11,7 @@
  * @public
  */
 
-import type { LoopZeroApp, LoopZeroPlugin } from 'loopzero/server'
+import type { LoopZeroApp, LoopZeroPlugin } from '@getloopscale/loopzero/server'
 
 import { CopilotRuntime, type CopilotRuntimeOptions } from './internal/runtime.js'
 import type { CopilotDescriptor } from './types.js'

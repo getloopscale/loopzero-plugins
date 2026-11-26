@@ -22,7 +22,7 @@
 
 ### Minor Changes
 
-- cce2eb1: `LoopZeroForm` takes its `useAction` from `loopzero/client` instead of `@getloopscale/loopzero-react`.
+- cce2eb1: `LoopZeroForm` takes its `useAction` from `@getloopscale/loopzero/client` instead of `@getloopscale/loopzero-react`.
 
   `@getloopscale/loopzero-react` has one version, published once in June, no `repository` field pointing at source, and a `@getloopscale/loopzero-sdk ^1.1.0` peer while npm serves 4.x. Because this package required it, installing forms alongside a current SDK produced an unmet peer that nobody had a path to fix — the package cannot be patched by anyone.
 
@@ -153,7 +153,7 @@
   named at install time.
 
   Neither peer was imported by `src/`. The `loopzero` one was not merely decorative: it pulled
-  `loopzero@0.48.13`, whose optional peer on `@getloopscale/loopzero-sdk@^4.52.1` collides with the
+  `@getloopscale/loopzero@0.48.13`, whose optional peer on `@getloopscale/loopzero-sdk@^4.52.1` collides with the
   `@getloopscale/loopzero-sdk@^1.1.0` that `@getloopscale/loopzero-react@1.1.0` requires — an unsatisfiable tree that
   `npm install` refuses even when the consumer pins zod.
 
@@ -162,7 +162,7 @@
   `@getloopscale/loopzero-sdk@1.9.0` (`zod@^4.0.0`). Naming `zod@^4` at the root resolves it, and the README
   carries the chain plus the reason it is not fixable here.
 
-- bfa7409: The README examples now use the API `loopzero@0.48` exports, and every one of them was verified by compiling it rather than by reading it. Ten names they told you to import — `defineConfig`, `defineRoute`, `definePlugin`, `defineAction`, `defineAgentTool`, `defineLoopZeroConfig`, `defineAgentEndpoint`, `streamAgentRun`, `createConversationHistory`, `useAgentStream` — exist in none of that version's 24 export subpaths. Copying the first block of most of these READMEs produced code that did not compile.
+- bfa7409: The README examples now use the API `@getloopscale/loopzero@0.48` exports, and every one of them was verified by compiling it rather than by reading it. Ten names they told you to import — `defineConfig`, `defineRoute`, `definePlugin`, `defineAction`, `defineAgentTool`, `defineLoopZeroConfig`, `defineAgentEndpoint`, `streamAgentRun`, `createConversationHistory`, `useAgentStream` — exist in none of that version's 24 export subpaths. Copying the first block of most of these READMEs produced code that did not compile.
 
   The `auth-google` and `auth-magic-link` wiring examples changed shape rather than names: the auth orchestrator takes Node's `IncomingMessage`/`ServerResponse`, and no handler surface LoopZero exposes today hands you those, so the examples show a Node server and state the gap.
 

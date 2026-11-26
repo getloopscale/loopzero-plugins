@@ -16,7 +16,7 @@ export default defineConfig({
     'drizzle-orm',
     'drizzle-kit',
     'reflect-metadata',
-    'loopzero',
+    '@getloopscale/loopzero',
     'node:child_process',
     'node:path',
     'node:fs',

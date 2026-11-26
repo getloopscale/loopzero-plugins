@@ -12,7 +12,7 @@
  * inside a plugin.
  */
 
-import type { LoopZeroApp, LoopZeroPlugin } from 'loopzero/server'
+import type { LoopZeroApp, LoopZeroPlugin } from '@getloopscale/loopzero/server'
 
 import {
   PaymentEventRegistry,
@@ -89,7 +89,7 @@ export interface MultiProviderPaymentsPlugin extends LoopZeroPlugin {
    *
    * `LoopZeroApp` and `LoopZeroPlugin` are imported type-only, so the framework is a
    * compile-time contract and not a runtime dependency — `import type` is erased
-   * at build. The `plugin()` builder in `loopzero/server/define` would produce
+   * at build. The `plugin()` builder in `@getloopscale/loopzero/server/define` would produce
    * the same `{ name, register }` and cost a real import, which rung 4 of the
    * parsimony ladder rules out.
    */

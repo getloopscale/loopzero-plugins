@@ -8,7 +8,7 @@
  * is assignable to this one.
  */
 
-import type { LoopZeroApp, LoopZeroPlugin } from 'loopzero/server'
+import type { LoopZeroApp, LoopZeroPlugin } from '@getloopscale/loopzero/server'
 
 import type { ResolvedDrizzleDbOptions } from './options.js'
 

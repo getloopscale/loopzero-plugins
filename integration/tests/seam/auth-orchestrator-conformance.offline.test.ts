@@ -28,7 +28,7 @@ import { type AddressInfo } from 'node:net'
 
 import { google } from '@getloopscale/loopzero-auth-google'
 import { Auth } from '@getloopscale/loopzero-sdk/server/auth'
-import { createSessionManager } from 'loopzero/server/auth'
+import { createSessionManager } from '@getloopscale/loopzero/server/auth'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 
 /** Host the local discovery document points its authorization endpoint at. */

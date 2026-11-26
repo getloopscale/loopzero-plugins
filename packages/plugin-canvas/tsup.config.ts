@@ -22,6 +22,6 @@ export default defineConfig({
     '@getloopscale/ui',
     '@getloopscale/loopzero-sdk',
     'mermaid',
-    'loopzero',
+    '@getloopscale/loopzero',
   ],
 })

@@ -5,7 +5,7 @@
  *
  * `mountRealtime` bridges a {@link RealtimeRuntime} to G8 `defineSubscription`
  * handlers. Consumer wires the returned subscription factories into
- * loopzero/server (one per room id) — typically auto-mounted at
+ * @getloopscale/loopzero/server (one per room id) — typically auto-mounted at
  * `/api/realtime/{roomId}`.
  *
  * @internal

@@ -5,7 +5,7 @@
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-import type { LoopZeroApp } from 'loopzero/server'
+import type { LoopZeroApp } from '@getloopscale/loopzero/server'
 
 import { stripePayments as payments } from '../src/stripe.js'
 import { createMemoryStore } from '../src/idempotency-store.js'

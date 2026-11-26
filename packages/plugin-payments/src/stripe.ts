@@ -84,7 +84,7 @@ export const STRIPE_DECORATION_KEY = 'stripe'
  *
  * ```ts
  * import { stripePayments } from "@getloopscale/loopzero-plugin-payments/stripe";
- * import { defineConfig } from "loopzero";
+ * import { defineConfig } from "@getloopscale/loopzero";
  *
  * export default defineConfig({
  *   plugins: [

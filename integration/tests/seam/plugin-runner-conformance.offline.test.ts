@@ -29,7 +29,7 @@ import { drizzleDb } from '@getloopscale/loopzero-plugin-db-drizzle'
 import { payments } from '@getloopscale/loopzero-plugin-payments'
 import type { PaymentProvider } from '@getloopscale/loopzero-plugin-payments'
 import voicePlugin from '@getloopscale/loopzero-plugin-voice'
-import { InvalidPluginShapeError, createPluginRunnerFromConfig } from 'loopzero/server/plugins'
+import { InvalidPluginShapeError, createPluginRunnerFromConfig } from '@getloopscale/loopzero/server/plugins'
 import { describe, expect, it } from 'vitest'
 
 import { INTEGRATING_PACKAGES } from '../../src/integrating-packages.js'

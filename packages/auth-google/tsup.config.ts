@@ -11,5 +11,5 @@ export default defineConfig({
   // `node:crypto` would ship as bare `crypto` — which Deno, Bun and
   // Workers-style runtimes do not resolve (#38). The default flips in tsup 9.
   removeNodeProtocol: false,
-  external: ['@getloopscale/loopzero-sdk', 'loopzero'],
+  external: ['@getloopscale/loopzero-sdk', '@getloopscale/loopzero'],
 })

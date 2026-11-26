@@ -114,7 +114,7 @@ status: shipped
 dod:
 
 - a test per integrating package that hands its export to the real framework surface it claims —
-  `createPluginRunnerFromConfig` from `loopzero/server/plugins` for a plugin, the `AuthProvider`
+  `createPluginRunnerFromConfig` from `@getloopscale/loopzero/server/plugins` for a plugin, the `AuthProvider`
   contract from `@getloopscale/loopzero-sdk/server/auth` for an auth provider
 - the test fails when the export's shape stops matching, not only when a type annotation changes
 - a package that integrates through neither seam is exempt by an explicit declaration, not by
@@ -164,7 +164,7 @@ decoration-key collisions are PERMITTED (per blueprint D1)". No gate in this rep
 decoration keys at all. Two keys now exist, not one: `copilot`
 (`packages/plugin-copilot/src/plugin.ts:53`) and `payments`
 (`packages/plugin-payments/src/plugin.ts:62`).
-why_now_original: `loopzero/server/plugins` exports `DuplicateDecorationError` (measured in
+why_now_original: `@getloopscale/loopzero/server/plugins` exports `DuplicateDecorationError` (measured in
 `dist/server/plugins/index.d.ts`, loopzero@0.48.7). Two packages claiming one key fail at runtime in
 the consumer's app... Today only one key exists (`payments`). — Both halves are now false: the
 error is never thrown, and there are two keys. The risk did not go away; it got quieter.
@@ -432,7 +432,7 @@ works**: `loadConfig` refuses only `null` or a non-object, and `.build()` return
 `Partial<LoopZeroConfig>`, which a bare `{ plugins }` satisfies. It diverged from the convention three
 sibling packages use — not a defect. The claim is corrected rather than removed.
 why_now: measured 2026-08-20 while closing #67 — ten names the READMEs told a reader to import
-existed in none of `loopzero@0.48.8`'s 24 export subpaths, and eight READMEs shipped that way. The
+existed in none of `@getloopscale/loopzero@0.48.8`'s 24 export subpaths, and eight READMEs shipped that way. The
 gate added in the same pass (`tools/check-doc-api-drift.mjs`) asks the compiler whether the imported
 NAMES resolve, and that is all it asks: it cannot see a wrong signature, a dropped option, or a
 method that moved. Both defects fixed under #67 that a careful reading would still have missed were
@@ -748,7 +748,7 @@ document cannot cite its own subject with line precision, so it scores 89 with
 scoped-specifier case passing is not the gate handling scopes, it is the gate never seeing them.
 why_now: measured 2026-08-23 — `skills/discover-plan-confidence/scripts/check_measurement_targets.py`
 matches any backticked token containing a slash (`PATH_TARGET_RE`) and resolves it against the
-repo root. A plan naming `loopzero/server/plugins` — a real npm module specifier with a subpath,
+repo root. A plan naming `@getloopscale/loopzero/server/plugins` — a real npm module specifier with a subpath,
 not a path — is scored `fabricated_target`, which is a HARD CAP: the plan drops to 49 and
 `INVALID`. Scoped packages escape only by accident, because `@` is outside the regex's first
 character class, so `@getloopscale/loopzero-sdk/server/auth` passes while the unscoped sibling fails. The same
@@ -783,7 +783,7 @@ dod:
 - a genuinely fabricated path still trips `fabricated_target` — a regression test covers both
 
 related: the workaround used on B-001's plan was to write the specifier as it appears in source
-(`from 'loopzero/server/plugins'`), which the regex does not match. That is a phrasing accident,
+(`from '@getloopscale/loopzero/server/plugins'`), which the regex does not match. That is a phrasing accident,
 not a fix, and it will not occur to the next author.
 
 note: `.claude/` is not versioned here. Per the personal-environment rule, this item's fix belongs
@@ -976,8 +976,8 @@ repo: auth-github
 suggested_mode: review
 source: human
 evidence: `.claude/knowledge-base/discoveries/plans/assert-production-secret-plan.md` — measured 2026-08-24
-why_now: measured 2026-08-23 — `loopzero@0.48.8` exports `assertProductionSecret` from
-`loopzero/server/auth`, and it has zero callers in this repository. It is also never called by
+why_now: measured 2026-08-23 — `@getloopscale/loopzero@0.48.8` exports `assertProductionSecret` from
+`@getloopscale/loopzero/server/auth`, and it has zero callers in this repository. It is also never called by
 `createSessionManager` itself (grepped the bundled chunk: only the definition and the export
 list). What actually runs is `normalizeSecrets`, a 32-character floor applied in every
 environment. So the guard's own message — that a production server will refuse to boot until the
@@ -989,11 +989,11 @@ dod:
   surface that makes it
 - a test asserts the chosen behaviour under `NODE_ENV=production`, since that is the only branch
   where it would bite
-kill_reason: measured 2026-08-24 against `loopzero@0.48.8`. The two factual halves of `why_now`
+kill_reason: measured 2026-08-24 against `@getloopscale/loopzero@0.48.8`. The two factual halves of `why_now`
 both hold, and the third — the one that would locate work here — does not.
 
 **What holds.** `assertProductionSecret` occurs 6 times across 160 `.js` files under
-`integration/node_modules/loopzero/dist/`, and every occurrence is the definition
+`integration/node_modules/@getloopscale/loopzero/dist/`, and every occurrence is the definition
 (`dist/chunk-646CA6RV.js:239`) or an export re-listing. There is no call site. Its promise sits
 in the non-production branch at `dist/chunk-646CA6RV.js:262` — *"the production server will
 REFUSE to boot until you replace it"* — which means the sentence announcing the refusal is
@@ -1431,7 +1431,7 @@ shipped: 2026-08-24 — the `dod` asks for exactly two things, reporting and re-
 are done. **No code changed here**: the collapse happens upstream of any convention this package
 could apply.
 
-**Re-verified** against `loopzero@0.48.8`: `packages/plugin-forms/tests/integration/multipart-round-trip.test.ts`
+**Re-verified** against `@getloopscale/loopzero@0.48.8`: `packages/plugin-forms/tests/integration/multipart-round-trip.test.ts`
 passes 6/6, which means the DIAGNOSIS case still asserts `['third']` and the contrasting file-array
 case still passes. Both halves of the asymmetry hold.
 
@@ -1876,7 +1876,7 @@ dod:
   so it catches our packages breaking and not the framework changing
 
 partial_progress: 2026-08-24 — the app exists at `../appplugins`, scaffolded with the official
-`create-loopzero@1.23.8`, installing the packages from npm at their published versions. Its suite is
+`@getloopscale/create-loopzero@1.23.8`, installing the packages from npm at their published versions. Its suite is
 4/4 and mutation-verified (a plugin without `register` fails with the runner's own message). What it
 establishes: the four plugin-seam packages register TOGETHER in the real
 `createPluginRunnerFromConfig`, and `auth-github` produces a real authorize URL.

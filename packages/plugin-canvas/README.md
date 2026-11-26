@@ -35,7 +35,7 @@ pnpm add @getloopscale/loopzero-plugin-canvas @getloopscale/ui @getloopscale/loo
 // agents/chat.ts — the tool your agent calls to put something on the canvas
 import { defineArtifactTool, createSqliteArtifactStore } from '@getloopscale/loopzero-plugin-canvas'
 import { createArtifactBus } from '@getloopscale/loopzero-plugin-canvas/server'
-import { tool } from 'loopzero/server'
+import { tool } from '@getloopscale/loopzero/server'
 
 // Module-scope singletons — see "Server-side artifact bus" below
 const store = createSqliteArtifactStore({ db: yourSqliteDb })
@@ -72,7 +72,7 @@ This package does not mount a route: a plugin cannot register one.
 // app/page.tsx
 import { CanvasPanel, useCanvas, type Artifact } from '@getloopscale/loopzero-plugin-canvas/ui'
 import { useEffect } from 'react'
-import { useAgent } from 'loopzero/client'
+import { useAgent } from '@getloopscale/loopzero/client'
 
 export default function Page() {
   const agent = useAgent<{ message: string }>('/api/agents/chat')

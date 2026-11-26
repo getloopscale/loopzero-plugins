@@ -10,7 +10,7 @@
  */
 
 import type Stripe from 'stripe'
-import type { LoopZeroApp, LoopZeroPlugin } from 'loopzero/server'
+import type { LoopZeroApp, LoopZeroPlugin } from '@getloopscale/loopzero/server'
 
 import type { ResolvedPaymentsOptions } from './options.js'
 

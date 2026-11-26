@@ -131,7 +131,7 @@ describe('@getloopscale/loopzero-sdk OAuth transaction cookie — the two defect
     // rather than merely unused. A value satisfying the declared type cannot carry a secret, so
     // `opts.session.secret` is always undefined for a conforming caller — which is what left the
     // published literal as the only remaining source.
-    const { createSessionManager } = await import('loopzero/server/auth')
+    const { createSessionManager } = await import('@getloopscale/loopzero/server/auth')
     const manager = createSessionManager({
       secret: 'a'.repeat(40),
       cookieName: 'sid',

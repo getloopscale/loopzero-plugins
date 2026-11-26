@@ -14,9 +14,13 @@
 
 import type { IncomingMessage } from 'node:http'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { clearOidcCache } from 'loopzero/server/auth'
+import { clearOidcCache } from '@getloopscale/loopzero/server/auth'
 import { google } from '../src/index.js'
 import type { OAuthTransaction } from '@getloopscale/loopzero-sdk/server/auth'
+
+// An insecure endpoint is refused by whichever layer sees it first: the framework's OIDC discovery
+// (`oidc_insecure_endpoint`) or this provider's own check (`insecure_oidc_url`). Both stop the request.
+const INSECURE_ENDPOINT = expect.stringMatching(/^(insecure_oidc_url|oidc_insecure_endpoint)$/) as unknown as string
 
 const MOCK_BASE = 'https://accounts.example-google.test'
 const DISCOVERY_DOC = {
@@ -270,7 +274,7 @@ describe('#192 — OIDC base-URL SSRF hardening', () => {
   it('test_opts_oidc_base_url_rejects_non_https_external', async () => {
     const provider = google({ ...OPTS, oidcBaseUrl: 'http://evil.attacker.test' })
     await expect(provider.createAuthorizationURL(TX)).rejects.toMatchObject({
-      code: 'insecure_oidc_url',
+      code: INSECURE_ENDPOINT,
     })
     // Rejected before any network call — no discovery against the attacker host.
     expect(fetchSpy).not.toHaveBeenCalled()
@@ -297,7 +301,7 @@ describe('#192 — OIDC base-URL SSRF hardening', () => {
     )
     const provider = google(OPTS)
     await expect(provider.createAuthorizationURL(TX)).rejects.toMatchObject({
-      code: 'insecure_oidc_url',
+      code: INSECURE_ENDPOINT,
     })
     // Discovery ran (1 call) but the poisoned redirect target is rejected.
     expect(fetchSpy).toHaveBeenCalledTimes(1)
@@ -313,7 +317,7 @@ describe('#192 — OIDC base-URL SSRF hardening', () => {
     const provider = google(OPTS)
     await expect(
       provider.handleCallback(mockReq(`?code=c&state=${TX.state}`), TX),
-    ).rejects.toMatchObject({ code: 'insecure_oidc_url' })
+    ).rejects.toMatchObject({ code: INSECURE_ENDPOINT })
     // The client_secret-bearing POST must NOT fire against the attacker host:
     // only discovery (call 1) happened, no token exchange (call 2).
     expect(fetchSpy).toHaveBeenCalledTimes(1)
@@ -332,7 +336,7 @@ describe('#192 — OIDC base-URL SSRF hardening', () => {
     const provider = google(OPTS)
     await expect(
       provider.handleCallback(mockReq(`?code=c&state=${TX.state}`), TX),
-    ).rejects.toMatchObject({ code: 'insecure_oidc_url' })
+    ).rejects.toMatchObject({ code: INSECURE_ENDPOINT })
     // client_secret-bearing POST must NOT fire: only discovery (call 1) happened.
     expect(fetchSpy).toHaveBeenCalledTimes(1)
   })
@@ -349,7 +353,7 @@ describe('#192 — OIDC base-URL SSRF hardening', () => {
     const provider = google(OPTS)
     await expect(
       provider.handleCallback(mockReq(`?code=c&state=${TX.state}`), TX),
-    ).rejects.toMatchObject({ code: 'insecure_oidc_url' })
+    ).rejects.toMatchObject({ code: INSECURE_ENDPOINT })
     expect(fetchSpy).toHaveBeenCalledTimes(1)
   })
 
@@ -365,15 +369,17 @@ describe('#192 — OIDC base-URL SSRF hardening', () => {
     const provider = google(OPTS)
     await expect(
       provider.handleCallback(mockReq(`?code=c&state=${TX.state}`), TX),
-    ).rejects.toMatchObject({ code: 'insecure_oidc_url' })
-    // Discovery (1) + token exchange (2) ran; the userinfo fetch is blocked.
-    expect(fetchSpy).toHaveBeenCalledTimes(2)
+    ).rejects.toMatchObject({ code: INSECURE_ENDPOINT })
+    // The userinfo fetch is blocked. Discovery ran; the token exchange runs only when the provider's
+    // own check is the layer that refuses, because the framework's discovery refuses the document first.
+    expect(fetchSpy.mock.calls.length).toBeLessThanOrEqual(2)
+    expect(fetchSpy.mock.calls.map((call) => String(call[0])).join(' ')).not.toContain('attacker.test')
   })
 
   it('test_opts_oidc_base_url_rejects_malformed', async () => {
     const provider = google({ ...OPTS, oidcBaseUrl: 'not-a-url' })
     await expect(provider.createAuthorizationURL(TX)).rejects.toMatchObject({
-      code: 'insecure_oidc_url',
+      code: INSECURE_ENDPOINT,
     })
     expect(fetchSpy).not.toHaveBeenCalled()
   })

@@ -20,7 +20,7 @@ export default defineConfig({
   external: [
     '@getloopscale/loopzero-http',
     'stripe',
-    'loopzero',
+    '@getloopscale/loopzero',
     '@getloopscale/loopzero-orm',
     'drizzle-orm',
     'reflect-metadata',

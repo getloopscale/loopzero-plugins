@@ -2,7 +2,7 @@
 
 Google OAuth (OIDC) provider for [`@getloopscale/loopzero-sdk`](https://www.npmjs.com/package/@getloopscale/loopzero-sdk) auth orchestrator (`Auth.create`).
 
-Composes OIDC discovery + PKCE (S256) + authorization-code flow + userinfo fetch using `loopzero/server/auth` primitives. Zero runtime dependencies; ~5 KB ESM bundle.
+Composes OIDC discovery + PKCE (S256) + authorization-code flow + userinfo fetch using `@getloopscale/loopzero/server/auth` primitives. Zero runtime dependencies; ~5 KB ESM bundle.
 
 ## Install
 
@@ -54,8 +54,8 @@ Wire into your routes:
 
 ```ts
 // server/routes/auth/google/start.ts
-import { generateOAuthState, generatePkceChallenge } from 'loopzero/server/auth'
-import { route } from 'loopzero/server'
+import { generateOAuthState, generatePkceChallenge } from '@getloopscale/loopzero/server/auth'
+import { route } from '@getloopscale/loopzero/server'
 import { provider, saveTransaction } from '../../../auth/index.js'
 
 export const GET = route()
@@ -83,7 +83,7 @@ export const GET = route()
 
 ```ts
 // server/routes/auth/google/callback.ts
-import { route } from 'loopzero/server'
+import { route } from '@getloopscale/loopzero/server'
 import { provider, sessions, loadTransaction } from '../../../auth/index.js'
 
 export const GET = route()
@@ -101,7 +101,7 @@ export const GET = route()
   .build()
 ```
 
-`sessions` is a `createSessionManagerWeb(...)` from `loopzero/server/auth` — it writes the
+`sessions` is a `createSessionManagerWeb(...)` from `@getloopscale/loopzero/server/auth` — it writes the
 session cookie into a `Headers` you own, which is what lets the whole flow stay on the Web
 shapes LoopZero gives you. The transaction (state + PKCE verifier) is yours to carry across
 the redirect; `handleCallback` rejects a callback whose `state` does not match it.

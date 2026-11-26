@@ -39,7 +39,7 @@ export interface DefineRoomOptions<P extends Presence, E extends BroadcastPayloa
 
 /**
  * Define a multiplayer room descriptor. Pair with a {@link import('./types.js').RealtimeProvider}
- * + loopzero/server scanner (`app/rooms/**\/*.ts` convention) at runtime.
+ * + @getloopscale/loopzero/server scanner (`app/rooms/**\/*.ts` convention) at runtime.
  *
  * @example
  * ```ts

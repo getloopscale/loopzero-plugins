@@ -45,7 +45,7 @@ import {
   type CopilotAgentLike,
   type CopilotRealtimeProvider,
 } from '@getloopscale/loopzero-plugin-copilot'
-import { config } from 'loopzero'
+import { config } from '@getloopscale/loopzero'
 
 import support from './app/copilots/support.js'
 

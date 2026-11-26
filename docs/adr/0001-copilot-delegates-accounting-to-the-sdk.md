@@ -32,7 +32,7 @@ Three facts, all measured against `@getloopscale/loopzero-sdk@2.18.0`:
    (D375-D388) directly"_. The SDK ships calendar-aligned windows, stacked limits, 80/95/100%
    thresholds, `audit`/`warn`/`block` modes and a named registry.
 
-3. **The peer was declared and unused.** `src/` imported nothing from `loopzero` or
+3. **The peer was declared and unused.** `src/` imported nothing from `@getloopscale/loopzero` or
    `@getloopscale/loopzero-sdk` while requiring both.
 
 (1) is a consequence of (2) and (3): a hand-maintained mirror of someone else's type drifts,

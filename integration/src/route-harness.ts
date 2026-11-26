@@ -21,7 +21,7 @@
 import { createServer, request as nodeRequest } from 'node:http'
 import type { AddressInfo } from 'node:net'
 
-import { executeRoute } from 'loopzero/server'
+import { executeRoute } from '@getloopscale/loopzero/server'
 
 /** What a call to the served route returned, read off the wire. */
 export interface RouteResponse {

@@ -64,7 +64,7 @@ Then import it from the action handler:
 
 ```ts
 // server/actions/save-memory.ts
-import { action } from 'loopzero/server'
+import { action } from '@getloopscale/loopzero/server'
 import { schema } from './schemas/save-memory.js'
 
 export const saveMemory = action()

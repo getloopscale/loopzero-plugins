@@ -10,7 +10,7 @@
  * whose `node_modules` holds React, `react-hook-form`, `zod` and `loopzero`, and deliberately not
  * `@getloopscale/ui`.
  *
- * `react-router` is staged too, and only because of where `useAction` lives. `loopzero/client` is
+ * `react-router` is staged too, and only because of where `useAction` lives. `@getloopscale/loopzero/client` is
  * the React entry, and it re-exports `Link`, which imports the router — so pulling one hook out of
  * that barrel pulls the router with it. A real consumer always has it (loopzero declares it a
  * REQUIRED peer), but this fixture is a bare tmpdir with nothing above it to resolve from, which is
@@ -84,7 +84,7 @@ const PEERS_WITHOUT_UI = [
   ['@hookform+resolvers@', '@hookform/resolvers'],
   // `loopzero` since getloopscale/loopzero#453: `useAction` moved into the framework, out of
   // `@getloopscale/loopzero-react` — one published version, no repository, an unsatisfiable SDK peer.
-  ['loopzero@0.52', 'loopzero'],
+  ['@getloopscale+loopzero@0.52', '@getloopscale/loopzero'],
   ['react-router@', 'react-router'],
   ['zod@4', 'zod'],
 ] as const

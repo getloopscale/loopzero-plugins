@@ -2,7 +2,7 @@
  * `defineArtifactTool` — produces an SDK-shaped custom tool the agent
  * can call to publish an artifact into the canvas surface.
  *
- * Why a structural shape (no hard dep on `@getloopscale/loopzero-sdk` or `loopzero/server`):
+ * Why a structural shape (no hard dep on `@getloopscale/loopzero-sdk` or `@getloopscale/loopzero/server`):
  * the plugin must work for both SDK consumers and LoopZero apps without
  * forcing the wrong peer dep range on either side. The returned object
  * matches both `defineCustomTool(...)` and `defineAgentTool(...)` shape
@@ -10,7 +10,7 @@
  *
  *   ```ts
  *   import { defineArtifactTool } from '@getloopscale/loopzero-plugin-canvas'
- *   import { defineAgentTool } from 'loopzero/server'
+ *   import { defineAgentTool } from '@getloopscale/loopzero/server'
  *
  *   const publishArtifact = defineAgentTool(
  *     defineArtifactTool({

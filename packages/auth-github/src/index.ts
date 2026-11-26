@@ -16,7 +16,7 @@
 
 import type { IncomingMessage } from 'node:http'
 import type { AuthProvider, AuthResult, OAuthTransaction } from '@getloopscale/loopzero-sdk/server/auth'
-import { pkceChallengeFromVerifier, verifyOAuthState } from 'loopzero/server/auth'
+import { pkceChallengeFromVerifier, verifyOAuthState } from '@getloopscale/loopzero/server/auth'
 import type { GitHubProfile, GitHubProviderOptions } from './types.js'
 
 export type { GitHubProfile, GitHubProviderOptions } from './types.js'

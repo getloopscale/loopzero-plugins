@@ -48,8 +48,8 @@ Wire into your routes:
 
 ```ts
 // server/routes/auth/github/start.ts
-import { generateOAuthState } from 'loopzero/server/auth'
-import { route } from 'loopzero/server'
+import { generateOAuthState } from '@getloopscale/loopzero/server/auth'
+import { route } from '@getloopscale/loopzero/server'
 import { provider, saveTransaction } from '../../../auth/index.js'
 
 export const GET = route()
@@ -77,7 +77,7 @@ export const GET = route()
 
 ```ts
 // server/routes/auth/github/callback.ts
-import { route } from 'loopzero/server'
+import { route } from '@getloopscale/loopzero/server'
 import { provider, sessions, loadTransaction } from '../../../auth/index.js'
 
 export const GET = route()
@@ -100,7 +100,7 @@ export const GET = route()
 
 `handleCallback` accepts the Web `Request` a LoopZero route hands you as well as Node's
 `IncomingMessage`, and `sessions` is a `createSessionManagerWeb(...)` from
-`loopzero/server/auth` — it writes the session cookie into a `Headers` you own, so the whole
+`@getloopscale/loopzero/server/auth` — it writes the session cookie into a `Headers` you own, so the whole
 flow stays on Web shapes. `Auth.create`'s orchestrator is the other way in and is
 Node-shaped, so it needs a Node server rather than a route.
 

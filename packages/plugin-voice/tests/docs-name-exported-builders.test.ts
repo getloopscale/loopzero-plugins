@@ -3,14 +3,14 @@
  *
  * The README told readers to wire each endpoint "via `defineRoute`", and four docblocks in `src`
  * (which ship in the `.d.ts` files) said the same. loopzero exports no `defineRoute` from any
- * subpath; the builder is `route()` from `loopzero/server/define`. `pnpm quality:doc-api` compiles
+ * subpath; the builder is `route()` from `@getloopscale/loopzero/server/define`. `pnpm quality:doc-api` compiles
  * documented imports, so a name that only appears in prose or a comment slips past it. This test
  * checks the prose against the module itself.
  */
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 
-import * as define from 'loopzero/server/define'
+import * as define from '@getloopscale/loopzero/server/define'
 import { describe, expect, it } from 'vitest'
 
 const PACKAGE_DIR = join(import.meta.dirname, '..')
@@ -38,7 +38,7 @@ function builderNames(text: string): string[] {
   return [...text.matchAll(/`(define[A-Z]\w*)/g)].map((match) => match[1] as string)
 }
 
-describe('plugin-voice docs against loopzero/server/define', () => {
+describe('plugin-voice docs against @getloopscale/loopzero/server/define', () => {
   const exported = new Set(Object.keys(define))
 
   it('README names only define* builders loopzero exports', () => {
@@ -54,8 +54,8 @@ describe('plugin-voice docs against loopzero/server/define', () => {
     expect(missing).toEqual([])
   })
 
-  it('README tells readers to wire endpoints with route() from loopzero/server/define', () => {
+  it('README tells readers to wire endpoints with route() from @getloopscale/loopzero/server/define', () => {
     expect(exported.has('route')).toBe(true)
-    expect(readme).toMatch(/`route\(\)`[^\n]*`loopzero\/server\/define`/)
+    expect(readme).toMatch(/`route\(\)`[^\n]*`@getloopscale\/loopzero\/server\/define`/)
   })
 })

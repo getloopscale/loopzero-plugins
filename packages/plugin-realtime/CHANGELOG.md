@@ -8,9 +8,9 @@
 
   The old floor was a leftover from the beta line, fifty minor versions below what this package is actually built and tested against. It was decorative — nothing in `src/` imports `loopzero` — which is exactly why it went stale unnoticed.
 
-  It stopped being decorative when a gate started installing the bottom of every declared range: pinning `loopzero@0.4.0` (published, deprecated) and hoisting it made `loopzero/client` in a sibling package resolve to a version predating half its surface. A range nobody could sensibly be on was breaking a check for everybody.
+  It stopped being decorative when a gate started installing the bottom of every declared range: pinning `@getloopscale/loopzero@0.4.0` (published, deprecated) and hoisting it made `@getloopscale/loopzero/client` in a sibling package resolve to a version predating half its surface. A range nobody could sensibly be on was breaking a check for everybody.
 
-  Nothing installable changes for a real consumer. `@getloopscale/loopzero-plugin-realtime@0.2.1` cannot work against `loopzero@0.4.0` — the room-mounting and server-scanner conventions it documents did not exist there — so the narrowed range describes what was already true.
+  Nothing installable changes for a real consumer. `@getloopscale/loopzero-plugin-realtime@0.2.1` cannot work against `@getloopscale/loopzero@0.4.0` — the room-mounting and server-scanner conventions it documents did not exist there — so the narrowed range describes what was already true.
 
 ## 0.2.1
 

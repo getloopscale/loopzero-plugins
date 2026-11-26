@@ -31,25 +31,25 @@ Many things that became Fastify-style plugins are **direct primitives** in LoopZ
 | Need                                  | LoopZero primitive                                                                                                 |
 | ------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
 | Security headers (CSP/HSTS/X-Frame)   | Built-in via security-hardening defaults                                                                          |
-| Cookies                               | `import { getCookie, setCookie, deleteCookie } from 'loopzero/server/http'`                                        |
-| Rate limit                            | `import { createRateLimiter } from 'loopzero/server/rate-limit'`, with a pluggable store                           |
-| Multipart upload                      | `import { parseRequestBody } from 'loopzero/server/http'` (busboy)                                                 |
+| Cookies                               | `import { getCookie, setCookie, deleteCookie } from '@getloopscale/loopzero/server/http'`                                        |
+| Rate limit                            | `import { createRateLimiter } from '@getloopscale/loopzero/server/rate-limit'`, with a pluggable store                           |
+| Multipart upload                      | `import { parseRequestBody } from '@getloopscale/loopzero/server/http'` (busboy)                                                 |
 | Postgres                              | `getStorageManager().usePostgres(dbName, factory)`                                                                |
 | Redis                                 | `getStorageManager().useRedis(serverName, factory)`                                                               |
-| KV (Redis/S3/CF KV/Vercel KV/…)       | `import { useUnstorage } from 'loopzero/server/storage'` (20+ unstorage drivers)                                   |
-| SQL non-PG (libSQL/D1/MySQL/SQLite)   | `import { useDatabase } from 'loopzero/server/storage'` (db0 connectors)                                           |
+| KV (Redis/S3/CF KV/Vercel KV/…)       | `import { useUnstorage } from '@getloopscale/loopzero/server/storage'` (20+ unstorage drivers)                                   |
+| SQL non-PG (libSQL/D1/MySQL/SQLite)   | `import { useDatabase } from '@getloopscale/loopzero/server/storage'` (db0 connectors)                                           |
 | Any custom client (Mongo/DynamoDB/…)  | `getStorageManager().useStorage<T>(name, factory)`                                                                |
-| WebSocket                             | `import { websocket } from 'loopzero/server/define'`                                                               |
-| Cron                                  | `import { defineCron } from 'loopzero/server/cron'`                                                                |
-| Webhooks                              | `import { defineWebhook } from 'loopzero/server/webhook'`                                                          |
-| OpenAPI generation                    | `import { route } from 'loopzero/server/define'` + Zod, emitted by `loopzero openapi` (opt-in via `config.openapi`) |
+| WebSocket                             | `import { websocket } from '@getloopscale/loopzero/server/define'`                                                               |
+| Cron                                  | `import { defineCron } from '@getloopscale/loopzero/server/cron'`                                                                |
+| Webhooks                              | `import { defineWebhook } from '@getloopscale/loopzero/server/webhook'`                                                          |
+| OpenAPI generation                    | `import { route } from '@getloopscale/loopzero/server/define'` + Zod, emitted by `loopzero openapi` (opt-in via `config.openapi`) |
 | Auth (PKCE/OAuth state/TOTP/sessions) | RFC-aligned primitives in core                                                                                    |
 
 Postgres, Redis and custom clients are methods of the `StorageManager` singleton, not standalone
 exports. Each caches one client per name and calls its factory once:
 
 ```ts
-import { getStorageManager, type PostgresFactory, type RedisFactory } from 'loopzero/server/storage'
+import { getStorageManager, type PostgresFactory, type RedisFactory } from '@getloopscale/loopzero/server/storage'
 
 declare const createPool: PostgresFactory // for example (server, db) => new pg.Pool({ ... })
 declare const createRedis: RedisFactory // for example (config) => new Redis(config.url)
@@ -113,7 +113,7 @@ loopzero-plugins/
 
 ## Versioning
 
-Per-package via [Changesets](https://github.com/changesets/changesets). Each package follows semver independently. Plugins declare LoopZero as a peer-dep with a range (`"loopzero": ">=0.5.0"`) and bump explicitly on LoopZero majors.
+Per-package via [Changesets](https://github.com/changesets/changesets). Each package follows semver independently. Plugins declare LoopZero as a peer-dep with a range (`"@getloopscale/loopzero": ">=0.5.0"`) and bump explicitly on LoopZero majors.
 
 ## License
 

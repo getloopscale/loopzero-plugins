@@ -6,7 +6,7 @@
 
 - 2e0b425: The `@getloopscale/loopzero-http` peer admits 2.x, so these three install again
 
-  `>=1.1.1 <2` was an upper bound written before `@getloopscale/loopzero-http@2.0.0` existed. `loopzero@0.64.0`
+  `>=1.1.1 <2` was an upper bound written before `@getloopscale/loopzero-http@2.0.0` existed. `@getloopscale/loopzero@0.64.0`
   depends on `@getloopscale/loopzero-http@^2.0.0`, so the ranges were disjoint and `npm i` answered ERESOLVE —
   these three packages could not be installed by any npm user alongside the current framework.
   pnpm never showed it: it has defaulted `strict-peer-dependencies` to false since v8.
@@ -31,7 +31,7 @@
 
 - 2e0b425: The `@getloopscale/loopzero-http` peer admits 2.x, so these three install again
 
-  `>=1.1.1 <2` was an upper bound written before `@getloopscale/loopzero-http@2.0.0` existed. `loopzero@0.64.0`
+  `>=1.1.1 <2` was an upper bound written before `@getloopscale/loopzero-http@2.0.0` existed. `@getloopscale/loopzero@0.64.0`
   depends on `@getloopscale/loopzero-http@^2.0.0`, so the ranges were disjoint and `npm i` answered ERESOLVE —
   these three packages could not be installed by any npm user alongside the current framework.
   pnpm never showed it: it has defaulted `strict-peer-dependencies` to false since v8.
@@ -99,13 +99,13 @@
 
 ### Minor Changes
 
-- a76d961: Requires `loopzero@0.50.1` or newer, and the README examples now declare a route policy.
+- a76d961: Requires `@getloopscale/loopzero@0.50.1` or newer, and the README examples now declare a route policy.
 
   LoopZero 0.50.0 made `.policy()` mandatory on every route: a route without one fails `loopzero build`, so that "who may call this" is a decision somebody wrote rather than a default nobody read. The `route()` examples in four of these READMEs predated that and had no policy — a reader who copied one got a build failure from our own documentation.
 
   Every example now declares its policy and says why it is the right one. For the auth packages that is `public`, because a visitor arrives without a session and signing in is what gives them one; for the payments webhook it is `public` because the gateway holds no session of ours and the signature is the authentication.
 
-  The peer floor moves from `>=0.48.7` to `>=0.50.1` for the same reason it moved in the tests: these packages are built, tested and documented against 0.50.1 and against nothing older. The previous range admitted versions nobody here verifies. If you are on `loopzero@0.48.x`, the previous release of these packages still installs.
+  The peer floor moves from `>=0.48.7` to `>=0.50.1` for the same reason it moved in the tests: these packages are built, tested and documented against 0.50.1 and against nothing older. The previous range admitted versions nobody here verifies. If you are on `@getloopscale/loopzero@0.48.x`, the previous release of these packages still installs.
 
 ## 0.5.0
 
@@ -189,7 +189,7 @@
 
   Type shapes are unchanged. This is visible to consumers because documentation ships in the `.d.ts`.
 
-- bfa7409: The README examples now use the API `loopzero@0.48` exports, and every one of them was verified by compiling it rather than by reading it. Ten names they told you to import — `defineConfig`, `defineRoute`, `definePlugin`, `defineAction`, `defineAgentTool`, `defineLoopZeroConfig`, `defineAgentEndpoint`, `streamAgentRun`, `createConversationHistory`, `useAgentStream` — exist in none of that version's 24 export subpaths. Copying the first block of most of these READMEs produced code that did not compile.
+- bfa7409: The README examples now use the API `@getloopscale/loopzero@0.48` exports, and every one of them was verified by compiling it rather than by reading it. Ten names they told you to import — `defineConfig`, `defineRoute`, `definePlugin`, `defineAction`, `defineAgentTool`, `defineLoopZeroConfig`, `defineAgentEndpoint`, `streamAgentRun`, `createConversationHistory`, `useAgentStream` — exist in none of that version's 24 export subpaths. Copying the first block of most of these READMEs produced code that did not compile.
 
   The `auth-google` and `auth-magic-link` wiring examples changed shape rather than names: the auth orchestrator takes Node's `IncomingMessage`/`ServerResponse`, and no handler surface LoopZero exposes today hands you those, so the examples show a Node server and state the gap.
 

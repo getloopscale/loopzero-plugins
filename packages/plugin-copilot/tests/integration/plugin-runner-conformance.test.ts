@@ -13,7 +13,7 @@
  * runner takes, this fails — with no network, no key and no app to boot.
  */
 
-import { createPluginRunnerFromConfig } from 'loopzero/server/plugins'
+import { createPluginRunnerFromConfig } from '@getloopscale/loopzero/server/plugins'
 import { describe, expect, it } from 'vitest'
 import { z } from 'zod'
 

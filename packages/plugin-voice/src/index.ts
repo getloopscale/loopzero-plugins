@@ -26,9 +26,9 @@
  *   we lean on `route()` shims instead of a framework patch.
  */
 // loopzero M31: `defineLoopZeroPlugin` (value) is internalized; the `LoopZeroPlugin` type
-// remains public on the `loopzero/server` barrel. Type-only import is erased at
+// remains public on the `@getloopscale/loopzero/server` barrel. Type-only import is erased at
 // build, so it carries no runtime coupling to the deprecated umbrella entry.
-import type { LoopZeroPlugin } from 'loopzero/server'
+import type { LoopZeroPlugin } from '@getloopscale/loopzero/server'
 
 import { validateVoiceOptions, type VoiceConfig, type VoiceOptions } from './options.js'
 

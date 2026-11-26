@@ -15,7 +15,7 @@ export default defineConfig({
   // Workers-style runtimes do not resolve (#38). The default flips in tsup 9.
   removeNodeProtocol: false,
   external: [
-    'loopzero',
+    '@getloopscale/loopzero',
     '@getloopscale/loopzero-sdk',
     '@getloopscale/loopzero-plugin-realtime',
     '@getloopscale/loopzero-plugin-rate-limit',

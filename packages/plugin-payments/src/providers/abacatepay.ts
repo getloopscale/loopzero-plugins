@@ -35,7 +35,7 @@
  */
 
 import { createHmac } from 'node:crypto'
-import { timingSafeEqual } from 'loopzero/server/webhook'
+import { timingSafeEqual } from '@getloopscale/loopzero/server/webhook'
 
 import { definePaymentProvider } from '../provider.js'
 import {

@@ -25,7 +25,7 @@
 // sentence than "you wrote none".
 //
 // A SYMBOL THIS REPOSITORY ONLY FORWARDS IS NOT THIS REPOSITORY'S TO DOCUMENT. Several entries
-// re-export a type straight from a dependency (`export { LoopZeroApp, LoopZeroPlugin } from 'loopzero/server'`).
+// re-export a type straight from a dependency (`export { LoopZeroApp, LoopZeroPlugin } from '@getloopscale/loopzero/server'`).
 // A docblock written on that line reaches nobody: the compiler follows the alias and reads the
 // documentation of the DECLARATION, which lives in `node_modules`. Counting those against us would
 // leave two ways out, and both are bad — write a docblock that attaches to nothing, or quietly drop

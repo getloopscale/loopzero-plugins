@@ -28,8 +28,8 @@
 
 import { github } from '@getloopscale/loopzero-auth-github'
 import { magicLink, createMemoryStore } from '@getloopscale/loopzero-auth-magic-link'
-import { route } from 'loopzero/server'
-import { createSessionManagerWeb } from 'loopzero/server/auth'
+import { route } from '@getloopscale/loopzero/server'
+import { createSessionManagerWeb } from '@getloopscale/loopzero/server/auth'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { withRoute } from '../../src/route-harness.js'

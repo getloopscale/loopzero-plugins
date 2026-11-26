@@ -55,13 +55,13 @@
 
 ### Minor Changes
 
-- a76d961: Requires `loopzero@0.50.1` or newer, and the README examples now declare a route policy.
+- a76d961: Requires `@getloopscale/loopzero@0.50.1` or newer, and the README examples now declare a route policy.
 
   LoopZero 0.50.0 made `.policy()` mandatory on every route: a route without one fails `loopzero build`, so that "who may call this" is a decision somebody wrote rather than a default nobody read. The `route()` examples in four of these READMEs predated that and had no policy — a reader who copied one got a build failure from our own documentation.
 
   Every example now declares its policy and says why it is the right one. For the auth packages that is `public`, because a visitor arrives without a session and signing in is what gives them one; for the payments webhook it is `public` because the gateway holds no session of ours and the signature is the authentication.
 
-  The peer floor moves from `>=0.48.7` to `>=0.50.1` for the same reason it moved in the tests: these packages are built, tested and documented against 0.50.1 and against nothing older. The previous range admitted versions nobody here verifies. If you are on `loopzero@0.48.x`, the previous release of these packages still installs.
+  The peer floor moves from `>=0.48.7` to `>=0.50.1` for the same reason it moved in the tests: these packages are built, tested and documented against 0.50.1 and against nothing older. The previous range admitted versions nobody here verifies. If you are on `@getloopscale/loopzero@0.48.x`, the previous release of these packages still installs.
 
 ## 0.3.1
 
@@ -72,7 +72,7 @@
   If you use `create-loopzero`, your app pins `@getloopscale/loopzero-sdk@^4`. Installing these packages alongside it produced a peer mismatch that **pnpm did not warn about** — you got a combination nobody had declared support for and were not told.
 
   What the widening rests on, measured against `@getloopscale/loopzero-sdk@4.53.1` rather than assumed:
-  - the three auth packages import **types only** (`AuthProvider`, `AuthResult`, `OAuthTransaction`), erased at compile time. No sdk code runs in them; the helpers they execute come from `loopzero/server/auth`.
+  - the three auth packages import **types only** (`AuthProvider`, `AuthResult`, `OAuthTransaction`), erased at compile time. No sdk code runs in them; the helpers they execute come from `@getloopscale/loopzero/server/auth`.
   - `plugin-copilot` is the one with a real runtime dependency, and each function it calls was exercised: `Budget.create`, `Budget.get`, `remainingIn`, `preflightCheck`, `chargeAndCheckThresholds`, `computeCost`.
 
   Unrelated to this change and worth knowing if you use the sdk's auth orchestrator: `Auth.create(...)` cannot complete an OAuth sign-in on any published sdk version — the transaction cookie is written under one name and read under another. Reported as getloopscale/loopzero-sdk#376. Composing providers through `route()` is unaffected and works.
@@ -112,7 +112,7 @@
 
 - 7adfdf7: These providers now accept a Web `Request` wherever they accepted Node's `IncomingMessage`, which is what makes them usable inside a LoopZero app at all.
 
-  The SDK's `AuthProvider` interface types the callback parameter as `IncomingMessage`, and LoopZero's `route()` handler hands a Web `Request` — the runtime converts before dispatch, so the Node objects never reach a handler. Wiring any of these into a LoopZero route did not compile, and nothing in the test suites covered that composition. `handleCallback` (all three) and `startSignIn` / the `resolveEmail` option (magic-link) now take `IncomingMessage | Request`, so the whole flow can stay on the Web shapes LoopZero gives you: drive the provider directly and create the session with `createSessionManagerWeb` from `loopzero/server/auth`.
+  The SDK's `AuthProvider` interface types the callback parameter as `IncomingMessage`, and LoopZero's `route()` handler hands a Web `Request` — the runtime converts before dispatch, so the Node objects never reach a handler. Wiring any of these into a LoopZero route did not compile, and nothing in the test suites covered that composition. `handleCallback` (all three) and `startSignIn` / the `resolveEmail` option (magic-link) now take `IncomingMessage | Request`, so the whole flow can stay on the Web shapes LoopZero gives you: drive the provider directly and create the session with `createSessionManagerWeb` from `@getloopscale/loopzero/server/auth`.
 
   `@getloopscale/loopzero-auth-magic-link` reads the request body, and the Web path reads it in capped chunks rather than through `Request.text()` — the 16 KB DoS cap that has always guarded the Node path now guards this one too.
 

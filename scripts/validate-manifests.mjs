@@ -21,7 +21,7 @@
  *      points at the repository root instead of the package.
  *
  *   2. No `link:` or `file:` dependency escaping the workspace
- *      `"loopzero": "link:../../../loopzero/packages/loopzero"` in nine packages made all
+ *      `"@getloopscale/loopzero": "link:../../../loopzero/packages/loopzero"` in nine packages made all
  *      three CI jobs impossible to pass on any commit — the path exists on one
  *      machine and no runner (#13). It stayed invisible for months because CI did
  *      not run on the promotion that introduced it (#11).
@@ -173,7 +173,7 @@ function isBelow(a, b) {
  *
  * `^0.48.7` reads like "0.48.7 or newer" and is not. Under semver, a caret on a `0.x` version
  * pins the MINOR: it expands to `>=0.48.7 <0.49.0`. So the day `loopzero` published `0.50.0` —
- * 2026-08-24 — `@getloopscale/loopzero-plugin-forms` stopped being installable alongside `loopzero@latest`,
+ * 2026-08-24 — `@getloopscale/loopzero-plugin-forms` stopped being installable alongside `@getloopscale/loopzero@latest`,
  * while the other ten packages, which declare `>=0.48.7`, were unaffected.
  *
  * Nothing announced it. `rangeFloor` above compares floors, and the floor was fine; the defect
@@ -264,7 +264,7 @@ function check(dir) {
 /**
  * Rule 4. Read the SOURCE, not the built output: a package can be honest without
  * shipping the type in its `.d.ts` (auth-google imports values from
- * `loopzero/server/auth`), and `dist/` may be stale or absent on a fresh clone.
+ * `@getloopscale/loopzero/server/auth`), and `dist/` may be stale or absent on a fresh clone.
  */
 function checkFrameworkContract(dir, pkg, where) {
   const srcDir = join(PACKAGES_DIR, dir, 'src')
@@ -331,8 +331,8 @@ function checkFrameworkContract(dir, pkg, where) {
         // — the same mistake, one level up.
         const advice =
           owned === 'LoopZeroPluginApp'
-            ? "no such type exists in loopzero — the app passed to register() is `LoopZeroApp`, with `addHook` and `decorateRequest`. Use `import type { LoopZeroApp } from 'loopzero/server'`"
-            : `import it instead: \`import type { ${owned} } from 'loopzero/server'\` (erased at build, so no runtime coupling)`
+            ? "no such type exists in loopzero — the app passed to register() is `LoopZeroApp`, with `addHook` and `decorateRequest`. Use `import type { LoopZeroApp } from '@getloopscale/loopzero/server'`"
+            : `import it instead: \`import type { ${owned} } from '@getloopscale/loopzero/server'\` (erased at build, so no runtime coupling)`
         violations.push(`${where}: ${file} declares \`${owned}\` locally — ${advice}. See #42.`)
       }
     }
@@ -366,7 +366,7 @@ function checkFrameworkContract(dir, pkg, where) {
   // Checked for every framework peer that has a devDependency to compare against; a peer with
   // no devDependency is not compiled here at all, so there is nothing to measure it by.
   const frameworkPeers = declaredPeers.filter(
-    (name) => name === 'loopzero' || name.startsWith('@getloopscale/loopzero-'),
+    (name) => name === '@getloopscale/loopzero' || name.startsWith('@getloopscale/loopzero-'),
   )
   for (const peer of frameworkPeers) {
     const devRange = pkg.devDependencies?.[peer]

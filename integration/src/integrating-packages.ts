@@ -3,7 +3,7 @@
  *
  * LoopZero offers exactly two runtime surfaces a package here can plug into:
  *
- *   - the **plugin seam** — `createPluginRunnerFromConfig` from `loopzero/server/plugins`, whose
+ *   - the **plugin seam** — `createPluginRunnerFromConfig` from `@getloopscale/loopzero/server/plugins`, whose
  *     `isPlugin` requires an object with a non-empty `name` string and a `register` function,
  *     then runs `register` against a child scope built with `Object.create()`;
  *   - the **auth seam** — `defineAuth({ session, providers })` from `@getloopscale/loopzero-sdk/server/auth`.
@@ -92,7 +92,7 @@ export const INTEGRATING_PACKAGES: readonly IntegratingPackage[] = Object.freeze
     pkg: 'plugin-realtime',
     seam: 'none',
     reason:
-      'Defines its own provider contract and never imports loopzero/server/realtime, whose only export is ChannelManager.',
+      'Defines its own provider contract and never imports @getloopscale/loopzero/server/realtime, whose only export is ChannelManager.',
   },
 ])
 

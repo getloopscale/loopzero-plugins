@@ -261,7 +261,7 @@ Nothing was removed or renamed. Every Stripe export moved one import deeper:
 import { payments } from '@getloopscale/loopzero-plugin-payments'
 import { StripeProvider } from '@getloopscale/loopzero-plugin-payments/stripe'
 import { AbacatePayProvider } from '@getloopscale/loopzero-plugin-payments/abacatepay'
-import { config } from 'loopzero'
+import { config } from '@getloopscale/loopzero'
 import Stripe from 'stripe'
 
 export default config()

@@ -13,7 +13,7 @@ export default defineConfig({
   removeNodeProtocol: false,
   external: [
     'resend',
-    'loopzero',
+    '@getloopscale/loopzero',
     'react',
     '@react-email/render',
     '@react-email/components',

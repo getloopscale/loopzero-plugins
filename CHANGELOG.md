@@ -33,7 +33,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
-- **docs:** the root README's core-primitives table names what `loopzero@0.75.1` exports, and the
+- The packages in this repository are published under the `@getloopscale` scope as `@getloopscale/loopzero-<name>`, following the framework's new name, LoopZero. Imports, `LOOPZERO_*` environment variables, the `.loopzero/` directory and exported symbols carry the new name, and nothing answers to the previous one. Update every import and script when upgrading.
+- **docs:** the root README's core-primitives table names what `@getloopscale/loopzero@0.75.1` exports, and the
   doc-api gate checks it (#225). Four of its names (`usePostgres`, `useRedis`, `useStorage`,
   `defineWebSocket`) were not exports at all, and a fifth, `defineRoute`, had been replaced by
   `route()`. Each row now carries the import a reader copies, or the `getStorageManager()` method
@@ -41,7 +42,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   exercises those methods. Documents outside every package are now checked against the `loopzero`
   pinned in the root `package.json` (a new dev dependency, `^0.75.1`) instead of the one in
   `integration/`, which its seam tests hold at 0.48.x. Against 0.48.x the gate would have reported
-  `parseRequestBody` missing from `loopzero/server/http`, where 0.75.1 does export it.
+  `parseRequestBody` missing from `@getloopscale/loopzero/server/http`, where 0.75.1 does export it.
 
 ## 2026-11-14 (nineteenth cut)
 
@@ -84,7 +85,7 @@ Two packages: `@getloopscale/loopzero-plugin-db-drizzle@0.6.2`, `@getloopscale/l
 
 Text fixes for two places that sent a reader to something that does not exist (#231). The
 plugin-voice README and its published docblocks named `defineRoute`, which loopzero does not export;
-they now name `route()` from `loopzero/server/define`. The plugin-db-drizzle error for a missing
+they now name `route()` from `@getloopscale/loopzero/server/define`. The plugin-db-drizzle error for a missing
 `seed` or `reset` script also pointed at `package.json#loopzero.db.seed`, a key nothing reads; it now
 names only `drizzleDb({ seedScript })` and `drizzleDb({ resetScript })`.
 
@@ -124,7 +125,7 @@ repository is in changesets prerelease mode, and a guard now refuses a release w
 channel and `.changeset/pre.json` disagree.
 
 What shipped is one fix. All three declared `"@getloopscale/loopzero-http": ">=1.1.1 <2"`, an upper bound written
-before `@getloopscale/loopzero-http@2.0.0` existed. `loopzero@0.64.0` depends on `@getloopscale/loopzero-http@^2.0.0`, so the
+before `@getloopscale/loopzero-http@2.0.0` existed. `@getloopscale/loopzero@0.64.0` depends on `@getloopscale/loopzero-http@^2.0.0`, so the
 ranges were disjoint and `npm i` answered ERESOLVE: **these three packages could not be installed by
 any npm user alongside the current framework.** pnpm never showed it, having defaulted
 `strict-peer-dependencies` to false since v8; the `dep-check` gate caught it on a release pull
@@ -272,7 +273,7 @@ what an editor shows a consumer on hover. Two of the five pointed at numbers tha
 repository; a third resolved, on the day this shipped, to an unrelated issue that had just taken the
 number — worse than dangling, because only a dangling reference announces itself.
 
-`plugin-forms` takes `useAction` from `loopzero` instead of an orphan package that no longer
+`plugin-forms` takes `useAction` from `@getloopscale/loopzero` instead of an orphan package that no longer
 receives fixes. Consumers who imported the hook from the old path have a one-line change; the
 package changelog names it.
 
@@ -291,7 +292,7 @@ package changelog names it.
   from `@getloopscale/loopzero-react` — one version, published once in June, no `repository` field, and a
   `@getloopscale/loopzero-sdk ^1.1.0` peer against a published 4.x. Requiring it meant a consumer installing forms
   next to a current SDK got an unmet peer nobody could fix, because the package has no source
-  anybody can reach. The hook now ships in `loopzero/client` itself, so the peer becomes
+  anybody can reach. The hook now ships in `@getloopscale/loopzero/client` itself, so the peer becomes
   `loopzero >=0.52.1` — which every consumer of a `<LoopZeroForm>` already has, since the `action` it
   takes comes from loopzero's own `@loopzero/actions` module. **To upgrade:** drop `@getloopscale/loopzero-react` from
   your dependencies and make sure `loopzero` is at `0.52.1` or newer — not `0.52.0`, which shipped
@@ -408,27 +409,27 @@ Nine packages: `@getloopscale/loopzero-auth-github@0.4.0`, `@getloopscale/loopze
 `@getloopscale/loopzero-plugin-email@0.3.0`, `@getloopscale/loopzero-plugin-payments@0.6.0`,
 `@getloopscale/loopzero-plugin-voice@0.9.0`.
 
-The `route()` examples in four READMEs declared no policy. `loopzero@0.50.0` made
+The `route()` examples in four READMEs declared no policy. `@getloopscale/loopzero@0.50.0` made
 `.policy()` mandatory on every route, so a reader copying one of our examples got a build
 failure produced by our own documentation. Every example now declares its policy and says
 why that policy is the right one.
 
 The peer floor moves to `loopzero@>=0.50.1` for the same reason it moved in the tests: these
 packages are built, tested and documented against it and against nothing older. A consumer
-on `loopzero@0.48.x` can still install the previous release.
+on `@getloopscale/loopzero@0.48.x` can still install the previous release.
 
 ### Added
 
 - `pnpm check:manifests` now refuses a framework peer range whose ceiling nobody typed — a `^` on a `0.x` version, which pins the MINOR rather than admitting the next release (#151).
-- `pnpm quality:route-examples` refuses a README `route()` example that declares no policy, which `loopzero@0.50.0+` requires (#155).
+- `pnpm quality:route-examples` refuses a README `route()` example that declares no policy, which `@getloopscale/loopzero@0.50.0+` requires (#155).
 
 ### Changed
 
-- These packages are built, tested and documented against `loopzero@0.50.1`; the peer floor moves to match, instead of admitting versions nobody here verifies (#155).
+- These packages are built, tested and documented against `@getloopscale/loopzero@0.50.1`; the peer floor moves to match, instead of admitting versions nobody here verifies (#155).
 
 ### Fixed
 
-- The `route()` examples in four READMEs declared no policy, so a reader copying one got a build failure from `loopzero@0.50.0+`, which requires it (#155).
+- The `route()` examples in four READMEs declared no policy, so a reader copying one got a build failure from `@getloopscale/loopzero@0.50.0+`, which requires it (#155).
 
 ## 2026-08-24 (second cut)
 
@@ -841,14 +842,14 @@ sustente.
 
 ### Added
 
-- `@getloopscale/loopzero-auth-github`, `@getloopscale/loopzero-auth-google` and `@getloopscale/loopzero-auth-magic-link` accept a Web `Request` wherever they accepted Node's `IncomingMessage`, so the three of them can be wired into a LoopZero route for the first time. The session is created with `createSessionManagerWeb` from `loopzero/server/auth`, keeping the whole flow on Web shapes; the Node-shaped `defineAuth` orchestrator is unchanged (#68)
+- `@getloopscale/loopzero-auth-github`, `@getloopscale/loopzero-auth-google` and `@getloopscale/loopzero-auth-magic-link` accept a Web `Request` wherever they accepted Node's `IncomingMessage`, so the three of them can be wired into a LoopZero route for the first time. The session is created with `createSessionManagerWeb` from `@getloopscale/loopzero/server/auth`, keeping the whole flow on Web shapes; the Node-shaped `defineAuth` orchestrator is unchanged (#68)
 
 - Three documentation gates run on every pull request (`pnpm quality:docs`): `check-doc-api-drift.mjs` compiles every `import { … }` in the versioned Markdown and asks the compiler whether the names exist; `check-orphan-docblocks.mjs` finds docblocks stranded above another docblock; `check-doc-coverage.mjs` measures how much of the published surface an editor can actually show, read from the emitted `.d.ts` rather than from source, with a ratchet floor (#67)
 - `@getloopscale/loopzero-plugin-copilot` is now a real LoopZero plugin: `copilot()` returns something `loopzero.config.ts` accepts, publishing read-only spend and copilot data on `ctx.copilot` (#62)
 
 ### Changed
 
-- The framework usage examples in eight READMEs and `CONTRIBUTING.md` are written against the API `loopzero@0.48` actually exports, and each one was verified by compiling it. `defineConfig`/`defineLoopZeroConfig` → `config().set({…}).build()`, `definePlugin` → `plugin(name)…build()`, `defineAction` → `action().input(schema).handler(fn).build()`, `defineAgentTool` → `tool(name)…build()`, `useAgentStream` → `useAgent`. Ten documented names existed in none of that version's 24 export subpaths (#67)
+- The framework usage examples in eight READMEs and `CONTRIBUTING.md` are written against the API `@getloopscale/loopzero@0.48` actually exports, and each one was verified by compiling it. `defineConfig`/`defineLoopZeroConfig` → `config().set({…}).build()`, `definePlugin` → `plugin(name)…build()`, `defineAction` → `action().input(schema).handler(fn).build()`, `defineAgentTool` → `tool(name)…build()`, `useAgentStream` → `useAgent`. Ten documented names existed in none of that version's 24 export subpaths (#67)
 - `@getloopscale/loopzero-auth-google` and `@getloopscale/loopzero-auth-magic-link` document the HTTP wiring on a Node server, which is the only shape that compiles: the auth orchestrator takes `IncomingMessage`/`ServerResponse` and LoopZero's route handler hands a Web `Request` (#68)
 - Every published export of the plugin packages now carries documentation an editor can show; measured coverage went from 63.4% to 100% (356 of 356), and `@getloopscale/loopzero-auth-github` and `@getloopscale/loopzero-auth-google` went from showing nothing at all (#67)
 - `@getloopscale/loopzero-plugin-canvas` README no longer tells the reader to import `createArtifactBus` from the package root — it is exported from `@getloopscale/loopzero-plugin-canvas/server`, so the documented example did not compile (#67)
@@ -1110,7 +1111,7 @@ em 0.4.0.
 
   Precisão sobre o que estava publicado, corrigindo o que uma versão anterior desta entrada afirmava: as versões no registro (`plugin-canvas@0.3.3`, `plugin-forms@0.1.4`) declaram peer `@getloopscale/loopzero-ui@^0.14.2` — a era **pré-split**, quando aquele pacote ainda exportava as primitivas. Eram internamente consistentes com a época em que saíram; o que elas não eram é compatíveis com o `@getloopscale/loopzero-ui@1.x` que qualquer instalação nova resolve. A contradição real vivia **no repositório e nunca foi publicada**: peer declarada em `^1.1.0` (pós-split) com imports escritos para `0.14.x` (pré-split). Não foi verificado se a `0.3.3` carregava de fato com `@getloopscale/loopzero-ui@0.14.x` — três tentativas de montar esse ambiente falharam com `ERESOLVE` em cascata — então isso fica registrado como não verificado, e não como funcionando ou quebrado.
 
-- **O CI voltou a poder passar.** Nove dos onze pacotes declaravam `"loopzero": "link:../../../loopzero/packages/loopzero"` como devDependency — um caminho fora do repositório, que existe só na máquina de quem o criou. No runner o `loopzero` não resolvia, e os três jobs caíam juntos: `typecheck` com `TS2307` em `loopzero/server` e `loopzero/server/auth`, os testes do `auth-google` com `ERR_MODULE_NOT_FOUND`, e o `lint` com 30 erros `no-unsafe-*` que eram apenas o reflexo dos tipos irresolvíveis. Passou a apontar para `loopzero@^0.48.7`, do registro — exatamente a mesma versão que o diretório linkado continha, então nada muda de comportamento. Isso não afetava quem consome os pacotes (devDependency não é distribuída); afetava a capacidade do repositório de verificar a si mesmo. Para desenvolver contra uma versão local do `loopzero`, use um override local não comitado em vez de um `link:` no `package.json`. (#13)
+- **O CI voltou a poder passar.** Nove dos onze pacotes declaravam `"loopzero": "link:../../../loopzero/packages/loopzero"` como devDependency — um caminho fora do repositório, que existe só na máquina de quem o criou. No runner o `loopzero` não resolvia, e os três jobs caíam juntos: `typecheck` com `TS2307` em `@getloopscale/loopzero/server` e `@getloopscale/loopzero/server/auth`, os testes do `auth-google` com `ERR_MODULE_NOT_FOUND`, e o `lint` com 30 erros `no-unsafe-*` que eram apenas o reflexo dos tipos irresolvíveis. Passou a apontar para `@getloopscale/loopzero@^0.48.7`, do registro — exatamente a mesma versão que o diretório linkado continha, então nada muda de comportamento. Isso não afetava quem consome os pacotes (devDependency não é distribuída); afetava a capacidade do repositório de verificar a si mesmo. Para desenvolver contra uma versão local do `loopzero`, use um override local não comitado em vez de um `link:` no `package.json`. (#13)
 
 - **O passo de versionamento do release nunca rodou.** O `release.yml` passava `version: pnpm version` ao Changesets, e `version` é comando nativo do npm/pnpm: sem argumento semver ele imprime `process.versions`, sai com 0 e **não executa** o script de mesmo nome. Resultado: `changeset version` jamais foi chamado, cada release empurrava uma branch `changeset-release/main` idêntica à `main` — changesets intactos, nenhuma versão bumpada — e o passo ainda parecia ter funcionado. O script foi renomeado para `version:packages`, fora da palavra reservada, e o workflow passa a invocá-lo com `pnpm run` explícito; renomear é o que impede a armadilha de voltar caso alguém remova o `run`. (#15)
 

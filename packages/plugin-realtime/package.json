@@ -1,6 +1,6 @@
 {
   "name": "@getloopscale/loopzero-plugin-realtime",
-  "version": "0.2.2",
+  "version": "0.1.0",
   "description": "Multiplayer realtime plugin for LoopZero — presence + room + broadcast + Yjs CRDT (opt-in). Form 4 Hybrid: RealtimeProvider interface + MemoryRealtimeProvider default + YjsRealtimeProvider + defineRealtimeProvider extension. Consumes @getloopscale/loopzero-sdk@>=1.7.0 subscribe for WS transport. React hooks at /react sub-path. Per plan p9-plugin-realtime v1.0.",
   "type": "module",
   "main": "./dist/index.js",
@@ -29,8 +29,8 @@
     "typecheck": "tsc -p tsconfig.json"
   },
   "peerDependencies": {
-    "@getloopscale/loopzero-sdk": ">=5.12.1",
-    "loopzero": ">=0.50.1 || >=0.65.0-0 <0.66.0",
+    "@getloopscale/loopzero-sdk": ">=0.1.0 <1.0.0",
+    "@getloopscale/loopzero": ">=0.1.0 <1.0.0",
     "zod": "^3.25.0 || ^4.0.0",
     "yjs": "^13",
     "y-protocols": "^1",
@@ -55,7 +55,7 @@
     }
   },
   "devDependencies": {
-    "@getloopscale/loopzero-sdk": "5.12.1",
+    "@getloopscale/loopzero-sdk": "0.1.0",
     "@testing-library/dom": "^10.0.0",
     "@testing-library/react": "^16.0.0",
     "@types/node": "^22.10.5",

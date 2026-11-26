@@ -1,6 +1,6 @@
 {
   "name": "@getloopscale/loopzero-auth-google",
-  "version": "0.5.1",
+  "version": "0.1.0",
   "description": "Google OAuth (OIDC) provider for @getloopscale/loopzero-sdk/server/auth. Plugs into defineAuth({ providers: [google({...})] }).",
   "type": "module",
   "main": "./dist/index.js",
@@ -24,12 +24,12 @@
     "typecheck": "tsc --noEmit"
   },
   "peerDependencies": {
-    "@getloopscale/loopzero-sdk": ">=4.54.0",
-    "loopzero": ">=0.50.1 || >=0.65.0-0 <0.66.0"
+    "@getloopscale/loopzero-sdk": ">=0.1.0 <1.0.0",
+    "@getloopscale/loopzero": ">=0.1.0 <1.0.0"
   },
   "devDependencies": {
-    "@getloopscale/loopzero-sdk": ">=4.54.0",
-    "loopzero": ">=0.50.1 || >=0.65.0-0 <0.66.0",
+    "@getloopscale/loopzero-sdk": "^0.1.0",
+    "@getloopscale/loopzero": "^0.1.0",
     "tsup": "^8.5.0",
     "typescript": "^5.8.0",
     "vitest": "^4.1.8"

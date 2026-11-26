@@ -87,7 +87,7 @@ straight into a LoopZero route:
 
 ```ts
 // server/routes/auth/magic-link/start.ts
-import { route } from 'loopzero/server'
+import { route } from '@getloopscale/loopzero/server'
 import { magicLinkProvider } from '../../../auth/providers.js' // your magicLink() instance
 
 export const POST = route()
@@ -110,7 +110,7 @@ export const POST = route()
 
 ```ts
 // server/routes/auth/magic-link/callback.ts
-import { route } from 'loopzero/server'
+import { route } from '@getloopscale/loopzero/server'
 import { magicLinkProvider, sessions } from '../../../auth/providers.js'
 
 const IGNORED_TX = { state: '', createdAt: 0, expiresAt: 0 }
@@ -134,7 +134,7 @@ export const GET = route()
   .build()
 ```
 
-`sessions` is a `createSessionManagerWeb(...)` from `loopzero/server/auth`: it writes the
+`sessions` is a `createSessionManagerWeb(...)` from `@getloopscale/loopzero/server/auth`: it writes the
 session cookie into a `Headers` you own, which keeps the whole flow on the Web shapes
 LoopZero hands you. The `Auth.create` orchestrator is the other way in, and it is Node-shaped
 (`IncomingMessage` / `ServerResponse`), so it needs a Node server rather than a route.

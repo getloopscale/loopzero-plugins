@@ -1,5 +1,5 @@
 /**
- * @getloopscale/loopzero-plugin-payments — Stripe SDK lazy singleton.
+ * loopzero-plugin-payments — Stripe SDK lazy singleton.
  *
  * Per plan p6-plugin-payments v1.0 § Phase 1 / T1.3.
  * Blueprint Q1 — mirrors `references/next.js/examples/with-stripe-typescript/lib/stripe.ts`
@@ -67,7 +67,7 @@ export function createStripeClientGetter(opts: ResolvedPaymentsOptions): {
         // not a blind cast (#210).
         apiVersion: opts.apiVersion,
         appInfo: {
-          name: '@getloopscale/loopzero-plugin-payments',
+          name: 'loopzero-plugin-payments',
           version: '0.1.0',
           url: 'https://getloopscale.com',
         },

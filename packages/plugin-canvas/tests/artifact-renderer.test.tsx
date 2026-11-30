@@ -2,7 +2,7 @@
  * @vitest-environment jsdom
  *
  * T4.3 — Dispatcher + renderer registry tests. The two engine kinds
- * (`whiteboard-scene`, `slide-deck`) lazy-load their @getloopscale/loopzero-ui
+ * (`whiteboard-scene`, `slide-deck`) lazy-load their loopzero-ui
  * subpaths; jsdom does not resolve those installs so the Suspense
  * fallback is asserted instead of the rendered engine — that's the
  * documented behaviour outside a real browser.
@@ -179,7 +179,7 @@ describe('ArtifactRenderer — dispatch by kind', () => {
     expect(img.getAttribute('data-source')).toBe('url')
   })
 
-  it('whiteboard-scene shows Suspense fallback when @getloopscale/loopzero-ui not installed', () => {
+  it('whiteboard-scene shows Suspense fallback when loopzero-ui not installed', () => {
     const a: Artifact = {
       ...env,
       kind: 'whiteboard-scene',
@@ -191,7 +191,7 @@ describe('ArtifactRenderer — dispatch by kind', () => {
     expect(wrap.textContent ?? '').toMatch(/Loading whiteboard/i)
   })
 
-  it('slide-deck shows Suspense fallback when @getloopscale/loopzero-ui not installed', () => {
+  it('slide-deck shows Suspense fallback when loopzero-ui not installed', () => {
     const a: Artifact = {
       ...env,
       kind: 'slide-deck',

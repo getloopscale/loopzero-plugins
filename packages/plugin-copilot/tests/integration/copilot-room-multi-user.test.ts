@@ -19,7 +19,7 @@
  *   4. EC-4/EC-8: alice's own broadcast doesn't trigger HER own copilot's response.
  *   5. EC-4/EC-8: a frame from `copilot:other` does NOT loop back into this copilot.
  */
-import type { DeepPartial } from '@getloopscale/loopzero-sdk'
+import type { DeepPartial } from 'loopzero-sdk'
 import { describe, expect, it } from 'vitest'
 import { defineCopilot } from '../../src/define-copilot.js'
 import { CopilotRuntime } from '../../src/internal/runtime.js'
@@ -134,7 +134,7 @@ describe('P#11 T4.1 — copilot as RoomMember (multi-user integration)', () => {
         model: 'openrouter/openai/gpt-4o-mini',
         systemPrompt: 'You are SupportBot.',
       },
-      identity: { name: 'Support Bot', color: '#7c3aed' },
+      identity: { name: 'Support Bot', color: '#C4E34F' },
       triggers: [{ on: 'broadcast:question', action: 'respond' }],
     })
 

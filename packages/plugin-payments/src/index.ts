@@ -1,5 +1,5 @@
 /**
- * @getloopscale/loopzero-plugin-payments — the provider-neutral surface.
+ * loopzero-plugin-payments — the provider-neutral surface.
  *
  * Nothing here imports a gateway SDK. Code written against this entry point
  * works with Stripe, with AbacatePay, and with a provider you write yourself,
@@ -7,9 +7,9 @@
  *
  * ```ts
  * import { processPaymentWebhook, PaymentEventRegistry, definePaymentWebhook,
- *          createMemoryStore, supportsPix } from '@getloopscale/loopzero-plugin-payments'
- * import { StripeProvider } from '@getloopscale/loopzero-plugin-payments/stripe'
- * import { AbacatePayProvider } from '@getloopscale/loopzero-plugin-payments/abacatepay'
+ *          createMemoryStore, supportsPix } from 'loopzero-plugin-payments'
+ * import { StripeProvider } from 'loopzero-plugin-payments/stripe'
+ * import { AbacatePayProvider } from 'loopzero-plugin-payments/abacatepay'
  * ```
  *
  * The gateways live behind subpaths on purpose. A Brazilian shop that only

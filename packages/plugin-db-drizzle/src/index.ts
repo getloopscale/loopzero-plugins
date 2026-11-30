@@ -1,10 +1,10 @@
 /**
- * @getloopscale/loopzero-plugin-db-drizzle — drizzle-kit helpers for LoopZero apps.
+ * loopzero-plugin-db-drizzle — drizzle-kit helpers for LoopZero apps.
  *
  * `drizzleDb(opts)` resolves the options once; `buildDbCommands`, `renderDrizzleConfig` and
  * `buildDevtoolsTab` turn them into drizzle-kit command lines, a `drizzle.config.ts` and a studio
  * tab descriptor for the consumer's own script and overlay. The plugin registers nothing at
- * runtime (see `register()` below), and it neither depends on nor re-exports `@getloopscale/loopzero-orm`.
+ * runtime (see `register()` below), and it neither depends on nor re-exports `loopzero-orm`.
  *
  * @public
  */
@@ -39,13 +39,13 @@ export { buildDbCommands, renderDrizzleConfig, type DbCommand, type DbVerb } fro
 export { buildDevtoolsTab, type DrizzleDevtoolsTab } from './devtools.js'
 
 /**
- * Create a `@getloopscale/loopzero-plugin-db-drizzle` plugin instance.
+ * Create a `loopzero-plugin-db-drizzle` plugin instance.
  *
  * Read `options` from the result and hand it to the builders; `register()` does nothing, so listing
  * the plugin in `loopzero.config.ts` changes nothing at runtime:
  *
  * ```ts
- * import { buildDbCommands, drizzleDb } from "@getloopscale/loopzero-plugin-db-drizzle";
+ * import { buildDbCommands, drizzleDb } from "loopzero-plugin-db-drizzle";
  *
  * const { options } = drizzleDb({ driver: "postgres", url: process.env.DATABASE_URL });
  * const commands = buildDbCommands(options);
@@ -56,7 +56,7 @@ export { buildDevtoolsTab, type DrizzleDevtoolsTab } from './devtools.js'
 export function drizzleDb(opts: DrizzleDbOptions): DrizzleDbPlugin {
   const resolved = resolveOptions(opts)
   return {
-    name: '@getloopscale/loopzero-plugin-db-drizzle',
+    name: 'loopzero-plugin-db-drizzle',
     kind: 'db',
     options: resolved,
     register(_app: LoopZeroApp): void {

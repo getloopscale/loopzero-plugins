@@ -12,7 +12,7 @@
  * inside a plugin.
  */
 
-import type { LoopZeroApp, LoopZeroPlugin } from '@getloopscale/loopzero/server'
+import type { LoopZeroApp, LoopZeroPlugin } from 'loopzero/server'
 
 import {
   PaymentEventRegistry,
@@ -69,7 +69,7 @@ export const PAYMENTS_DECORATION_KEY = 'payments'
  * exposed so a handler can deduplicate and dispatch a webhook that arrived outside the usual path.
  */
 export interface MultiProviderPaymentsPlugin extends LoopZeroPlugin {
-  readonly name: '@getloopscale/loopzero-plugin-payments'
+  readonly name: 'loopzero-plugin-payments'
   readonly kind: 'payments'
   readonly providers: Readonly<Record<string, PaymentProvider>>
   readonly store: IdempotencyStore
@@ -89,7 +89,7 @@ export interface MultiProviderPaymentsPlugin extends LoopZeroPlugin {
    *
    * `LoopZeroApp` and `LoopZeroPlugin` are imported type-only, so the framework is a
    * compile-time contract and not a runtime dependency — `import type` is erased
-   * at build. The `plugin()` builder in `@getloopscale/loopzero/server/define` would produce
+   * at build. The `plugin()` builder in `loopzero/server/define` would produce
    * the same `{ name, register }` and cost a real import, which rung 4 of the
    * parsimony ladder rules out.
    */
@@ -100,9 +100,9 @@ export interface MultiProviderPaymentsPlugin extends LoopZeroPlugin {
  * Wire one or more payment gateways into a LoopZero app.
  *
  * ```ts
- * import { payments } from '@getloopscale/loopzero-plugin-payments'
- * import { StripeProvider } from '@getloopscale/loopzero-plugin-payments/stripe'
- * import { AbacatePayProvider } from '@getloopscale/loopzero-plugin-payments/abacatepay'
+ * import { payments } from 'loopzero-plugin-payments'
+ * import { StripeProvider } from 'loopzero-plugin-payments/stripe'
+ * import { AbacatePayProvider } from 'loopzero-plugin-payments/abacatepay'
  *
  * payments({
  *   providers: {
@@ -121,7 +121,7 @@ export function payments(opts: MultiProviderPaymentsOptions): MultiProviderPayme
     // is a config mistake, and finding it at the first checkout is finding it
     // in front of a customer.
     throw new TypeError(
-      'payments({ providers }): at least one provider is required. Import one from @getloopscale/loopzero-plugin-payments/stripe or /abacatepay.',
+      'payments({ providers }): at least one provider is required. Import one from loopzero-plugin-payments/stripe or /abacatepay.',
     )
   }
 
@@ -163,7 +163,7 @@ export function payments(opts: MultiProviderPaymentsOptions): MultiProviderPayme
   }
 
   return {
-    name: '@getloopscale/loopzero-plugin-payments',
+    name: 'loopzero-plugin-payments',
     kind: 'payments',
     providers,
     store,

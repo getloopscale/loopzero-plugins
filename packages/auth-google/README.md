@@ -1,16 +1,16 @@
-# @getloopscale/loopzero-auth-google
+# loopzero-auth-google
 
-Google OAuth (OIDC) provider for [`@getloopscale/loopzero-sdk`](https://www.npmjs.com/package/@getloopscale/loopzero-sdk) auth orchestrator (`Auth.create`).
+Google OAuth (OIDC) provider for [`loopzero-sdk`](https://www.npmjs.com/package/loopzero-sdk) auth orchestrator (`Auth.create`).
 
-Composes OIDC discovery + PKCE (S256) + authorization-code flow + userinfo fetch using `@getloopscale/loopzero/server/auth` primitives. Zero runtime dependencies; ~5 KB ESM bundle.
+Composes OIDC discovery + PKCE (S256) + authorization-code flow + userinfo fetch using `loopzero/server/auth` primitives. Zero runtime dependencies; ~5 KB ESM bundle.
 
 ## Install
 
 ```bash
-pnpm add @getloopscale/loopzero-auth-google @getloopscale/loopzero-sdk loopzero
+pnpm add loopzero-auth-google loopzero-sdk loopzero
 ```
 
-Peer dependencies: `@getloopscale/loopzero-sdk >= 1.5.0`, `loopzero >= 0.2.4`.
+Peer dependencies: `loopzero-sdk >= 1.5.0`, `loopzero >= 0.2.4`.
 
 ## Usage
 
@@ -18,11 +18,11 @@ Peer dependencies: `@getloopscale/loopzero-sdk >= 1.5.0`, `loopzero >= 0.2.4`.
 
 ```ts
 // server/auth/index.ts
-import { Auth } from '@getloopscale/loopzero-sdk/server/auth'
-import { google, type GoogleProfile } from '@getloopscale/loopzero-auth-google'
+import { Auth } from 'loopzero-sdk/server/auth'
+import { google, type GoogleProfile } from 'loopzero-auth-google'
 import { sessionManager } from './session.js'
 
-// `Auth.create`, not `Auth.create`. The function existed in `@getloopscale/loopzero-sdk` 2.x and is gone
+// `Auth.create`, not `Auth.create`. The function existed in `loopzero-sdk` 2.x and is gone
 // from 4.x, which is what npm serves; the options are unchanged, only the entry point moved.
 export const auth = Auth.create({
   session: sessionManager,
@@ -54,8 +54,8 @@ Wire into your routes:
 
 ```ts
 // server/routes/auth/google/start.ts
-import { generateOAuthState, generatePkceChallenge } from '@getloopscale/loopzero/server/auth'
-import { route } from '@getloopscale/loopzero/server'
+import { generateOAuthState, generatePkceChallenge } from 'loopzero/server/auth'
+import { route } from 'loopzero/server'
 import { provider, saveTransaction } from '../../../auth/index.js'
 
 export const GET = route()
@@ -83,7 +83,7 @@ export const GET = route()
 
 ```ts
 // server/routes/auth/google/callback.ts
-import { route } from '@getloopscale/loopzero/server'
+import { route } from 'loopzero/server'
 import { provider, sessions, loadTransaction } from '../../../auth/index.js'
 
 export const GET = route()
@@ -101,7 +101,7 @@ export const GET = route()
   .build()
 ```
 
-`sessions` is a `createSessionManagerWeb(...)` from `@getloopscale/loopzero/server/auth` — it writes the
+`sessions` is a `createSessionManagerWeb(...)` from `loopzero/server/auth` — it writes the
 session cookie into a `Headers` you own, which is what lets the whole flow stay on the Web
 shapes LoopZero gives you. The transaction (state + PKCE verifier) is yours to carry across
 the redirect; `handleCallback` rejects a callback whose `state` does not match it.
@@ -109,10 +109,10 @@ the redirect; `handleCallback` rejects a callback whose `state` does not match i
 ## Required in production: `LOOPZERO_OAUTH_TX_SECRET`
 
 **Set this, or the OAuth transaction cookie is encrypted with a constant published inside
-`@getloopscale/loopzero-sdk`.**
+`loopzero-sdk`.**
 
 That cookie carries `state` and `pkceVerifier` — the two values that make an authorization-code flow
-safe against CSRF and against an intercepted code. Measured 2026-08-24 in `@getloopscale/loopzero-sdk@2.18.0`, its
+safe against CSRF and against an intercepted code. Measured 2026-08-24 in `loopzero-sdk@2.18.0`, its
 encryption key is resolved as:
 
 1. `opts.session.secret` — **unreachable**: `DefineAuthOptions.session` is typed
@@ -129,7 +129,7 @@ export LOOPZERO_OAUTH_TX_SECRET="$(node -e 'console.log(require("node:crypto").r
 ```
 
 This package cannot fix it: it implements a type contract and never constructs the orchestrator, so
-there is no seam here to guard. The defect is tracked against `@getloopscale/loopzero-sdk` and pinned by
+there is no seam here to guard. The defect is tracked against `loopzero-sdk` and pinned by
 `integration/tests/seam/sdk-tx-cookie-defects.offline.test.ts`, which goes red when it is fixed.
 
 **Related, and worth knowing:** in that same version the transaction cookie is written as
@@ -173,9 +173,9 @@ Per plan v1.1 EC-13 (Accepted Risk): the `email_verified` boolean comes directly
 The `google()` factory ships with `openid profile email`. If you need additional scopes (Drive, Gmail, Calendar, etc.), wrap the provider and post-process the URL:
 
 ```ts
-import type { OAuthTransaction } from '@getloopscale/loopzero-sdk/server/auth'
+import type { OAuthTransaction } from 'loopzero-sdk/server/auth'
 
-import { google as baseGoogle, type GoogleProviderOptions } from '@getloopscale/loopzero-auth-google'
+import { google as baseGoogle, type GoogleProviderOptions } from 'loopzero-auth-google'
 
 function googleWithDriveScope(opts: GoogleProviderOptions) {
   const base = baseGoogle(opts)

@@ -1,4 +1,4 @@
-import { Body, Post, Req } from '@getloopscale/loopzero-http'
+import { Body, Post, Req } from 'loopzero-http'
 import { z } from 'zod'
 
 import type { VoiceConfig } from '../options.js'

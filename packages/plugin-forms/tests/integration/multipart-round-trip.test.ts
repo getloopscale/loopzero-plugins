@@ -54,14 +54,14 @@ beforeAll(async () => {
   const { join } = await import('node:path')
   const { pathToFileURL } = await import('node:url')
 
-  // Resolved through THIS package's own `node_modules/@getloopscale/loopzero`, which pnpm points at the version
+  // Resolved through THIS package's own `node_modules/loopzero`, which pnpm points at the version
   // plugin-forms declares. The previous version listed the workspace-root `.pnpm` store and took
   // the first `loopzero@*` entry it found — whichever the filesystem happened to return, belonging
   // to whichever package. With two versions installed that is 0.48.8 while this package depends on
   // 0.50.1, so the suite was measuring a framework it does not use, and the DIAGNOSIS test below
   // could never have fired on the fix it promises to detect. A gate that cannot fail is the defect
   // this repository keeps finding in its own gates, and this one had it in its instrument.
-  const dist = join(process.cwd(), 'node_modules', '@getloopscale/loopzero', 'dist')
+  const dist = join(process.cwd(), 'node_modules', 'loopzero', 'dist')
   if (!existsSync(dist)) {
     throw new Error(
       'loopzero is not resolvable from packages/plugin-forms; agreement cannot be verified.',
@@ -201,7 +201,7 @@ describe('what the framework can and cannot carry', () => {
     // named `tags` overwrote each other before the FormData was rebuilt, and by the time
     // `formDataToObject` called `getAll('tags')` there was only ever one value to get.
     //
-    // Fixed upstream in getloopscale/loopzero#430, shipped in `@getloopscale/loopzero@0.50.1`, and verified against
+    // Fixed upstream in getloopscale/loopzero#430, shipped in `loopzero@0.50.1`, and verified against
     // the published package rather than a local build. The three producer sites now accumulate;
     // the consumer end was always correct.
     //

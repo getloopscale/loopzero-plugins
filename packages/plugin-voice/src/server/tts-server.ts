@@ -1,5 +1,5 @@
 /**
- * Server-side TTS handler for @getloopscale/loopzero-plugin-voice.
+ * Server-side TTS handler for loopzero-plugin-voice.
  *
  * Accepts an already-parsed `TtsInput` (`{ text, voice? }`) and returns
  * a `Response` whose body streams `audio/mpeg` directly from OpenAI

@@ -1,4 +1,4 @@
-# @getloopscale/loopzero-plugin-db-drizzle
+# loopzero-plugin-db-drizzle
 
 ## 0.6.2
 
@@ -18,14 +18,14 @@
 - f4616ae: The README describes the package that ships, and the unused `reflect-metadata` peer is gone (#226)
 
   **Removed the `reflect-metadata` peer dependency.** Nothing in this package imports it. It was
-  declared for `@getloopscale/loopzero-orm` entity decorators, and this package does not use `@getloopscale/loopzero-orm`. If
+  declared for `loopzero-orm` entity decorators, and this package does not use `loopzero-orm`. If
   your app needs the polyfill for its own entities, keep it in your own `package.json`; npm and pnpm
   no longer ask for it on behalf of this plugin.
 
-  **The README no longer claims things the package does not do.** Removed: `@getloopscale/loopzero-orm` as a
+  **The README no longer claims things the package does not do.** Removed: `loopzero-orm` as a
   required peer, the sentence saying the plugin re-exports orm's Repository surface, and the
-  "Migration from `@getloopscale/loopzero-orm`" block, whose `OrmModule.forRoot({ connector, url })` call throws in
-  `@getloopscale/loopzero-orm@0.2.1`. The license line now says Apache-2.0, as `package.json` does, and the stale
+  "Migration from `loopzero-orm`" block, whose `OrmModule.forRoot({ connector, url })` call throws in
+  `loopzero-orm@0.2.1`. The license line now says Apache-2.0, as `package.json` does, and the stale
   "v0.1.0 on the `@next` tag" status is gone.
 
   The README now says what the package does: `drizzleDb(...)` resolves options, `register()` is
@@ -67,13 +67,13 @@
 
 ### Minor Changes
 
-- a76d961: Requires `@getloopscale/loopzero@0.50.1` or newer, and the README examples now declare a route policy.
+- a76d961: Requires `loopzero@0.50.1` or newer, and the README examples now declare a route policy.
 
   LoopZero 0.50.0 made `.policy()` mandatory on every route: a route without one fails `loopzero build`, so that "who may call this" is a decision somebody wrote rather than a default nobody read. The `route()` examples in four of these READMEs predated that and had no policy — a reader who copied one got a build failure from our own documentation.
 
   Every example now declares its policy and says why it is the right one. For the auth packages that is `public`, because a visitor arrives without a session and signing in is what gives them one; for the payments webhook it is `public` because the gateway holds no session of ours and the signature is the authentication.
 
-  The peer floor moves from `>=0.48.7` to `>=0.50.1` for the same reason it moved in the tests: these packages are built, tested and documented against 0.50.1 and against nothing older. The previous range admitted versions nobody here verifies. If you are on `@getloopscale/loopzero@0.48.x`, the previous release of these packages still installs.
+  The peer floor moves from `>=0.48.7` to `>=0.50.1` for the same reason it moved in the tests: these packages are built, tested and documented against 0.50.1 and against nothing older. The previous range admitted versions nobody here verifies. If you are on `loopzero@0.48.x`, the previous release of these packages still installs.
 
 ## 0.4.0
 
@@ -95,24 +95,24 @@
 
 ### Patch Changes
 
-- 46b22c8: Seven `@getloopscale/loopzero-*` peer dependencies that no package imported are removed.
+- 46b22c8: Seven `loopzero-*` peer dependencies that no package imported are removed.
 
   Each appeared in the source only inside comments — several of them in comments explaining the
   structural shape chosen precisely to AVOID depending on the package, and one in
   `plugin-payments` stating outright that "plugin doesn't take a peerDep on a specific
-  @getloopscale/loopzero-orm version". A peer nobody imports is not inert: it drags its own dependency tree into
-  the consumer's resolution, which is how `@getloopscale/loopzero-plugin-forms` became impossible to install
+  loopzero-orm version". A peer nobody imports is not inert: it drags its own dependency tree into
+  the consumer's resolution, which is how `loopzero-plugin-forms` became impossible to install
   with npm (#64).
 
-  Removed: `@getloopscale/loopzero-sdk` from plugin-canvas and plugin-realtime, `@getloopscale/loopzero-orm` from
-  plugin-db-drizzle and plugin-payments, and `@getloopscale/loopzero-plugin-canvas`, `@getloopscale/loopzero-plugin-voice` and
-  `@getloopscale/loopzero-ui` from plugin-copilot. Nothing imported them, so no consumer code changes.
+  Removed: `loopzero-sdk` from plugin-canvas and plugin-realtime, `loopzero-orm` from
+  plugin-db-drizzle and plugin-payments, and `loopzero-plugin-canvas`, `loopzero-plugin-voice` and
+  `loopzero-ui` from plugin-copilot. Nothing imported them, so no consumer code changes.
 
 ## 0.3.1
 
 ### Patch Changes
 
-- bfa7409: The README examples now use the API `@getloopscale/loopzero@0.48` exports, and every one of them was verified by compiling it rather than by reading it. Ten names they told you to import — `defineConfig`, `defineRoute`, `definePlugin`, `defineAction`, `defineAgentTool`, `defineLoopZeroConfig`, `defineAgentEndpoint`, `streamAgentRun`, `createConversationHistory`, `useAgentStream` — exist in none of that version's 24 export subpaths. Copying the first block of most of these READMEs produced code that did not compile.
+- bfa7409: The README examples now use the API `loopzero@0.48` exports, and every one of them was verified by compiling it rather than by reading it. Ten names they told you to import — `defineConfig`, `defineRoute`, `definePlugin`, `defineAction`, `defineAgentTool`, `defineLoopZeroConfig`, `defineAgentEndpoint`, `streamAgentRun`, `createConversationHistory`, `useAgentStream` — exist in none of that version's 24 export subpaths. Copying the first block of most of these READMEs produced code that did not compile.
 
   The `auth-google` and `auth-magic-link` wiring examples changed shape rather than names: the auth orchestrator takes Node's `IncomingMessage`/`ServerResponse`, and no handler surface LoopZero exposes today hands you those, so the examples show a Node server and state the gap.
 
@@ -145,7 +145,7 @@
 
   Measured across the eleven packages: **none** used the framework's plugin authoring API, and two declared a local `LoopZeroPluginApp` describing methods `LoopZeroApp` does not have — `registerRoute`/`hasRoute` in payments, `registerModule`/`registerCliCommand`/`registerDevtoolsTab`/`hasCliCommand` in db-drizzle. Both type-checked, because TypeScript is structural and the parameter was never used. The real contract is `{ addHook, decorateRequest }`, and `import type` is erased at build — so importing the real one costs nothing at runtime, which `plugin-voice` had been documenting two directories away.
 
-  **`@getloopscale/loopzero-plugin-payments`** — `register()` publishes the gateways on `ctx.payments`, the `@InjectStripeClient` equivalent:
+  **`loopzero-plugin-payments`** — `register()` publishes the gateways on `ctx.payments`, the `@InjectStripeClient` equivalent:
 
   ```ts
   const result = await ctx.payments.handleWebhook(params.gateway, { rawBody, headers, url })
@@ -155,7 +155,7 @@
 
   `stripePayments()` publishes the client on `ctx.stripe` and resolves it **at boot**, so a missing `STRIPE_SECRET_KEY` crashes on startup instead of 500-ing while somebody is paying.
 
-  **`@getloopscale/loopzero-plugin-db-drizzle`** — `register()` used to call the invented methods behind `if (app.registerCliCommand)` guards, so seven documented CLI verbs and a devtools tab were a silent no-op for several releases (#43). The dead branches are gone and `register()` is now empty _by decision_, with the reason stated: this plugin has no runtime surface to publish.
+  **`loopzero-plugin-db-drizzle`** — `register()` used to call the invented methods behind `if (app.registerCliCommand)` guards, so seven documented CLI verbs and a devtools tab were a silent no-op for several releases (#43). The dead branches are gone and `register()` is now empty _by decision_, with the reason stated: this plugin has no runtime surface to publish.
 
   `buildDbCommands` and `buildDevtoolsTab` are **exported** — they were reachable only from a `register()` calling a nonexistent API and from their own ~30 assertions, so exporting them un-hides surface that already existed and was already tested. The README no longer promises `loopzero db <verb>`, which the `loopzero` CLI (build / dev / doctor / start) has never had; it shows the script you wire yourself, and that example was executed before shipping.
 
@@ -176,7 +176,7 @@
 
 ### Patch Changes
 
-- e91aefe: Make the CLI `db`-namespace conflict guard effective (#171). Previously both branches of the `hasCliCommand("db")` check called `registerCliCommand` identically (a no-op guard). Now the conflict path warns the operator that it is extending an already-registered `db` namespace (e.g. one owned by `@getloopscale/loopzero-orm`) before merging the drizzle verbs, so a silent namespace collision is observable. No public API change.
+- e91aefe: Make the CLI `db`-namespace conflict guard effective (#171). Previously both branches of the `hasCliCommand("db")` check called `registerCliCommand` identically (a no-op guard). Now the conflict path warns the operator that it is extending an already-registered `db` namespace (e.g. one owned by `loopzero-orm`) before merging the drizzle verbs, so a silent namespace collision is observable. No public API change.
 - 2c2b237: Harden the studio devtools iframe and make its URL configurable (#206, #207). The iframe `sandbox` no longer combines `allow-scripts` with `allow-same-origin` (that pairing lets the framed page remove its own sandbox and escape) — it is now `allow-scripts` only, which is safe because studio runs on its own origin (#206). The `studioUrl` is now built from new `studioHost`/`studioPort` options (default `localhost:4983`) instead of a hardcoded constant, so a custom studio host/port is honored (#207). Both options are additive.
 - fb9ab0c: Forward the configured connection options to drizzle-kit (#169). For the verbs that open a database connection (`migrate`, `push`, `studio`, `check`), `buildDbCommands` now emits `--dialect <postgresql|mysql|sqlite>` (mapped from the configured `driver` — drizzle-kit's flag is `--dialect`, not `--driver`) and `--url <url>`. Previously these documented options were accepted but never reached the CLI invocation. `generate` (schema-diff only) does not receive them, and each flag is omitted when its source option is undefined (no corrupt arg vector).
 - 30efd06: Add the documented destructive-op guard for `db reset` (#168). The `reset` command descriptor now carries `requiresForce: true`, so the CLI runner refuses to execute it unless the user passes `--force`. The `DbCommand` interface gains an optional `requiresForce` field (additive). Note: the descriptor declares the requirement; the actual refusal is enforced by the CLI runner (which has the user's argv) — the pure `buildDbCommands` factory has no access to invocation flags.
@@ -186,7 +186,7 @@
 
 ## [0.1.0] - 2026-06-04 (initial publish on `@next`)
 
-Per plan [`p5-plugin-db-drizzle-plan.md`](../../../.claude/knowledge-base/plans/p5-plugin-db-drizzle-plan.md) v1.0 and blueprint [`p5-plugin-db-drizzle-blueprint.md`](../../../.claude/knowledge-base/discoveries/blueprints/p5-plugin-db-drizzle-blueprint.md) v1.0 (SHIPPABLE 98.8/100). Form 4 Hybrid — plugin wraps `@getloopscale/loopzero-orm` behind a LoopZero plugin-shape factory.
+Per plan [`p5-plugin-db-drizzle-plan.md`](../../../.claude/knowledge-base/plans/p5-plugin-db-drizzle-plan.md) v1.0 and blueprint [`p5-plugin-db-drizzle-blueprint.md`](../../../.claude/knowledge-base/discoveries/blueprints/p5-plugin-db-drizzle-blueprint.md) v1.0 (SHIPPABLE 98.8/100). Form 4 Hybrid — plugin wraps `loopzero-orm` behind a LoopZero plugin-shape factory.
 
 ### Added
 
@@ -200,9 +200,9 @@ Per plan [`p5-plugin-db-drizzle-plan.md`](../../../.claude/knowledge-base/plans/
 ### Notes
 
 - **Studio is passthrough.** No custom UI panel ships in v0.1. Blueprint ADR D2 (2/2 references converge — wasp `runStudio`, rails `dbconsole`).
-- **`@getloopscale/loopzero-orm` is a required peer.** This plugin wraps orm; it does not duplicate. Existing orm consumers (Repository / `@InjectRepository` / `@Transactional` / `OrmModule`) keep working unchanged. Migration guide in README.
+- **`loopzero-orm` is a required peer.** This plugin wraps orm; it does not duplicate. Existing orm consumers (Repository / `@InjectRepository` / `@Transactional` / `OrmModule`) keep working unchanged. Migration guide in README.
 - **`drizzle-kit` is an optional peer.** Runtime apps that never invoke CLI don't need it installed.
-- **CLI EC-4 conflict guard.** If `@getloopscale/loopzero-orm`'s CLI already registered the `db` namespace, the plugin extends it instead of replacing (preserves orm's 6 verbs + adds `seed`).
+- **CLI EC-4 conflict guard.** If `loopzero-orm`'s CLI already registered the `db` namespace, the plugin extends it instead of replacing (preserves orm's 6 verbs + adds `seed`).
 - **Devtools-tab is opt-in and dev-only.** When the LoopZero devtools overlay (G4) is loaded, the tab IFRAMEs drizzle-kit studio. Pass `devtoolsTab: false` to suppress. Production builds tree-shake the tab module.
 
 ### Quality gates
@@ -214,5 +214,5 @@ Per plan [`p5-plugin-db-drizzle-plan.md`](../../../.claude/knowledge-base/plans/
 
 ### Quality gates (deferred to dogfood-app cohort)
 
-- **dogfood-app smoke test** — wiring `drizzleDb({driver: 'sqlite'})` into `dogfood-app/loopzero.config.ts` + asserting `/api/memory` round-trip. Gated on @getloopscale/loopzero-orm@0.1.0-next.1 + loopzero@0.4.0 promote alignment ~2026-07-15.
+- **dogfood-app smoke test** — wiring `drizzleDb({driver: 'sqlite'})` into `dogfood-app/loopzero.config.ts` + asserting `/api/memory` round-trip. Gated on loopzero-orm@0.1.0-next.1 + loopzero@0.4.0 promote alignment ~2026-07-15.
 - **Real drizzle-kit child_process spawn validation** — Phase 3 T3.2 dogfood requirement.

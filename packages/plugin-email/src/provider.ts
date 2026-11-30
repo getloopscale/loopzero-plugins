@@ -1,5 +1,5 @@
 /**
- * @getloopscale/loopzero-plugin-email — provider extension helper.
+ * loopzero-plugin-email — provider extension helper.
  *
  * Per plan p7-plugin-email v1.0 § Phase 1 / T1.2.
  * Blueprint ADR D1 — interface-based abstraction.
@@ -12,7 +12,7 @@ import type { EmailProvider } from './types.js'
  * documentation symmetry with the canonical `ResendProvider` factory.
  *
  * ```ts
- * import { defineEmailProvider, type EmailMessage, type SendResult } from "@getloopscale/loopzero-plugin-email";
+ * import { defineEmailProvider, type EmailMessage, type SendResult } from "loopzero-plugin-email";
  *
  * const consoleProvider = defineEmailProvider({
  *   name: "console",

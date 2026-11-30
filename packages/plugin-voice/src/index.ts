@@ -1,5 +1,5 @@
 /**
- * @getloopscale/loopzero-plugin-voice — voice (STT + TTS) plugin for LoopZero.
+ * loopzero-plugin-voice — voice (STT + TTS) plugin for LoopZero.
  *
  * Architecture (0.5.0 — corrected after T3.5 dogfood):
  *
@@ -26,9 +26,9 @@
  *   we lean on `route()` shims instead of a framework patch.
  */
 // loopzero M31: `defineLoopZeroPlugin` (value) is internalized; the `LoopZeroPlugin` type
-// remains public on the `@getloopscale/loopzero/server` barrel. Type-only import is erased at
+// remains public on the `loopzero/server` barrel. Type-only import is erased at
 // build, so it carries no runtime coupling to the deprecated umbrella entry.
-import type { LoopZeroPlugin } from '@getloopscale/loopzero/server'
+import type { LoopZeroPlugin } from 'loopzero/server'
 
 import { validateVoiceOptions, type VoiceConfig, type VoiceOptions } from './options.js'
 
@@ -98,7 +98,7 @@ export default function voicePlugin(options: VoiceOptions = {}): LoopZeroPlugin 
   // public surface). The wrapper was a pure identity, so return the typed
   // object directly — no runtime dependency on the deprecated umbrella export.
   const plugin: LoopZeroPlugin = {
-    name: '@getloopscale/loopzero-plugin-voice',
+    name: 'loopzero-plugin-voice',
     register() {
       // intentionally empty — see file docstring
     },

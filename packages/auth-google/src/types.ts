@@ -1,4 +1,4 @@
-// @getloopscale/loopzero-auth-google — public types.
+// loopzero-auth-google — public types.
 //
 // Per plan G11 ADR D9: per-provider profile type (not generic).
 // `sub` is OIDC subject — CASE-SENSITIVE (Wasp incident lesson).

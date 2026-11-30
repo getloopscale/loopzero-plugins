@@ -1,4 +1,4 @@
-import type { DeepPartial } from '@getloopscale/loopzero-sdk'
+import type { DeepPartial } from 'loopzero-sdk'
 import { describe, expect, it, vi } from 'vitest'
 import { defineCopilot } from '../src/define-copilot.js'
 import { CopilotRuntime } from '../src/internal/runtime.js'

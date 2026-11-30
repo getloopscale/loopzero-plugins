@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/loopzero-logo-on-dark.svg">
+    <img src="./assets/loopzero-logo-on-light.svg" alt="LoopZero" height="40">
+  </picture>
+</p>
+
 # loopzero-plugins
 
 > Official first-party plugins for the [LoopZero](https://github.com/getloopscale/loopzero) framework.
@@ -7,7 +14,7 @@
 Everything in this repository extends a `loopzero` **application** — routes, UI, devtools, CLI
 verbs. Installing one of these does nothing for an agent.
 
-The agent has its own, unrelated plugin system in `@getloopscale/loopzero-sdk`: `PermissionPlugin.create(…)`,
+The agent has its own, unrelated plugin system in `loopzero-sdk`: `PermissionPlugin.create(…)`,
 `Handoff.asPlugin(…)`, passed as `Agent.create({ plugins: [ … ] })`. Same word, different layer,
 different registration. That option additionally has two mutually exclusive forms — an array of
 code plugins, or `{ enabled: [...] }` selecting plugins discovered under `.loopzero/plugins/` — and
@@ -18,7 +25,7 @@ the SDK's README explains why `agent.pluginsManager` can read empty while a plug
 **11 first-party plugins shipped.** Three auth providers (`auth-github`, `auth-google`,
 `auth-magic-link`) plus eight capability plugins (`plugin-canvas`, `plugin-copilot`,
 `plugin-realtime`, `plugin-db-drizzle`, `plugin-email`, `plugin-forms`, `plugin-payments`,
-`plugin-voice`). The four that consume `@getloopscale/loopzero-sdk` build against `^2.18.0`; the rest
+`plugin-voice`). The four that consume `loopzero-sdk` build against `^2.18.0`; the rest
 integrate through `loopzero` or through React alone.
 
 The demand gates that govern **future** plugins beyond these 11 are below, under
@@ -28,28 +35,28 @@ The demand gates that govern **future** plugins beyond these 11 are below, under
 
 Many things that became Fastify-style plugins are **direct primitives** in LoopZero:
 
-| Need                                  | LoopZero primitive                                                                                                 |
-| ------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| Security headers (CSP/HSTS/X-Frame)   | Built-in via security-hardening defaults                                                                          |
-| Cookies                               | `import { getCookie, setCookie, deleteCookie } from '@getloopscale/loopzero/server/http'`                                        |
-| Rate limit                            | `import { createRateLimiter } from '@getloopscale/loopzero/server/rate-limit'`, with a pluggable store                           |
-| Multipart upload                      | `import { parseRequestBody } from '@getloopscale/loopzero/server/http'` (busboy)                                                 |
-| Postgres                              | `getStorageManager().usePostgres(dbName, factory)`                                                                |
-| Redis                                 | `getStorageManager().useRedis(serverName, factory)`                                                               |
-| KV (Redis/S3/CF KV/Vercel KV/…)       | `import { useUnstorage } from '@getloopscale/loopzero/server/storage'` (20+ unstorage drivers)                                   |
-| SQL non-PG (libSQL/D1/MySQL/SQLite)   | `import { useDatabase } from '@getloopscale/loopzero/server/storage'` (db0 connectors)                                           |
-| Any custom client (Mongo/DynamoDB/…)  | `getStorageManager().useStorage<T>(name, factory)`                                                                |
-| WebSocket                             | `import { websocket } from '@getloopscale/loopzero/server/define'`                                                               |
-| Cron                                  | `import { defineCron } from '@getloopscale/loopzero/server/cron'`                                                                |
-| Webhooks                              | `import { defineWebhook } from '@getloopscale/loopzero/server/webhook'`                                                          |
-| OpenAPI generation                    | `import { route } from '@getloopscale/loopzero/server/define'` + Zod, emitted by `loopzero openapi` (opt-in via `config.openapi`) |
-| Auth (PKCE/OAuth state/TOTP/sessions) | RFC-aligned primitives in core                                                                                    |
+| Need                                  | LoopZero primitive                                                                                                  |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| Security headers (CSP/HSTS/X-Frame)   | Built-in via security-hardening defaults                                                                            |
+| Cookies                               | `import { getCookie, setCookie, deleteCookie } from 'loopzero/server/http'`                                         |
+| Rate limit                            | `import { createRateLimiter } from 'loopzero/server/rate-limit'`, with a pluggable store                            |
+| Multipart upload                      | `import { parseRequestBody } from 'loopzero/server/http'` (busboy)                                                  |
+| Postgres                              | `getStorageManager().usePostgres(dbName, factory)`                                                                  |
+| Redis                                 | `getStorageManager().useRedis(serverName, factory)`                                                                 |
+| KV (Redis/S3/CF KV/Vercel KV/…)       | `import { useUnstorage } from 'loopzero/server/storage'` (20+ unstorage drivers)                                    |
+| SQL non-PG (libSQL/D1/MySQL/SQLite)   | `import { useDatabase } from 'loopzero/server/storage'` (db0 connectors)                                            |
+| Any custom client (Mongo/DynamoDB/…)  | `getStorageManager().useStorage<T>(name, factory)`                                                                  |
+| WebSocket                             | `import { websocket } from 'loopzero/server/define'`                                                                |
+| Cron                                  | `import { defineCron } from 'loopzero/server/cron'`                                                                 |
+| Webhooks                              | `import { defineWebhook } from 'loopzero/server/webhook'`                                                           |
+| OpenAPI generation                    | `import { route } from 'loopzero/server/define'` + Zod, emitted by `loopzero openapi` (opt-in via `config.openapi`) |
+| Auth (PKCE/OAuth state/TOTP/sessions) | RFC-aligned primitives in core                                                                                      |
 
 Postgres, Redis and custom clients are methods of the `StorageManager` singleton, not standalone
 exports. Each caches one client per name and calls its factory once:
 
 ```ts
-import { getStorageManager, type PostgresFactory, type RedisFactory } from '@getloopscale/loopzero/server/storage'
+import { getStorageManager, type PostgresFactory, type RedisFactory } from 'loopzero/server/storage'
 
 declare const createPool: PostgresFactory // for example (server, db) => new pg.Pool({ ... })
 declare const createRedis: RedisFactory // for example (config) => new Redis(config.url)
@@ -70,15 +77,15 @@ CI instead of reaching a reader.
 
 The list below is **hypothetical**. Each item will only become a real package when it passes the gates above.
 
-- `@getloopscale/loopzero-plugin-cors` — CORS middleware (real gap in core)
-- `@getloopscale/loopzero-plugin-sentry` — Error tracking
-- `@getloopscale/loopzero-plugin-otel` — OpenTelemetry exporter (LoopZero has trace context but no exporter)
-- `@getloopscale/loopzero-plugin-stripe-webhooks` — Stripe signature verification sugar over `defineWebhook`
-- `@getloopscale/loopzero-plugin-resend` — Email helpers for Resend
-- `@getloopscale/loopzero-plugin-clerk` / `-auth0` / `-workos` — Hosted auth bridges
-- `@getloopscale/loopzero-plugin-i18n` — Internationalization
-- `@getloopscale/loopzero-plugin-feature-flags` — GrowthBook / LaunchDarkly bridges
-- `@getloopscale/loopzero-plugin-inngest` / `-trigger-dev` — Workflow engine bridges
+- `loopzero-plugin-cors` — CORS middleware (real gap in core)
+- `loopzero-plugin-sentry` — Error tracking
+- `loopzero-plugin-otel` — OpenTelemetry exporter (LoopZero has trace context but no exporter)
+- `loopzero-plugin-stripe-webhooks` — Stripe signature verification sugar over `defineWebhook`
+- `loopzero-plugin-resend` — Email helpers for Resend
+- `loopzero-plugin-clerk` / `-auth0` / `-workos` — Hosted auth bridges
+- `loopzero-plugin-i18n` — Internationalization
+- `loopzero-plugin-feature-flags` — GrowthBook / LaunchDarkly bridges
+- `loopzero-plugin-inngest` / `-trigger-dev` — Workflow engine bridges
 
 ## How to propose a plugin
 
@@ -113,7 +120,7 @@ loopzero-plugins/
 
 ## Versioning
 
-Per-package via [Changesets](https://github.com/changesets/changesets). Each package follows semver independently. Plugins declare LoopZero as a peer-dep with a range (`"@getloopscale/loopzero": ">=0.5.0"`) and bump explicitly on LoopZero majors.
+Per-package via [Changesets](https://github.com/changesets/changesets). Each package follows semver independently. Plugins declare LoopZero as a peer-dep with a range (`"loopzero": ">=0.5.0"`) and bump explicitly on LoopZero majors.
 
 ## License
 
@@ -123,4 +130,4 @@ MIT — same as the LoopZero core. See [LICENSE](./LICENSE).
 
 - [LoopZero framework](https://github.com/getloopscale/loopzero) — the core
 - [LoopZero SDK](https://github.com/getloopscale/loopzero-sdk) — agent runtime
-- [@getloopscale/loopzero-ui](https://github.com/getloopscale/loopzero-ui) — AI-native React component library (chat + coding-agent surfaces); depends on [@getloopscale/ui](https://www.npmjs.com/package/@getloopscale/ui) for generic primitives + cloud-ops components
+- [loopzero-ui](https://github.com/getloopscale/loopzero-ui) — AI-native React component library (chat + coding-agent surfaces); depends on [@getloopscale/ui](https://www.npmjs.com/package/@getloopscale/ui) for generic primitives + cloud-ops components

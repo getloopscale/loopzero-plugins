@@ -1,5 +1,5 @@
 /**
- * Two defects in `@getloopscale/loopzero-sdk`'s OAuth transaction cookie — pinned while they were live, and now
+ * Two defects in `loopzero-sdk`'s OAuth transaction cookie — pinned while they were live, and now
  * pinned as FIXED, which is the state this file was written to reach.
  *
  * Neither was ours. Both were in the sdk's built output, and `auth-github`, `auth-google` and
@@ -14,7 +14,7 @@
  * present in 2.18.0 and still in 4.53.1, so it survived a major release.
  *
  * Fixed in getloopscale/loopzero-sdk#377 by exporting the store's constant and using it at the write
- * site: one name rather than two. Shipped in `@getloopscale/loopzero-sdk@4.54.0`.
+ * site: one name rather than two. Shipped in `loopzero-sdk@4.54.0`.
  *
  * ── Defect 2: the transaction secret fell back to a published literal ───────────────────────────
  *
@@ -51,11 +51,11 @@ import { describe, expect, it } from 'vitest'
 const REPO_ROOT = fileURLToPath(new URL('../../../', import.meta.url))
 
 /**
- * The `@getloopscale/loopzero-sdk` the auth packages actually resolve, and its built auth output.
+ * The `loopzero-sdk` the auth packages actually resolve, and its built auth output.
  *
- * Resolved through `packages/auth-github/node_modules/@getloopscale/loopzero-sdk` — the symlink pnpm points at
+ * Resolved through `packages/auth-github/node_modules/loopzero-sdk` — the symlink pnpm points at
  * the version that package declares. The previous version scanned the workspace `.pnpm` store for
- * the first `@getloopscale+loopzero-sdk@2.` directory, which is a different question: it asked what is INSTALLED
+ * the first `loopzero-sdk@2.` directory, which is a different question: it asked what is INSTALLED
  * somewhere rather than what the packages under test USE. Three sdk majors sit in this store, and
  * the answer differed.
  *
@@ -63,7 +63,7 @@ const REPO_ROOT = fileURLToPath(new URL('../../../', import.meta.url))
  * `dist` is read.
  */
 function authArtifact(): { version: string; js: string } {
-  const root = join(REPO_ROOT, 'packages', 'auth-github', 'node_modules', '@getloopscale', 'loopzero-sdk')
+  const root = join(REPO_ROOT, 'packages', 'auth-github', 'node_modules', 'loopzero-sdk')
   const version = (
     JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')) as { version: string }
   ).version
@@ -83,7 +83,7 @@ function authArtifact(): { version: string; js: string } {
   return { version, js: js.join('\n') }
 }
 
-describe('@getloopscale/loopzero-sdk OAuth transaction cookie — the two defects, now fixed', () => {
+describe('loopzero-sdk OAuth transaction cookie — the two defects, now fixed', () => {
   it('writes and reads ONE cookie name, and it carries the __Host- prefix', () => {
     const { version, js } = authArtifact()
 
@@ -98,7 +98,7 @@ describe('@getloopscale/loopzero-sdk OAuth transaction cookie — the two defect
 
     expect(
       bare,
-      `@getloopscale/loopzero-sdk@${version} ships an unprefixed transaction cookie name again — the writer and ` +
+      `loopzero-sdk@${version} ships an unprefixed transaction cookie name again — the writer and ` +
         'the store have diverged, which breaks every OAuth callback.',
     ).toEqual([])
 
@@ -118,7 +118,7 @@ describe('@getloopscale/loopzero-sdk OAuth transaction cookie — the two defect
     // now refuses it, at wiring time rather than at a user's first sign-in.
     expect(
       js,
-      `@getloopscale/loopzero-sdk@${version} no longer guards the fallback secret by NODE_ENV. If the literal is ` +
+      `loopzero-sdk@${version} no longer guards the fallback secret by NODE_ENV. If the literal is ` +
         'gone entirely, assert that instead and drop the LOOPZERO_OAUTH_TX_SECRET note from the ' +
         'three auth READMEs.',
     ).toContain('missing_tx_secret')
@@ -131,7 +131,7 @@ describe('@getloopscale/loopzero-sdk OAuth transaction cookie — the two defect
     // rather than merely unused. A value satisfying the declared type cannot carry a secret, so
     // `opts.session.secret` is always undefined for a conforming caller — which is what left the
     // published literal as the only remaining source.
-    const { createSessionManager } = await import('@getloopscale/loopzero/server/auth')
+    const { createSessionManager } = await import('loopzero/server/auth')
     const manager = createSessionManager({
       secret: 'a'.repeat(40),
       cookieName: 'sid',

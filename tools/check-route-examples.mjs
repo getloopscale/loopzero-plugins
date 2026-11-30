@@ -4,7 +4,7 @@
  *
  * ## The failure this exists to prevent
  *
- * `@getloopscale/loopzero@0.50.0` made `.policy()` mandatory on every route (ADR 0001): a route without one
+ * `loopzero@0.50.0` made `.policy()` mandatory on every route (ADR 0001): a route without one
  * fails `loopzero build`, by design, so that "who may call this" is a decision somebody wrote
  * rather than a default nobody read.
  *
@@ -70,7 +70,7 @@ for (const entry of readdirSync(PACKAGES_DIR, { withFileTypes: true })) {
     if (!block.body.includes('.policy(')) {
       violations.push(
         `${readme}:${String(block.line)} — a route() example with no .policy(). ` +
-          '@getloopscale/loopzero@0.50.0+ refuses to build a route without one (ADR 0001), so a reader ' +
+          'loopzero@0.50.0+ refuses to build a route without one (ADR 0001), so a reader ' +
           'copying this gets a build failure from our own documentation.',
       )
     }

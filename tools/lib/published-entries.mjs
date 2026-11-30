@@ -6,7 +6,7 @@
 // would mean something narrower than it claims.
 //
 // EVERY SUBPATH, NOT JUST `.`. This repository's packages publish up to four entries each
-// (`@getloopscale/loopzero-plugin-canvas`, `/ui`, `/server`; `@getloopscale/loopzero-plugin-payments`, `/stripe`,
+// (`loopzero-plugin-canvas`, `/ui`, `/server`; `loopzero-plugin-payments`, `/stripe`,
 // `/abacatepay`). Measuring only `.` would leave eight of nineteen entries unmeasured while
 // reporting a percentage that reads as whole-package coverage. The list is derived from each
 // package's own `exports` field — the same map a consumer's resolver reads — so an entry cannot be

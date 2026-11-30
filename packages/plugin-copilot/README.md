@@ -1,30 +1,30 @@
-# @getloopscale/loopzero-plugin-copilot
+# loopzero-plugin-copilot
 
 > AI Copilot pattern for LoopZero — `defineCopilot` factory + `AgentRoomMember` (P#9 RoomMember) + `CopilotRuntime` orchestrator + React hooks family + `<CopilotChat />` composição. Form 4 Hybrid per plan `p11-plugin-copilot` v1.0.
 
 **Differentiator from CopilotKit:** the copilot is a first-class participant in the realtime room — every human in the room sees the copilot's `name`, `avatar`, `color`, and `typing` status in the presence Map. Multiple copilots can coexist in the same room with policy-driven dispatch (`first-wins` / `round-robin` / `all` / custom function).
 
-Integration plugin — composes `@getloopscale/loopzero-sdk` Agent + `@getloopscale/loopzero-plugin-realtime` (P#9) + optional `@getloopscale/loopzero-plugin-rate-limit` (P#10) + opt-in `@getloopscale/loopzero-plugin-canvas` + `@getloopscale/loopzero-plugin-voice` + opt-in `@getloopscale/loopzero-ui` composites. Structural type mirrors avoid hard imports of peers — the plugin compiles standalone and resolves peers at runtime.
+Integration plugin — composes `loopzero-sdk` Agent + `loopzero-plugin-realtime` (P#9) + optional `loopzero-plugin-rate-limit` (P#10) + opt-in `loopzero-plugin-canvas` + `loopzero-plugin-voice` + opt-in `loopzero-ui` composites. Structural type mirrors avoid hard imports of peers — the plugin compiles standalone and resolves peers at runtime.
 
 ## Install
 
 ```bash
-pnpm add @getloopscale/loopzero-plugin-copilot @getloopscale/loopzero-sdk @getloopscale/loopzero-plugin-realtime loopzero
+pnpm add loopzero-plugin-copilot loopzero-sdk loopzero-plugin-realtime loopzero
 # Optional rate-limit guard (P#10):
-pnpm add @getloopscale/loopzero-plugin-rate-limit
+pnpm add loopzero-plugin-rate-limit
 # Optional Zod schemas for room.presence / room.broadcast:
 pnpm add zod
 # Optional React peer for the /react sub-path:
 pnpm add react react-dom
-# Optional UI composites — @getloopscale/loopzero-ui for AI chat surfaces
+# Optional UI composites — loopzero-ui for AI chat surfaces
 # (<CopilotChat /> builds on ChatComposer/ChatMessage/ChatThread);
 # add @getloopscale/ui too if you wire the usage-meter (getUsage) into
 # generic primitives (MetricCard/StatTile), which moved there:
-pnpm add @getloopscale/loopzero-ui
+pnpm add loopzero-ui
 pnpm add @getloopscale/ui  # only if using generic primitives (usage-meter, etc.)
 # Opt-in capability integrations:
-pnpm add @getloopscale/loopzero-plugin-voice  # voice STT/TTS
-pnpm add @getloopscale/loopzero-plugin-canvas # canvas artifact emission
+pnpm add loopzero-plugin-voice  # voice STT/TTS
+pnpm add loopzero-plugin-canvas # canvas artifact emission
 ```
 
 ## Quick start
@@ -44,8 +44,8 @@ import {
   copilot,
   type CopilotAgentLike,
   type CopilotRealtimeProvider,
-} from '@getloopscale/loopzero-plugin-copilot'
-import { config } from '@getloopscale/loopzero'
+} from 'loopzero-plugin-copilot'
+import { config } from 'loopzero'
 
 import support from './app/copilots/support.js'
 
@@ -71,7 +71,7 @@ export default config()
 
 ```ts
 // app/copilots/support.ts
-import { defineCopilot } from '@getloopscale/loopzero-plugin-copilot'
+import { defineCopilot } from 'loopzero-plugin-copilot'
 import { z } from 'zod'
 
 export default defineCopilot({
@@ -95,7 +95,7 @@ export default defineCopilot({
   identity: {
     name: 'Support Bot',
     avatar: '/avatars/support.png',
-    color: '#7c3aed',
+    color: '#C4E34F',
   },
   triggers: [
     { on: 'broadcast:question', action: 'respond' },
@@ -114,9 +114,9 @@ export default defineCopilot({
 
 ```ts
 // server bootstrap
-import { Agent } from '@getloopscale/loopzero-sdk'
-import { createMemoryRealtimeProvider } from '@getloopscale/loopzero-plugin-realtime'
-import { CopilotRuntime } from '@getloopscale/loopzero-plugin-copilot'
+import { Agent } from 'loopzero-sdk'
+import { createMemoryRealtimeProvider } from 'loopzero-plugin-realtime'
+import { CopilotRuntime } from 'loopzero-plugin-copilot'
 import supportCopilot from './copilots/support.js'
 
 const provider = createMemoryRealtimeProvider()
@@ -171,7 +171,7 @@ import {
   CopilotChat,
   useCopilot,
   useCopilotPresence,
-} from '@getloopscale/loopzero-plugin-copilot/react'
+} from 'loopzero-plugin-copilot/react'
 import { provider } from './bootstrap'
 
 export default function Page() {
@@ -197,7 +197,7 @@ import {
   useCopilotTyping,
   useCopilotReadable,
   useCopilotTool,
-} from '@getloopscale/loopzero-plugin-copilot/react'
+} from 'loopzero-plugin-copilot/react'
 
 function MyCustomChat() {
   const messages = useCopilotMessages()
@@ -259,7 +259,7 @@ Each copilot can declare `budget.perRoom: { perRequestUsd, dailyUsd, monthlyUsd 
 ## Custom provider (Liveblocks / PartyKit / Redis / LoopScaleCloud)
 
 ```ts
-import { defineCopilotRealtimeProvider } from '@getloopscale/loopzero-plugin-copilot'
+import { defineCopilotRealtimeProvider } from 'loopzero-plugin-copilot'
 
 const myProvider = defineCopilotRealtimeProvider({
   async joinRoom(roomId, conn, initialPresence) {
@@ -298,18 +298,18 @@ The helper validates that all 6 required methods are present at construction.
 
 ## Comparison vs CopilotKit
 
-| Feature                    | CopilotKit                            | @getloopscale/loopzero-plugin-copilot                                                                       |
+| Feature                    | CopilotKit                            | loopzero-plugin-copilot                                                                       |
 | -------------------------- | ------------------------------------- | --------------------------------------------------------------------------------------------- |
 | Frontend SDK               | ✓ extensive (React + custom)          | ✓ React hooks family + `<CopilotChat />`                                                      |
-| Agent runtime              | bridge via runtime tier (AG-UI)       | direct binding to `@getloopscale/loopzero-sdk` `Agent.streamObject` / `Agent.prompt`                        |
+| Agent runtime              | bridge via runtime tier (AG-UI)       | direct binding to `loopzero-sdk` `Agent.streamObject` / `Agent.prompt`                        |
 | Tool registration          | `useCopilotAction`                    | `useCopilotTool` (registers via broadcast event)                                              |
 | Context registration       | `useCopilotReadable`                  | `useCopilotReadable` (registers via broadcast event)                                          |
 | **Multi-user awareness**   | ✗ copilot is invisible to other users | ✓ copilot is a `RoomMember` — visible in presence Map with name + avatar + color + typing     |
 | Multi-copilot in same room | ✗                                     | ✓ dispatcher policy: `first-wins` / `round-robin` / `all` / custom fn                         |
 | Budget per-room            | ✗                                     | ✓ `perRequestUsd` + `dailyUsd` + `monthlyUsd` rolling windows + typed `budget-exceeded` frame |
-| Provider abstraction       | ✗ specific runtime                    | ✓ any P#9 `RealtimeProvider` (Memory + Yjs + Liveblocks + PartyKit + LoopScaleCloud)               |
-| Voice (STT + TTS)          | ✗                                     | opt-in via `@getloopscale/loopzero-plugin-voice` peer                                                       |
-| Canvas (artifacts)         | ✗                                     | opt-in via `@getloopscale/loopzero-plugin-canvas` peer                                                      |
+| Provider abstraction       | ✗ specific runtime                    | ✓ any P#9 `RealtimeProvider` (Memory + Yjs + Liveblocks + PartyKit + LoopScaleCloud)          |
+| Voice (STT + TTS)          | ✗                                     | opt-in via `loopzero-plugin-voice` peer                                                       |
+| Canvas (artifacts)         | ✗                                     | opt-in via `loopzero-plugin-canvas` peer                                                      |
 
 ## License
 

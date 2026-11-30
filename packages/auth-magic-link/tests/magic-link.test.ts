@@ -1,5 +1,5 @@
 /**
- * @getloopscale/loopzero-auth-magic-link — T4.1 unit + integration tests.
+ * loopzero-auth-magic-link — T4.1 unit + integration tests.
  *
  * Covers plan TDD checklist:
  *   - test_magic_link_token_is_32_bytes_url_safe

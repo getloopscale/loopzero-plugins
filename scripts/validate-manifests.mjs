@@ -21,7 +21,7 @@
  *      points at the repository root instead of the package.
  *
  *   2. No `link:` or `file:` dependency escaping the workspace
- *      `"@getloopscale/loopzero": "link:../../../loopzero/packages/loopzero"` in nine packages made all
+ *      `"loopzero": "link:../../../loopzero/packages/loopzero"` in nine packages made all
  *      three CI jobs impossible to pass on any commit — the path exists on one
  *      machine and no runner (#13). It stayed invisible for months because CI did
  *      not run on the promotion that introduced it (#11).
@@ -98,21 +98,21 @@ const PEER_WITHOUT_USE_EXEMPT = {
     loopzero:
       'Same shape as auth-github: token issue/verify helpers called from the consumer route.',
   },
-  // The six below are indirect: the `Markdown` component of @getloopscale/loopzero-ui, which renders markdown
+  // The six below are indirect: the `Markdown` component of loopzero-ui, which renders markdown
   // artifacts, imports them from the CONSUMER's resolution (README.md:19). This package imports none.
   'plugin-canvas': {
     'hast-util-sanitize':
-      'Needed by the `Markdown` component of @getloopscale/loopzero-ui that renders markdown artifacts; the consumer installs it, this package never imports it (README.md:19).',
+      'Needed by the `Markdown` component of loopzero-ui that renders markdown artifacts; the consumer installs it, this package never imports it (README.md:19).',
     'hast-util-to-jsx-runtime':
-      'Needed by the `Markdown` component of @getloopscale/loopzero-ui that renders markdown artifacts; the consumer installs it, this package never imports it (README.md:19).',
+      'Needed by the `Markdown` component of loopzero-ui that renders markdown artifacts; the consumer installs it, this package never imports it (README.md:19).',
     'mdast-util-from-markdown':
-      'Needed by the `Markdown` component of @getloopscale/loopzero-ui that renders markdown artifacts; the consumer installs it, this package never imports it (README.md:19).',
+      'Needed by the `Markdown` component of loopzero-ui that renders markdown artifacts; the consumer installs it, this package never imports it (README.md:19).',
     'mdast-util-gfm':
-      'Needed by the `Markdown` component of @getloopscale/loopzero-ui that renders markdown artifacts; the consumer installs it, this package never imports it (README.md:19).',
+      'Needed by the `Markdown` component of loopzero-ui that renders markdown artifacts; the consumer installs it, this package never imports it (README.md:19).',
     'mdast-util-to-hast':
-      'Needed by the `Markdown` component of @getloopscale/loopzero-ui that renders markdown artifacts; the consumer installs it, this package never imports it (README.md:19).',
+      'Needed by the `Markdown` component of loopzero-ui that renders markdown artifacts; the consumer installs it, this package never imports it (README.md:19).',
     'micromark-extension-gfm':
-      'Needed by the `Markdown` component of @getloopscale/loopzero-ui that renders markdown artifacts; the consumer installs it, this package never imports it (README.md:19).',
+      'Needed by the `Markdown` component of loopzero-ui that renders markdown artifacts; the consumer installs it, this package never imports it (README.md:19).',
   },
   'plugin-email': {
     loopzero:
@@ -122,16 +122,16 @@ const PEER_WITHOUT_USE_EXEMPT = {
   },
   'plugin-realtime': {
     loopzero:
-      'Providers are in-memory and Yjs; never imports @getloopscale/loopzero-sdk either, so it opens no socket. Adapter value unclear — measure before deciding.',
+      'Providers are in-memory and Yjs; never imports loopzero-sdk either, so it opens no socket. Adapter value unclear — measure before deciding.',
   },
   // The five below are third-party peers, visible to this rule only since #166 widened it beyond
-  // `loopzero`/`@getloopscale/loopzero-*`. Each is declared for the CONSUMER's benefit and deliberately not
+  // `loopzero`/`loopzero-*`. Each is declared for the CONSUMER's benefit and deliberately not
   // imported here, and each already said so somewhere before the rule could see it.
   'plugin-payments': {
     'drizzle-orm':
-      "The ORM-backed idempotency store is the consumer's: README.md:154 tells them to install it alongside @getloopscale/loopzero-orm. Optional on purpose — the in-memory store needs none of it.",
+      "The ORM-backed idempotency store is the consumer's: README.md:154 tells them to install it alongside loopzero-orm. Optional on purpose — the in-memory store needs none of it.",
     'reflect-metadata':
-      "Same install line (README.md:154): @getloopscale/loopzero-orm entity decorators need the polyfill in the CONSUMER's app, not in this package.",
+      "Same install line (README.md:154): loopzero-orm entity decorators need the polyfill in the CONSUMER's app, not in this package.",
   },
   'plugin-db-drizzle': {
     'drizzle-orm':
@@ -173,7 +173,7 @@ function isBelow(a, b) {
  *
  * `^0.48.7` reads like "0.48.7 or newer" and is not. Under semver, a caret on a `0.x` version
  * pins the MINOR: it expands to `>=0.48.7 <0.49.0`. So the day `loopzero` published `0.50.0` —
- * 2026-08-24 — `@getloopscale/loopzero-plugin-forms` stopped being installable alongside `@getloopscale/loopzero@latest`,
+ * 2026-08-24 — `loopzero-plugin-forms` stopped being installable alongside `loopzero@latest`,
  * while the other ten packages, which declare `>=0.48.7`, were unaffected.
  *
  * Nothing announced it. `rangeFloor` above compares floors, and the floor was fine; the defect
@@ -228,7 +228,7 @@ function check(dir) {
   }
 
   for (const [peer, range] of Object.entries(pkg.peerDependencies ?? {})) {
-    if (peer !== 'loopzero' && !peer.startsWith('@getloopscale/loopzero-')) continue
+    if (peer !== 'loopzero' && !peer.startsWith('loopzero-')) continue
     const operator = ceilingIsBelowNextMajor(range)
     if (operator !== null) {
       violations.push(
@@ -264,7 +264,7 @@ function check(dir) {
 /**
  * Rule 4. Read the SOURCE, not the built output: a package can be honest without
  * shipping the type in its `.d.ts` (auth-google imports values from
- * `@getloopscale/loopzero/server/auth`), and `dist/` may be stale or absent on a fresh clone.
+ * `loopzero/server/auth`), and `dist/` may be stale or absent on a fresh clone.
  */
 function checkFrameworkContract(dir, pkg, where) {
   const srcDir = join(PACKAGES_DIR, dir, 'src')
@@ -281,7 +281,7 @@ function checkFrameworkContract(dir, pkg, where) {
   walk(srcDir)
 
   // EVERY peer, not only the framework's. The rule covered `loopzero` alone, then grew to
-  // `@getloopscale/loopzero-*` when a decorative framework peer turned out to be invisible to it (#64, #66) —
+  // `loopzero-*` when a decorative framework peer turned out to be invisible to it (#64, #66) —
   // and stopped there, so a third-party peer was still checked by nothing. `plugin-payments`
   // declared `drizzle-orm` and `reflect-metadata` and imports neither; its own docblock says the
   // Repository surface is structural precisely so the plugin would NOT take that peer (#166).
@@ -331,8 +331,8 @@ function checkFrameworkContract(dir, pkg, where) {
         // — the same mistake, one level up.
         const advice =
           owned === 'LoopZeroPluginApp'
-            ? "no such type exists in loopzero — the app passed to register() is `LoopZeroApp`, with `addHook` and `decorateRequest`. Use `import type { LoopZeroApp } from '@getloopscale/loopzero/server'`"
-            : `import it instead: \`import type { ${owned} } from '@getloopscale/loopzero/server'\` (erased at build, so no runtime coupling)`
+            ? "no such type exists in loopzero — the app passed to register() is `LoopZeroApp`, with `addHook` and `decorateRequest`. Use `import type { LoopZeroApp } from 'loopzero/server'`"
+            : `import it instead: \`import type { ${owned} } from 'loopzero/server'\` (erased at build, so no runtime coupling)`
         violations.push(`${where}: ${file} declares \`${owned}\` locally — ${advice}. See #42.`)
       }
     }
@@ -360,13 +360,13 @@ function checkFrameworkContract(dir, pkg, where) {
   //
   //   floor too low  — six packages imported `loopzero` with floors from >=0.1.0-alpha.5 to
   //                    >=0.4.0-beta.0, spanning the framework's builder-API change (#69)
-  //   no ceiling     — four declared `@getloopscale/loopzero-sdk: >=2.18.0` while the SDK shipped 4.53.1,
+  //   no ceiling     — four declared `loopzero-sdk: >=2.18.0` while the SDK shipped 4.53.1,
   //                    two majors past what their devDependency pins (#107)
   //
   // Checked for every framework peer that has a devDependency to compare against; a peer with
   // no devDependency is not compiled here at all, so there is nothing to measure it by.
   const frameworkPeers = declaredPeers.filter(
-    (name) => name === '@getloopscale/loopzero' || name.startsWith('@getloopscale/loopzero-'),
+    (name) => name === 'loopzero' || name.startsWith('loopzero-'),
   )
   for (const peer of frameworkPeers) {
     const devRange = pkg.devDependencies?.[peer]
@@ -386,9 +386,9 @@ function checkFrameworkContract(dir, pkg, where) {
     // NOT checked here: whether an unbounded `>=X` admits a version the devDependency's `^X`
     // would exclude. It is the same defect as the floor — a promise nothing measures — but
     // whether it is currently FALSE depends on what the registry has published, and this gate
-    // runs offline. Measured 2026-08-22: `>=2.18.0` on @getloopscale/loopzero-sdk admitted 4.53.1, two majors
+    // runs offline. Measured 2026-08-22: `>=2.18.0` on loopzero-sdk admitted 4.53.1, two majors
     // past the compiled ^2.18.0, and was narrowed (#107); `loopzero >=0.48.7` and
-    // `@getloopscale/loopzero-react >=1.1.0` admitted nothing their caret ranges did not, so flagging them
+    // `loopzero-react >=1.1.0` admitted nothing their caret ranges did not, so flagging them
     // would be a gate firing on something that is not yet wrong — which is how a gate teaches
     // people to skip it.
   }
@@ -775,7 +775,7 @@ function readmeCode(path) {
 /**
  * A declared peer range must admit the version this repository actually builds against.
  *
- * Every peer rule above is scoped to `loopzero` and `@getloopscale/loopzero-*`, so a THIRD-PARTY peer was checked
+ * Every peer rule above is scoped to `loopzero` and `loopzero-*`, so a THIRD-PARTY peer was checked
  * by nothing. Measured 2026-08-25, `plugin-realtime` declared `lib0: "^1"`:
  *
  *   $ npm view lib0 version              -> 0.2.117

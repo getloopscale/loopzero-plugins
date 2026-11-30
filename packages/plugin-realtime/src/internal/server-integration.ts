@@ -1,18 +1,18 @@
 /**
- * @getloopscale/loopzero-plugin-realtime — Server integration helper (P#9 internal).
+ * loopzero-plugin-realtime — Server integration helper (P#9 internal).
  *
  * Per ADR D5 (G8 subscribe ONLY) + D3 (defineRoom factory) + D8 (Node v0.1).
  *
  * `mountRealtime` bridges a {@link RealtimeRuntime} to G8 `defineSubscription`
  * handlers. Consumer wires the returned subscription factories into
- * @getloopscale/loopzero/server (one per room id) — typically auto-mounted at
+ * loopzero/server (one per room id) — typically auto-mounted at
  * `/api/realtime/{roomId}`.
  *
  * @internal
  */
 
 import { randomUUID } from 'node:crypto'
-import type { SubscriptionCtx } from '@getloopscale/loopzero-sdk/subscription'
+import type { SubscriptionCtx } from 'loopzero-sdk/subscription'
 import {
   type BroadcastPayload,
   type ConnectionInfo,
@@ -82,7 +82,7 @@ function frameToOutput(frame: RealtimeFrame): RealtimeSubscriptionOutput {
 /**
  * Ctx passed to a mounted subscription handler.
  *
- * @deprecated Use SubscriptionCtx from @getloopscale/loopzero-sdk/subscription.
+ * @deprecated Use SubscriptionCtx from loopzero-sdk/subscription.
  * @public
  */
 export type MountedSubscriptionCtx = SubscriptionCtx

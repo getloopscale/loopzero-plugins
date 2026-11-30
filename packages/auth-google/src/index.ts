@@ -1,9 +1,9 @@
-// @getloopscale/loopzero-auth-google v0.1.0 — Google OAuth (OIDC) provider for defineAuth.
+// loopzero-auth-google v0.1.0 — Google OAuth (OIDC) provider for defineAuth.
 //
 // Implements OIDC discovery + PKCE + authorization-code flow + userinfo fetch
 // per RFC 6749 (OAuth 2.0), RFC 7636 (PKCE), and OpenID Connect Core 1.0.
 //
-// Composes @getloopscale/loopzero/server/auth primitives — does NOT reinvent crypto.
+// Composes loopzero/server/auth primitives — does NOT reinvent crypto.
 //
 // Per plan g11-auth-architecture-implementation T2.2 + ADR D9:
 // - GoogleProfile.sub is OIDC subject — case-sensitive, never lowercased.
@@ -12,12 +12,12 @@
 // OIDC mock unblock for Playwright tests). Production builds ignore env.
 
 import type { IncomingMessage } from 'node:http'
-import type { AuthProvider, AuthResult, OAuthTransaction } from '@getloopscale/loopzero-sdk/server/auth'
+import type { AuthProvider, AuthResult, OAuthTransaction } from 'loopzero-sdk/server/auth'
 import {
   discoverOidcProvider,
   pkceChallengeFromVerifier,
   verifyOAuthState,
-} from '@getloopscale/loopzero/server/auth'
+} from 'loopzero/server/auth'
 import type { GoogleProfile, GoogleProviderOptions } from './types.js'
 
 export type { GoogleProfile, GoogleProviderOptions } from './types.js'
@@ -174,7 +174,7 @@ function parseCallbackUrl(req: IncomingMessage | Request): URL {
  *
  * Endpoints are discovered rather than hardcoded, and PKCE is mandatory: a transaction without a
  * `pkceVerifier` is rejected instead of silently downgrading to the weaker `state`-only flow. The
- * crypto primitives come from `@getloopscale/loopzero/server/auth`; nothing here reimplements them.
+ * crypto primitives come from `loopzero/server/auth`; nothing here reimplements them.
  *
  * `oidcBaseUrl` exists so a test can point discovery at a mock. The `MOCK_GOOGLE_OIDC_BASE_URL`
  * environment variable overrides it, but only when `NODE_ENV === 'test'` — a production build

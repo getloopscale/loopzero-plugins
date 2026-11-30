@@ -127,7 +127,10 @@ describe('a package with a seam names its factory in its README', () => {
   })
 
   it.each([
-    ['an info string on the fence', '# a\n\n```ts title="loopzero.config.ts"\nalphaPlugin()\n```\n'],
+    [
+      'an info string on the fence',
+      '# a\n\n```ts title="loopzero.config.ts"\nalphaPlugin()\n```\n',
+    ],
     ['CRLF line endings', '# a\r\n\r\n```ts\r\nalphaPlugin()\r\n```\r\n'],
     [
       'a fence indented inside a list item',

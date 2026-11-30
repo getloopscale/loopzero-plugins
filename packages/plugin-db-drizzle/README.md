@@ -1,4 +1,4 @@
-# @getloopscale/loopzero-plugin-db-drizzle
+# loopzero-plugin-db-drizzle
 
 drizzle-kit helpers for LoopZero apps. You declare your database once with `drizzleDb(...)`, and
 the package turns that declaration into the drizzle-kit command lines and the `drizzle.config.ts`
@@ -7,7 +7,7 @@ your own `db` script runs.
 > **What this package does not do.** It registers nothing at runtime: `drizzleDb(...).register()`
 > is empty, so adding the plugin to `loopzero.config.ts` connects to no database, adds no CLI command
 > and mounts no devtools tab. It never opens a connection or spawns a process itself. It also does
-> not depend on, wrap or re-export `@getloopscale/loopzero-orm`.
+> not depend on, wrap or re-export `loopzero-orm`.
 >
 > The `loopzero db` commands in the `loopzero` CLI are part of LoopZero and do not use this plugin.
 
@@ -24,12 +24,12 @@ loopzero db seed
 
 The two tools default to different layouts:
 
-|            | This package                                                    | `loopzero db`                               |
-| ---------- | --------------------------------------------------------------- | ------------------------------------------ |
-| Schema     | `./db/schema.ts`                                                | the one your own `drizzle.config.ts` names |
-| Migrations | `./db/migrations`                                               | the one your own `drizzle.config.ts` names |
+|            | This package                                                     | `loopzero db`                              |
+| ---------- | ---------------------------------------------------------------- | ------------------------------------------ |
+| Schema     | `./db/schema.ts`                                                 | the one your own `drizzle.config.ts` names |
+| Migrations | `./db/migrations`                                                | the one your own `drizzle.config.ts` names |
 | Config     | synthesized to `./.loopzero/drizzle.config.ts` from your options | your project's own `drizzle.config.ts`     |
-| Seed       | a script you name with `seedScript`                             | `serverDir/db/seed.ts`                     |
+| Seed       | a script you name with `seedScript`                              | `serverDir/db/seed.ts`                     |
 
 `buildDbCommands` is deprecated in favour of `loopzero db`. What this package still offers is
 `renderDrizzleConfig`, `buildDevtoolsTab`, and the three verbs `loopzero db` lacks: `studio`,
@@ -50,7 +50,7 @@ hand-written object missing a field builds an argv with `undefined` in it instea
 ## Install
 
 ```bash
-pnpm add @getloopscale/loopzero-plugin-db-drizzle drizzle-orm
+pnpm add loopzero-plugin-db-drizzle drizzle-orm
 pnpm add -D drizzle-kit
 ```
 
@@ -60,7 +60,7 @@ is an optional peer: only the commands you build need it.
 ## Declare the database
 
 ```ts
-import { drizzleDb } from '@getloopscale/loopzero-plugin-db-drizzle'
+import { drizzleDb } from 'loopzero-plugin-db-drizzle'
 
 export const db = drizzleDb({
   driver: 'postgres',
@@ -75,19 +75,19 @@ in a module your scripts can import.
 
 ## Options reference
 
-| Option           | Type                                | Default                          | Notes                                                      |
-| ---------------- | ----------------------------------- | -------------------------------- | ---------------------------------------------------------- |
-| `driver`         | `'sqlite' \| 'postgres' \| 'mysql'` | (required)                       | Mapped to drizzle-kit's `--dialect`                        |
-| `url`            | `string`                            | (none)                           | Connection URL; never written to the config or an argv     |
-| `urlEnv`         | `string`                            | `'DATABASE_URL'`                 | Env var the generated config reads the URL from            |
-| `schemaPath`     | `string`                            | `'./db/schema.ts'`               | Your drizzle schema file                                   |
-| `migrationsPath` | `string`                            | `'./db/migrations'`              | Where `generate` writes migrations                         |
+| Option           | Type                                | Default                           | Notes                                                      |
+| ---------------- | ----------------------------------- | --------------------------------- | ---------------------------------------------------------- |
+| `driver`         | `'sqlite' \| 'postgres' \| 'mysql'` | (required)                        | Mapped to drizzle-kit's `--dialect`                        |
+| `url`            | `string`                            | (none)                            | Connection URL; never written to the config or an argv     |
+| `urlEnv`         | `string`                            | `'DATABASE_URL'`                  | Env var the generated config reads the URL from            |
+| `schemaPath`     | `string`                            | `'./db/schema.ts'`                | Your drizzle schema file                                   |
+| `migrationsPath` | `string`                            | `'./db/migrations'`               | Where `generate` writes migrations                         |
 | `configPath`     | `string`                            | `'./.loopzero/drizzle.config.ts'` | Where your script writes `renderDrizzleConfig(...)`        |
-| `seedScript`     | `string`                            | (none)                           | Script the `seed` verb runs; drizzle-kit has no `seed`     |
-| `resetScript`    | `string`                            | (none)                           | Script the `reset` verb runs; drizzle-kit has no `reset`   |
-| `studioHost`     | `string`                            | `'localhost'`                    | Host for `studio` and the devtools tab                     |
-| `studioPort`     | `number`                            | `4983`                           | Port for `studio` and the devtools tab                     |
-| `devtoolsTab`    | `boolean`                           | `true`                           | Carried on `options` for your own wiring; nothing reads it |
+| `seedScript`     | `string`                            | (none)                            | Script the `seed` verb runs; drizzle-kit has no `seed`     |
+| `resetScript`    | `string`                            | (none)                            | Script the `reset` verb runs; drizzle-kit has no `reset`   |
+| `studioHost`     | `string`                            | `'localhost'`                     | Host for `studio` and the devtools tab                     |
+| `studioPort`     | `number`                            | `4983`                            | Port for `studio` and the devtools tab                     |
+| `devtoolsTab`    | `boolean`                           | `true`                            | Carried on `options` for your own wiring; nothing reads it |
 
 ## A `db` script
 
@@ -111,7 +111,7 @@ file or to an argv. Add `env` to the environment of the process you spawn.
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { dirname } from 'node:path'
 import { spawnSync } from 'node:child_process'
-import { buildDbCommands, drizzleDb, renderDrizzleConfig } from '@getloopscale/loopzero-plugin-db-drizzle'
+import { buildDbCommands, drizzleDb, renderDrizzleConfig } from 'loopzero-plugin-db-drizzle'
 
 const { options } = drizzleDb({ driver: 'postgres', url: process.env.DATABASE_URL })
 const [verb, ...rest] = process.argv.slice(2)
@@ -154,7 +154,7 @@ pointing at `http://<studioHost>:<studioPort>` (drizzle-kit studio's default is
 `http://localhost:4983`). Nothing registers it for you; mount it in an overlay you own:
 
 ```ts
-import { buildDevtoolsTab, drizzleDb } from '@getloopscale/loopzero-plugin-db-drizzle'
+import { buildDevtoolsTab, drizzleDb } from 'loopzero-plugin-db-drizzle'
 
 const tab = buildDevtoolsTab(drizzleDb({ driver: 'sqlite', url: ':memory:' }).options)
 tab.mount(document.getElementById('panel')!)

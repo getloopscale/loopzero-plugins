@@ -1,22 +1,22 @@
-# @getloopscale/loopzero-plugin-email
+# loopzero-plugin-email
 
 ## 0.3.1
 
 ### Patch Changes
 
-- 32d55fb: Resolve `@getloopscale/loopzero-auth-magic-link` to its source in the test config, so the magic-link seam test runs in coverage runs that do not build first.
+- 32d55fb: Resolve `loopzero-auth-magic-link` to its source in the test config, so the magic-link seam test runs in coverage runs that do not build first.
 
 ## 0.3.0
 
 ### Minor Changes
 
-- a76d961: Requires `@getloopscale/loopzero@0.50.1` or newer, and the README examples now declare a route policy.
+- a76d961: Requires `loopzero@0.50.1` or newer, and the README examples now declare a route policy.
 
   LoopZero 0.50.0 made `.policy()` mandatory on every route: a route without one fails `loopzero build`, so that "who may call this" is a decision somebody wrote rather than a default nobody read. The `route()` examples in four of these READMEs predated that and had no policy — a reader who copied one got a build failure from our own documentation.
 
   Every example now declares its policy and says why it is the right one. For the auth packages that is `public`, because a visitor arrives without a session and signing in is what gives them one; for the payments webhook it is `public` because the gateway holds no session of ours and the signature is the authentication.
 
-  The peer floor moves from `>=0.48.7` to `>=0.50.1` for the same reason it moved in the tests: these packages are built, tested and documented against 0.50.1 and against nothing older. The previous range admitted versions nobody here verifies. If you are on `@getloopscale/loopzero@0.48.x`, the previous release of these packages still installs.
+  The peer floor moves from `>=0.48.7` to `>=0.50.1` for the same reason it moved in the tests: these packages are built, tested and documented against 0.50.1 and against nothing older. The previous range admitted versions nobody here verifies. If you are on `loopzero@0.48.x`, the previous release of these packages still installs.
 
 ## 0.2.0
 
@@ -40,7 +40,7 @@
 
 ### Patch Changes
 
-- 03b1b5d: Every published export now carries documentation an editor can show. Previously 63.4% of them did (230 of 363), and two packages showed nothing at all: `@getloopscale/loopzero-auth-github` and `@getloopscale/loopzero-auth-google` measured 0/4, because their module headers began with `@getloopscale/loopzero-...`, which TypeScript parses as a tag name and swallows the whole block — text was written and no reader ever got it.
+- 03b1b5d: Every published export now carries documentation an editor can show. Previously 63.4% of them did (230 of 363), and two packages showed nothing at all: `loopzero-auth-github` and `loopzero-auth-google` measured 0/4, because their module headers began with `loopzero-...`, which TypeScript parses as a tag name and swallows the whole block — text was written and no reader ever got it.
 
   Seven docblocks were also stranded above another docblock, so they attached to nothing: the symbol they described shipped undocumented and the text shipped invisible. `defineCopilot`'s documentation, including its full usage example, was one of them.
 
@@ -60,7 +60,7 @@
   Não prova entrega: o destinatário é o endereço de sandbox `resend.dev` (aceita e descarta) e a chave
   é restrita a envio, então a mensagem não pode ser lida de volta. Somente testes.
 
-- 64fa27a: A compatibilidade entre `sendMagicLink()` e a porta `sendEmail` do `@getloopscale/loopzero-auth-magic-link`
+- 64fa27a: A compatibilidade entre `sendMagicLink()` e a porta `sendEmail` do `loopzero-auth-magic-link`
   passou a ser verificada com os dois pacotes reais, em vez de afirmada contra o tipo local.
 
   Quatro asserções percorrem o caminho que o usuário percorre: token cunhado e persistido, template
@@ -119,7 +119,7 @@ Per plan [`p7-plugin-email-plan.md`](../../../.claude/knowledge-base/plans/p7-pl
 - **`ResendSendPayload`** + **`ResendClientLike`** structural types for tests + custom client injection.
 - **`defineEmailTemplate<T>(name, render)`** typed template factory returning `{name, render: (props: T) => Promise<RenderedTemplate>}`.
 - **`renderReactEmail(component)`** — dynamic `import('@react-email/render')` bridge with actionable error when peer absent (ADR D3 — optional peer keeps zero-cost path).
-- **`sendMagicLink(provider, opts)`** — returns a `SendMagicLinkFn`-compatible function for wiring with `@getloopscale/loopzero-auth-magic-link` (ADR D4 — no circular dep; type-only inline contract).
+- **`sendMagicLink(provider, opts)`** — returns a `SendMagicLinkFn`-compatible function for wiring with `loopzero-auth-magic-link` (ADR D4 — no circular dep; type-only inline contract).
 - **`defaultMagicLinkHtml`** + **`defaultMagicLinkText`** — plain-string magic-link templates with appName HTML escaping + expiry-minutes hint. No React Email required.
 - **`SendMagicLinkOptions`** with customizable `from` / `appName` / `subject` / `renderHtml` / `renderText` / `idempotencyKey` fields.
 
@@ -127,7 +127,7 @@ Per plan [`p7-plugin-email-plan.md`](../../../.claude/knowledge-base/plans/p7-pl
 
 - **Resend is REQUIRED peer.** Consumer installs `resend@>=3.0.0`. Plugin imports types at compile time; runtime via dynamic import OR consumer-supplied `client`.
 - **React Email is OPTIONAL peer.** `@react-email/render` + `@react-email/components` + `react` ship as optional peers. Consumers writing plain HTML strings pay zero cost.
-- **`@getloopscale/loopzero-auth-magic-link` is NOT a dep.** Plugin re-declares the `SendMagicLinkFn` shape inline to avoid runtime coupling. Consumers wire both packages independently.
+- **`loopzero-auth-magic-link` is NOT a dep.** Plugin re-declares the `SendMagicLinkFn` shape inline to avoid runtime coupling. Consumers wire both packages independently.
 - **Idempotency via Resend header passthrough.** No plugin-side store (Resend dedups server-side).
 - **No auto-route-registration.** Consumer wires their own routes; plugin provides composable helpers.
 

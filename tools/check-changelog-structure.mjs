@@ -122,7 +122,10 @@ function check(text) {
 // release and its record on the same day always agree. Both are floors, stated rather than hidden.
 
 /**
- * Package tags only — `@scope/name@version`.
+ * Package tags only: `loopzero@version` and `loopzero-<name>@version`, the names changesets gives
+ * a release of an unscoped package. `@scope/name@version` stays matched because every release
+ * before the packages dropped their npm scope was tagged that way, and those are this repository's
+ * newest tags until the first unscoped release.
  *
  * The unfiltered `refs/tags` listing was measured to fire on anything: `nightly`,
  * `backup-before-refactor`, `v9.9.9`, a tag on an abandoned branch. Each produced the sentence
@@ -131,7 +134,7 @@ function check(text) {
  * happened. A gate that pressures a fabricated CHANGELOG entry is worse than no gate, and the file
  * it would corrupt is the one Unbreakable Rule 6 protects.
  */
-const PACKAGE_TAG_GLOB = 'refs/tags/@*/*'
+const PACKAGE_TAG_GLOBS = ['refs/tags/loopzero@*', 'refs/tags/loopzero-*@*', 'refs/tags/@*/*']
 
 /**
  * The newest package tag's date and name, or null when git cannot answer.
@@ -154,7 +157,7 @@ function newestTag() {
         'for-each-ref',
         '--sort=-creatordate',
         '--format=%(objecttype) %(taggerdate:format-local:%Y-%m-%d) %(refname:short)',
-        PACKAGE_TAG_GLOB,
+        ...PACKAGE_TAG_GLOBS,
       ],
       {
         cwd: ROOT,

@@ -13,10 +13,10 @@ export default defineConfig({
   removeNodeProtocol: false,
   external: [
     'resend',
-    '@getloopscale/loopzero',
+    'loopzero',
     'react',
     '@react-email/render',
     '@react-email/components',
-    '@getloopscale/loopzero-auth-magic-link',
+    'loopzero-auth-magic-link',
   ],
 })

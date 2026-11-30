@@ -15,9 +15,9 @@ export default defineConfig({
   // Workers-style runtimes do not resolve (#38). The default flips in tsup 9.
   removeNodeProtocol: false,
   external: [
-    '@getloopscale/loopzero',
-    '@getloopscale/loopzero-sdk',
-    '@getloopscale/loopzero-sdk/subscription',
+    'loopzero',
+    'loopzero-sdk',
+    'loopzero-sdk/subscription',
     'zod',
     'yjs',
     'y-protocols',

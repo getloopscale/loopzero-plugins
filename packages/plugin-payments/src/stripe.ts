@@ -1,5 +1,5 @@
 /**
- * `@getloopscale/loopzero-plugin-payments/stripe` — everything Stripe-specific.
+ * `loopzero-plugin-payments/stripe` — everything Stripe-specific.
  *
  * Two levels, both supported:
  *
@@ -83,8 +83,8 @@ export const STRIPE_DECORATION_KEY = 'stripe'
  * more than one, or want to be able to.
  *
  * ```ts
- * import { stripePayments } from "@getloopscale/loopzero-plugin-payments/stripe";
- * import { defineConfig } from "@getloopscale/loopzero";
+ * import { stripePayments } from "loopzero-plugin-payments/stripe";
+ * import { defineConfig } from "loopzero";
  *
  * export default defineConfig({
  *   plugins: [
@@ -119,7 +119,7 @@ export function stripePayments(opts: PaymentsOptions = {}): PaymentsPlugin {
   const clientGetter = createStripeClientGetter(resolved)
 
   return {
-    name: '@getloopscale/loopzero-plugin-payments',
+    name: 'loopzero-plugin-payments',
     kind: 'payments',
     options: { ...resolved, idempotencyStore: store },
     getStripeClient(): Stripe {

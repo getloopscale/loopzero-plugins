@@ -1,6 +1,6 @@
 import 'reflect-metadata'
 
-import { CONTROLLER_PREFIX, Controller, SetMetadata, getMeta } from '@getloopscale/loopzero-http'
+import { CONTROLLER_PREFIX, Controller, SetMetadata, getMeta } from 'loopzero-http'
 import { describe, expect, it } from 'vitest'
 
 import { createArtifactRouteHandlers } from '../src/route-handlers.js'

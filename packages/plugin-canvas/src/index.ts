@@ -1,5 +1,5 @@
 /**
- * @getloopscale/loopzero-plugin-canvas — artifact protocol + side-panel UI + agent
+ * loopzero-plugin-canvas — artifact protocol + side-panel UI + agent
  * custom tool for emitting rich, renderable outputs from a LoopZero
  * agent surface.
  *
@@ -9,8 +9,8 @@
  *   - `./ui` subpath        — browser-only React components + hook
  *
  * Apps mount the renderers via `import { CanvasPanel, useCanvas } from
- * '@getloopscale/loopzero-plugin-canvas/ui'` and wire the tool via `import { defineArtifactTool }
- * from '@getloopscale/loopzero-plugin-canvas'`. Either side can be tree-shaken when
+ * 'loopzero-plugin-canvas/ui'` and wire the tool via `import { defineArtifactTool }
+ * from 'loopzero-plugin-canvas'`. Either side can be tree-shaken when
  * unused.
  */
 

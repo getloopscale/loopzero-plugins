@@ -1,5 +1,5 @@
 /**
- * @getloopscale/loopzero-plugin-db-drizzle — option shapes.
+ * loopzero-plugin-db-drizzle — option shapes.
  *
  * Per plan p5-plugin-db-drizzle v1.0 § Phase 1 / T1.2 + blueprint Form 4 Hybrid.
  */

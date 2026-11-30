@@ -1,5 +1,5 @@
 {
-  "name": "@getloopscale/loopzero-plugin-copilot",
+  "name": "loopzero-plugin-copilot",
   "version": "0.1.0",
   "description": "AI Copilot plugin for LoopZero — the copilot() LoopZeroPlugin plus the defineCopilot factory, AgentRoomMember and budget enforcement.",
   "type": "module",
@@ -28,11 +28,11 @@
     "test:watch": "vitest"
   },
   "peerDependencies": {
-    "@getloopscale/loopzero-plugin-realtime": ">=0.1.0 <1.0.0",
-    "@getloopscale/loopzero-sdk": ">=0.1.0 <1.0.0",
+    "loopzero-plugin-realtime": ">=0.1.0 <1.0.0",
+    "loopzero-sdk": ">=0.1.0 <1.0.0",
     "@types/react": ">=18 || >=19",
     "react": ">=18 || >=19",
-    "@getloopscale/loopzero": ">=0.1.0 <1.0.0",
+    "loopzero": ">=0.1.0 <1.0.0",
     "zod": "^3.25.0 || ^4.0.0"
   },
   "peerDependenciesMeta": {
@@ -49,18 +49,18 @@
   "devDependencies": {
     "@testing-library/dom": "^10.0.0",
     "@testing-library/react": "^16.0.0",
-    "@getloopscale/loopzero-sdk": "^0.1.0",
+    "loopzero-sdk": "^0.1.0",
     "@types/node": "^22.10.5",
     "@types/react": "^19.0.0",
     "jsdom": "^25.0.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "@getloopscale/loopzero": "^0.1.0",
+    "loopzero": "^0.1.0",
     "tsup": "^8.5.0",
     "typescript": "^5.7.0",
     "vitest": "^4.0.0",
     "zod": "^4.0.0",
-    "@getloopscale/loopzero-plugin-realtime": "workspace:*"
+    "loopzero-plugin-realtime": "workspace:*"
   },
   "keywords": [
     "loopzero",

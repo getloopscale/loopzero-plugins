@@ -1,5 +1,5 @@
 /**
- * @getloopscale/loopzero-plugin-payments — runtime types.
+ * loopzero-plugin-payments — runtime types.
  *
  * The plugin shape comes from the framework, not from here. A `LoopZeroPluginApp`
  * used to be declared locally, justified as "keeping the peerDep minimal" — it
@@ -10,7 +10,7 @@
  */
 
 import type Stripe from 'stripe'
-import type { LoopZeroApp, LoopZeroPlugin } from '@getloopscale/loopzero/server'
+import type { LoopZeroApp, LoopZeroPlugin } from 'loopzero/server'
 
 import type { ResolvedPaymentsOptions } from './options.js'
 
@@ -26,7 +26,7 @@ export interface StripeWebhookHandler<T extends Stripe.Event['type'] = Stripe.Ev
  * The plugin shape this package emits.
  */
 export interface PaymentsPlugin extends LoopZeroPlugin {
-  readonly name: '@getloopscale/loopzero-plugin-payments'
+  readonly name: 'loopzero-plugin-payments'
   readonly kind: 'payments'
   readonly options: ResolvedPaymentsOptions
   /** Lazy singleton Stripe client. Throws actionable error if secretKey missing. */

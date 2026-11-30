@@ -1,5 +1,5 @@
 /**
- * @getloopscale/loopzero-plugin-email — React Email render bridge.
+ * loopzero-plugin-email — React Email render bridge.
  *
  * Per plan p7-plugin-email v1.0 § Phase 2 / T2.2.
  * Blueprint ADR D3 — React Email is OPTIONAL peer; dynamic import keeps
@@ -17,7 +17,7 @@
  * type is enforced by the React Email peer at consumer call-site.
  *
  * ```ts
- * import { renderReactEmail } from "@getloopscale/loopzero-plugin-email";
+ * import { renderReactEmail } from "loopzero-plugin-email";
  * import { Html, Heading } from "@react-email/components";
  *
  * const html = await renderReactEmail(<Html><Heading>Hi</Heading></Html>);

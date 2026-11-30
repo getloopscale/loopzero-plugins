@@ -1,4 +1,4 @@
-import { Markdown } from '@getloopscale/loopzero-ui'
+import { Markdown } from 'loopzero-ui'
 
 import type { ArtifactRendererProps } from './types.js'
 
@@ -7,7 +7,7 @@ const ALLOWED_PROTOCOLS = ['http', 'https', 'mailto'] as const
 /**
  * Default renderer for markdown artifacts.
  *
- * Renders through the sanitized GFM pipeline of `@getloopscale/loopzero-ui` (raw HTML is never rendered, links
+ * Renders through the sanitized GFM pipeline of `loopzero-ui` (raw HTML is never rendered, links
  * are limited to http, https and mailto). An app wanting footnotes or custom directives registers
  * its own renderer through {@link ArtifactRendererRegistry}.
  */

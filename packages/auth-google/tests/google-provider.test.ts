@@ -1,5 +1,5 @@
 /**
- * @getloopscale/loopzero-auth-google — T2.2 unit tests.
+ * loopzero-auth-google — T2.2 unit tests.
  *
  * Covers TDD checklist from plan g11-auth-architecture-implementation T2.2:
  *   - test_google_authorization_url_includes_pkce_and_state
@@ -14,13 +14,15 @@
 
 import type { IncomingMessage } from 'node:http'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { clearOidcCache } from '@getloopscale/loopzero/server/auth'
+import { clearOidcCache } from 'loopzero/server/auth'
 import { google } from '../src/index.js'
-import type { OAuthTransaction } from '@getloopscale/loopzero-sdk/server/auth'
+import type { OAuthTransaction } from 'loopzero-sdk/server/auth'
 
 // An insecure endpoint is refused by whichever layer sees it first: the framework's OIDC discovery
 // (`oidc_insecure_endpoint`) or this provider's own check (`insecure_oidc_url`). Both stop the request.
-const INSECURE_ENDPOINT = expect.stringMatching(/^(insecure_oidc_url|oidc_insecure_endpoint)$/) as unknown as string
+const INSECURE_ENDPOINT = expect.stringMatching(
+  /^(insecure_oidc_url|oidc_insecure_endpoint)$/,
+) as unknown as string
 
 const MOCK_BASE = 'https://accounts.example-google.test'
 const DISCOVERY_DOC = {
@@ -373,7 +375,9 @@ describe('#192 — OIDC base-URL SSRF hardening', () => {
     // The userinfo fetch is blocked. Discovery ran; the token exchange runs only when the provider's
     // own check is the layer that refuses, because the framework's discovery refuses the document first.
     expect(fetchSpy.mock.calls.length).toBeLessThanOrEqual(2)
-    expect(fetchSpy.mock.calls.map((call) => String(call[0])).join(' ')).not.toContain('attacker.test')
+    expect(fetchSpy.mock.calls.map((call) => String(call[0])).join(' ')).not.toContain(
+      'attacker.test',
+    )
   })
 
   it('test_opts_oidc_base_url_rejects_malformed', async () => {

@@ -1,5 +1,5 @@
 /**
- * @getloopscale/loopzero-plugin-payments — idempotency store.
+ * loopzero-plugin-payments — idempotency store.
  *
  * Per plan p6-plugin-payments v1.0 § Phase 2 / T2.3.
  * Blueprint ADR D2: canonical Next.js example DOES NOT implement idempotency

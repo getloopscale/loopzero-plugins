@@ -1,7 +1,7 @@
 /**
- * Controller surface for `@getloopscale/loopzero-plugin-voice`.
+ * Controller surface for `loopzero-plugin-voice`.
  *
- * Split from the package root so the decorator runtime (`@getloopscale/loopzero-http`, an OPTIONAL peer) is only
+ * Split from the package root so the decorator runtime (`loopzero-http`, an OPTIONAL peer) is only
  * loaded by an app that actually extends the controller. An app using `handleSttRequest` directly
  * imports the root and installs nothing extra.
  */

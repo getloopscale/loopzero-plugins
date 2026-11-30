@@ -1,5 +1,5 @@
 /**
- * @getloopscale/loopzero-plugin-realtime — MemoryRealtimeProvider (P#9 default).
+ * loopzero-plugin-realtime — MemoryRealtimeProvider (P#9 default).
  *
  * Per ADR D1 (Form 4 Hybrid default) + D6 (per-room Map LWW) + D7 (custom LWW
  * presence semantics).

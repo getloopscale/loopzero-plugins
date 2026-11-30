@@ -5,7 +5,7 @@
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-import type { LoopZeroApp } from '@getloopscale/loopzero/server'
+import type { LoopZeroApp } from 'loopzero/server'
 
 import { stripePayments as payments } from '../src/stripe.js'
 import { createMemoryStore } from '../src/idempotency-store.js'
@@ -36,7 +36,7 @@ describe('payments() factory (P#6 T1.2)', () => {
     const plugin = payments({ secretKey: 'sk_test_xxx' })
 
     // Then: canonical plugin shape
-    expect(plugin.name).toBe('@getloopscale/loopzero-plugin-payments')
+    expect(plugin.name).toBe('loopzero-plugin-payments')
     expect(plugin.kind).toBe('payments')
     expect(typeof plugin.register).toBe('function')
     expect(typeof plugin.getStripeClient).toBe('function')

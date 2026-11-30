@@ -1,16 +1,16 @@
 /**
- * @getloopscale/loopzero-plugin-email — canonical magic-link template + sender helper.
+ * loopzero-plugin-email — canonical magic-link template + sender helper.
  *
  * Per plan p7-plugin-email v1.0 § Phase 2 / T2.3.
  * Blueprint ADR D4 — `sendMagicLink(provider, opts)` returns a
  * `SendMagicLinkFn`-compatible function (type imported via type-only;
- * no runtime coupling to `@getloopscale/loopzero-auth-magic-link`).
+ * no runtime coupling to `loopzero-auth-magic-link`).
  */
 
 import type { EmailProvider } from './types.js'
 
 /**
- * Structural copy of `@getloopscale/loopzero-auth-magic-link`'s `SendMagicLinkFn` shape.
+ * Structural copy of `loopzero-auth-magic-link`'s `SendMagicLinkFn` shape.
  * Kept inline (NOT a `type {}` import) so plugin-email has zero runtime
  * dependency on auth-magic-link — consumer composition is fully decoupled.
  */
@@ -94,12 +94,12 @@ export function defaultMagicLinkText(ctx: {
  * Build a `SendMagicLinkFn`-compatible function backed by the given email
  * provider.
  *
- * Returns a function that satisfies `@getloopscale/loopzero-auth-magic-link`'s
+ * Returns a function that satisfies `loopzero-auth-magic-link`'s
  * `MagicLinkProviderOptions.sendEmail` contract — pass it directly:
  *
  * ```ts
- * import { ResendProvider, sendMagicLink } from "@getloopscale/loopzero-plugin-email";
- * import { magicLink } from "@getloopscale/loopzero-auth-magic-link";
+ * import { ResendProvider, sendMagicLink } from "loopzero-plugin-email";
+ * import { magicLink } from "loopzero-auth-magic-link";
  *
  * const email = ResendProvider({ apiKey: process.env.RESEND_API_KEY });
  *

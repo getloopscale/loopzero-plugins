@@ -1,7 +1,7 @@
 /**
  * Phase 3 / T3.2 — useLoopZeroField headless hook per plan p4-plugin-forms v1.1 ADR D6.
  *
- * Headless escape hatch for consumers that do NOT use @getloopscale/loopzero-ui primitives
+ * Headless escape hatch for consumers that do NOT use loopzero-ui primitives
  * (shadcn, MUI, Mantine, raw HTML). Returns RHF field state + register props
  * with NO opinion on rendering.
  *

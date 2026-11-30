@@ -1,5 +1,5 @@
 /**
- * @getloopscale/loopzero-plugin-realtime — public barrel (P#9 v0.1.0).
+ * loopzero-plugin-realtime — public barrel (P#9 v0.1.0).
  *
  * Per ADRs D1-D8 (blueprint p9-plugin-realtime SHIPPABLE 99.2).
  *

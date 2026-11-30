@@ -37,7 +37,7 @@ import { z } from 'zod'
 import { defineRoom } from '../../src/define-room.js'
 import { createYjsRealtimeProvider } from '../../src/yjs-provider.js'
 import { RealtimeRuntime } from '../../src/internal/runtime.js'
-import type { SubscriptionCtx } from '@getloopscale/loopzero-sdk/subscription'
+import type { SubscriptionCtx } from 'loopzero-sdk/subscription'
 import {
   mountRealtime,
   type RealtimeSubscriptionOutput,

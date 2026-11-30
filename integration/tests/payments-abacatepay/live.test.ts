@@ -37,8 +37,8 @@
  * where the product is named "loopzero-e2e — do not use".
  */
 
-import { PaymentProviderError, supportsPix } from '@getloopscale/loopzero-plugin-payments'
-import { AbacatePayProvider } from '@getloopscale/loopzero-plugin-payments/abacatepay'
+import { PaymentProviderError, supportsPix } from 'loopzero-plugin-payments'
+import { AbacatePayProvider } from 'loopzero-plugin-payments/abacatepay'
 import { expect, it } from 'vitest'
 
 import { required, runMarker } from '../../src/credentials.js'

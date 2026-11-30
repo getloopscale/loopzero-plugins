@@ -1,13 +1,13 @@
-# @getloopscale/loopzero-plugin-payments
+# loopzero-plugin-payments
 
 ## 0.8.2
 
 ### Patch Changes
 
-- 2e0b425: The `@getloopscale/loopzero-http` peer admits 2.x, so these three install again
+- 2e0b425: The `loopzero-http` peer admits 2.x, so these three install again
 
-  `>=1.1.1 <2` was an upper bound written before `@getloopscale/loopzero-http@2.0.0` existed. `@getloopscale/loopzero@0.64.0`
-  depends on `@getloopscale/loopzero-http@^2.0.0`, so the ranges were disjoint and `npm i` answered ERESOLVE —
+  `>=1.1.1 <2` was an upper bound written before `loopzero-http@2.0.0` existed. `loopzero@0.64.0`
+  depends on `loopzero-http@^2.0.0`, so the ranges were disjoint and `npm i` answered ERESOLVE —
   these three packages could not be installed by any npm user alongside the current framework.
   pnpm never showed it: it has defaulted `strict-peer-dependencies` to false since v8.
 
@@ -23,16 +23,16 @@
   root typecheck clean, build green, 563 tests passing (canvas 232, payments 237, voice 94).
 
   Applications that extend these bases still declare access on their own subclass, and under
-  `@getloopscale/loopzero-http@2` an application that forgets is refused instead of served silently.
+  `loopzero-http@2` an application that forgets is refused instead of served silently.
 
 ## 0.8.2-next.0
 
 ### Patch Changes
 
-- 2e0b425: The `@getloopscale/loopzero-http` peer admits 2.x, so these three install again
+- 2e0b425: The `loopzero-http` peer admits 2.x, so these three install again
 
-  `>=1.1.1 <2` was an upper bound written before `@getloopscale/loopzero-http@2.0.0` existed. `@getloopscale/loopzero@0.64.0`
-  depends on `@getloopscale/loopzero-http@^2.0.0`, so the ranges were disjoint and `npm i` answered ERESOLVE —
+  `>=1.1.1 <2` was an upper bound written before `loopzero-http@2.0.0` existed. `loopzero@0.64.0`
+  depends on `loopzero-http@^2.0.0`, so the ranges were disjoint and `npm i` answered ERESOLVE —
   these three packages could not be installed by any npm user alongside the current framework.
   pnpm never showed it: it has defaulted `strict-peer-dependencies` to false since v8.
 
@@ -48,13 +48,13 @@
   root typecheck clean, build green, 563 tests passing (canvas 232, payments 237, voice 94).
 
   Applications that extend these bases still declare access on their own subclass, and under
-  `@getloopscale/loopzero-http@2` an application that forgets is refused instead of served silently.
+  `loopzero-http@2` an application that forgets is refused instead of served silently.
 
 ## 0.8.1
 
 ### Patch Changes
 
-- Raise the `@getloopscale/loopzero-http` peer floor from `>=1.1.0` to `>=1.1.1`.
+- Raise the `loopzero-http` peer floor from `>=1.1.0` to `>=1.1.1`.
 
   `1.1.0` is deprecated on npm, and for a reason that matters to anyone who has to answer a licence question: it was published carrying `license: MIT` while the repository licenses the code under Apache-2.0. The deprecation message says `Use >=1.1.1`.
 
@@ -68,13 +68,13 @@
 
 - 035e354: The Stripe webhook endpoint as a controller your app extends, instead of a function you wire and translate by hand.
 
-  `StripeWebhookControllerBase` (new, from `@getloopscale/loopzero-plugin-payments/server`) declares the `POST` verb and carries the two things that were previously yours to get right:
+  `StripeWebhookControllerBase` (new, from `loopzero-plugin-payments/server`) declares the `POST` verb and carries the two things that were previously yours to get right:
   - **The result → status mapping.** `processWebhook` already decides what happened; the statuses it should map to were documentation, so every consumer re-typed them. A consumer who answered 200 to `handler_error` silently told Stripe to stop retrying a delivery that never succeeded.
   - **The raw body.** Stripe signs the exact bytes it sent, so the body is read once as text and never parsed. A controller that took a validated body would hand verification a re-serialised object whose signature no longer matches — and the usual next step is someone disabling verification.
 
   It binds no URL and no access decision. Both stay yours, and the webhook endpoint **must** be declared public and CSRF-exempt on your subclass: Stripe carries no session, and its authentication is the signature this class verifies.
 
-  `processWebhook` is unchanged and still supported. `@getloopscale/loopzero-http` is an OPTIONAL peer, loaded only by the new `./server` entry.
+  `processWebhook` is unchanged and still supported. `loopzero-http` is an OPTIONAL peer, loaded only by the new `./server` entry.
 
 ## 0.7.0
 
@@ -99,13 +99,13 @@
 
 ### Minor Changes
 
-- a76d961: Requires `@getloopscale/loopzero@0.50.1` or newer, and the README examples now declare a route policy.
+- a76d961: Requires `loopzero@0.50.1` or newer, and the README examples now declare a route policy.
 
   LoopZero 0.50.0 made `.policy()` mandatory on every route: a route without one fails `loopzero build`, so that "who may call this" is a decision somebody wrote rather than a default nobody read. The `route()` examples in four of these READMEs predated that and had no policy — a reader who copied one got a build failure from our own documentation.
 
   Every example now declares its policy and says why it is the right one. For the auth packages that is `public`, because a visitor arrives without a session and signing in is what gives them one; for the payments webhook it is `public` because the gateway holds no session of ours and the signature is the authentication.
 
-  The peer floor moves from `>=0.48.7` to `>=0.50.1` for the same reason it moved in the tests: these packages are built, tested and documented against 0.50.1 and against nothing older. The previous range admitted versions nobody here verifies. If you are on `@getloopscale/loopzero@0.48.x`, the previous release of these packages still installs.
+  The peer floor moves from `>=0.48.7` to `>=0.50.1` for the same reason it moved in the tests: these packages are built, tested and documented against 0.50.1 and against nothing older. The previous range admitted versions nobody here verifies. If you are on `loopzero@0.48.x`, the previous release of these packages still installs.
 
 ## 0.5.0
 
@@ -142,7 +142,7 @@
   name. Whether the provider offers one is **unverified** — nobody has asked its API, and the
   measurement behind this feature was run against Stripe.
 
-- bf8afd3: Export `STRIPE_DECORATION_KEY` from `@getloopscale/loopzero-plugin-payments/stripe`, so the key `ctx.stripe` is published under can be imported instead of retyped. The key's value is unchanged — `ctx.stripe` still works exactly as before, and nothing breaks.
+- bf8afd3: Export `STRIPE_DECORATION_KEY` from `loopzero-plugin-payments/stripe`, so the key `ctx.stripe` is published under can be imported instead of retyped. The key's value is unchanged — `ctx.stripe` still works exactly as before, and nothing breaks.
 
   Retyping it is what this removes: a mistyped key is not an error, it is `undefined` at request time, in a handler that reads correctly. It also makes a future rename a one-line change for you rather than a search-and-replace — the name is a vendor noun, which a plugin key should not be, and changing it will be a breaking release of its own.
 
@@ -166,30 +166,30 @@
 
 ### Patch Changes
 
-- 46b22c8: Seven `@getloopscale/loopzero-*` peer dependencies that no package imported are removed.
+- 46b22c8: Seven `loopzero-*` peer dependencies that no package imported are removed.
 
   Each appeared in the source only inside comments — several of them in comments explaining the
   structural shape chosen precisely to AVOID depending on the package, and one in
   `plugin-payments` stating outright that "plugin doesn't take a peerDep on a specific
-  @getloopscale/loopzero-orm version". A peer nobody imports is not inert: it drags its own dependency tree into
-  the consumer's resolution, which is how `@getloopscale/loopzero-plugin-forms` became impossible to install
+  loopzero-orm version". A peer nobody imports is not inert: it drags its own dependency tree into
+  the consumer's resolution, which is how `loopzero-plugin-forms` became impossible to install
   with npm (#64).
 
-  Removed: `@getloopscale/loopzero-sdk` from plugin-canvas and plugin-realtime, `@getloopscale/loopzero-orm` from
-  plugin-db-drizzle and plugin-payments, and `@getloopscale/loopzero-plugin-canvas`, `@getloopscale/loopzero-plugin-voice` and
-  `@getloopscale/loopzero-ui` from plugin-copilot. Nothing imported them, so no consumer code changes.
+  Removed: `loopzero-sdk` from plugin-canvas and plugin-realtime, `loopzero-orm` from
+  plugin-db-drizzle and plugin-payments, and `loopzero-plugin-canvas`, `loopzero-plugin-voice` and
+  `loopzero-ui` from plugin-copilot. Nothing imported them, so no consumer code changes.
 
 ## 0.3.1
 
 ### Patch Changes
 
-- 03b1b5d: Every published export now carries documentation an editor can show. Previously 63.4% of them did (230 of 363), and two packages showed nothing at all: `@getloopscale/loopzero-auth-github` and `@getloopscale/loopzero-auth-google` measured 0/4, because their module headers began with `@getloopscale/loopzero-...`, which TypeScript parses as a tag name and swallows the whole block — text was written and no reader ever got it.
+- 03b1b5d: Every published export now carries documentation an editor can show. Previously 63.4% of them did (230 of 363), and two packages showed nothing at all: `loopzero-auth-github` and `loopzero-auth-google` measured 0/4, because their module headers began with `loopzero-...`, which TypeScript parses as a tag name and swallows the whole block — text was written and no reader ever got it.
 
   Seven docblocks were also stranded above another docblock, so they attached to nothing: the symbol they described shipped undocumented and the text shipped invisible. `defineCopilot`'s documentation, including its full usage example, was one of them.
 
   Type shapes are unchanged. This is visible to consumers because documentation ships in the `.d.ts`.
 
-- bfa7409: The README examples now use the API `@getloopscale/loopzero@0.48` exports, and every one of them was verified by compiling it rather than by reading it. Ten names they told you to import — `defineConfig`, `defineRoute`, `definePlugin`, `defineAction`, `defineAgentTool`, `defineLoopZeroConfig`, `defineAgentEndpoint`, `streamAgentRun`, `createConversationHistory`, `useAgentStream` — exist in none of that version's 24 export subpaths. Copying the first block of most of these READMEs produced code that did not compile.
+- bfa7409: The README examples now use the API `loopzero@0.48` exports, and every one of them was verified by compiling it rather than by reading it. Ten names they told you to import — `defineConfig`, `defineRoute`, `definePlugin`, `defineAction`, `defineAgentTool`, `defineLoopZeroConfig`, `defineAgentEndpoint`, `streamAgentRun`, `createConversationHistory`, `useAgentStream` — exist in none of that version's 24 export subpaths. Copying the first block of most of these READMEs produced code that did not compile.
 
   The `auth-google` and `auth-magic-link` wiring examples changed shape rather than names: the auth orchestrator takes Node's `IncomingMessage`/`ServerResponse`, and no handler surface LoopZero exposes today hands you those, so the examples show a Node server and state the gap.
 
@@ -201,17 +201,17 @@
 
   The package was Stripe-shaped all the way down — `payments()` returned a `getStripeClient()`, the webhook dispatcher spoke `Stripe.Event`, and the only way to take PIX in Brazil was not to use this plugin. Adding a second gateway alongside the first would have meant two parallel surfaces that share nothing.
 
-  **What the neutral surface gives you** (`@getloopscale/loopzero-plugin-payments`): `PaymentProvider` — `createCheckout` + `verifyWebhook` — plus `processPaymentWebhook`, which verifies, deduplicates and dispatches for any provider. Application code written against it switches gateways without a rewrite.
+  **What the neutral surface gives you** (`loopzero-plugin-payments`): `PaymentProvider` — `createCheckout` + `verifyWebhook` — plus `processPaymentWebhook`, which verifies, deduplicates and dispatches for any provider. Application code written against it switches gateways without a rewrite.
 
-  **What stays gateway-specific**: `@getloopscale/loopzero-plugin-payments/stripe` and `@getloopscale/loopzero-plugin-payments/abacatepay`. Subpaths, not one bundle: a Brazilian shop taking only PIX gets no Stripe SDK types in its build, and neither peer dependency is needed unless the matching subpath is imported.
+  **What stays gateway-specific**: `loopzero-plugin-payments/stripe` and `loopzero-plugin-payments/abacatepay`. Subpaths, not one bundle: a Brazilian shop taking only PIX gets no Stripe SDK types in its build, and neither peer dependency is needed unless the matching subpath is imported.
 
   **PIX is a typed optional capability, not a lowest common denominator.** AbacatePay serves an inline QR payload; Stripe has no equivalent. Rather than give `PaymentProvider` a `createPixCharge` that Stripe would have to throw from, it lives on `PixCapableProvider` behind the `supportsPix` type guard — so the compiler stops the call on Stripe, and AbacatePay is not amputated to fit.
 
   Migration — every Stripe export moved to the `/stripe` subpath, nothing was removed or renamed:
 
   ```diff
-  -import { payments, defineStripeWebhook, processWebhook } from '@getloopscale/loopzero-plugin-payments'
-  +import { payments, defineStripeWebhook, processWebhook } from '@getloopscale/loopzero-plugin-payments/stripe'
+  -import { payments, defineStripeWebhook, processWebhook } from 'loopzero-plugin-payments'
+  +import { payments, defineStripeWebhook, processWebhook } from 'loopzero-plugin-payments/stripe'
   ```
 
   `createMemoryStore`, `createOrmStore`, `IdempotencyStore`, `formatAmountForStripe` and `formatAmountForDisplay` stay on the top-level import — idempotency and minor-unit arithmetic are not Stripe's.
@@ -242,8 +242,8 @@
   The single-gateway Stripe factory is renamed `stripePayments()`. Two factories called `payments` in two subpaths is a footgun, and the one to reach for by default is the multi-provider one. It keeps its reason to exist: it pairs with `defineStripeWebhook`, which narrows `Stripe.Event` in a way the neutral contract cannot express.
 
   ```diff
-  -import { payments } from '@getloopscale/loopzero-plugin-payments/stripe'
-  +import { stripePayments } from '@getloopscale/loopzero-plugin-payments/stripe'
+  -import { payments } from 'loopzero-plugin-payments/stripe'
+  +import { stripePayments } from 'loopzero-plugin-payments/stripe'
   ```
 
   Five new tests run the webhook path against Stripe's **real** signature crypto — `generateTestHeaderString` producing a genuine `t=…,v1=…`, verified by the untouched `constructEvent` — covering a tampered body, a wrong secret and a stale timestamp. Every other test of that path mocks `constructEvent`, so none of them ever ran the HMAC and none could catch our wiring mangling the raw body. They were written in the e2e package and moved out of it: they make no network call, and gating credential-free assertions behind a credential trades feedback on every push for feedback once a night.
@@ -252,7 +252,7 @@
 
   Measured across the eleven packages: **none** used the framework's plugin authoring API, and two declared a local `LoopZeroPluginApp` describing methods `LoopZeroApp` does not have — `registerRoute`/`hasRoute` in payments, `registerModule`/`registerCliCommand`/`registerDevtoolsTab`/`hasCliCommand` in db-drizzle. Both type-checked, because TypeScript is structural and the parameter was never used. The real contract is `{ addHook, decorateRequest }`, and `import type` is erased at build — so importing the real one costs nothing at runtime, which `plugin-voice` had been documenting two directories away.
 
-  **`@getloopscale/loopzero-plugin-payments`** — `register()` publishes the gateways on `ctx.payments`, the `@InjectStripeClient` equivalent:
+  **`loopzero-plugin-payments`** — `register()` publishes the gateways on `ctx.payments`, the `@InjectStripeClient` equivalent:
 
   ```ts
   const result = await ctx.payments.handleWebhook(params.gateway, { rawBody, headers, url })
@@ -262,7 +262,7 @@
 
   `stripePayments()` publishes the client on `ctx.stripe` and resolves it **at boot**, so a missing `STRIPE_SECRET_KEY` crashes on startup instead of 500-ing while somebody is paying.
 
-  **`@getloopscale/loopzero-plugin-db-drizzle`** — `register()` used to call the invented methods behind `if (app.registerCliCommand)` guards, so seven documented CLI verbs and a devtools tab were a silent no-op for several releases (#43). The dead branches are gone and `register()` is now empty _by decision_, with the reason stated: this plugin has no runtime surface to publish.
+  **`loopzero-plugin-db-drizzle`** — `register()` used to call the invented methods behind `if (app.registerCliCommand)` guards, so seven documented CLI verbs and a devtools tab were a silent no-op for several releases (#43). The dead branches are gone and `register()` is now empty _by decision_, with the reason stated: this plugin has no runtime surface to publish.
 
   `buildDbCommands` and `buildDevtoolsTab` are **exported** — they were reachable only from a `register()` calling a nonexistent API and from their own ~30 assertions, so exporting them un-hides surface that already existed and was already tested. The README no longer promises `loopzero db <verb>`, which the `loopzero` CLI (build / dev / doctor / start) has never had; it shows the script you wire yourself, and that example was executed before shipping.
 
@@ -326,7 +326,7 @@
 
 ## [0.1.0] - 2026-06-04 (initial publish on `@next`)
 
-Per plan [`p6-plugin-payments-plan.md`](../../../.claude/knowledge-base/plans/p6-plugin-payments-plan.md) v1.0 and blueprint [`p6-plugin-payments-blueprint.md`](../../../.claude/knowledge-base/discoveries/blueprints/p6-plugin-payments-blueprint.md) v1.0 (SHIPPABLE 99.5/100). Form 4 Hybrid — `defineStripeWebhook` typed dispatcher + Stripe SDK re-export + Checkout helper + idempotency store (memory or @getloopscale/loopzero-orm-backed).
+Per plan [`p6-plugin-payments-plan.md`](../../../.claude/knowledge-base/plans/p6-plugin-payments-plan.md) v1.0 and blueprint [`p6-plugin-payments-blueprint.md`](../../../.claude/knowledge-base/discoveries/blueprints/p6-plugin-payments-blueprint.md) v1.0 (SHIPPABLE 99.5/100). Form 4 Hybrid — `defineStripeWebhook` typed dispatcher + Stripe SDK re-export + Checkout helper + idempotency store (memory or loopzero-orm-backed).
 
 ### Added
 
@@ -336,7 +336,7 @@ Per plan [`p6-plugin-payments-plan.md`](../../../.claude/knowledge-base/plans/p6
 - **`verifyAndParseWebhook(stripe, rawBody, signatureHeader, secret)`** wrapper around `stripe.webhooks.constructEvent()` with typed `StripeSignatureError`.
 - **`processWebhook({stripe, rawBody, signatureHeader, webhookSecret, registry, store})`** high-level handler combining signature verification + idempotency check + dispatcher. Returns discriminated `WebhookResult` (`ok` / `signature_invalid` / `handler_error`).
 - **`createCheckoutSession(client, params)`** helper wrapping `stripe.checkout.sessions.create()` with `{url, sessionId}` envelope return. Throws `CheckoutSessionMisconfigError` when session lacks URL (Elements mode without proper config).
-- **`IdempotencyStore`** interface + **`createMemoryStore()`** (dev/test default) + **`createOrmStore(repo)`** (production-grade via @getloopscale/loopzero-orm). Memory store uses single-flight Promise map for concurrent-safety.
+- **`IdempotencyStore`** interface + **`createMemoryStore()`** (dev/test default) + **`createOrmStore(repo)`** (production-grade via loopzero-orm). Memory store uses single-flight Promise map for concurrent-safety.
 - **`createStripeClientGetter(opts)`** lazy singleton factory. Each plugin instance gets its own client; `dispose()` clears cache (test isolation). `appInfo` auto-populated.
 - **`formatAmountForStripe(amount, currency)`** + **`formatAmountForDisplay(amount, currency)`** currency helpers — handles zero-decimal (JPY) vs decimal (USD/EUR) correctly via `Intl.NumberFormat`.
 - **`Stripe`** type re-export for consumer ergonomics (consumer provides runtime via peerDep).
@@ -344,7 +344,7 @@ Per plan [`p6-plugin-payments-plan.md`](../../../.claude/knowledge-base/plans/p6
 ### Notes
 
 - **Stripe SDK is REQUIRED peer.** Consumer installs `stripe@>=14.0.0`. Plugin imports types-only at compile time; runtime `new Stripe()` happens inside `createStripeClientGetter`.
-- **`@getloopscale/loopzero-orm` is OPTIONAL peer.** Default memory store works without it. Production multi-replica deploys MUST swap to `createOrmStore(repo)` to prevent double-processing across replicas.
+- **`loopzero-orm` is OPTIONAL peer.** Default memory store works without it. Production multi-replica deploys MUST swap to `createOrmStore(repo)` to prevent double-processing across replicas.
 - **Checkout v0.1 = hosted-page passthrough only.** Stripe Elements embedded checkout deferred to v0.x patch (adds `@stripe/react-stripe-js` + `@stripe/stripe-js` + React peer).
 - **Subscriptions = consumer-owned state machine.** Plugin documents 7 canonical events (`customer.subscription.{created,updated,deleted,trial_will_end}`, `invoice.payment_{succeeded,failed}`, `checkout.session.completed`); consumer wires Repository per their data model. No opinionated state machine ships in v0.1.
 - **Raw-body requirement.** Webhook routes MUST consume raw bytes BEFORE any other body access. README documents Vercel pages-router workaround + Cloudflare Workers pattern.
@@ -365,9 +365,9 @@ Per plan [`p6-plugin-payments-plan.md`](../../../.claude/knowledge-base/plans/p6
 - 36 unit + integration tests GREEN (6 factory + 4 stripe-client + 6 idempotency + 13 webhook + 7 checkout/currency).
 - `npx tsc --noEmit`: exit 0.
 - `npx tsup src/index.ts --format esm --dts --clean`: dist `6.05 KB` JS + `12.98 KB` d.ts.
-- Zero new npm packages introduced — plugin is a thin layer over existing `stripe` SDK + loopzero + optional @getloopscale/loopzero-orm.
+- Zero new npm packages introduced — plugin is a thin layer over existing `stripe` SDK + loopzero + optional loopzero-orm.
 
 ### Quality gates (deferred to dogfood-app cohort)
 
-- **dogfood-app smoke test** — wiring `payments({secretKey: STRIPE_TEST_KEY})` into `dogfood-app/loopzero.config.ts` + real Stripe test API call. Gated on calendar window ~2026-07-15+ (alongside @getloopscale/loopzero-orm + loopzero @latest promote).
+- **dogfood-app smoke test** — wiring `payments({secretKey: STRIPE_TEST_KEY})` into `dogfood-app/loopzero.config.ts` + real Stripe test API call. Gated on calendar window ~2026-07-15+ (alongside loopzero-orm + loopzero @latest promote).
 - **Real drizzle-kit child_process spawn validation** — Phase 3 T3.3 dogfood requirement.

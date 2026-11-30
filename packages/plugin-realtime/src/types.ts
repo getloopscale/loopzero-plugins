@@ -1,5 +1,5 @@
 /**
- * @getloopscale/loopzero-plugin-realtime — Type contract (P#9 v0.1.0).
+ * loopzero-plugin-realtime — Type contract (P#9 v0.1.0).
  *
  * Per ADRs D1-D7 (blueprint p9-plugin-realtime SHIPPABLE 99.2):
  * - D1: Form 4 Hybrid (interface + Memory default + Yjs opt-in + extension)

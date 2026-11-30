@@ -1,5 +1,5 @@
 /**
- * @getloopscale/loopzero-plugin-copilot/react — public barrel (P#11 React sub-path).
+ * loopzero-plugin-copilot/react — public barrel (P#11 React sub-path).
  *
  * @public
  */

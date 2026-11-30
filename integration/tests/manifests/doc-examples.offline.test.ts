@@ -11,7 +11,7 @@
  * Measured across the eleven published READMEs: 63 blocks, 10 carrying an elision or placeholder,
  * 14 importing a relative module only a reader has, 53 carrying neither. Three attempts at
  * "how many fail to compile" produced 2, 49 and 23 — all wrong, because `./session.js` (a reader's
- * file), `@getloopscale/loopzero-orm` (a real package the probe had not installed), `yourSqliteDb` (a
+ * file), `loopzero-orm` (a real package the probe had not installed), `yourSqliteDb` (a
  * placeholder) and a genuinely wrong example are indistinguishable to a compiler.
  *
  * So the marker is the point, not the compiler. `docs/adr/0003-documented-examples-declare-what-they-assume.md` records why it is an HTML comment:
@@ -42,12 +42,12 @@ describe('a block declares what it assumes', () => {
       unknown: [],
     })
     expect(
-      parseExampleMarkers('<!-- doc-example: needs="@getloopscale/loopzero-orm" needs="react" continues -->'),
+      parseExampleMarkers('<!-- doc-example: needs="loopzero-orm" needs="react" continues -->'),
     ).toEqual({
       markers: {
         partial: false,
         continues: true,
-        needs: ['@getloopscale/loopzero-orm', 'react'],
+        needs: ['loopzero-orm', 'react'],
       },
       unknown: [],
     })

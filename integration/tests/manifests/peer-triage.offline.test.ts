@@ -1,5 +1,5 @@
 /**
- * Peer triage: `plugin-canvas` declares six Markdown peers that only `@getloopscale/loopzero-ui` imports.
+ * Peer triage: `plugin-canvas` declares six Markdown peers that only `loopzero-ui` imports.
  * They are exempted one by one, so an unrelated unused peer must still fail and a direct
  * import must make the exemption stale.
  */

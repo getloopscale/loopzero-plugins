@@ -1,4 +1,4 @@
-# @getloopscale/loopzero-plugin-voice
+# loopzero-plugin-voice
 
 Voice (Speech-to-Text + Text-to-Speech) plugin for [LoopZero](https://github.com/getloopscale/loopzero).
 
@@ -6,7 +6,7 @@ Voice (Speech-to-Text + Text-to-Speech) plugin for [LoopZero](https://github.com
 
 ## Why this plugin
 
-- Same single-config pattern as the other first-party plugins (e.g. [`@getloopscale/loopzero-plugin-forms`](../plugin-forms/)) — install it, register it once in `loopzero.config.ts`. Endpoint registration is **not** automatic; wire each endpoint with `route()` from `@getloopscale/loopzero/server/define` in your `server/routes/` directory (e.g., a route that calls `handleSttRequest` / `handleTtsRequest`).
+- Same single-config pattern as the other first-party plugins (e.g. [`loopzero-plugin-forms`](../plugin-forms/)) — install it, register it once in `loopzero.config.ts`. Endpoint registration is **not** automatic; wire each endpoint with `route()` from `loopzero/server/define` in your `server/routes/` directory (e.g., a route that calls `handleSttRequest` / `handleTtsRequest`).
 - Browser-side `MediaRecorder` helper that throws typed errors instead of `DOMException` — so `<VoiceRecorderBar>` can render an actionable `<Alert kind="auth">` when the user denied the mic.
 - Provider-agnostic STT (OpenAI Whisper or Groq Whisper) selected via env var.
 - Synchronous config validation: missing `OPENAI_API_KEY` throws `VoicePluginConfigError` at boot, not on the first user click.
@@ -14,22 +14,22 @@ Voice (Speech-to-Text + Text-to-Speech) plugin for [LoopZero](https://github.com
 ## Install
 
 ```sh
-pnpm add @getloopscale/loopzero-plugin-voice
+pnpm add loopzero-plugin-voice
 ```
 
 Peer dependencies:
 
-| Peer      | Required          | Notes                         |
-| --------- | ----------------- | ----------------------------- | -------- | --------------------------- |
+| Peer       | Required          | Notes                         |
+| ---------- | ----------------- | ----------------------------- | -------- | --------------------------- |
 | `loopzero` | `>=0.1.0-alpha.5` | Server-side hook registration |
-| `react`   | `^18.0.0          |                               | ^19.0.0` | Only for the `./ui` subpath |
+| `react`    | `^18.0.0          |                               | ^19.0.0` | Only for the `./ui` subpath |
 
 ## Configuration
 
 ```ts
 // loopzero.config.ts
-import voicePlugin from '@getloopscale/loopzero-plugin-voice'
-import { config } from '@getloopscale/loopzero'
+import voicePlugin from 'loopzero-plugin-voice'
+import { config } from 'loopzero'
 
 export default config()
   .set({
@@ -63,15 +63,15 @@ Both paths are configurable via `stt.endpoint` / `tts.endpoint`. They must start
 
 ## Browser usage
 
-<!-- doc-example: needs="@getloopscale/loopzero-ui" -->
+<!-- doc-example: needs="loopzero-ui" -->
 
 ```tsx
 // React 18/19 client component
 'use client'
 import { useState } from 'react'
 
-import { VoiceRecorderBar } from '@getloopscale/loopzero-plugin-voice/ui'
-import { ChatComposer } from '@getloopscale/loopzero-ui'
+import { VoiceRecorderBar } from 'loopzero-plugin-voice/ui'
+import { ChatComposer } from 'loopzero-ui'
 
 export function ChatPage() {
   const [value, setValue] = useState('')
@@ -94,7 +94,7 @@ When you need the transcript or the audio as a value (a chat gateway, a backgrou
 <!-- doc-example: partial -->
 
 ```ts
-import { transcribe } from '@getloopscale/loopzero-plugin-voice'
+import { transcribe } from 'loopzero-plugin-voice'
 
 const text = await transcribe(
   { data: oggBytes, mediaType: 'audio/ogg' },
@@ -111,7 +111,7 @@ const text = await transcribe(
 <!-- doc-example: partial -->
 
 ```ts
-import { synthesize, VoiceInputError } from '@getloopscale/loopzero-plugin-voice'
+import { synthesize, VoiceInputError } from 'loopzero-plugin-voice'
 
 try {
   const { data, mediaType } = await synthesize(
@@ -146,7 +146,7 @@ import {
   VoicePluginConfigError,
   VoiceProviderError,
   VoiceInputError,
-} from '@getloopscale/loopzero-plugin-voice'
+} from 'loopzero-plugin-voice'
 
 try {
   await recorder.start()
@@ -177,7 +177,7 @@ until you stop the recording and post it to `/api/voice/stt`. It is speaker-depe
 word with 3 or more utterances first.
 
 ```ts
-import { enrollWakeWord, startWakeWordListener, type AudioClip } from '@getloopscale/loopzero-plugin-voice'
+import { enrollWakeWord, startWakeWordListener, type AudioClip } from 'loopzero-plugin-voice'
 
 // 3 or more recorded utterances of the word: { samples: Float32Array, sampleRate }
 const clips: AudioClip[] = []

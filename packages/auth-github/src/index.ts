@@ -1,4 +1,4 @@
-// @getloopscale/loopzero-auth-github v0.1.0 — GitHub OAuth 2.0 provider for defineAuth.
+// loopzero-auth-github v0.1.0 — GitHub OAuth 2.0 provider for defineAuth.
 //
 // Per plan g11-auth-architecture-implementation T3.1 + Wasp blueprint Q1:
 // - NO OIDC discovery — GitHub does not expose `.well-known/openid-configuration`.
@@ -15,8 +15,8 @@
 // API docs.
 
 import type { IncomingMessage } from 'node:http'
-import type { AuthProvider, AuthResult, OAuthTransaction } from '@getloopscale/loopzero-sdk/server/auth'
-import { pkceChallengeFromVerifier, verifyOAuthState } from '@getloopscale/loopzero/server/auth'
+import type { AuthProvider, AuthResult, OAuthTransaction } from 'loopzero-sdk/server/auth'
+import { pkceChallengeFromVerifier, verifyOAuthState } from 'loopzero/server/auth'
 import type { GitHubProfile, GitHubProviderOptions } from './types.js'
 
 export type { GitHubProfile, GitHubProviderOptions } from './types.js'

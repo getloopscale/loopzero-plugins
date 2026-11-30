@@ -1,4 +1,4 @@
-// @getloopscale/loopzero-auth-magic-link v0.1.0 — email magic-link provider.
+// loopzero-auth-magic-link v0.1.0 — email magic-link provider.
 //
 // Per plan g11-auth-architecture-implementation T4.1:
 // - 32-byte URL-safe random tokens (crypto.randomBytes).
@@ -12,7 +12,7 @@
 
 import { randomBytes } from 'node:crypto'
 import type { IncomingMessage } from 'node:http'
-import type { AuthProvider, AuthResult, OAuthTransaction } from '@getloopscale/loopzero-sdk/server/auth'
+import type { AuthProvider, AuthResult, OAuthTransaction } from 'loopzero-sdk/server/auth'
 import type { MagicLinkProfile, MagicLinkProviderOptions } from './types.js'
 
 export type {

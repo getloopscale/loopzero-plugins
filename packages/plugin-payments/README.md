@@ -1,12 +1,12 @@
-# @getloopscale/loopzero-plugin-payments
+# loopzero-plugin-payments
 
 Multi-provider payments for LoopZero. One neutral contract, with Stripe and AbacatePay (PIX) behind subpath exports.
 
-> **Status:** v0.3.0. The 0.2.x surface was Stripe-only and lived on the top-level import; every Stripe export moved to `@getloopscale/loopzero-plugin-payments/stripe`. See [Migrating from 0.2.x](#migrating-from-02x).
+> **Status:** v0.3.0. The 0.2.x surface was Stripe-only and lived on the top-level import; every Stripe export moved to `loopzero-plugin-payments/stripe`. See [Migrating from 0.2.x](#migrating-from-02x).
 
 ## What you get
 
-**Neutral — `@getloopscale/loopzero-plugin-payments`**
+**Neutral — `loopzero-plugin-payments`**
 
 `PaymentProvider`, the four things every gateway here does:
 
@@ -35,14 +35,14 @@ order nobody fulfilled. Reconciliation needs a way to **ask**, and a payments
 contract without one obliges every consumer to reach around it to the gateway
 SDK — which is the coupling this package exists to remove.
 
-**Stripe — `@getloopscale/loopzero-plugin-payments/stripe`**
+**Stripe — `loopzero-plugin-payments/stripe`**
 
 - `StripeProvider({ client, webhookSecret })` — Stripe as a `PaymentProvider`.
 - `stripePayments(opts)` — single-gateway plugin factory that resolves its keys from the environment. The multi-provider `payments()` lives on the top-level import.
 - `defineStripeWebhook(type, handler)` — the fully-typed Stripe event union, narrowed via `Extract<Stripe.Event, { type: T }>`. Code that branches on `payment_intent.processing` needs Stripe's own types, and normalising them away would be a downgrade, not an abstraction.
 - `createCheckoutSession(client, params)`, `verifyAndParseWebhook`, `processWebhook`, `Stripe` type re-export.
 
-**AbacatePay — `@getloopscale/loopzero-plugin-payments/abacatepay`**
+**AbacatePay — `loopzero-plugin-payments/abacatepay`**
 
 - `AbacatePayProvider({ apiKey, webhookSecret })` — hosted checkout plus inline PIX via `createPixCharge`. Embedded checkout is **not implemented by this adapter**; whether AbacatePay offers one is unverified — see below.
 - No SDK and no peer dependency: it speaks REST over `fetch`.
@@ -65,7 +65,7 @@ guard, so the **compiler** stops a call the provider cannot serve:
 <!-- doc-example: partial -->
 
 ```ts
-import { supportsPix, supportsPartialRefund } from '@getloopscale/loopzero-plugin-payments'
+import { supportsPix, supportsPartialRefund } from 'loopzero-plugin-payments'
 
 if (supportsPix(provider)) {
   const { brCode, brCodeBase64 } = await provider.createPixCharge({ amountInCents: 10_000 })
@@ -98,7 +98,7 @@ carries:
 <!-- doc-example: needs="./my-provider.js" -->
 
 ```ts
-import type { CheckoutResult } from '@getloopscale/loopzero-plugin-payments'
+import type { CheckoutResult } from 'loopzero-plugin-payments'
 
 import { provider } from './my-provider.js'
 
@@ -146,10 +146,10 @@ would state as fact something no measurement here supports, so it is not said.
 
 ```bash
 # neutral surface only (write your own provider, or use AbacatePay)
-pnpm add @getloopscale/loopzero-plugin-payments
+pnpm add loopzero-plugin-payments
 
 # + Stripe
-pnpm add @getloopscale/loopzero-plugin-payments stripe
+pnpm add loopzero-plugin-payments stripe
 
 # production idempotency over Drizzle
 pnpm add drizzle-orm
@@ -165,9 +165,9 @@ import {
   definePaymentWebhook,
   PaymentEventRegistry,
   processPaymentWebhook,
-} from '@getloopscale/loopzero-plugin-payments'
-import { StripeProvider } from '@getloopscale/loopzero-plugin-payments/stripe'
-import { AbacatePayProvider } from '@getloopscale/loopzero-plugin-payments/abacatepay'
+} from 'loopzero-plugin-payments'
+import { StripeProvider } from 'loopzero-plugin-payments/stripe'
+import { AbacatePayProvider } from 'loopzero-plugin-payments/abacatepay'
 import Stripe from 'stripe'
 
 const providers = {
@@ -248,9 +248,9 @@ export async function POST(req: Request, { params }: { params: { gateway: string
 Nothing was removed or renamed. Every Stripe export moved one import deeper:
 
 ```diff
--import { payments, defineStripeWebhook, processWebhook } from '@getloopscale/loopzero-plugin-payments'
-+import { payments } from '@getloopscale/loopzero-plugin-payments'
-+import { defineStripeWebhook, processWebhook } from '@getloopscale/loopzero-plugin-payments/stripe'
+-import { payments, defineStripeWebhook, processWebhook } from 'loopzero-plugin-payments'
++import { payments } from 'loopzero-plugin-payments'
++import { defineStripeWebhook, processWebhook } from 'loopzero-plugin-payments/stripe'
 ```
 
 `createMemoryStore`, `createOrmStore`, `IdempotencyStore`, `formatAmountForStripe` and `formatAmountForDisplay` stay on the top-level import — idempotency and minor-unit arithmetic are not Stripe's.
@@ -258,10 +258,10 @@ Nothing was removed or renamed. Every Stripe export moved one import deeper:
 ## Wire it into `loopzero.config.ts`
 
 ```ts
-import { payments } from '@getloopscale/loopzero-plugin-payments'
-import { StripeProvider } from '@getloopscale/loopzero-plugin-payments/stripe'
-import { AbacatePayProvider } from '@getloopscale/loopzero-plugin-payments/abacatepay'
-import { config } from '@getloopscale/loopzero'
+import { payments } from 'loopzero-plugin-payments'
+import { StripeProvider } from 'loopzero-plugin-payments/stripe'
+import { AbacatePayProvider } from 'loopzero-plugin-payments/abacatepay'
+import { config } from 'loopzero'
 import Stripe from 'stripe'
 
 export default config()
@@ -360,7 +360,7 @@ you take more than one, or want to be able to.
 <!-- doc-example: partial -->
 
 ```ts
-import { stripePayments } from '@getloopscale/loopzero-plugin-payments/stripe'
+import { stripePayments } from 'loopzero-plugin-payments/stripe'
 
 export default defineConfig({ plugins: [stripePayments({ apiVersion: '2023-10-16' })] })
 ```
@@ -387,7 +387,7 @@ import {
   processWebhook,
   WebhookRegistry,
   stripePayments,
-} from '@getloopscale/loopzero-plugin-payments/stripe'
+} from 'loopzero-plugin-payments/stripe'
 
 const plugin = stripePayments()
 const registry = new WebhookRegistry()
@@ -428,8 +428,8 @@ export async function POST(req: Request) {
 ## Checkout session example
 
 ```ts
-import { formatAmountForStripe } from '@getloopscale/loopzero-plugin-payments'
-import { createCheckoutSession, stripePayments } from '@getloopscale/loopzero-plugin-payments/stripe'
+import { formatAmountForStripe } from 'loopzero-plugin-payments'
+import { createCheckoutSession, stripePayments } from 'loopzero-plugin-payments/stripe'
 
 const plugin = stripePayments()
 
@@ -469,8 +469,8 @@ The memory store ships as default but is **not multi-replica safe**. For product
 <!-- doc-example: needs="drizzle-orm" partial -->
 
 ```ts
-import { createOrmStore } from '@getloopscale/loopzero-plugin-payments'
-import { stripePayments } from '@getloopscale/loopzero-plugin-payments/stripe'
+import { createOrmStore } from 'loopzero-plugin-payments'
+import { stripePayments } from 'loopzero-plugin-payments/stripe'
 
 // Schema (drizzle):
 // CREATE TABLE webhook_events (

@@ -18,9 +18,9 @@ export default defineConfig({
     '@hookform/resolvers',
     '@hookform/resolvers/zod',
     'zod',
-    '@getloopscale/loopzero',
-    '@getloopscale/loopzero-react',
-    '@getloopscale/loopzero-ui',
+    'loopzero',
+    'loopzero-react',
+    'loopzero-ui',
     '@getloopscale/ui',
   ],
 })

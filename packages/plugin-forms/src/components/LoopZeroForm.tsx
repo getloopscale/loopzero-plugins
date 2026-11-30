@@ -21,7 +21,7 @@
  *     on ActionInputError-shape error → applyActionErrorsToForm bridges to RHF
  */
 import { zodResolver } from '@hookform/resolvers/zod'
-import { useAction } from '@getloopscale/loopzero/client'
+import { useAction } from 'loopzero/client'
 import { forwardRef, type ReactNode, useCallback } from 'react'
 import {
   FormProvider,
@@ -254,7 +254,7 @@ export const LoopZeroForm = Object.assign(LoopZeroFormRoot, {
 })
 
 // Duck-type detection of ActionInputError-shape error. We do NOT import the
-// `ActionInputError` class from @getloopscale/loopzero/server to keep this peer-dep-free.
+// `ActionInputError` class from loopzero/server to keep this peer-dep-free.
 // Per `loopzero/packages/loopzero/src/core/contracts/action-protocol.ts:149-175`:
 // ActionInputError { code, status, type:'LoopZeroActionInputError', fields, issues }
 /**

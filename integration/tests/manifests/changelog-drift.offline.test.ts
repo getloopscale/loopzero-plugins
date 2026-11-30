@@ -92,7 +92,7 @@ const UNRELEASED = '# Changelog\n\n## [Unreleased]\n\n### Added\n\n- something\n
 describe('a release that shipped must be recorded', () => {
   it('fails when a package tag is newer than the newest dated section', () => {
     const root = repo(`${UNRELEASED}## 2026-08-01\n\nEarlier release.\n`, {
-      name: '@getloopscale/loopzero-plugin-payments@0.4.0',
+      name: 'loopzero-plugin-payments@0.4.0',
       date: '2026-08-23',
     })
 
@@ -100,7 +100,7 @@ describe('a release that shipped must be recorded', () => {
 
     expect(code, 'a release newer than the record was accepted').toBe(1)
     expect(output).toMatch(/release-drift/)
-    expect(output).toMatch(/@getloopscale\/loopzero-plugin-payments@0\.4\.0 was tagged 2026-08-23/)
+    expect(output).toMatch(/loopzero-plugin-payments@0\.4\.0 was tagged 2026-08-23/)
     // The pointer must be to a VERSIONED path. `.claude/` is gitignored here, so a failure
     // message citing a rule file there would resolve to nothing in a fresh clone — which is
     // exactly how the convention this replaces died.
@@ -109,7 +109,7 @@ describe('a release that shipped must be recorded', () => {
 
   it('passes when the record is current with the newest tag', () => {
     const root = repo(`${UNRELEASED}## 2026-08-23\n\nEleven packages cut together.\n`, {
-      name: '@getloopscale/loopzero-plugin-payments@0.4.0',
+      name: 'loopzero-plugin-payments@0.4.0',
       date: '2026-08-23',
     })
 
@@ -117,7 +117,7 @@ describe('a release that shipped must be recorded', () => {
   })
 
   it('fails when there is no dated section at all while a tag exists', () => {
-    const root = repo(UNRELEASED, { name: '@getloopscale/loopzero-plugin-voice@0.8.0', date: '2026-08-23' })
+    const root = repo(UNRELEASED, { name: 'loopzero-plugin-voice@0.8.0', date: '2026-08-23' })
 
     const { code, output } = check(root)
 
@@ -149,7 +149,7 @@ describe('a release that shipped must be recorded', () => {
     // reader to guess which of two unrelated things broke.
     const root = repo(
       '# Changelog\n\n## [Unreleased]\n\n### Added\n\n- one\n\n### Fixed\n\n- two\n\n### Added\n\n- three\n\n## 2026-08-23\n\nRecorded.\n',
-      { name: '@getloopscale/loopzero-plugin-voice@0.8.0', date: '2026-08-23' },
+      { name: 'loopzero-plugin-voice@0.8.0', date: '2026-08-23' },
     )
 
     const { code, output } = check(root)
@@ -198,7 +198,7 @@ describe('a release that shipped must be recorded', () => {
     // `creatordate` on a lightweight tag is the TARGET COMMIT's date, so tagging today's release
     // onto an old commit reported the old date and the gate went green on an unrecorded release.
     const root = repo(`${UNRELEASED}## 2026-08-01\n\nEarlier release.\n`, {
-      name: '@getloopscale/loopzero-plugin-voice@0.9.0',
+      name: 'loopzero-plugin-voice@0.9.0',
       date: '2026-08-30',
       lightweight: true,
     })
@@ -215,7 +215,7 @@ describe('a release that shipped must be recorded', () => {
     // same one the seam-documentation check uses, rather than a second implementation.
     const root = repo(
       `${UNRELEASED}\`\`\`markdown\n## 2099-01-01\n\`\`\`\n\n## 2026-08-01\n\nEarlier.\n`,
-      { name: '@getloopscale/loopzero-plugin-voice@0.8.0', date: '2026-08-23' },
+      { name: 'loopzero-plugin-voice@0.8.0', date: '2026-08-23' },
     )
 
     expect(check(root).code, 'a date inside a code fence was read as a record').toBe(1)
@@ -223,7 +223,7 @@ describe('a release that shipped must be recorded', () => {
 
   it('does not accept a future date as a record', () => {
     const root = repo(`${UNRELEASED}## 2099-01-01\n\nFuture.\n\n## 2026-08-01\n\nEarlier.\n`, {
-      name: '@getloopscale/loopzero-plugin-voice@0.8.0',
+      name: 'loopzero-plugin-voice@0.8.0',
       date: '2026-08-23',
     })
 
@@ -232,7 +232,7 @@ describe('a release that shipped must be recorded', () => {
 
   it('says a date is misformatted rather than reporting it as absent', () => {
     const root = repo(`${UNRELEASED}## 2026-8-3\n\nUnpadded.\n`, {
-      name: '@getloopscale/loopzero-plugin-voice@0.8.0',
+      name: 'loopzero-plugin-voice@0.8.0',
       date: '2026-08-23',
     })
 

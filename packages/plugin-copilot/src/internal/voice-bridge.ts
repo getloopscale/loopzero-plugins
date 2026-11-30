@@ -1,5 +1,5 @@
 /**
- * @getloopscale/loopzero-plugin-copilot — Voice bridge (P#11 internal opt-in).
+ * loopzero-plugin-copilot — Voice bridge (P#11 internal opt-in).
  *
  * Per ADR D8 — plugin-voice opt-in via runtime peer check. Dynamic import
  * with actionable error if voice config set but peer missing.
@@ -27,11 +27,11 @@ export async function ensureVoicePeer(
     // Optional peer — resolved at runtime, intentionally hidden from the
     // type checker since the consumer may or may not have it installed.
     // @ts-expect-error optional peer (peerDependenciesMeta.optional = true)
-    await import('@getloopscale/loopzero-plugin-voice')
+    await import('loopzero-plugin-voice')
     return { enabled: true }
   } catch (cause) {
     throw new CopilotConfigError(
-      'voice configuration provided but `@getloopscale/loopzero-plugin-voice` peer not installed. Run `pnpm add @getloopscale/loopzero-plugin-voice` to enable STT/TTS, OR remove the `voice` key from defineCopilot.',
+      'voice configuration provided but `loopzero-plugin-voice` peer not installed. Run `pnpm add loopzero-plugin-voice` to enable STT/TTS, OR remove the `voice` key from defineCopilot.',
       { code: 'plugin-voice_missing', cause },
     )
   }

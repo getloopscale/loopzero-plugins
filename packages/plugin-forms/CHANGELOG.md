@@ -22,11 +22,11 @@
 
 ### Minor Changes
 
-- cce2eb1: `LoopZeroForm` takes its `useAction` from `@getloopscale/loopzero/client` instead of `@getloopscale/loopzero-react`.
+- cce2eb1: `LoopZeroForm` takes its `useAction` from `loopzero/client` instead of `loopzero-react`.
 
-  `@getloopscale/loopzero-react` has one version, published once in June, no `repository` field pointing at source, and a `@getloopscale/loopzero-sdk ^1.1.0` peer while npm serves 4.x. Because this package required it, installing forms alongside a current SDK produced an unmet peer that nobody had a path to fix — the package cannot be patched by anyone.
+  `loopzero-react` has one version, published once in June, no `repository` field pointing at source, and a `loopzero-sdk ^1.1.0` peer while npm serves 4.x. Because this package required it, installing forms alongside a current SDK produced an unmet peer that nobody had a path to fix — the package cannot be patched by anyone.
 
-  The hook now ships in the framework itself (loopzero 0.52.1), beside the action protocol that always described itself as the contract for `defineAction` + `useAction`. The peer moves accordingly: `@getloopscale/loopzero-react >=1.1.0` becomes `loopzero >=0.52.1`, which every consumer of a `<LoopZeroForm>` already has by definition — the `action` it takes comes from loopzero's own `@loopzero/actions` virtual module.
+  The hook now ships in the framework itself (loopzero 0.52.1), beside the action protocol that always described itself as the contract for `defineAction` + `useAction`. The peer moves accordingly: `loopzero-react >=1.1.0` becomes `loopzero >=0.52.1`, which every consumer of a `<LoopZeroForm>` already has by definition — the `action` it takes comes from loopzero's own `@loopzero/actions` virtual module.
 
   Behaviour is unchanged. A validation failure still arrives with its `fields` map and still reaches react-hook-form through `setError`; the framework hook returns the protocol's own `ActionInputError` rather than a plain object, and `LoopZeroForm` reads `fields` by shape, not by class.
 
@@ -71,8 +71,8 @@
   against a real consumer layout, neither holds:
 
   ```
-  import('@getloopscale/loopzero-plugin-forms')        -> ERR_MODULE_NOT_FOUND: Cannot find package '@getloopscale/ui'
-  import('@getloopscale/loopzero-plugin-forms/react')  -> ERR_PACKAGE_PATH_NOT_EXPORTED
+  import('loopzero-plugin-forms')        -> ERR_MODULE_NOT_FOUND: Cannot find package '@getloopscale/ui'
+  import('loopzero-plugin-forms/react')  -> ERR_PACKAGE_PATH_NOT_EXPORTED
   ```
 
   The package declares exactly one export, and the barrel reaches `<LoopZeroField>`, which imports
@@ -94,12 +94,12 @@
 ### Minor Changes
 
 - a154a82: `@hookform/resolvers` moves from `peerDependencies` to `dependencies`, which makes
-  `npm install @getloopscale/loopzero-plugin-forms` succeed.
+  `npm install loopzero-plugin-forms` succeed.
 
   It was never a consumer contract: `LoopZeroForm` imports `zodResolver` from
   `@hookform/resolvers/zod` internally and the consumer never names the package. As a peer it sat
   in the consumer's top-level resolution, where npm eagerly satisfies its OPTIONAL peer
-  `@typeschema/main` — and `@typeschema/zod` pins `zod@^3.23.8` while `@getloopscale/loopzero-sdk` requires
+  `@typeschema/main` — and `@typeschema/zod` pins `zod@^3.23.8` while `loopzero-sdk` requires
   `zod@^4.0.0`. Two transitive chains, mutually exclusive, neither of them ours. As a dependency it
   resolves inside this package's own subtree and the conflict does not arise.
 
@@ -107,12 +107,12 @@
 
 - b187501: The `zod` peer is `^4.0.0`, and the package is developed and tested against zod 4.
 
-  It advertised `^3.25.0 || ^4.0.0` while its own peer chain forbids zod 3: `@getloopscale/loopzero-react` requires
-  `@getloopscale/loopzero-sdk@^1.1.0`, and `@getloopscale/loopzero-sdk@1.9.0` requires `zod@^4.0.0`. The repository meanwhile
+  It advertised `^3.25.0 || ^4.0.0` while its own peer chain forbids zod 3: `loopzero-react` requires
+  `loopzero-sdk@^1.1.0`, and `loopzero-sdk@1.9.0` requires `zod@^4.0.0`. The repository meanwhile
   built and tested the package against `zod@3.25.76`, so the version tested was not a version a
   consumer can install. Both halves are now the same version.
 
-  This does not on its own make `npm install @getloopscale/loopzero-plugin-forms` succeed — see #64.
+  This does not on its own make `npm install loopzero-plugin-forms` succeed — see #64.
 
 ### Patch Changes
 
@@ -143,26 +143,26 @@
 
 ### Patch Changes
 
-- 03b1b5d: Every published export now carries documentation an editor can show. Previously 63.4% of them did (230 of 363), and two packages showed nothing at all: `@getloopscale/loopzero-auth-github` and `@getloopscale/loopzero-auth-google` measured 0/4, because their module headers began with `@getloopscale/loopzero-...`, which TypeScript parses as a tag name and swallows the whole block — text was written and no reader ever got it.
+- 03b1b5d: Every published export now carries documentation an editor can show. Previously 63.4% of them did (230 of 363), and two packages showed nothing at all: `loopzero-auth-github` and `loopzero-auth-google` measured 0/4, because their module headers began with `loopzero-...`, which TypeScript parses as a tag name and swallows the whole block — text was written and no reader ever got it.
 
   Seven docblocks were also stranded above another docblock, so they attached to nothing: the symbol they described shipped undocumented and the text shipped invisible. `defineCopilot`'s documentation, including its full usage example, was one of them.
 
   Type shapes are unchanged. This is visible to consumers because documentation ships in the `.d.ts`.
 
-- 65555ad: Drop the `loopzero` and `@getloopscale/loopzero-ui` peer dependencies, and document that `zod@^4` must be
+- 65555ad: Drop the `loopzero` and `loopzero-ui` peer dependencies, and document that `zod@^4` must be
   named at install time.
 
   Neither peer was imported by `src/`. The `loopzero` one was not merely decorative: it pulled
-  `@getloopscale/loopzero@0.48.13`, whose optional peer on `@getloopscale/loopzero-sdk@^4.52.1` collides with the
-  `@getloopscale/loopzero-sdk@^1.1.0` that `@getloopscale/loopzero-react@1.1.0` requires — an unsatisfiable tree that
+  `loopzero@0.48.13`, whose optional peer on `loopzero-sdk@^4.52.1` collides with the
+  `loopzero-sdk@^1.1.0` that `loopzero-react@1.1.0` requires — an unsatisfiable tree that
   `npm install` refuses even when the consumer pins zod.
 
   A default `npm install` still fails, for a cause outside this package: `@hookform/resolvers`
-  reaches `@typeschema/zod@0.14.0` (`zod@^3.23.8`) while `@getloopscale/loopzero-react@1.1.0` reaches
-  `@getloopscale/loopzero-sdk@1.9.0` (`zod@^4.0.0`). Naming `zod@^4` at the root resolves it, and the README
+  reaches `@typeschema/zod@0.14.0` (`zod@^3.23.8`) while `loopzero-react@1.1.0` reaches
+  `loopzero-sdk@1.9.0` (`zod@^4.0.0`). Naming `zod@^4` at the root resolves it, and the README
   carries the chain plus the reason it is not fixable here.
 
-- bfa7409: The README examples now use the API `@getloopscale/loopzero@0.48` exports, and every one of them was verified by compiling it rather than by reading it. Ten names they told you to import — `defineConfig`, `defineRoute`, `definePlugin`, `defineAction`, `defineAgentTool`, `defineLoopZeroConfig`, `defineAgentEndpoint`, `streamAgentRun`, `createConversationHistory`, `useAgentStream` — exist in none of that version's 24 export subpaths. Copying the first block of most of these READMEs produced code that did not compile.
+- bfa7409: The README examples now use the API `loopzero@0.48` exports, and every one of them was verified by compiling it rather than by reading it. Ten names they told you to import — `defineConfig`, `defineRoute`, `definePlugin`, `defineAction`, `defineAgentTool`, `defineLoopZeroConfig`, `defineAgentEndpoint`, `streamAgentRun`, `createConversationHistory`, `useAgentStream` — exist in none of that version's 24 export subpaths. Copying the first block of most of these READMEs produced code that did not compile.
 
   The `auth-google` and `auth-magic-link` wiring examples changed shape rather than names: the auth orchestrator takes Node's `IncomingMessage`/`ServerResponse`, and no handler surface LoopZero exposes today hands you those, so the examples show a Node server and state the gap.
 
@@ -202,13 +202,13 @@
 
 ### Minor Changes
 
-- f67e21e: Migrate the generic UI primitives to `@getloopscale/ui`, completing the `@getloopscale/loopzero-ui` v1 split.
+- f67e21e: Migrate the generic UI primitives to `@getloopscale/ui`, completing the `loopzero-ui` v1 split.
 
-  `@getloopscale/loopzero-ui@1.0.0` moved its 54 non-AI components to `@getloopscale/ui` and became AI-exclusive. These two packages never ran that migration, so they kept importing `Alert`, `Button`, `CodeBlock`, `CopyButton`, `DropdownMenu`, `FormField` and `Tooltip` from `@getloopscale/loopzero-ui`, where those symbols no longer exist. Both were published broken: importing `@getloopscale/loopzero-plugin-canvas/ui` or `<LoopZeroField>` failed to resolve, and the workspace had `typecheck` (10 errors), `build` (DTS) and 4 test suites red.
+  `loopzero-ui@1.0.0` moved its 54 non-AI components to `@getloopscale/ui` and became AI-exclusive. These two packages never ran that migration, so they kept importing `Alert`, `Button`, `CodeBlock`, `CopyButton`, `DropdownMenu`, `FormField` and `Tooltip` from `loopzero-ui`, where those symbols no longer exist. Both were published broken: importing `loopzero-plugin-canvas/ui` or `<LoopZeroField>` failed to resolve, and the workspace had `typecheck` (10 errors), `build` (DTS) and 4 test suites red.
 
-  `DiffViewer` stays on `@getloopscale/loopzero-ui` — it is an AI component and did not move.
+  `DiffViewer` stays on `loopzero-ui` — it is an AI component and did not move.
 
-  **Action required:** install `@getloopscale/ui` (`>=0.22.0 <1`) alongside `@getloopscale/loopzero-ui`. It is a required peer of `@getloopscale/loopzero-plugin-canvas` and an optional one of `@getloopscale/loopzero-plugin-forms` (only the styled `<LoopZeroField>` tier needs it; the `useLoopZeroField()` headless hook stays peer-free).
+  **Action required:** install `@getloopscale/ui` (`>=0.22.0 <1`) alongside `loopzero-ui`. It is a required peer of `loopzero-plugin-canvas` and an optional one of `loopzero-plugin-forms` (only the styled `<LoopZeroField>` tier needs it; the `useLoopZeroField()` headless hook stays peer-free).
 
 ## 0.1.4
 
@@ -227,7 +227,7 @@
 
 - 9c99e77: Extract `LoopZeroForm`'s error routing into exported pure helpers — `extractFieldsFromError` and `routeActionError` — so it can be unit-tested against the single source the component actually uses (#227). Previously the test duplicated the catch-block logic, so it could pass even if the component diverged. `LoopZeroForm`'s behavior is unchanged (ActionInputError `fields` → RHF `setError`; any other error re-thrown). Additive exports.
 
-All notable changes to `@getloopscale/loopzero-plugin-forms` will be documented in this file.
+All notable changes to `loopzero-plugin-forms` will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
@@ -238,8 +238,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- **`<LoopZeroField>` crashed `/memory` page with "FormField subcomponents must be inside <FormField>."** at runtime. Root cause: plugin imported `FormField` via sub-path `@getloopscale/loopzero-ui/form-field` (raw chunk served by Vite), while consumer apps typically import `FormField` via main barrel `@getloopscale/loopzero-ui` (Vite-optimized bundle). The two import paths produce TWO distinct `FormFieldContext` instances at runtime; `useFormField()` inside the consumer's `<FormField.Control>` reads `null` from the plugin's `<FormField>` provider and throws.
-- Fix: switch plugin's import from `@getloopscale/loopzero-ui/form-field` → `@getloopscale/loopzero-ui` (main barrel). Both plugin and consumer now share Vite's optimized chunk; single `FormFieldContext` instance.
+- **`<LoopZeroField>` crashed `/memory` page with "FormField subcomponents must be inside <FormField>."** at runtime. Root cause: plugin imported `FormField` via sub-path `loopzero-ui/form-field` (raw chunk served by Vite), while consumer apps typically import `FormField` via main barrel `loopzero-ui` (Vite-optimized bundle). The two import paths produce TWO distinct `FormFieldContext` instances at runtime; `useFormField()` inside the consumer's `<FormField.Control>` reads `null` from the plugin's `<FormField>` provider and throws.
+- Fix: switch plugin's import from `loopzero-ui/form-field` → `loopzero-ui` (main barrel). Both plugin and consumer now share Vite's optimized chunk; single `FormFieldContext` instance.
 - Discovered via `/dogfood-app full` Phase 4-35 (visual /memory page render with Chrome MCP). Previous unit tests didn't catch it because vitest happy-dom uses a single React module + no Vite optimizeDeps bundling.
 
 ## [0.1.1] - 2026-06-03
@@ -247,16 +247,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - `<LoopZeroField>` browser compat: replaced `(globalThis as any).require?.(...)` lazy
-  load with a static ESM import from `@getloopscale/loopzero-ui/form-field`. The previous
+  load with a static ESM import from `loopzero-ui/form-field`. The previous
   approach always failed at render (browser ESM has no `globalThis.require`),
   effectively making the styled tier unusable in v0.1.0. The fix changes the
   failure mode from "render-time throw" to "import-time module resolution
-  error" when `@getloopscale/loopzero-ui` is missing — clearer and tree-shakeable.
-- Consumers without `@getloopscale/loopzero-ui`: continue using `useLoopZeroField()` headless hook
+  error" when `loopzero-ui` is missing — clearer and tree-shakeable.
+- Consumers without `loopzero-ui`: continue using `useLoopZeroField()` headless hook
   (works peer-free, as documented in README cookbook 3).
 
 ## [0.1.0] - 2026-06-03
 
 ### Added
 
-- Initial scaffold — package.json with peer-deps (react>=19, react-hook-form^7.50, @hookform/resolvers^5, zod ^3.25 || ^4, loopzero>=0.2.3, @getloopscale/loopzero-react>=1.1.0; optional @getloopscale/loopzero-ui>=0.13.0).
+- Initial scaffold — package.json with peer-deps (react>=19, react-hook-form^7.50, @hookform/resolvers^5, zod ^3.25 || ^4, loopzero>=0.2.3, loopzero-react>=1.1.0; optional loopzero-ui>=0.13.0).

@@ -8,7 +8,7 @@ export default defineConfig({
     // `dist/`. Coverage runs (the SonarQube job) do not build first, so that import failed to
     // resolve. Resolving to the sibling's source runs the same code without needing a build.
     alias: {
-      '@getloopscale/loopzero-auth-magic-link': fileURLToPath(
+      'loopzero-auth-magic-link': fileURLToPath(
         new URL('../auth-magic-link/src/index.ts', import.meta.url),
       ),
     },

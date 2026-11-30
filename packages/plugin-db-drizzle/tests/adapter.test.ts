@@ -12,7 +12,7 @@
  * runtime surface to publish, so `register()` touches nothing — deliberately,
  * not by omission.
  */
-import type { LoopZeroApp } from '@getloopscale/loopzero/server'
+import type { LoopZeroApp } from 'loopzero/server'
 import { describe, expect, it, vi } from 'vitest'
 
 import { drizzleDb } from '../src/index.js'

@@ -5,7 +5,7 @@
  * consumer wired knew exactly one gateway while the types it programmed against
  * knew several. These tests hold that closed.
  */
-import type { LoopZeroApp } from '@getloopscale/loopzero/server'
+import type { LoopZeroApp } from 'loopzero/server'
 import { describe, expect, it, vi } from 'vitest'
 
 import { createMemoryStore } from '../src/idempotency-store.js'
@@ -45,7 +45,7 @@ const REQUEST = { rawBody: '{}', headers: {} }
 /**
  * A stand-in for what the framework actually passes to `register()`.
  *
- * Typed as the REAL `LoopZeroApp` from `@getloopscale/loopzero/server`, so the compiler — not a
+ * Typed as the REAL `LoopZeroApp` from `loopzero/server`, so the compiler — not a
  * comment — is what proves the plugin speaks the framework's contract. The
  * fabricated `LoopZeroPluginApp` this replaces declared `registerRoute` and
  * `hasRoute`, neither of which exists, and type-checked anyway because

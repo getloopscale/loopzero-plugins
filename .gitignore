@@ -46,7 +46,7 @@ tmp/
 **/__pycache__/
 *.pyc
 
-# Kit de manutencao (Squad) instalado em .claude/ — nao versionado
+# Personal tooling, never versioned
 .claude/
 .pytest_cache/
 .doc-probes/

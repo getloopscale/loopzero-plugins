@@ -1,4 +1,4 @@
-import { Body, Get, Post, Req } from '@getloopscale/loopzero-http'
+import { Body, Get, Post, Req } from 'loopzero-http'
 
 import { artifactSchema } from '../schema.js'
 

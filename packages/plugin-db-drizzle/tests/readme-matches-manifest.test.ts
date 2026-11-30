@@ -1,7 +1,7 @@
 /**
  * The README describes the package that ships, not an earlier design of it.
  *
- * It told readers that `@getloopscale/loopzero-orm` was a required peer the plugin wraps, that the plugin
+ * It told readers that `loopzero-orm` was a required peer the plugin wraps, that the plugin
  * re-exports orm's Repository surface, and that the package is MIT. None of it was true of the
  * published 0.6.0: the peers were `drizzle-orm`, `reflect-metadata` and `loopzero`, `dist/index.js`
  * imports nothing from orm, and `package.json` says Apache-2.0. A reader who followed the install
@@ -54,7 +54,7 @@ describe('plugin-db-drizzle README against the shipped package', () => {
     expect(installed.filter((name) => !allowed.has(name))).toEqual([])
   })
 
-  it('does not claim to re-export or wrap @getloopscale/loopzero-orm', () => {
+  it('does not claim to re-export or wrap loopzero-orm', () => {
     expect(Object.keys(entry).sort()).toEqual([
       'buildDbCommands',
       'buildDevtoolsTab',
@@ -72,7 +72,7 @@ describe('plugin-db-drizzle README against the shipped package', () => {
   })
 
   it('does not declare reflect-metadata, which nothing in this package loads', () => {
-    // `reflect-metadata` was declared for `@getloopscale/loopzero-orm` entities this package never touches.
+    // `reflect-metadata` was declared for `loopzero-orm` entities this package never touches.
     expect(Object.keys(manifest.peerDependencies)).not.toContain('reflect-metadata')
   })
 

@@ -1,5 +1,5 @@
 /**
- * @getloopscale/loopzero-plugin-realtime — `defineRealtimeProvider` extension helper.
+ * loopzero-plugin-realtime — `defineRealtimeProvider` extension helper.
  *
  * Pass-through identity function with type narrowing — useful as a
  * documentation + extension boundary for consumer-supplied adapters
@@ -15,7 +15,7 @@ import type { RealtimeProvider } from './types.js'
  *
  * @example
  * ```ts
- * import { defineRealtimeProvider } from "@getloopscale/loopzero-plugin-realtime";
+ * import { defineRealtimeProvider } from "loopzero-plugin-realtime";
  *
  * export const RedisRealtimeProvider = defineRealtimeProvider({
  *   name: "redis",

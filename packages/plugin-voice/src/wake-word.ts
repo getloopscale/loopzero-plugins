@@ -1,5 +1,5 @@
 /**
- * On-device wake-word detection for @getloopscale/loopzero-plugin-voice.
+ * On-device wake-word detection for loopzero-plugin-voice.
  *
  * A template-matching keyword spotter: the user enrolls a few utterances of the wake word, each is
  * reduced to MFCC frames, and the live microphone stream is compared against those templates with
@@ -262,11 +262,11 @@ function speechTemplate(clip: AudioClip): WakeWordTemplate {
  */
 export function enrollWakeWord(wakeWord: string, clips: AudioClip[]): WakeWordProfile {
   if (wakeWord.trim() === '') {
-    throw new VoicePluginConfigError('@getloopscale/loopzero-plugin-voice: wakeWord must be a non-empty string.')
+    throw new VoicePluginConfigError('loopzero-plugin-voice: wakeWord must be a non-empty string.')
   }
   if (clips.length < 2) {
     throw new VoicePluginConfigError(
-      '@getloopscale/loopzero-plugin-voice: wake-word enrollment needs at least 2 utterances (3 recommended).',
+      'loopzero-plugin-voice: wake-word enrollment needs at least 2 utterances (3 recommended).',
     )
   }
   const templates = clips.map(speechTemplate)
@@ -313,7 +313,7 @@ export function createWakeWordDetector(opts: WakeWordDetectorOptions): WakeWordD
   const { profile, onWake } = opts
   const cooldownFrames = Math.round((opts.cooldownMs ?? 2000) / 10)
   if (profile.templates.length === 0) {
-    throw new VoicePluginConfigError('@getloopscale/loopzero-plugin-voice: wake-word profile has no templates.')
+    throw new VoicePluginConfigError('loopzero-plugin-voice: wake-word profile has no templates.')
   }
 
   let pending = new Float32Array(0)
@@ -412,7 +412,7 @@ export async function startWakeWordListener(
   const md = g.navigator?.mediaDevices
   if (md === undefined || typeof md.getUserMedia !== 'function' || g.AudioContext === undefined) {
     throw new VoicePluginConfigError(
-      '@getloopscale/loopzero-plugin-voice: wake-word listening needs getUserMedia and Web Audio in a secure context (HTTPS or localhost).',
+      'loopzero-plugin-voice: wake-word listening needs getUserMedia and Web Audio in a secure context (HTTPS or localhost).',
     )
   }
   let stream: MediaStream

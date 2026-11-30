@@ -1,4 +1,4 @@
-import { Post, Req } from '@getloopscale/loopzero-http'
+import { Post, Req } from 'loopzero-http'
 
 import { processWebhook, type WebhookResult } from '../webhook.js'
 import type { WebhookRegistry } from '../webhook.js'

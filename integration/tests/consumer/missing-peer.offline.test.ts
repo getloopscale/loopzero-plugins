@@ -20,7 +20,7 @@
  * Node resolves a symlink to its real path and resolution walked up into the monorepo — measuring
  * the monorepo while believing it measured a consumer.
  *
- * What it pins today is a DEFECT, deliberately: `@getloopscale/loopzero-plugin-forms` documents a headless tier
+ * What it pins today is a DEFECT, deliberately: `loopzero-plugin-forms` documents a headless tier
  * usable "in any React stack", and its only entry point cannot be imported without the UI package.
  * When that becomes reachable this test fails, which is the correct signal and the reason to write
  * it as an assertion rather than a note.
@@ -48,7 +48,7 @@ function storePath(prefix: string, inner: string): string | undefined {
 }
 
 /**
- * A consumer project holding `@getloopscale/loopzero-plugin-forms` and the peers named in `peers`.
+ * A consumer project holding `loopzero-plugin-forms` and the peers named in `peers`.
  *
  * The plugin's `dist` is COPIED. Everything else is symlinked, which is safe for them: they are
  * leaves here, and nothing about this test depends on where THEIR dependencies resolve.
@@ -58,7 +58,7 @@ function consumer(peers: readonly (readonly [string, string])[]): string {
   created.push(root)
   writeFileSync(join(root, 'package.json'), '{"name":"probe","type":"module","private":true}')
 
-  const target = join(root, 'node_modules', '@getloopscale', 'loopzero-plugin-forms')
+  const target = join(root, 'node_modules', 'loopzero-plugin-forms')
   mkdirSync(target, { recursive: true })
   for (const entry of ['dist', 'package.json']) {
     cpSync(join(REPO_ROOT, 'packages', 'plugin-forms', entry), join(target, entry), {
@@ -83,8 +83,8 @@ const PEERS_WITHOUT_UI = [
   ['react-hook-form@', 'react-hook-form'],
   ['@hookform+resolvers@', '@hookform/resolvers'],
   // `loopzero` since getloopscale/loopzero#453: `useAction` moved into the framework, out of
-  // `@getloopscale/loopzero-react` — one published version, no repository, an unsatisfiable SDK peer.
-  ['loopzero@0.52', 'loopzero'],
+  // `loopzero-react` — one published version, no repository, an unsatisfiable SDK peer.
+  ['loopzero@0.1.0', 'loopzero'],
   ['react-router@', 'react-router'],
   ['zod@4', 'zod'],
 ] as const
@@ -95,7 +95,7 @@ async function importBarrel(
 ): Promise<{ ok: boolean; code?: string; keys?: string[] }> {
   // Import by file URL into the fixture's own copy, so resolution starts there.
   const entry = pathToFileURL(
-    join(root, 'node_modules', '@getloopscale', 'loopzero-plugin-forms', 'dist', 'index.js'),
+    join(root, 'node_modules', 'loopzero-plugin-forms', 'dist', 'index.js'),
   ).href
   try {
     const mod = (await import(entry)) as Record<string, unknown>
@@ -105,7 +105,7 @@ async function importBarrel(
   }
 }
 
-describe('@getloopscale/loopzero-plugin-forms without @getloopscale/ui', () => {
+describe('loopzero-plugin-forms without @getloopscale/ui', () => {
   it('cannot be imported at all — not "throws at first render"', async () => {
     const result = await importBarrel(consumer(PEERS_WITHOUT_UI))
 

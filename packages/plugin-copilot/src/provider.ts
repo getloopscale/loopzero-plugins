@@ -1,5 +1,5 @@
 /**
- * @getloopscale/loopzero-plugin-copilot — Provider extension helper (P#11 public).
+ * loopzero-plugin-copilot — Provider extension helper (P#11 public).
  *
  * Pass-through identity for the {@link CopilotRealtimeProvider} structural
  * interface — mirrors the consumer-supplied provider pattern from P#9 D2 /

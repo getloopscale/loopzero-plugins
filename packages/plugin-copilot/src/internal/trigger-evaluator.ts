@@ -1,5 +1,5 @@
 /**
- * @getloopscale/loopzero-plugin-copilot — Trigger evaluator (P#11 internal).
+ * loopzero-plugin-copilot — Trigger evaluator (P#11 internal).
  *
  * Per ADR D3 — declarative reactive model. Maps P#9 RealtimeFrame to
  * matching triggers. Per ADR D2 — filters out frames originating from

@@ -30,9 +30,9 @@
  * "send-only assertion that claims more than it proves" B-004's own DoD refuses.
  */
 
-import { createMemoryStore, magicLink } from '@getloopscale/loopzero-auth-magic-link'
-import { ResendProvider, sendMagicLink } from '@getloopscale/loopzero-plugin-email'
-import type { EmailMessage, EmailProvider, SendResult } from '@getloopscale/loopzero-plugin-email'
+import { createMemoryStore, magicLink } from 'loopzero-auth-magic-link'
+import { ResendProvider, sendMagicLink } from 'loopzero-plugin-email'
+import type { EmailMessage, EmailProvider, SendResult } from 'loopzero-plugin-email'
 import { expect, it } from 'vitest'
 
 import type { IncomingMessage } from 'node:http'

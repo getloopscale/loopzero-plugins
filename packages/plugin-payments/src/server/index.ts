@@ -1,7 +1,7 @@
 /**
- * Controller surface for `@getloopscale/loopzero-plugin-payments`.
+ * Controller surface for `loopzero-plugin-payments`.
  *
- * Split from the package root so the decorator runtime (`@getloopscale/loopzero-http`, an OPTIONAL peer) is only
+ * Split from the package root so the decorator runtime (`loopzero-http`, an OPTIONAL peer) is only
  * loaded by an app that extends the controller. An app calling `processWebhook` directly installs
  * nothing extra.
  */

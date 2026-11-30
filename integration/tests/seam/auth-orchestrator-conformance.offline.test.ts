@@ -1,7 +1,7 @@
 /**
  * `auth-google`, driven by the orchestrator LoopZero actually uses.
  *
- * B-001's DoD names "the `AuthProvider` contract from `@getloopscale/loopzero-sdk/server/auth`" as the surface
+ * B-001's DoD names "the `AuthProvider` contract from `loopzero-sdk/server/auth`" as the surface
  * to test against. Measured, `AuthProvider` is an `export type` — the module's runtime exports
  * are `Auth`, `validateReturnTo` and five error classes. Nothing can be handed to a type,
  * so this suite targets `Auth.create` instead, and the DoD is corrected rather than satisfied
@@ -26,8 +26,8 @@
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from 'node:http'
 import { type AddressInfo } from 'node:net'
 
-import { google } from '@getloopscale/loopzero-auth-google'
-import { Auth } from '@getloopscale/loopzero-sdk/server/auth'
+import { google } from 'loopzero-auth-google'
+import { Auth } from 'loopzero-sdk/server/auth'
 import { createSessionManager } from 'loopzero/server/auth'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 
@@ -208,7 +208,7 @@ describe('the real auth orchestrator is what drives a provider', () => {
     // callback with AuthCallbackError — in 2.18.0 and still in 4.53.1, so it survived a major.
     //
     // Filed as B-019, fixed upstream in getloopscale/loopzero-sdk#377, shipped in
-    // `@getloopscale/loopzero-sdk@4.54.0`. The cookie name is now an exported const used at the write site,
+    // `loopzero-sdk@4.54.0`. The cookie name is now an exported const used at the write site,
     // so there is one name rather than two.
     //
     // It stays a round trip rather than becoming an assertion about a header: a conformance
@@ -299,21 +299,21 @@ describe('the sdk major this suite assumes', () => {
 
     // Both sides read from disk. A hardcoded major would restate the manifest in a second place
     // that can drift from it — the shape two other gates in this repository were fixed for.
-    const pkg = manifestOf('@getloopscale/loopzero-auth-github') as {
+    const pkg = manifestOf('loopzero-auth-github') as {
       peerDependencies?: Record<string, string>
     }
-    const declared = pkg.peerDependencies?.['@getloopscale/loopzero-sdk']
-    expect(declared, '@getloopscale/loopzero-auth-github stopped declaring an sdk peer range').toBeDefined()
+    const declared = pkg.peerDependencies?.['loopzero-sdk']
+    expect(declared, 'loopzero-auth-github stopped declaring an sdk peer range').toBeDefined()
 
-    const sdk = manifestOf('@getloopscale/loopzero-sdk/server/auth') as { version: string }
+    const sdk = manifestOf('loopzero-sdk/server/auth') as { version: string }
 
     const declaredMajor = Number(/(\d+)/.exec(declared!)?.[1])
     const resolvedMajor = Number(sdk.version.split('.')[0])
 
     expect(
       resolvedMajor,
-      `@getloopscale/loopzero-sdk resolved to ${sdk.version}, outside the ${declared} that ` +
-        '@getloopscale/loopzero-auth-github declares. `defineAuth` is a function in sdk 2.x and absent in 4.x, ' +
+      `loopzero-sdk resolved to ${sdk.version}, outside the ${declared} that ` +
+        'loopzero-auth-github declares. `defineAuth` is a function in sdk 2.x and absent in 4.x, ' +
         'where the orchestrator is the `Auth` class — so this suite cannot run. The PACKAGES are ' +
         'unaffected: they import types only, and those types exist in both majors. Either pin the ' +
         'sdk back, or migrate this suite to `Auth` and update this assertion deliberately.',

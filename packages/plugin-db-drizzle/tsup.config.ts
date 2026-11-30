@@ -12,7 +12,7 @@ export default defineConfig({
   // Workers-style runtimes do not resolve (#38). The default flips in tsup 9.
   removeNodeProtocol: false,
   external: [
-    '@getloopscale/loopzero-orm',
+    'loopzero-orm',
     'drizzle-orm',
     'drizzle-kit',
     'reflect-metadata',

@@ -1,5 +1,5 @@
 /**
- * @getloopscale/loopzero-plugin-payments — typed webhook dispatcher.
+ * loopzero-plugin-payments — typed webhook dispatcher.
  *
  * Per plan p6-plugin-payments v1.0 § Phase 2 / T2.1 + T2.2.
  * Blueprint ADR D1 + Q2 — `defineStripeWebhook(eventType, handler)` provides

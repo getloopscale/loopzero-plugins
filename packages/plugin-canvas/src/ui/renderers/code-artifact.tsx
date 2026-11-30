@@ -3,7 +3,7 @@ import { CodeBlock } from '@getloopscale/ui'
 import type { ArtifactRendererProps } from './types.js'
 
 /**
- * CodeArtifact — delegates to `@getloopscale/loopzero-ui/CodeBlock` composite which
+ * CodeArtifact — delegates to `loopzero-ui/CodeBlock` composite which
  * already handles language label + copy button + (optional) "$ " prefix
  * for terminal output. T2.1 of canvas-ecosystem-refactor.
  */

@@ -1,7 +1,7 @@
 /**
  * CRUD route handlers for artifact storage. Returns Web Standards
  * `Request → Response` functions the consumer wires via `defineRoute`
- * shims (same pattern as `@getloopscale/loopzero-plugin-voice`).
+ * shims (same pattern as `loopzero-plugin-voice`).
  *
  * Endpoints:
  *

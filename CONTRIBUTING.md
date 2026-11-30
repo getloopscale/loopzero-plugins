@@ -31,15 +31,15 @@ CI runs all gates. Changesets bot opens a release PR; merging that publishes.
 
 ## First-party gates (re-stated from README)
 
-A plugin earns its place in `@getloopscale/loopzero-plugin-*` only when ALL hold:
+A plugin earns its place in `loopzero-plugin-*` only when ALL hold:
 
-| Gate                                    | Verification                                                       |
-| --------------------------------------- | ------------------------------------------------------------------ |
-| 1+ app in production                    | Public link or attestation in proposal                             |
-| 3+ requests                             | Issue/discussion links                                             |
+| Gate                                    | Verification                                                           |
+| --------------------------------------- | ---------------------------------------------------------------------- |
+| 1+ app in production                    | Public link or attestation in proposal                                 |
+| 3+ requests                             | Issue/discussion links                                                 |
 | Not duplicating core                    | Reviewer check against `packages/loopzero/src/server/index.ts` exports |
-| Maintainable (<100 LOC OR <1 week/year) | Reviewer estimation                                                |
-| Tests + fixture                         | Required in the package PR                                         |
+| Maintainable (<100 LOC OR <1 week/year) | Reviewer estimation                                                    |
+| Tests + fixture                         | Required in the package PR                                             |
 
 Plugins not meeting all five live in community space (`@<your-scope>/loopzero-plugin-<name>`).
 
@@ -80,7 +80,7 @@ packages/plugin-<name>/
 ├── tests/
 │   ├── unit/<name>.test.ts   # unit tests (vitest)
 │   └── fixtures/             # mini fixture proving end-to-end
-├── package.json              # name: "@getloopscale/loopzero-plugin-<name>", peer-dep loopzero
+├── package.json              # name: "loopzero-plugin-<name>", peer-dep loopzero
 ├── tsconfig.json             # extends ../../tsconfig.base.json
 ├── tsup.config.ts            # build to dist/
 ├── README.md                 # usage example + options reference
@@ -93,7 +93,7 @@ Minimum `package.json`:
 
 ```json
 {
-  "name": "@getloopscale/loopzero-plugin-<name>",
+  "name": "loopzero-plugin-<name>",
   "version": "0.0.0",
   "type": "module",
   "main": "./dist/index.js",
@@ -127,7 +127,7 @@ export interface MyPluginOptions {
 export default function myPlugin(options: MyPluginOptions = {}): LoopZeroPlugin {
   // `plugin(name)` synthesises `register(app)` from the hooks and decorations you
   // chain — you never write the imperative body.
-  return plugin('@getloopscale/loopzero-plugin-<name>').decorateRequest('myPlugin', options).build()
+  return plugin('loopzero-plugin-<name>').decorateRequest('myPlugin', options).build()
 }
 ```
 

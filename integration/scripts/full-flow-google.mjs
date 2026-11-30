@@ -25,7 +25,7 @@
  *
  * Run it after changing anything in that path:
  *
- *   pnpm --filter @getloopscale/loopzero-plugins-integration flow:google
+ *   pnpm --filter loopzero-plugins-integration flow:google
  *
  * Two rules, inherited from `full-flow-github.mjs` where both were learned by getting them wrong:
  *
@@ -76,7 +76,7 @@ import { createServer } from 'node:http'
 import { randomBytes } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 
-import { google } from '@getloopscale/loopzero-auth-google'
+import { google } from 'loopzero-auth-google'
 
 function readEnv() {
   const env = {}

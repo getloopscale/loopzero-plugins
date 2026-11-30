@@ -1,15 +1,4 @@
-# @getloopscale/loopzero-plugin-realtime
-
-## 0.3.0
-
-### Minor Changes
-
-- bc6fe2d: Import `SubscriptionCtx` from `@getloopscale/loopzero-sdk/subscription` instead of mirroring it. `MountedSubscriptionCtx` is now a deprecated alias of it. `@getloopscale/loopzero-sdk` (`>=4.54.0`) is a new optional peer; the import is type-only.
-
-### Patch Changes
-
-- ee83b88: The `@getloopscale/loopzero-sdk` peer floor is now `>=5.12.1`, the version the package builds against. A floor below it admits sdk releases that were never compiled against.
-- bffdebf: The `@getloopscale/loopzero-sdk` peer floor is now `>=5.12.1`. Earlier sdk releases (such as 4.54.0) have no `defineSubscription` in `@getloopscale/loopzero-sdk/subscription`, which the plugin and its README use.
+# loopzero-plugin-realtime
 
 ## 0.2.2
 
@@ -21,7 +10,7 @@
 
   It stopped being decorative when a gate started installing the bottom of every declared range: pinning `loopzero@0.4.0` (published, deprecated) and hoisting it made `loopzero/client` in a sibling package resolve to a version predating half its surface. A range nobody could sensibly be on was breaking a check for everybody.
 
-  Nothing installable changes for a real consumer. `@getloopscale/loopzero-plugin-realtime@0.2.1` cannot work against `loopzero@0.4.0` — the room-mounting and server-scanner conventions it documents did not exist there — so the narrowed range describes what was already true.
+  Nothing installable changes for a real consumer. `loopzero-plugin-realtime@0.2.1` cannot work against `loopzero@0.4.0` — the room-mounting and server-scanner conventions it documents did not exist there — so the narrowed range describes what was already true.
 
 ## 0.2.1
 
@@ -41,7 +30,7 @@
 
 - 564b8eb: A client subscribing to a Yjs room now receives the document's current state, instead of an empty one until somebody types. The second person to open a document sees what the first wrote.
 
-  It arrives as one ordinary `yjs-update` frame delivered to that subscriber alone, so nothing on your side needs to distinguish it — in Yjs a full state encoding _is_ an update. Its `connectionId` is `@getloopscale/loopzero-plugin-realtime#server`, because the frame comes from the room rather than from a participant.
+  It arrives as one ordinary `yjs-update` frame delivered to that subscriber alone, so nothing on your side needs to distinguish it — in Yjs a full state encoding _is_ an update. Its `connectionId` is `loopzero-plugin-realtime#server`, because the frame comes from the room rather than from a participant.
 
   **Behaviour change worth checking:** a subscriber to a non-empty room receives one frame it did not receive before. If you have a test asserting an exact frame count on join, it will need updating — types are unchanged, so `tsc` will not tell you.
 
@@ -97,18 +86,18 @@
 
 ### Patch Changes
 
-- 46b22c8: Seven `@getloopscale/loopzero-*` peer dependencies that no package imported are removed.
+- 46b22c8: Seven `loopzero-*` peer dependencies that no package imported are removed.
 
   Each appeared in the source only inside comments — several of them in comments explaining the
   structural shape chosen precisely to AVOID depending on the package, and one in
   `plugin-payments` stating outright that "plugin doesn't take a peerDep on a specific
-  @getloopscale/loopzero-orm version". A peer nobody imports is not inert: it drags its own dependency tree into
-  the consumer's resolution, which is how `@getloopscale/loopzero-plugin-forms` became impossible to install
+  loopzero-orm version". A peer nobody imports is not inert: it drags its own dependency tree into
+  the consumer's resolution, which is how `loopzero-plugin-forms` became impossible to install
   with npm (#64).
 
-  Removed: `@getloopscale/loopzero-sdk` from plugin-canvas and plugin-realtime, `@getloopscale/loopzero-orm` from
-  plugin-db-drizzle and plugin-payments, and `@getloopscale/loopzero-plugin-canvas`, `@getloopscale/loopzero-plugin-voice` and
-  `@getloopscale/loopzero-ui` from plugin-copilot. Nothing imported them, so no consumer code changes.
+  Removed: `loopzero-sdk` from plugin-canvas and plugin-realtime, `loopzero-orm` from
+  plugin-db-drizzle and plugin-payments, and `loopzero-plugin-canvas`, `loopzero-plugin-voice` and
+  `loopzero-ui` from plugin-copilot. Nothing imported them, so no consumer code changes.
 
 - db67bbc: Removes `RoomContextValue.subscribe`, which nothing called.
 
@@ -134,18 +123,18 @@
 
 ### Patch Changes
 
-- 617483a: Uma edição Yjs passou a chegar aos outros clientes (#53).
+- 617483a: A Yjs edit now reaches the other clients (#53).
 
-  `applyYjsUpdate` aplicava os bytes no `Y.Doc` do servidor e **não notificava ninguém** — nenhum
-  observer no doc, nenhum `fanout` do tipo `yjs-update`. O autor via o próprio estado local e nenhum
-  outro cliente recebia nada. O mesmo valia para `applyYjsAwareness`, então cursores remotos nunca
-  apareciam.
+  `applyYjsUpdate` applied the bytes to the server's `Y.Doc` and **notified nobody**: no
+  observer on the doc, no `fanout` of type `yjs-update`. The author saw their own local state and no
+  other client received anything. The same held for `applyYjsAwareness`, so remote cursors never
+  appeared.
 
-  Efeito colateral do defeito: o ramo binário do `frameToOutput`, que codifica bytes em base64 para o
-  fio JSON, era código morto — nada produzia o frame que ele convertia.
+  Side effect of the defect: the binary branch of `frameToOutput`, which encodes bytes as base64 for the
+  JSON wire, was dead code, since nothing produced the frame it converted.
 
-  Os bytes recebidos são rebroadcast (O(update), não O(documento)) e o autor **não** é excluído do
-  fanout: Yjs é idempotente, e o frame carrega `connectionId` para o consumidor filtrar o próprio.
+  The received bytes are rebroadcast (O(update), not O(document)) and the author is **not** excluded from the
+  fanout: Yjs is idempotent, and the frame carries `connectionId` so the consumer can filter out its own.
 
 ## 0.1.2
 
@@ -162,7 +151,7 @@
 
 ### Patch Changes
 
-- d9a8e30: Align the plugin cluster to the hardened `@getloopscale/loopzero-sdk` 2.18.0 Harness (ecosystem M6). Bumped the `@getloopscale/loopzero-sdk` peer + dev dependency from the stale 1.x ranges (`>=1.6.0` / `>=1.0.0` / `>=1.7.0` / `npm:@getloopscale/loopzero-sdk@next`) to `^2.18.0` / `>=2.18.0`. The consumed surface (`AuthProvider` / `AuthResult` / `OAuthTransaction` from `@getloopscale/loopzero-sdk/server/auth`; `subscribe` for realtime) is stable across 1.x→2.x, so the alignment is a pin bump, not a migration. Also removed the phantom `@getloopscale/loopzero-plugin-rate-limit` peer dependency from `plugin-copilot` (no such package exists; its rate-limit config is a type-only opt-in — `no-stubs-no-mocks-no-wired` clean). Validated: all 11 packages typecheck + build + test green against 2.18.0 (661 tests).
+- d9a8e30: Align the plugin cluster to the hardened `loopzero-sdk` 2.18.0 Harness (ecosystem M6). Bumped the `loopzero-sdk` peer + dev dependency from the stale 1.x ranges (`>=1.6.0` / `>=1.0.0` / `>=1.7.0` / `npm:loopzero-sdk@next`) to `^2.18.0` / `>=2.18.0`. The consumed surface (`AuthProvider` / `AuthResult` / `OAuthTransaction` from `loopzero-sdk/server/auth`; `subscribe` for realtime) is stable across 1.x→2.x, so the alignment is a pin bump, not a migration. Also removed the phantom `loopzero-plugin-rate-limit` peer dependency from `plugin-copilot` (no such package exists; its rate-limit config is a type-only opt-in — `no-stubs-no-mocks-no-wired` clean). Validated: all 11 packages typecheck + build + test green against 2.18.0 (661 tests).
 - 3e7af67: Harden the server subscription bridge against mid-stream aborts and slow consumers (#195, #198). The abort listener is now registered before the `handleConnection` await (and an already-aborted signal is handled up front), so an abort during connection setup is observed instead of leaving the generator blocked forever and leaking the connection handle + listener; the listener is removed on both the error and normal/abort exit paths. The per-subscription frame queue is now bounded (`MAX_QUEUED_FRAMES`): on overflow the connection is disconnected (close code 1013, "try again later") so the client reconnects and resyncs rather than the server buffering without limit, and `onFrame` drops frames once stopped/aborted. No public API change.
 - be6ec38: Guard the Yjs provider against applying an update to a destroyed/garbage-collected `Y.Doc` (#194). In-flight `applyYjsUpdate`/`applyYjsAwareness` ops now hold a per-room refcount; `gcIfEmpty` defers both doc destruction and room eviction while the count is non-zero, so a concurrent `leaveRoom` can no longer destroy the doc mid-apply. An apply that still races room eviction is a safe no-op (post-await membership re-check) instead of touching a destroyed doc. This also closes the orphan where a room GC'd while its doc was still initializing leaked the `Y.Doc` (never destroyed). No public API change.
 - 962b42e: Fix a check-then-act race in the Yjs provider where concurrent `applyYjsUpdate`/`applyYjsAwareness` calls on a fresh room could each construct a `Y.Doc`, orphaning the first (and its `Awareness`) (#193). Doc creation is now memoized with a per-room single-flight promise so concurrent applies share exactly one `Y.Doc`; if init fails, the memo is cleared so a later apply can recreate it (no permanently bricked room). The redundant second `loadYjs()` per apply is also removed — `ensureYjs` returns the loaded modules in its bundle (#196). No public API change.
@@ -171,9 +160,9 @@
 
 ## [Unreleased]
 
-## [0.1.0] - 2026-06-04 (initial; unpublished — gated on @getloopscale/loopzero-sdk@1.7.0 @next)
+## [0.1.0] - 2026-06-04 (initial; unpublished — gated on loopzero-sdk@1.7.0 @next)
 
-Per plan [`p9-plugin-realtime-plan.md`](../../../.claude/knowledge-base/plans/p9-plugin-realtime-plan.md) v1.0 and blueprint [`p9-plugin-realtime-blueprint.md`](../../../.claude/knowledge-base/discoveries/blueprints/p9-plugin-realtime-blueprint.md) v1.0 (SHIPPABLE 99.2/100). Form 4 Hybrid: `RealtimeProvider` interface + `MemoryRealtimeProvider` default + `YjsRealtimeProvider` opt-in + `defineRealtimeProvider` extension. Consumes G8 `@getloopscale/loopzero-sdk/subscription` for WS transport.
+Per plan [`p9-plugin-realtime-plan.md`](../../../.claude/knowledge-base/plans/p9-plugin-realtime-plan.md) v1.0 and blueprint [`p9-plugin-realtime-blueprint.md`](../../../.claude/knowledge-base/discoveries/blueprints/p9-plugin-realtime-blueprint.md) v1.0 (SHIPPABLE 99.2/100). Form 4 Hybrid: `RealtimeProvider` interface + `MemoryRealtimeProvider` default + `YjsRealtimeProvider` opt-in + `defineRealtimeProvider` extension. Consumes G8 `loopzero-sdk/subscription` for WS transport.
 
 ### Added
 
@@ -186,12 +175,12 @@ Per plan [`p9-plugin-realtime-plan.md`](../../../.claude/knowledge-base/plans/p9
 - **`RealtimeConnectionHandle`** — release-on-disconnect semantics; idempotent.
 - **`mountRealtime({runtime, rooms, inputSchema?})`** — builds per-room subscription handlers ready to wire into G8 `defineSubscription` (D5).
 - **3 typed error classes** — `RealtimeError` (base) + `RealtimePresenceError` (carries Zod `issues`) + `RealtimeBroadcastError` + `RealtimeRoomNotFoundError` + `RealtimeAuthorizationError`.
-- **`@getloopscale/loopzero-plugin-realtime/react` sub-path** — `RoomProvider` + `useRoom` + `useOthers` + `usePresence` + `useUpdateMyPresence` + `useBroadcast` + `useYDoc` (D4). Peer React `>=18 || >=19` optional.
+- **`loopzero-plugin-realtime/react` sub-path** — `RoomProvider` + `useRoom` + `useOthers` + `usePresence` + `useUpdateMyPresence` + `useBroadcast` + `useYDoc` (D4). Peer React `>=18 || >=19` optional.
 - **Wire format** — `RealtimeFrame` discriminated union (`joined`/`left`/`presence-changed`/`broadcast`/`yjs-update`/`yjs-awareness`); binary Y bytes base64-encoded for JSON-safe transport in `RealtimeSubscriptionOutput`.
 
 ### Notes
 
-- **`@getloopscale/loopzero-sdk@>=1.7.0` REQUIRED peer.** Consumer installs `@getloopscale/loopzero-sdk@next` (or `latest` once promoted ~2026-07-15+). Plugin uses structural types (no hard SDK import) so workspace develop works against G8 develop branch (`sdk@1.7.0`).
+- **`loopzero-sdk@>=1.7.0` REQUIRED peer.** Consumer installs `loopzero-sdk@next` (or `latest` once promoted ~2026-07-15+). Plugin uses structural types (no hard SDK import) so workspace develop works against G8 develop branch (`sdk@1.7.0`).
 - **Node 22+ required.** CF Workers / Bun / Deno per-runtime adapters deferred to v0.x as separate packages OR via consumer-supplied `defineRealtimeProvider` (D8).
 - **Yjs `^13` pinned.** Liveblocks canonical (`@liveblocks/yjs:peerDependencies.yjs ^13`). Yjs ^14 RC explicitly excluded (lib0 internals diverged).
 - **React hooks are upstream-write deferred.** v0.1 ships local-state read hooks (useRoom/useOthers/usePresence) + optimistic-merge updater (useUpdateMyPresence). Server-side write loop (G8 subscribe upstream `.send()`) lands when G8 client API stabilizes upstream send — currently AsyncGenerator is read-only.
@@ -203,7 +192,7 @@ Per plan [`p9-plugin-realtime-plan.md`](../../../.claude/knowledge-base/plans/p9
 - **Bun + Deno adapters** — same trajectory as G8 D426.
 - **Liveblocks DevTools-style panel** — defer to G4 follow-up plugin; Chrome DevTools Network → WS covers debugging.
 - **loopzero-side scanner Vite plugin** for `app/rooms/**/*.ts` auto-mount — cross-repo follow-up.
-- **`@getloopscale/loopzero-plugin-realtime-react` sibling package** — rejected per D4; same package + sub-path is canonical.
+- **`loopzero-plugin-realtime-react` sibling package** — rejected per D4; same package + sub-path is canonical.
 - **dogfood-app cursors-in-canvas demo** — post-implementation session.
 - **npm publish** via `pnpm publish --tag next --access public` — calendar-gated ~2026-07-15+ aligned with G8 sdk@1.7.0 → @next promote cohort.
 

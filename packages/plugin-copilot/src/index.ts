@@ -1,5 +1,5 @@
 /**
- * @getloopscale/loopzero-plugin-copilot — public barrel (P#11 v0.1.0).
+ * loopzero-plugin-copilot — public barrel (P#11 v0.1.0).
  *
  * Per ADRs D1-D8 (blueprint p11-plugin-copilot SHIPPABLE 100/100).
  *

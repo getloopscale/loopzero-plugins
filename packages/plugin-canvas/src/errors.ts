@@ -1,5 +1,5 @@
 /**
- * Typed error hierarchy for @getloopscale/loopzero-plugin-canvas.
+ * Typed error hierarchy for loopzero-plugin-canvas.
  *
  * Mirrors the plugin-voice pattern: a base class + 3 stable subclasses
  * apps can use for `instanceof` switches without parsing message

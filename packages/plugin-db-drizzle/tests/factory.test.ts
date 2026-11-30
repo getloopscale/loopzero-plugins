@@ -16,7 +16,7 @@ describe('drizzleDb factory (P#5 T1.2)', () => {
     const mysql = drizzleDb({ driver: 'mysql', url: 'mysql://localhost/x' })
 
     // Then: factory returns valid LoopZeroPlugin shape for each
-    expect(sqlite.name).toBe('@getloopscale/loopzero-plugin-db-drizzle')
+    expect(sqlite.name).toBe('loopzero-plugin-db-drizzle')
     expect(postgres.kind).toBe('db')
     expect(typeof mysql.register).toBe('function')
   })
@@ -29,12 +29,12 @@ describe('drizzleDb factory (P#5 T1.2)', () => {
     expect(plugin.kind).toBe('db')
   })
 
-  it('should set name=@getloopscale/loopzero-plugin-db-drizzle on the returned plugin', () => {
+  it('should set name=loopzero-plugin-db-drizzle on the returned plugin', () => {
     // Given: a minimal sqlite plugin
     const plugin = drizzleDb({ driver: 'sqlite', url: ':memory:' })
 
     // Then: plugin name matches npm package name (single source of truth)
-    expect(plugin.name).toBe('@getloopscale/loopzero-plugin-db-drizzle')
+    expect(plugin.name).toBe('loopzero-plugin-db-drizzle')
   })
 
   it('should apply default schemaPath=./db/schema.ts and migrationsPath=./db/migrations', () => {

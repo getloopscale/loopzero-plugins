@@ -10,7 +10,7 @@
  *
  * - `idempotencyKey` maps to Stripe's REQUEST-level idempotency option, not to
  *   anything in the params. That distinction has bitten this repository before:
- *   `@getloopscale/loopzero-plugin-email` put the key in the message payload for months and
+ *   `loopzero-plugin-email` put the key in the message payload for months and
  *   Resend never deduplicated a thing.
  *
  * - `verifyWebhook` delegates to `stripe.webhooks.constructEvent`, which does

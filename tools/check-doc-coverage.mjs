@@ -13,13 +13,13 @@
 // file a consumer installs is the only one whose documentation is real.
 //
 // EVERY PUBLISHED ENTRY, NOT JUST `.`. Eight of this repository's eighteen published entries are
-// subpaths — `@getloopscale/loopzero-plugin-canvas/ui`, `@getloopscale/loopzero-plugin-payments/stripe`, and the rest. A
+// subpaths — `loopzero-plugin-canvas/ui`, `loopzero-plugin-payments/stripe`, and the rest. A
 // consumer importing one of those reads its declarations and nothing else, so measuring only the
 // root entry would report a number that reads as whole-package coverage while leaving nearly half
 // the surface unmeasured.
 //
 // A DOCBLOCK WHOSE FIRST LINE BEGINS WITH `@` IS PARSED AS A TAG, and the whole block becomes that
-// tag's value: `/** @getloopscale/loopzero-plugin-canvas — ... */` yields no documentation at all and invents a
+// tag's value: `/** loopzero-plugin-canvas — ... */` yields no documentation at all and invents a
 // tag named `loopzero`. The comment is plainly visible in the `.d.ts` and reaches no reader. That
 // shape is reported separately, because "you wrote documentation and got none" needs a different
 // sentence than "you wrote none".
@@ -241,7 +241,7 @@ if (swallowedRows.length > 0) {
       console.error(`      ${row.name}: ${item.name} (parsed as @${item.tag})`)
     }
   }
-  console.error('  Start the block with prose; a specifier like `@getloopscale/loopzero-plugin-x` on the first')
+  console.error('  Start the block with prose; a specifier like `loopzero-plugin-x` on the first')
   console.error('  line is read as a tag name and the text reaches no reader.')
 }
 

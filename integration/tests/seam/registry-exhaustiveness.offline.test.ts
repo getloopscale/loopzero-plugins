@@ -23,7 +23,7 @@ import { INTEGRATING_PACKAGES, MANIFEST_LESS_DIRECTORIES } from '../../src/integ
 /**
  * The repo root, resolved from THIS file rather than from `process.cwd()`.
  *
- * The suite runs as `pnpm --filter @getloopscale/loopzero-plugins-integration offline`, so vitest's cwd is
+ * The suite runs as `pnpm --filter loopzero-plugins-integration offline`, so vitest's cwd is
  * `integration/`. A bare `packages/` glob would resolve to `integration/packages/`, which does
  * not exist — and a check written as "every package found on disk is registered" would then
  * pass vacuously over an empty set, rebuilding exemption-by-silence inside the test meant to

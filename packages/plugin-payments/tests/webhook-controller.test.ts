@@ -1,5 +1,5 @@
-import { CONTROLLER_PREFIX, getMeta, ROUTE_METHODS, USE_GUARDS } from '@getloopscale/loopzero-http'
-import type { RouteMethodEntry } from '@getloopscale/loopzero-http'
+import { CONTROLLER_PREFIX, getMeta, ROUTE_METHODS, USE_GUARDS } from 'loopzero-http'
+import type { RouteMethodEntry } from 'loopzero-http'
 import { describe, expect, it } from 'vitest'
 
 import { StripeWebhookControllerBase } from '../src/server/webhook-controller.js'

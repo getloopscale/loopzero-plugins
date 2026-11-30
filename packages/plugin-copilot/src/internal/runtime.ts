@@ -1,5 +1,5 @@
 /**
- * @getloopscale/loopzero-plugin-copilot — CopilotRuntime (P#11 internal orchestrator).
+ * loopzero-plugin-copilot — CopilotRuntime (P#11 internal orchestrator).
  *
  * Per ADR D1 (Form 4 Hybrid) + D2 (RoomMember pattern) + D3 (triggers) +
  * D4 (Agent.streamObject canonical) + D6 (dispatcher policy) + D7 (Budget).

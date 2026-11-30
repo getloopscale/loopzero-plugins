@@ -21,7 +21,7 @@ Measured 2026-08-23:
 ```
 $ git tag -l 'v*'                              →  v0.1.0  v0.2.0  v0.3.0
 $ grep -c '^## \[[0-9]' CHANGELOG.md           →  8
-$ git describe --tags --abbrev=0               →  @getloopscale/loopzero-auth-github@0.3.0
+$ git describe --tags --abbrev=0               →  loopzero-auth-github@0.3.0
 $ node -p "require('./package.json').version"  →  0.0.0     (private: true)
 ```
 
@@ -47,7 +47,7 @@ version headers:
 ```markdown
 ## 2026-08-23
 
-Eleven packages cut together: `@getloopscale/loopzero-plugin-payments@0.4.0`, `@getloopscale/loopzero-auth-github@0.3.0`, …
+Eleven packages cut together: `loopzero-plugin-payments@0.4.0`, `loopzero-auth-github@0.3.0`, …
 ```
 
 The root `v*` tag is not revived. `git describe` answering a package tag is correct for a

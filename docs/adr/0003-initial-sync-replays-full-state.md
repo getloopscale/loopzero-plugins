@@ -6,7 +6,7 @@ Context: B-029
 
 ## Context
 
-`@getloopscale/loopzero-plugin-realtime`'s Yjs provider rebroadcasts each update it receives, which is correct for
+`loopzero-plugin-realtime`'s Yjs provider rebroadcasts each update it receives, which is correct for
 propagating a live edit and carries no history. Measured 2026-08-24: a client subscribing to a room
 whose document already had content received `[ 'joined' ]` and held `""` — the second person to open
 a document saw nothing until somebody typed.
@@ -62,7 +62,7 @@ B would also send.
 
 - A subscriber to a non-empty room receives one frame it did not receive before. A consumer counting
   frames sees a behaviour change that `pnpm typecheck` cannot surface; noted in the changeset.
-- The frame's `connectionId` is `@getloopscale/loopzero-plugin-realtime#server`. Attributing it to a participant
+- The frame's `connectionId` is `loopzero-plugin-realtime#server`. Attributing it to a participant
   would be a lie a consumer could act on, since `connectionId` is what lets a client skip its own
   frames.
 - Nothing is persisted. A garbage-collected room destroys its document, so a client arriving after

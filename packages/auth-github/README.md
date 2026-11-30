@@ -1,16 +1,16 @@
-# @getloopscale/loopzero-auth-github
+# loopzero-auth-github
 
-GitHub OAuth 2.0 provider for [`@getloopscale/loopzero-sdk`](https://www.npmjs.com/package/@getloopscale/loopzero-sdk) auth orchestrator (`Auth.create`).
+GitHub OAuth 2.0 provider for [`loopzero-sdk`](https://www.npmjs.com/package/loopzero-sdk) auth orchestrator (`Auth.create`).
 
 OAuth 2.0 only (GitHub does not expose OIDC discovery and does not implement PKCE). Hardcoded GitHub endpoints; overridable for GitHub Enterprise Server.
 
 ## Install
 
 ```bash
-pnpm add @getloopscale/loopzero-auth-github @getloopscale/loopzero-sdk loopzero
+pnpm add loopzero-auth-github loopzero-sdk loopzero
 ```
 
-Peer dependencies: `@getloopscale/loopzero-sdk >= 1.5.0`, `loopzero >= 0.2.4`.
+Peer dependencies: `loopzero-sdk >= 1.5.0`, `loopzero >= 0.2.4`.
 
 ## Usage
 
@@ -18,11 +18,11 @@ Peer dependencies: `@getloopscale/loopzero-sdk >= 1.5.0`, `loopzero >= 0.2.4`.
 
 ```ts
 // server/auth/index.ts
-import { Auth } from '@getloopscale/loopzero-sdk/server/auth'
-import { github, type GitHubProfile } from '@getloopscale/loopzero-auth-github'
+import { Auth } from 'loopzero-sdk/server/auth'
+import { github, type GitHubProfile } from 'loopzero-auth-github'
 import { sessionManager } from './session.js'
 
-// `Auth.create`, not `Auth.create`. The function existed in `@getloopscale/loopzero-sdk` 2.x and is gone
+// `Auth.create`, not `Auth.create`. The function existed in `loopzero-sdk` 2.x and is gone
 // from 4.x, which is what npm serves; the options are unchanged, only the entry point moved.
 export const auth = Auth.create({
   session: sessionManager,
@@ -107,10 +107,10 @@ Node-shaped, so it needs a Node server rather than a route.
 ## Required in production: `LOOPZERO_OAUTH_TX_SECRET`
 
 **Set this, or the OAuth transaction cookie is encrypted with a constant published inside
-`@getloopscale/loopzero-sdk`.**
+`loopzero-sdk`.**
 
 That cookie carries `state` and `pkceVerifier` — the two values that make an authorization-code flow
-safe against CSRF and against an intercepted code. Measured 2026-08-24 in `@getloopscale/loopzero-sdk@2.18.0`, its
+safe against CSRF and against an intercepted code. Measured 2026-08-24 in `loopzero-sdk@2.18.0`, its
 encryption key is resolved as:
 
 1. `opts.session.secret` — **unreachable**: `DefineAuthOptions.session` is typed
@@ -127,7 +127,7 @@ export LOOPZERO_OAUTH_TX_SECRET="$(node -e 'console.log(require("node:crypto").r
 ```
 
 This package cannot fix it: it implements a type contract and never constructs the orchestrator, so
-there is no seam here to guard. The defect is tracked against `@getloopscale/loopzero-sdk` and pinned by
+there is no seam here to guard. The defect is tracked against `loopzero-sdk` and pinned by
 `integration/tests/seam/sdk-tx-cookie-defects.offline.test.ts`, which goes red when it is fixed.
 
 **Related, and worth knowing:** in that same version the transaction cookie is written as

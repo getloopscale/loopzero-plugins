@@ -10,7 +10,7 @@ const manifest = JSON.parse(
   readFileSync(new URL('../package.json', import.meta.url), 'utf8'),
 ) as Manifest
 
-// `@getloopscale/loopzero-ui`'s Markdown imports these at runtime and lists them as optional peers itself,
+// `loopzero-ui`'s Markdown imports these at runtime and lists them as optional peers itself,
 // so the consumer only gets them if this package asks for them.
 const MARKDOWN_RUNTIME = [
   'mdast-util-from-markdown',

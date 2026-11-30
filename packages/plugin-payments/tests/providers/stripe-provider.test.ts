@@ -2,7 +2,7 @@
  * StripeProvider — the neutral contract over Stripe.
  *
  * The assertion that earns its place here is the idempotency one. In
- * `@getloopscale/loopzero-plugin-email` the same key was passed inside the payload instead of
+ * `loopzero-plugin-email` the same key was passed inside the payload instead of
  * as a request option (#37), which type-checked, shipped, and deduplicated
  * nothing for months. Stripe has the identical trap: `checkout.sessions.create`
  * takes params first and options second, and putting the key in params is

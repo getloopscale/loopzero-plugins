@@ -102,7 +102,7 @@ jobs:
       # E2E_LIVE as well as the key, so `pnpm test` cannot reach it — which also
       # means the nightly has to invoke it explicitly or it never runs at all.
       - name: Live suite that lives in its package (copilot real LLM)
-        run: pnpm --filter @getloopscale/loopzero-plugin-copilot exec vitest run tests/integration/copilot-real-llm.test.ts
+        run: pnpm --filter loopzero-plugin-copilot exec vitest run tests/integration/copilot-real-llm.test.ts
         env:
           E2E_LIVE: '1'
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
@@ -114,7 +114,7 @@ jobs:
         # metacharacter executes as code with whatever secrets this step holds.
         run: |
           if [ -n "$SERVICE" ]; then
-            pnpm --filter @getloopscale/loopzero-plugins-integration exec vitest run "tests/$SERVICE"
+            pnpm --filter loopzero-plugins-integration exec vitest run "tests/$SERVICE"
           else
             pnpm integration
           fi

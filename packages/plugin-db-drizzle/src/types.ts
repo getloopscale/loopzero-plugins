@@ -1,5 +1,5 @@
 /**
- * @getloopscale/loopzero-plugin-db-drizzle — runtime types.
+ * loopzero-plugin-db-drizzle — runtime types.
  *
  * Per plan p5-plugin-db-drizzle v1.0. LoopZeroPlugin shape is structurally
  * declared here to keep peerDep on `loopzero` minimal — at runtime the
@@ -29,7 +29,7 @@ export type { LoopZeroApp, LoopZeroPlugin }
  * (ADR-0008 in loopzero) but kept local to avoid runtime coupling.
  */
 export interface DrizzleDbPlugin extends LoopZeroPlugin {
-  readonly name: '@getloopscale/loopzero-plugin-db-drizzle'
+  readonly name: 'loopzero-plugin-db-drizzle'
   readonly kind: 'db'
   readonly options: ResolvedDrizzleDbOptions
   register: (app: LoopZeroApp) => void

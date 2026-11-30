@@ -1,31 +1,24 @@
-# @getloopscale/loopzero-plugin-copilot
-
-## 0.5.1
-
-### Patch Changes
-
-- 02e127a: Parse model ids with the SDK's `parseModelId` and drop the hand-written `computeCost` cast. `splitModelId` (now deprecated) normalizes the provider: it is lowercased and aliased, so `LM-Studio/x` becomes `lmstudio`.
-- 8fb1a1b: Create SDK budgets with the supported `process` scope instead of `agent`, which the SDK rejects as unimplemented. Per-room isolation still comes from distinct budget names.
+# loopzero-plugin-copilot
 
 ## 0.5.0
 
 ### Minor Changes
 
-- 24dfe32: Requires `@getloopscale/loopzero-sdk@4.54.0` or newer, and the auth READMEs name the API that exists.
+- 24dfe32: Requires `loopzero-sdk@4.54.0` or newer, and the auth READMEs name the API that exists.
 
-  All three auth READMEs opened with `import { defineAuth } from '@getloopscale/loopzero-sdk/server/auth'`. That function shipped in sdk 2.x and is gone from 4.x, which is what npm serves — so a reader copying the first example imported something that does not exist. The orchestrator is now `Auth.create`, and the options are unchanged.
+  All three auth READMEs opened with `import { defineAuth } from 'loopzero-sdk/server/auth'`. That function shipped in sdk 2.x and is gone from 4.x, which is what npm serves — so a reader copying the first example imported something that does not exist. The orchestrator is now `Auth.create`, and the options are unchanged.
 
-  Nothing here caught it because these packages tested against `@getloopscale/loopzero-sdk@^2.18.0` — a caret on a 2.x version, so two majors behind what a consumer installs. The doc gate that type-checks README examples was checking them against a version nobody has. It now checks against 4.54.0, and that is what surfaced this.
+  Nothing here caught it because these packages tested against `loopzero-sdk@^2.18.0` — a caret on a 2.x version, so two majors behind what a consumer installs. The doc gate that type-checks README examples was checking them against a version nobody has. It now checks against 4.54.0, and that is what surfaced this.
 
-  `@getloopscale/loopzero-plugin-copilot` gains a fix of its own: `CopilotAgentLike` could not be satisfied by any real agent. It declared `streamObject<T>(opts: { schema: unknown })` and promised `DeepPartial<T>` out — a `T` no parameter determined — so `@getloopscale/loopzero-sdk`'s `Agent`, the only agent this ecosystem ships, was not assignable while the README invited exactly that wiring. It is now parameterised on the schema, as the SDK does.
+  `loopzero-plugin-copilot` gains a fix of its own: `CopilotAgentLike` could not be satisfied by any real agent. It declared `streamObject<T>(opts: { schema: unknown })` and promised `DeepPartial<T>` out — a `T` no parameter determined — so `loopzero-sdk`'s `Agent`, the only agent this ecosystem ships, was not assignable while the README invited exactly that wiring. It is now parameterised on the schema, as the SDK does.
 
-  The same package's `CopilotFrame` also mirrors every `RealtimeFrame` variant again: `yjs-update` and `yjs-awareness` arrived upstream with collaborative editing and were never copied, which made `@getloopscale/loopzero-plugin-realtime`'s provider — a declared peer — unassignable.
+  The same package's `CopilotFrame` also mirrors every `RealtimeFrame` variant again: `yjs-update` and `yjs-awareness` arrived upstream with collaborative editing and were never copied, which made `loopzero-plugin-realtime`'s provider — a declared peer — unassignable.
 
-  If you are on `@getloopscale/loopzero-sdk@2.x` or `3.x`, the previous release of these packages still installs.
+  If you are on `loopzero-sdk@2.x` or `3.x`, the previous release of these packages still installs.
 
 ### Patch Changes
 
-- 76c0031: `@getloopscale/loopzero-plugin-realtime`'s provider can now be handed to `copilot()`, which is what the peer dependency was always promising.
+- 76c0031: `loopzero-plugin-realtime`'s provider can now be handed to `copilot()`, which is what the peer dependency was always promising.
 
   `CopilotFrame` is a structural mirror of `RealtimeFrame`, kept as a mirror rather than an import so this package takes no hard dependency on the other. The mirror stopped at four variants while the original grew to six: `yjs-update` and `yjs-awareness` arrived with collaborative editing and were never copied across.
 
@@ -49,11 +42,11 @@
 
 ### Patch Changes
 
-- 2b5779a: Widen the `@getloopscale/loopzero-sdk` peer range from `^2.18.0` to `>=2.18.0`. These packages work with the current sdk major and the old range said otherwise.
+- 2b5779a: Widen the `loopzero-sdk` peer range from `^2.18.0` to `>=2.18.0`. These packages work with the current sdk major and the old range said otherwise.
 
-  If you use `create-loopzero`, your app pins `@getloopscale/loopzero-sdk@^4`. Installing these packages alongside it produced a peer mismatch that **pnpm did not warn about** — you got a combination nobody had declared support for and were not told.
+  If you use `create-loopzero`, your app pins `loopzero-sdk@^4`. Installing these packages alongside it produced a peer mismatch that **pnpm did not warn about** — you got a combination nobody had declared support for and were not told.
 
-  What the widening rests on, measured against `@getloopscale/loopzero-sdk@4.53.1` rather than assumed:
+  What the widening rests on, measured against `loopzero-sdk@4.53.1` rather than assumed:
   - the three auth packages import **types only** (`AuthProvider`, `AuthResult`, `OAuthTransaction`), erased at compile time. No sdk code runs in them; the helpers they execute come from `loopzero/server/auth`.
   - `plugin-copilot` is the one with a real runtime dependency, and each function it calls was exercised: `Budget.create`, `Budget.get`, `remainingIn`, `preflightCheck`, `chargeAndCheckThresholds`, `computeCost`.
 
@@ -89,12 +82,12 @@
 
 - f6de463: Framework peer ranges describe the version each package is built against.
 
-  `@getloopscale/loopzero-sdk` was declared `>=2.18.0` — unbounded — on the four packages that import it, while
+  `loopzero-sdk` was declared `>=2.18.0` — unbounded — on the four packages that import it, while
   the published SDK is 4.53.1 and their devDependency pins `^2.18.0`. A consumer on the current SDK
   satisfied the peer, installed without a warning, and received code compiled two majors earlier.
   Narrowed to `^2.18.0`.
 
-  `plugin-canvas` declared `@getloopscale/loopzero-ui: ^1.1.0` while building against `^1.3.2`; narrowed to
+  `plugin-canvas` declared `loopzero-ui: ^1.1.0` while building against `^1.3.2`; narrowed to
   `^1.3.2`. No live break there — `DiffViewer` is exported from 1.1.0 — but the range promised
   versions nothing compiles against.
 
@@ -114,24 +107,24 @@
 
 ### Patch Changes
 
-- 46b22c8: Seven `@getloopscale/loopzero-*` peer dependencies that no package imported are removed.
+- 46b22c8: Seven `loopzero-*` peer dependencies that no package imported are removed.
 
   Each appeared in the source only inside comments — several of them in comments explaining the
   structural shape chosen precisely to AVOID depending on the package, and one in
   `plugin-payments` stating outright that "plugin doesn't take a peerDep on a specific
-  @getloopscale/loopzero-orm version". A peer nobody imports is not inert: it drags its own dependency tree into
-  the consumer's resolution, which is how `@getloopscale/loopzero-plugin-forms` became impossible to install
+  loopzero-orm version". A peer nobody imports is not inert: it drags its own dependency tree into
+  the consumer's resolution, which is how `loopzero-plugin-forms` became impossible to install
   with npm (#64).
 
-  Removed: `@getloopscale/loopzero-sdk` from plugin-canvas and plugin-realtime, `@getloopscale/loopzero-orm` from
-  plugin-db-drizzle and plugin-payments, and `@getloopscale/loopzero-plugin-canvas`, `@getloopscale/loopzero-plugin-voice` and
-  `@getloopscale/loopzero-ui` from plugin-copilot. Nothing imported them, so no consumer code changes.
+  Removed: `loopzero-sdk` from plugin-canvas and plugin-realtime, `loopzero-orm` from
+  plugin-db-drizzle and plugin-payments, and `loopzero-plugin-canvas`, `loopzero-plugin-voice` and
+  `loopzero-ui` from plugin-copilot. Nothing imported them, so no consumer code changes.
 
 ## 0.2.0
 
 ### Minor Changes
 
-- ae1510c: Delegate spend accounting to `@getloopscale/loopzero-sdk` and become a real LoopZero plugin.
+- ae1510c: Delegate spend accounting to `loopzero-sdk` and become a real LoopZero plugin.
 
   Cost is now priced from the tokens the SDK actually reports, fixing a ceiling that never
   moved because it was reconciled against a field no agent produces (#61). The local budget
@@ -144,7 +137,7 @@
 
 ### Patch Changes
 
-- 03b1b5d: Every published export now carries documentation an editor can show. Previously 63.4% of them did (230 of 363), and two packages showed nothing at all: `@getloopscale/loopzero-auth-github` and `@getloopscale/loopzero-auth-google` measured 0/4, because their module headers began with `@getloopscale/loopzero-...`, which TypeScript parses as a tag name and swallows the whole block — text was written and no reader ever got it.
+- 03b1b5d: Every published export now carries documentation an editor can show. Previously 63.4% of them did (230 of 363), and two packages showed nothing at all: `loopzero-auth-github` and `loopzero-auth-google` measured 0/4, because their module headers began with `loopzero-...`, which TypeScript parses as a tag name and swallows the whole block — text was written and no reader ever got it.
 
   Seven docblocks were also stranded above another docblock, so they attached to nothing: the symbol they described shipped undocumented and the text shipped invisible. `defineCopilot`'s documentation, including its full usage example, was one of them.
 
@@ -161,9 +154,9 @@
   (no `any`), `unbound-method` via property-signatures / arrow wrappers. No public API
   or runtime behavior changes; 665/665 tests remain green.
 - Updated dependencies [2c0b594]
-  - @getloopscale/loopzero-plugin-canvas@0.3.3
-  - @getloopscale/loopzero-plugin-realtime@0.1.2
-  - @getloopscale/loopzero-plugin-voice@0.7.3
+  - loopzero-plugin-canvas@0.3.3
+  - loopzero-plugin-realtime@0.1.2
+  - loopzero-plugin-voice@0.7.3
 
 ## 0.1.1
 
@@ -179,7 +172,7 @@
 - 70464c5: Release the budget reservation when `setTyping(true)` throws (review finding F-conc-2). The initial typing-indicator update was awaited outside the try block that holds the reservation's reconcile/release, so a throw propagated past the release and left the estimated cost held until the budget window reset. The call is now inside the try, so a failed typing update routes through catch → `release(reservation)`. No public API change.
 - d04d3bb: Fix the `round-robin` dispatcher so it rotates fairly across copilots in a room (#220). The cursor is now keyed by room id (not by `frame.connectionId`), and — because `_handleFrame` runs once per copilot — the dispatch decision is memoized per (room, frame) so the cursor advances exactly once per frame. Previously the cursor advanced once per copilot per frame, so every copilot selected itself and round-robin degraded to `all`; it was also keyed by connection, so connections never shared a rotation. Now exactly one copilot responds per frame, rotating across all copilots in the room regardless of which connection sent the frame. No public API change.
 - 877a6ee: Pass a real validation schema to `Agent.streamObject` (#224). The runtime previously supplied a passthrough schema (`safeParse` always succeeded), disabling output validation. It now passes `z.object({ text: z.string() })`, so the agent rejects a non-conforming completion instead of silently coercing it. No public API change.
-- d9a8e30: Align the plugin cluster to the hardened `@getloopscale/loopzero-sdk` 2.18.0 Harness (ecosystem M6). Bumped the `@getloopscale/loopzero-sdk` peer + dev dependency from the stale 1.x ranges (`>=1.6.0` / `>=1.0.0` / `>=1.7.0` / `npm:@getloopscale/loopzero-sdk@next`) to `^2.18.0` / `>=2.18.0`. The consumed surface (`AuthProvider` / `AuthResult` / `OAuthTransaction` from `@getloopscale/loopzero-sdk/server/auth`; `subscribe` for realtime) is stable across 1.x→2.x, so the alignment is a pin bump, not a migration. Also removed the phantom `@getloopscale/loopzero-plugin-rate-limit` peer dependency from `plugin-copilot` (no such package exists; its rate-limit config is a type-only opt-in — `no-stubs-no-mocks-no-wired` clean). Validated: all 11 packages typecheck + build + test green against 2.18.0 (661 tests).
+- d9a8e30: Align the plugin cluster to the hardened `loopzero-sdk` 2.18.0 Harness (ecosystem M6). Bumped the `loopzero-sdk` peer + dev dependency from the stale 1.x ranges (`>=1.6.0` / `>=1.0.0` / `>=1.7.0` / `npm:loopzero-sdk@next`) to `^2.18.0` / `>=2.18.0`. The consumed surface (`AuthProvider` / `AuthResult` / `OAuthTransaction` from `loopzero-sdk/server/auth`; `subscribe` for realtime) is stable across 1.x→2.x, so the alignment is a pin bump, not a migration. Also removed the phantom `loopzero-plugin-rate-limit` peer dependency from `plugin-copilot` (no such package exists; its rate-limit config is a type-only opt-in — `no-stubs-no-mocks-no-wired` clean). Validated: all 11 packages typecheck + build + test green against 2.18.0 (661 tests).
 - 342239f: Reduce the cyclomatic complexity of eight audit-flagged functions (CC 16–24) by extracting behavior-preserving named helpers (#182–#189). No behavior change and no public API change — all existing tests stay green. Touched: `github()`'s callback (auth-github); `createInMemoryArtifactStore`, `serializeArtifactForCopy`, and `classifyRemoved` (plugin-canvas); `defineCopilot` (plugin-copilot); the realtime subscription effect (plugin-realtime); and `handleSttRequest`/`handleTtsRequest` (plugin-voice). Six functions now measure CC ≤ 10; `serializeArtifactForCopy` (a 9-kind discriminated-union exhaustive switch) and the in-memory `memList` sit at the idiomatic floor — `lizard`'s TypeScript parser mis-merges their adjacent module helpers into one range, overstating the per-function number, but each real function is ≤ 10.
 - Updated dependencies [d173838]
 - Updated dependencies [d9a8e30]
@@ -195,15 +188,15 @@
 - Updated dependencies [243e7a6]
 - Updated dependencies [9208043]
 - Updated dependencies [18fc976]
-  - @getloopscale/loopzero-plugin-canvas@0.3.1
-  - @getloopscale/loopzero-plugin-realtime@0.1.1
-  - @getloopscale/loopzero-plugin-voice@0.7.1
+  - loopzero-plugin-canvas@0.3.1
+  - loopzero-plugin-realtime@0.1.1
+  - loopzero-plugin-voice@0.7.1
 
 ## [Unreleased]
 
-## [0.1.0] - 2026-06-04 (initial; unpublished — gated on @getloopscale/loopzero-sdk@1.7.0 + @getloopscale/loopzero-plugin-realtime@0.1.0 @next promote cohort)
+## [0.1.0] - 2026-06-04 (initial; unpublished — gated on loopzero-sdk@1.7.0 + loopzero-plugin-realtime@0.1.0 @next promote cohort)
 
-Per plan [`p11-plugin-copilot-plan.md`](../../../.claude/knowledge-base/plans/p11-plugin-copilot-plan.md) v1.0 + blueprint `p11-plugin-copilot-blueprint.md` v1.0. Form 4 Hybrid: `defineCopilot` factory + `AgentRoomMember` (P#9 RoomMember adapter) + `CopilotRuntime` orchestrator + React `/react` sub-path (`<CopilotProvider>` + `<CopilotChat>` + 6 hooks). Integration plugin composes `@getloopscale/loopzero-sdk` Agent + `@getloopscale/loopzero-plugin-realtime` (P#9) + opt-in `@getloopscale/loopzero-plugin-rate-limit` (P#10) + opt-in `@getloopscale/loopzero-plugin-canvas` + `@getloopscale/loopzero-plugin-voice` + opt-in `@getloopscale/loopzero-ui` composites. Differentiator vs CopilotKit: copilot is a first-class `RoomMember` visible to other users via the presence Map.
+Per plan [`p11-plugin-copilot-plan.md`](../../../.claude/knowledge-base/plans/p11-plugin-copilot-plan.md) v1.0 + blueprint `p11-plugin-copilot-blueprint.md` v1.0. Form 4 Hybrid: `defineCopilot` factory + `AgentRoomMember` (P#9 RoomMember adapter) + `CopilotRuntime` orchestrator + React `/react` sub-path (`<CopilotProvider>` + `<CopilotChat>` + 6 hooks). Integration plugin composes `loopzero-sdk` Agent + `loopzero-plugin-realtime` (P#9) + opt-in `loopzero-plugin-rate-limit` (P#10) + opt-in `loopzero-plugin-canvas` + `loopzero-plugin-voice` + opt-in `loopzero-ui` composites. Differentiator vs CopilotKit: copilot is a first-class `RoomMember` visible to other users via the presence Map.
 
 ### Added
 
@@ -213,12 +206,12 @@ Per plan [`p11-plugin-copilot-plan.md`](../../../.claude/knowledge-base/plans/p1
 - **`TriggerEvaluator`** — internal: evaluates `broadcast:<event>` / `presence:idle` / `custom` triggers against `CopilotFrame`. Filters out copilot-prefix frames per EC-4 + EC-8 cost-runaway / impersonation guards. `scheduleIdleCheck` tracks per-room last-seen-ms with setTimeout chain.
 - **`BudgetBridge`** — internal: rolling daily + monthly budget tracking per `<copilotId, roomId>` pair. `preflightCheck` throws `CopilotError` on perRequestUsd / dailyUsd / monthlyUsd violations. `charge` accumulates usage. `getUsage` returns `{dailyUsedUsd, monthlyUsedUsd}` snapshot for loopzero-ui usage-meter integration.
 - **`defineCopilotRealtimeProvider(impl): CopilotRealtimeProvider`** — type-asserting identity helper for consumer-supplied realtime providers (Liveblocks / PartyKit / Redis / LoopScaleCloud). Runtime guards verify all 6 required methods present at construction.
-- **`ensureVoicePeer` / `ensureCanvasPeer`** — internal: dynamic `import('@getloopscale/loopzero-plugin-voice'/'@getloopscale/loopzero-plugin-canvas')` with actionable `CopilotConfigError({code: "plugin-voice_missing" | "plugin-canvas_missing"})` when peer absent + config opted in.
+- **`ensureVoicePeer` / `ensureCanvasPeer`** — internal: dynamic `import('loopzero-plugin-voice'/'loopzero-plugin-canvas')` with actionable `CopilotConfigError({code: "plugin-voice_missing" | "plugin-canvas_missing"})` when peer absent + config opted in.
 - **Dispatcher policy (ADR D6)** — `"first-wins"` (default), `"round-robin"`, `"all"`, OR custom function `(copilots, frame) => string[]`. Bounds same-room cost when multiple copilots share a room.
 - **3 typed error classes** — `CopilotError` (base; carries `code` + `cause`) + `CopilotConfigError` (default code `"copilot_config_invalid"`) + `CopilotTriggerError` (default code `"copilot_trigger_failed"`).
-- **`@getloopscale/loopzero-plugin-copilot/react` sub-path:**
+- **`loopzero-plugin-copilot/react` sub-path:**
   - `<CopilotProvider>` — React Context root. Subscribes to room frames via `provider.subscribeRoom`, maintains messages/presence/typing/lastError state, broadcasts user input as `inputEvent` (default `"question"`).
-  - `<CopilotChat>` — headless reference composite. Renders participants header + messages list + typing indicator + composer + error display + usage meter. `renderMessage/renderParticipants/renderTyping` override props for theme customization. `data-*` attributes for loopzero-ui composição opt-in.
+  - `<CopilotChat>` — headless reference composite. Renders participants header + messages list + typing indicator + composer + error display + usage meter. `renderMessage/renderParticipants/renderTyping` override props for theme customization. `data-*` attributes for loopzero-ui composition opt-in.
   - `CopilotContext` + `CopilotContextValue` types.
   - `isCopilotConnectionId(connectionId)` helper.
   - **6 hooks:** `useCopilot()` / `useCopilotMessages()` / `useCopilotPresence()` (filters out localConnectionId + isCopilot=true entries by default) / `useCopilotTyping()` / `useCopilotReadable(key, value)` (registers context; broadcasts `register-knowledge` / `deregister-knowledge` on mount / unmount) / `useCopilotTool(spec)` (registers tool; broadcasts `register-tool` / `deregister-tool` on mount / unmount).
@@ -226,7 +219,7 @@ Per plan [`p11-plugin-copilot-plan.md`](../../../.claude/knowledge-base/plans/p1
 
 ### Notes
 
-- **Peers required:** `loopzero@>=0.4.0-beta.0` + `@getloopscale/loopzero-sdk@>=1.6.0` + `@getloopscale/loopzero-plugin-realtime@>=0.1.0`. **Optional peers:** `@getloopscale/loopzero-plugin-rate-limit@>=0.1.0` + `zod@^3.25.0 || ^4.0.0` + `@getloopscale/loopzero-ui@>=0.13.0` + `react@>=18 || >=19` + `@getloopscale/loopzero-plugin-canvas@>=0.3.0` + `@getloopscale/loopzero-plugin-voice@>=0.7.0`. SSE-only / chat-only consumers pay zero for the optional surfaces.
+- **Peers required:** `loopzero@>=0.4.0-beta.0` + `loopzero-sdk@>=1.6.0` + `loopzero-plugin-realtime@>=0.1.0`. **Optional peers:** `loopzero-plugin-rate-limit@>=0.1.0` + `zod@^3.25.0 || ^4.0.0` + `loopzero-ui@>=0.13.0` + `react@>=18 || >=19` + `loopzero-plugin-canvas@>=0.3.0` + `loopzero-plugin-voice@>=0.7.0`. SSE-only / chat-only consumers pay zero for the optional surfaces.
 - **Reserved connection-id prefix `copilot:`** — the AgentRoomMember always joins with `copilot:<copilotId>` so frame fanout can distinguish copilot-origin frames at the trigger layer. Humans MUST NOT be allowed to claim a `copilot:*` connection id when joining via the realtime layer (consumer's wire-layer responsibility — EC-8).
 - **Dispatcher default is `first-wins`** to bound cost-runaway risk when multiple copilots share a room (ADR D6). `"all"` is opt-in only.
 - **Budget rolling windows** — daily resets at UTC `00:00`; monthly resets at first-of-month UTC `00:00`. Resets are computed lazily on next preflight (no background timers).
@@ -235,9 +228,9 @@ Per plan [`p11-plugin-copilot-plan.md`](../../../.claude/knowledge-base/plans/p1
 
 ### Out of scope v0.1 (deferred to v0.x)
 
-- **`<CopilotChat />` polished theme** — v0.1 ships the headless reference; full loopzero-ui composição (Avatar, MessageBubble, TypingIndicator, etc.) deferred to v0.2 once `@getloopscale/loopzero-ui` ships matching primitives.
+- **`<CopilotChat />` polished theme** — v0.1 ships the headless reference; full loopzero-ui composition (Avatar, MessageBubble, TypingIndicator, etc.) deferred to v0.2 once `loopzero-ui` ships matching primitives.
 - **Round-robin dispatcher persistence across runtime restarts** — cursor map is in-process only; v0.2 may add pluggable cursor store.
-- **`@getloopscale/loopzero-plugin-rate-limit` deep wire** — v0.1 plugin accepts `rateLimit: {tokens, windowMs}` config on the descriptor but the runtime does NOT auto-apply (consumer wires P#10 `withRateLimit` at the WS upgrade boundary today). v0.2 may bind automatically.
+- **`loopzero-plugin-rate-limit` deep wire** — v0.1 plugin accepts `rateLimit: {tokens, windowMs}` config on the descriptor but the runtime does NOT auto-apply (consumer wires P#10 `withRateLimit` at the WS upgrade boundary today). v0.2 may bind automatically.
 - **LoopScaleCloud realtime provider preset** — consumer-supplied via `defineCopilotRealtimeProvider` works today; native preset v0.x.
 - **Server-side persistence of conversation transcripts** — runtime emits `onResponse(copilotId, roomId, text)` callback; consumer wires their own store. SDK v1.7.0 conversation API integration v0.x.
 - **`useCopilotAction` analog of CopilotKit** — the tool/readable model in v0.1 broadcasts register/deregister events; the copilot agent decides whether to consume. Full action-binding sugar v0.x.

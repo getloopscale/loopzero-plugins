@@ -16,8 +16,8 @@ export default defineConfig({
   removeNodeProtocol: false,
   external: [
     'loopzero',
-    '@getloopscale/loopzero-sdk',
-    '@getloopscale/loopzero-sdk/subscription',
+    'loopzero-sdk',
+    'loopzero-sdk/subscription',
     'zod',
     'yjs',
     'y-protocols',

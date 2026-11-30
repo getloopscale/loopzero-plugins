@@ -6,7 +6,7 @@
  *   - the **plugin seam** — `createPluginRunnerFromConfig` from `loopzero/server/plugins`, whose
  *     `isPlugin` requires an object with a non-empty `name` string and a `register` function,
  *     then runs `register` against a child scope built with `Object.create()`;
- *   - the **auth seam** — `defineAuth({ session, providers })` from `@getloopscale/loopzero-sdk/server/auth`.
+ *   - the **auth seam** — `defineAuth({ session, providers })` from `loopzero-sdk/server/auth`.
  *
  * A package that plugs into neither says so here, with a reason. That is the point of the file:
  * `registry-exhaustiveness.offline.test.ts` reads `packages/` from disk and fails when a package
@@ -86,7 +86,7 @@ export const INTEGRATING_PACKAGES: readonly IntegratingPackage[] = Object.freeze
     pkg: 'plugin-forms',
     seam: 'none',
     reason:
-      'Declares neither loopzero nor @getloopscale/loopzero-sdk. It integrates through React and Zod, which are not seams this registry describes.',
+      'Declares neither loopzero nor loopzero-sdk. It integrates through React and Zod, which are not seams this registry describes.',
   },
   {
     pkg: 'plugin-realtime',

@@ -1,5 +1,5 @@
 /**
- * @getloopscale/loopzero-plugin-realtime — YjsRealtimeProvider (P#9 opt-in CRDT).
+ * loopzero-plugin-realtime — YjsRealtimeProvider (P#9 opt-in CRDT).
  *
  * Per ADR D1 (Form 4 Hybrid Yjs opt-in) + D2 (Yjs optional peer via dynamic
  * import) + D7 (Awareness-backed wire format; in-process LWW read path).
@@ -68,7 +68,7 @@ interface YAwarenessModule {
  * a lie a consumer could act on — the React surface carries `connectionId` precisely so a client can
  * skip its own frames, and attributing the document to somebody would make them skip it.
  */
-const SERVER_CONNECTION_ID = '@getloopscale/loopzero-plugin-realtime#server'
+const SERVER_CONNECTION_ID = 'loopzero-plugin-realtime#server'
 
 let pendingYjs: Promise<{ yjs: YjsModule; awareness: YAwarenessModule }> | null = null
 

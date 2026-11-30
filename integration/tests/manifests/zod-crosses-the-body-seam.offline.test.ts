@@ -1,7 +1,7 @@
 /**
  * A package that exports a zod schema for `@Body()` must declare a zod its consumer can share.
  *
- * `@getloopscale/loopzero-http` types the decorator against zod 4 — `Body: (keyOrSchema?: string | z.ZodType)`,
+ * `loopzero-http` types the decorator against zod 4 — `Body: (keyOrSchema?: string | z.ZodType)`,
  * with `peerDependencies: { zod: "^4.0.0" }`. A plugin that declares zod under `dependencies`
  * instead of `peerDependencies` gets its own copy in the consumer's tree, its published `.d.ts`
  * resolves the bare `import { z } from 'zod'` to THAT copy, and the schema it exports is typed
@@ -96,9 +96,9 @@ describe('zod across the @Body seam', () => {
   )
 
   it.each(packagesExportingSchemasToBody())(
-    '%s accepts the zod major @getloopscale/loopzero-http types @Body against',
+    '%s accepts the zod major loopzero-http types @Body against',
     (pkg) => {
-      // Not cosmetic: `@getloopscale/loopzero-http` requires ^4.0.0, so a peer range that excludes 4 leaves the
+      // Not cosmetic: `loopzero-http` requires ^4.0.0, so a peer range that excludes 4 leaves the
       // consumer with no version satisfying both, and the schema is unusable however it is declared.
       expect(read(pkg)?.peerDependencies?.zod ?? '').toMatch(/\^4|>=\s*4|4\.x/)
     },

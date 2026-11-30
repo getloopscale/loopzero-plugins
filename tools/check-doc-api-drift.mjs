@@ -18,13 +18,13 @@
 // built from each package's own `exports` field and points at the emitted declarations, which is
 // the same file a consumer installs.
 //
-// EXTERNAL SPECIFIERS ARE CHECKED WHERE THE READER STANDS. `loopzero`, `@getloopscale/loopzero-sdk`, `zod` and the
+// EXTERNAL SPECIFIERS ARE CHECKED WHERE THE READER STANDS. `loopzero`, `loopzero-sdk`, `zod` and the
 // rest are versioned dependencies, and the workspace holds several versions of some of them at
 // once, so a probe is compiled from inside the package that owns the document — the root whose
 // `node_modules` has the version that package declares. A document outside every package falls
 // back to the repository root, whose manifest pins the current `loopzero` for exactly this. An
 // external the workspace does not install at all is out of scope and counted, not failed: this
-// repository does not choose whether someone installs `@getloopscale/loopzero-orm`.
+// repository does not choose whether someone installs `loopzero-orm`.
 //
 // "COULD NOT CHECK" IS NOT "IS WRONG". A module that fails to RESOLVE (TS2307) says the probe stood
 // in the wrong place; a name missing from a module that did resolve (TS2305/TS2724) says the
@@ -284,7 +284,7 @@ const checkedNames = checked.reduce((total, claim) => total + claim.names.length
 
 if (outOfScope.length > 0) {
   // Named per FILE, not per specifier. Whether a package resolves depends on where the reader of
-  // that document stands: `@getloopscale/loopzero-orm` is linked in `plugin-db-drizzle` and absent in
+  // that document stands: `loopzero-orm` is linked in `plugin-db-drizzle` and absent in
   // `auth-magic-link`, so a report keyed by specifier alone says "not installed" about something
   // that is, and gives nobody a place to go and look.
   console.log(

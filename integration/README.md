@@ -1,4 +1,4 @@
-# `@getloopscale/loopzero-plugins-integration`
+# `loopzero-plugins-integration`
 
 Live tests. Real credentials, real APIs, real email, real money.
 
@@ -19,7 +19,7 @@ error we claim to return**.
 
 ```bash
 cp integration/.env.example integration/.env     # then fill in what you have
-pnpm integration                         # or: pnpm --filter @getloopscale/loopzero-plugins-integration integration
+pnpm integration                         # or: pnpm --filter loopzero-plugins-integration integration
 pnpm integration:readiness               # what is configured, what each gap needs
 ```
 
@@ -182,7 +182,7 @@ first.
 `.env.example` is generated, so it cannot drift from what the code reads:
 
 ```bash
-pnpm --filter @getloopscale/loopzero-plugins-integration env:example
+pnpm --filter loopzero-plugins-integration env:example
 ```
 
 ---
@@ -252,7 +252,7 @@ process**. That proves our wiring passes the raw body and header through
 unaltered. It cannot prove that what Stripe's infrastructure transmits is what
 we know how to verify.
 
-`pnpm --filter @getloopscale/loopzero-plugins-integration flow:stripe-webhook` closes it. `stripe
+`pnpm --filter loopzero-plugins-integration flow:stripe-webhook` closes it. `stripe
 listen` opens a tunnel, `stripe trigger` makes Stripe create a real event on the
 account, and Stripe delivers it — body and `stripe-signature` both theirs. The
 receiver is the shipped plugin, `payments({ providers }).handleWebhook`.
@@ -324,7 +324,7 @@ no browser session, so it genuinely cannot obtain an authorization code. A
 workstation with a logged-in browser can — and the script does it:
 
 ```bash
-pnpm --filter @getloopscale/loopzero-plugins-integration flow:github
+pnpm --filter loopzero-plugins-integration flow:github
 ```
 
 It starts a callback listener on port 3000, prints the authorize URL, captures the
@@ -397,7 +397,7 @@ not export, and it already drives the whole path — `defineCopilot` +
 same thing twice.
 
 ```bash
-E2E_LIVE=1 pnpm --filter @getloopscale/loopzero-plugin-copilot exec vitest run tests/integration/copilot-real-llm.test.ts
+E2E_LIVE=1 pnpm --filter loopzero-plugin-copilot exec vitest run tests/integration/copilot-real-llm.test.ts
 ```
 
 Two things keep that honest. The probe is gated on `E2E_LIVE` as well as the

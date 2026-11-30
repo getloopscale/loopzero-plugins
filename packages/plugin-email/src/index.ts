@@ -1,5 +1,5 @@
 /**
- * @getloopscale/loopzero-plugin-email — Stripe-like email plugin for LoopZero.
+ * loopzero-plugin-email — Stripe-like email plugin for LoopZero.
  *
  * Per plan p7-plugin-email v1.0 + blueprint v1.0 (SHIPPABLE 100/100).
  * Form 4 Hybrid: EmailProvider interface + ResendProvider default + React

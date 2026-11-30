@@ -2,7 +2,7 @@
  * The seam between the two packages that were designed to plug into each other.
  *
  * `sendMagicLink()` here exists to satisfy the `sendEmail` port that
- * `@getloopscale/loopzero-auth-magic-link` declares. Both sides are well covered on their own —
+ * `loopzero-auth-magic-link` declares. Both sides are well covered on their own —
  * and both sides were covered against their OWN idea of the other. The only
  * assertion about compatibility lived in this package and read
  * "returns a SendMagicLinkFn-compatible async function", checked against this
@@ -21,7 +21,7 @@
 
 import type { IncomingMessage } from 'node:http'
 
-import { createMemoryStore, magicLink } from '@getloopscale/loopzero-auth-magic-link'
+import { createMemoryStore, magicLink } from 'loopzero-auth-magic-link'
 import { describe, expect, it } from 'vitest'
 
 import { sendMagicLink } from '../../src/magic-link.js'

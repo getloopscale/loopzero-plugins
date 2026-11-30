@@ -1,4 +1,4 @@
-# @getloopscale/loopzero-plugin-email
+# loopzero-plugin-email
 
 Email plugin for LoopZero — `EmailProvider` interface + Resend default + React Email opt-in peer + canonical magic-link template helper.
 
@@ -11,7 +11,7 @@ Email plugin for LoopZero — `EmailProvider` interface + Resend default + React
 - `defineEmailProvider(impl)` — consumer extension surface for SMTP/SES/SendGrid/custom.
 - `defineEmailTemplate(name, render)` — typed template factory.
 - `renderReactEmail(component)` — optional React Email render bridge (dynamic peer import; zero cost when unused).
-- `sendMagicLink(provider, opts)` — returns a `SendMagicLinkFn`-compatible function for wiring with `@getloopscale/loopzero-auth-magic-link`.
+- `sendMagicLink(provider, opts)` — returns a `SendMagicLinkFn`-compatible function for wiring with `loopzero-auth-magic-link`.
 - Default plain-HTML/text magic-link templates (no React Email required).
 - Idempotency: `EmailMessage.idempotencyKey` → the SDK's request options, which set the `Idempotency-Key` HTTP header.
 
@@ -19,13 +19,13 @@ Email plugin for LoopZero — `EmailProvider` interface + Resend default + React
 
 ```bash
 # Minimum (Resend only — no React Email):
-pnpm add @getloopscale/loopzero-plugin-email@next resend
+pnpm add loopzero-plugin-email@next resend
 
 # With React Email templates (opt-in):
-pnpm add @getloopscale/loopzero-plugin-email@next resend @react-email/render @react-email/components react
+pnpm add loopzero-plugin-email@next resend @react-email/render @react-email/components react
 
 # With magic-link wiring (G11):
-pnpm add @getloopscale/loopzero-plugin-email@next resend @getloopscale/loopzero-auth-magic-link@next
+pnpm add loopzero-plugin-email@next resend loopzero-auth-magic-link@next
 ```
 
 ## Wire it into your app
@@ -33,8 +33,8 @@ pnpm add @getloopscale/loopzero-plugin-email@next resend @getloopscale/loopzero-
 <!-- doc-example: partial -->
 
 ```ts
-import { ResendProvider, sendMagicLink } from '@getloopscale/loopzero-plugin-email'
-import { magicLink } from '@getloopscale/loopzero-auth-magic-link'
+import { ResendProvider, sendMagicLink } from 'loopzero-plugin-email'
+import { magicLink } from 'loopzero-auth-magic-link'
 
 const email = ResendProvider({ apiKey: process.env.RESEND_API_KEY })
 
@@ -89,7 +89,7 @@ interface EmailProvider {
 ## Custom providers
 
 ```ts
-import { defineEmailProvider, type EmailMessage, type SendResult } from '@getloopscale/loopzero-plugin-email'
+import { defineEmailProvider, type EmailMessage, type SendResult } from 'loopzero-plugin-email'
 
 const consoleProvider = defineEmailProvider({
   name: 'console',
@@ -107,7 +107,7 @@ const consoleProvider = defineEmailProvider({
 <!-- doc-example: partial -->
 
 ```ts
-import { defineEmailTemplate } from '@getloopscale/loopzero-plugin-email'
+import { defineEmailTemplate } from 'loopzero-plugin-email'
 
 export const welcomeTemplate = defineEmailTemplate<{ name: string }>('welcome', async (props) => ({
   subject: `Welcome, ${props.name}`,
@@ -127,7 +127,7 @@ Install peers first: `pnpm add @react-email/render @react-email/components react
 <!-- doc-example: needs="@react-email/components" needs="react/jsx-runtime" partial -->
 
 ```tsx
-import { defineEmailTemplate, renderReactEmail } from '@getloopscale/loopzero-plugin-email'
+import { defineEmailTemplate, renderReactEmail } from 'loopzero-plugin-email'
 import { Html, Head, Body, Container, Heading, Button } from '@react-email/components'
 
 const WelcomeEmail = ({ name }: { name: string }) => (
@@ -150,13 +150,13 @@ export const welcomeTemplate = defineEmailTemplate<{ name: string }>('welcome', 
 
 ## Magic-link integration
 
-`sendMagicLink(provider, opts)` returns a function satisfying `@getloopscale/loopzero-auth-magic-link`'s `SendMagicLinkFn` contract:
+`sendMagicLink(provider, opts)` returns a function satisfying `loopzero-auth-magic-link`'s `SendMagicLinkFn` contract:
 
 <!-- doc-example: partial -->
 
 ```ts
-import { ResendProvider, sendMagicLink } from '@getloopscale/loopzero-plugin-email'
-import { magicLink } from '@getloopscale/loopzero-auth-magic-link'
+import { ResendProvider, sendMagicLink } from 'loopzero-plugin-email'
+import { magicLink } from 'loopzero-auth-magic-link'
 
 const email = ResendProvider({ apiKey: process.env.RESEND_API_KEY })
 

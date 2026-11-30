@@ -1,4 +1,4 @@
-// @getloopscale/loopzero-auth-google v0.1.0 — Google OAuth (OIDC) provider for defineAuth.
+// loopzero-auth-google v0.1.0 — Google OAuth (OIDC) provider for defineAuth.
 //
 // Implements OIDC discovery + PKCE + authorization-code flow + userinfo fetch
 // per RFC 6749 (OAuth 2.0), RFC 7636 (PKCE), and OpenID Connect Core 1.0.
@@ -12,7 +12,7 @@
 // OIDC mock unblock for Playwright tests). Production builds ignore env.
 
 import type { IncomingMessage } from 'node:http'
-import type { AuthProvider, AuthResult, OAuthTransaction } from '@getloopscale/loopzero-sdk/server/auth'
+import type { AuthProvider, AuthResult, OAuthTransaction } from 'loopzero-sdk/server/auth'
 import {
   discoverOidcProvider,
   pkceChallengeFromVerifier,

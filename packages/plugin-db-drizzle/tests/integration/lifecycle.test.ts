@@ -31,7 +31,7 @@ describe('plugin lifecycle smoke', () => {
     })
 
     expect(plugin.kind).toBe('db')
-    expect(plugin.name).toBe('@getloopscale/loopzero-plugin-db-drizzle')
+    expect(plugin.name).toBe('loopzero-plugin-db-drizzle')
     expect(plugin.options.driver).toBe('postgres')
   })
 

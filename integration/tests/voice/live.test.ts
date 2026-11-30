@@ -18,7 +18,7 @@
  * whisper transcription of the ~1s clip it produces.
  */
 
-import { handleSttRequest, handleTtsRequest, resolveVoiceConfig } from '@getloopscale/loopzero-plugin-voice'
+import { handleSttRequest, handleTtsRequest, resolveVoiceConfig } from 'loopzero-plugin-voice'
 import { expect, it } from 'vitest'
 
 import { optional, required } from '../../src/credentials.js'

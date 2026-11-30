@@ -1,5 +1,5 @@
 /**
- * @getloopscale/loopzero-plugin-email — typed email template factory.
+ * loopzero-plugin-email — typed email template factory.
  *
  * Per plan p7-plugin-email v1.0 § Phase 2 / T2.1.
  */
@@ -23,7 +23,7 @@ export interface EmailTemplate<T = void> {
  * components (via `renderReactEmail`) or plain HTML strings.
  *
  * ```ts
- * import { defineEmailTemplate } from "@getloopscale/loopzero-plugin-email";
+ * import { defineEmailTemplate } from "loopzero-plugin-email";
  *
  * export const welcomeTemplate = defineEmailTemplate("welcome", async (props: {name: string}) => ({
  *   subject: `Welcome, ${props.name}`,

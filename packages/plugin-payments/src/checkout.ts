@@ -1,5 +1,5 @@
 /**
- * @getloopscale/loopzero-plugin-payments — Checkout session helper.
+ * loopzero-plugin-payments — Checkout session helper.
  *
  * Per plan p6-plugin-payments v1.0 § Phase 2 / T2.4.
  * Blueprint Q1 — wraps `stripe.checkout.sessions.create(params)` with a returnful envelope,

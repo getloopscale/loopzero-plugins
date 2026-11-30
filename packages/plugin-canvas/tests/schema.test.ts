@@ -198,7 +198,7 @@ describe('validateArtifact — boundary regressions', () => {
 
   /**
    * Regression: the size cap MUST NOT depend on Node's `Buffer`. The
-   * plugin ships in the browser bundle via `@getloopscale/loopzero-plugin-canvas/ui`
+   * plugin ships in the browser bundle via `loopzero-plugin-canvas/ui`
    * and shares the schema; a previous build referenced
    * `Buffer.byteLength` and crashed the browser with
    * `ReferenceError: Buffer is not defined`. The fix uses TextEncoder

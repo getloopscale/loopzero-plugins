@@ -2,7 +2,7 @@
  * Two clients in one room, over the real runtime — the question B-010 asks.
  *
  * The item records that `emitBroadcast` was an empty body and `emit` only merged into local state,
- * and blames `@getloopscale/loopzero-sdk`'s subscribe API for having no upstream `.send()`. That blocker is real
+ * and blames `loopzero-sdk`'s subscribe API for having no upstream `.send()`. That blocker is real
  * — measured, `subscribe()` returns `AsyncGenerator<TOutput, void, void>`, so `next(value)` carries
  * nothing either — but it is not what kept the hooks silent.
  *
@@ -19,7 +19,7 @@
  * in-memory provider needs no network and no credential.
  */
 
-import { type RealtimeSendClient } from '@getloopscale/loopzero-plugin-realtime/react'
+import { type RealtimeSendClient } from 'loopzero-plugin-realtime/react'
 import {
   createMemoryRealtimeProvider,
   type Presence,
@@ -27,7 +27,7 @@ import {
   defineRoom,
   RealtimeRuntime,
   type RealtimeConnectionHandle,
-} from '@getloopscale/loopzero-plugin-realtime'
+} from 'loopzero-plugin-realtime'
 import { afterEach, describe, expect, it } from 'vitest'
 import { z } from 'zod'
 

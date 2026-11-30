@@ -26,7 +26,7 @@
  * exist yet.
  */
 
-import { GoogleAuthError, google } from '@getloopscale/loopzero-auth-google'
+import { GoogleAuthError, google } from 'loopzero-auth-google'
 import { expect, it } from 'vitest'
 
 import { optional, required } from '../../src/credentials.js'

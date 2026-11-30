@@ -28,7 +28,7 @@
  * So this file holds one live assertion. That is the whole honest yield.
  */
 
-import { GitHubAuthError, github } from '@getloopscale/loopzero-auth-github'
+import { GitHubAuthError, github } from 'loopzero-auth-github'
 import { expect, it } from 'vitest'
 
 import { required } from '../../src/credentials.js'
@@ -117,7 +117,7 @@ describeManualOAuth(GH, 'full consent round trip', () => {
     // browser redirect after a consent click, so a runner with no session cannot
     // obtain one; a workstation with a logged-in browser can, and does:
     //
-    //   pnpm --filter @getloopscale/loopzero-plugins-integration flow:github
+    //   pnpm --filter loopzero-plugins-integration flow:github
     //
     // That script covers what this suite cannot — the SUCCESS path of the
     // exchange, plus githubFetchUser and githubResolveEmail, which no other test

@@ -1,5 +1,5 @@
 /**
- * @getloopscale/loopzero-plugin-db-drizzle — devtools-tab descriptor.
+ * loopzero-plugin-db-drizzle — devtools-tab descriptor.
  *
  * A tab that frames drizzle-kit studio. Nothing here registers it: LoopZero has
  * no devtools-tab hook a plugin can call (#43), so the consumer mounts it in an

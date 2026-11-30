@@ -1,12 +1,12 @@
 /**
- * @getloopscale/loopzero-plugin-copilot/react — `<CopilotChat />` component (P#11).
+ * loopzero-plugin-copilot/react — `<CopilotChat />` component (P#11).
  *
  * Per ADR D5 — composition of loopzero-ui composites (chat-message + chat-composer
  * + agent-stream + agent-timeline + usage-meter). ZERO custom CSS.
  *
  * v0.1 ships a headless reference layout — consumer can theme via
  * className overrides + injected children. loopzero-ui composite integration
- * uses dynamic import to avoid hard peer (consumer installs @getloopscale/loopzero-ui
+ * uses dynamic import to avoid hard peer (consumer installs loopzero-ui
  * only if rendering this component).
  *
  * @public
@@ -39,7 +39,7 @@ export interface CopilotChatProps {
 /**
  * Headless copilot chat layout. Composes hooks + minimal markup. loopzero-ui
  * composites are dynamically imported when available (consumer can opt-in
- * by installing @getloopscale/loopzero-ui and providing renderMessage/renderTyping that
+ * by installing loopzero-ui and providing renderMessage/renderTyping that
  * use loopzero-ui chat-message / agent-stream).
  *
  * @public

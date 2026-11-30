@@ -3,7 +3,7 @@
  *
  * The previous version of this file tested a spend tracker this package no longer owns:
  * daily and monthly counters, UTC window arithmetic, Feb→Mar and Dec→Jan resets. Those
- * belong to `@getloopscale/loopzero-sdk` now, and re-testing them here would be asserting someone
+ * belong to `loopzero-sdk` now, and re-testing them here would be asserting someone
  * else's calendar — with the added dishonesty that our `monthlyUsd` maps to the SDK's
  * ROLLING `30d` window, so the old calendar-month assertions would have been testing a
  * behaviour we deliberately no longer have.
@@ -20,7 +20,7 @@
  * would agree with whoever wrote it, which is how #61 shipped.
  */
 
-import { Budget } from '@getloopscale/loopzero-sdk'
+import { Budget } from 'loopzero-sdk'
 import { beforeEach, describe, expect, it } from 'vitest'
 
 import { BudgetBridge, budgetNameFor } from '../src/internal/budget-bridge.js'

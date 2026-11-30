@@ -48,9 +48,9 @@ describe('the release dry run reports what it found', () => {
     const summary = render({
       changesets: ['a'],
       releases: [
-        { name: '@getloopscale/loopzero-plugin-forms', type: 'minor', oldVersion: '0.3.0', newVersion: '0.4.0' },
+        { name: 'loopzero-plugin-forms', type: 'minor', oldVersion: '0.3.0', newVersion: '0.4.0' },
         {
-          name: '@getloopscale/loopzero-plugin-copilot',
+          name: 'loopzero-plugin-copilot',
           type: 'patch',
           oldVersion: '0.3.0',
           newVersion: '0.3.1',
@@ -59,8 +59,8 @@ describe('the release dry run reports what it found', () => {
     })
 
     expect(summary).toContain('Would release 2 package(s)')
-    expect(summary).toContain('`@getloopscale/loopzero-plugin-forms` | minor | 0.3.0 | **0.4.0**')
-    expect(summary).toContain('`@getloopscale/loopzero-plugin-copilot` | patch | 0.3.0 | **0.3.1**')
+    expect(summary).toContain('`loopzero-plugin-forms` | minor | 0.3.0 | **0.4.0**')
+    expect(summary).toContain('`loopzero-plugin-copilot` | patch | 0.3.0 | **0.3.1**')
   })
 
   it('throws when the status file is absent, instead of reporting an empty release', () => {

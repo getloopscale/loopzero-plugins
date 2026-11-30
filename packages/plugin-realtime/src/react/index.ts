@@ -1,12 +1,12 @@
 /**
- * @getloopscale/loopzero-plugin-realtime/react — React hooks (P#9 v0.1.0 sub-path).
+ * loopzero-plugin-realtime/react — React hooks (P#9 v0.1.0 sub-path).
  *
  * Per ADR D4 (React hooks at /react sub-path; peer React optional).
  *
  * Consumer wraps the React tree with `<RoomProvider roomId client={client}>`
  * and uses hooks to read/write presence + broadcast events. The `client` is
  * any object that exposes `subscribe(name, input, opts)` returning an
- * AsyncGenerator (matches G8 `@getloopscale/loopzero-sdk/subscription` shape; can be
+ * AsyncGenerator (matches G8 `loopzero-sdk/subscription` shape; can be
  * stubbed for tests via a fake transport).
  *
  * @public
@@ -53,7 +53,7 @@ export type RealtimeOutboundFrame = InboundWireFrame
  * deliberately transport-agnostic, so this side is too. A consumer supplies whatever reaches their
  * own endpoint: a WebSocket they own, a POST to their own route.
  *
- * Structural, and deliberately NOT imported from `@getloopscale/loopzero-sdk`. Measured 2026-08-23:
+ * Structural, and deliberately NOT imported from `loopzero-sdk`. Measured 2026-08-23:
  * `subscribe()` returns `AsyncGenerator<TOutput, void, void>` and the `./subscription` subpath
  * exports no outbound verb, so there is nothing upstream to import — by either route.
  *
@@ -128,7 +128,7 @@ export interface RealtimeYDoc {
  * that two copies of this module (a duplicated install, a bundler that does not dedupe) must agree
  * on the sentinel, or one copy's applied update looks local to the other and echoes.
  */
-const REMOTE_ORIGIN = Symbol.for('@getloopscale/loopzero-plugin-realtime#remote')
+const REMOTE_ORIGIN = Symbol.for('loopzero-plugin-realtime#remote')
 
 /**
  * Encode Yjs bytes for a JSON transport.

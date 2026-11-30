@@ -1,5 +1,5 @@
 /**
- * @getloopscale/loopzero-auth-magic-link — built-in MagicLinkStore adapters.
+ * loopzero-auth-magic-link — built-in MagicLinkStore adapters.
  *
  * Per plan G11 ADR D7 (pluggable storage):
  *   - createMemoryStore: dev/test only — single-process, lost on restart.
@@ -79,7 +79,7 @@ export function createMemoryStore(): MagicLinkStore {
 /**
  * Minimal repository interface the store needs. The caller writes it over their
  * own database (Drizzle, Prisma, hand-rolled SQL); the README shows a Drizzle
- * adapter. `@getloopscale/loopzero-orm`'s `Repository` has no atomic conditional update, so it
+ * adapter. `loopzero-orm`'s `Repository` has no atomic conditional update, so it
  * cannot implement `consumeAtomically` by itself.
  */
 export interface MagicLinkRepository {

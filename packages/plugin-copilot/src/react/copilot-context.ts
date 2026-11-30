@@ -1,5 +1,5 @@
 /**
- * @getloopscale/loopzero-plugin-copilot/react — Copilot React Context (P#11).
+ * loopzero-plugin-copilot/react — Copilot React Context (P#11).
  *
  * @public
  */

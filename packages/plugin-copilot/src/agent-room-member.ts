@@ -1,5 +1,5 @@
 /**
- * @getloopscale/loopzero-plugin-copilot — AgentRoomMember (P#11 internal).
+ * loopzero-plugin-copilot — AgentRoomMember (P#11 internal).
  *
  * Per ADR D2 — copilot is a P#9 RoomMember (presence-visible to other users).
  * The moat: CopilotKit doesn't have this.

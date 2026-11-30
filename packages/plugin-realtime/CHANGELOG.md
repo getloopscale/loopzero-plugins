@@ -123,18 +123,18 @@
 
 ### Patch Changes
 
-- 617483a: Uma edição Yjs passou a chegar aos outros clientes (#53).
+- 617483a: A Yjs edit now reaches the other clients (#53).
 
-  `applyYjsUpdate` aplicava os bytes no `Y.Doc` do servidor e **não notificava ninguém** — nenhum
-  observer no doc, nenhum `fanout` do tipo `yjs-update`. O autor via o próprio estado local e nenhum
-  outro cliente recebia nada. O mesmo valia para `applyYjsAwareness`, então cursores remotos nunca
-  apareciam.
+  `applyYjsUpdate` applied the bytes to the server's `Y.Doc` and **notified nobody**: no
+  observer on the doc, no `fanout` of type `yjs-update`. The author saw their own local state and no
+  other client received anything. The same held for `applyYjsAwareness`, so remote cursors never
+  appeared.
 
-  Efeito colateral do defeito: o ramo binário do `frameToOutput`, que codifica bytes em base64 para o
-  fio JSON, era código morto — nada produzia o frame que ele convertia.
+  Side effect of the defect: the binary branch of `frameToOutput`, which encodes bytes as base64 for the
+  JSON wire, was dead code, since nothing produced the frame it converted.
 
-  Os bytes recebidos são rebroadcast (O(update), não O(documento)) e o autor **não** é excluído do
-  fanout: Yjs é idempotente, e o frame carrega `connectionId` para o consumidor filtrar o próprio.
+  The received bytes are rebroadcast (O(update), not O(document)) and the author is **not** excluded from the
+  fanout: Yjs is idempotent, and the frame carries `connectionId` so the consumer can filter out its own.
 
 ## 0.1.2
 

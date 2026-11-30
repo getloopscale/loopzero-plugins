@@ -50,24 +50,24 @@
 
 ### Patch Changes
 
-- 1ccbedf: O e-mail de magic-link passou a ser enviado de verdade na suíte e2e.
+- 1ccbedf: The magic-link email is now actually sent in the e2e suite.
 
-  A suíte live de e-mail enviava um `<p>marker</p>` montado à mão, então o template que o usuário
-  recebe nunca tinha passado pela API real. Agora percorre `magicLink()` → `sendMagicLink()` →
-  `ResendProvider` → HTTP real, e afirma o UUID de message-id devolvido pelo Resend antes de alegar
-  nada sobre o conteúdo.
+  The live email suite sent a hand-built `<p>marker</p>`, so the template the user
+  receives had never gone through the real API. It now goes through `magicLink()` → `sendMagicLink()` →
+  `ResendProvider` → real HTTP, and asserts the message-id UUID returned by Resend before claiming
+  anything about the content.
 
-  Não prova entrega: o destinatário é o endereço de sandbox `resend.dev` (aceita e descarta) e a chave
-  é restrita a envio, então a mensagem não pode ser lida de volta. Somente testes.
+  It does not prove delivery: the recipient is the `resend.dev` sandbox address (it accepts and discards) and the key
+  is restricted to sending, so the message cannot be read back. Tests only.
 
-- 64fa27a: A compatibilidade entre `sendMagicLink()` e a porta `sendEmail` do `loopzero-auth-magic-link`
-  passou a ser verificada com os dois pacotes reais, em vez de afirmada contra o tipo local.
+- 64fa27a: Compatibility between `sendMagicLink()` and the `sendEmail` port of `loopzero-auth-magic-link`
+  is now verified with both real packages, instead of asserted against the local type.
 
-  Quatro asserções percorrem o caminho que o usuário percorre: token cunhado e persistido, template
-  renderizado, URL extraída do HTML como um cliente de e-mail faria, `handleCallback` aceitando. Uma
-  mutação de 4 caracteres na URL do href derruba 3 delas — o que a suíte anterior não detectava.
+  Four assertions walk the path the user walks: token minted and persisted, template
+  rendered, URL extracted from the HTML the way an email client would, `handleCallback` accepting it. A
+  4-character mutation in the href URL breaks 3 of them, which the previous suite did not detect.
 
-  Somente testes; nenhuma mudança de comportamento no pacote publicado.
+  Tests only; no behavior change in the published package.
 
 ## 0.1.3
 

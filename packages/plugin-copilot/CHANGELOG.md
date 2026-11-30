@@ -211,7 +211,7 @@ Per plan [`p11-plugin-copilot-plan.md`](../../../.claude/knowledge-base/plans/p1
 - **3 typed error classes** — `CopilotError` (base; carries `code` + `cause`) + `CopilotConfigError` (default code `"copilot_config_invalid"`) + `CopilotTriggerError` (default code `"copilot_trigger_failed"`).
 - **`loopzero-plugin-copilot/react` sub-path:**
   - `<CopilotProvider>` — React Context root. Subscribes to room frames via `provider.subscribeRoom`, maintains messages/presence/typing/lastError state, broadcasts user input as `inputEvent` (default `"question"`).
-  - `<CopilotChat>` — headless reference composite. Renders participants header + messages list + typing indicator + composer + error display + usage meter. `renderMessage/renderParticipants/renderTyping` override props for theme customization. `data-*` attributes for loopzero-ui composição opt-in.
+  - `<CopilotChat>` — headless reference composite. Renders participants header + messages list + typing indicator + composer + error display + usage meter. `renderMessage/renderParticipants/renderTyping` override props for theme customization. `data-*` attributes for loopzero-ui composition opt-in.
   - `CopilotContext` + `CopilotContextValue` types.
   - `isCopilotConnectionId(connectionId)` helper.
   - **6 hooks:** `useCopilot()` / `useCopilotMessages()` / `useCopilotPresence()` (filters out localConnectionId + isCopilot=true entries by default) / `useCopilotTyping()` / `useCopilotReadable(key, value)` (registers context; broadcasts `register-knowledge` / `deregister-knowledge` on mount / unmount) / `useCopilotTool(spec)` (registers tool; broadcasts `register-tool` / `deregister-tool` on mount / unmount).
@@ -228,7 +228,7 @@ Per plan [`p11-plugin-copilot-plan.md`](../../../.claude/knowledge-base/plans/p1
 
 ### Out of scope v0.1 (deferred to v0.x)
 
-- **`<CopilotChat />` polished theme** — v0.1 ships the headless reference; full loopzero-ui composição (Avatar, MessageBubble, TypingIndicator, etc.) deferred to v0.2 once `loopzero-ui` ships matching primitives.
+- **`<CopilotChat />` polished theme** — v0.1 ships the headless reference; full loopzero-ui composition (Avatar, MessageBubble, TypingIndicator, etc.) deferred to v0.2 once `loopzero-ui` ships matching primitives.
 - **Round-robin dispatcher persistence across runtime restarts** — cursor map is in-process only; v0.2 may add pluggable cursor store.
 - **`loopzero-plugin-rate-limit` deep wire** — v0.1 plugin accepts `rateLimit: {tokens, windowMs}` config on the descriptor but the runtime does NOT auto-apply (consumer wires P#10 `withRateLimit` at the WS upgrade boundary today). v0.2 may bind automatically.
 - **LoopScaleCloud realtime provider preset** — consumer-supplied via `defineCopilotRealtimeProvider` works today; native preset v0.x.

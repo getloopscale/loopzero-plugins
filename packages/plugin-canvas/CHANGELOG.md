@@ -162,18 +162,18 @@
 
 ### Patch Changes
 
-- e9ca941: O `createSqliteArtifactStore` passou a ser testado contra um SQLite real.
+- e9ca941: `createSqliteArtifactStore` is now tested against a real SQLite.
 
-  A cobertura anterior eram 5 casos de validação de nome de tabela contra `{} as db`, então nenhum SQL
-  era executado e `autoMigrate` nunca rodava — o pacote publicava um store SQLite sem nunca ter rodado
-  um.
+  The previous coverage was 5 table-name validation cases against `{} as db`, so no SQL
+  was executed and `autoMigrate` never ran: the package shipped a SQLite store without ever having run
+  one.
 
-  O novo teste é de conformidade: a mesma sequência passa pelo store SQLite e pelo em memória, e os dois
-  têm que concordar. Cobre round-trip por kind (cada um carrega um campo de payload diferente), ordem de
-  versões, delete por versão, o caminho de linha corrompida fora de banda, e que um nome de tabela
-  customizado é de fato usado.
+  The new test is a conformance test: the same sequence goes through the SQLite store and the in-memory one, and the two
+  have to agree. It covers round-trip per kind (each one carries a different payload field), version
+  order, delete by version, the out-of-band corrupted row path, and that a custom table
+  name is actually used.
 
-  Somente testes; nenhuma mudança de comportamento no pacote.
+  Tests only; no behavior change in the package.
 
 ## 0.4.0
 

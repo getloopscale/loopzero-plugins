@@ -123,37 +123,37 @@
 
 ### Patch Changes
 
-- 82a154a: O `createOrmStore` passou a ser testado contra um banco real, incluindo a exigência de atomicidade
-  que a interface declarava em prosa e ninguém verificava.
+- 82a154a: `createOrmStore` is now tested against a real database, including the atomicity requirement
+  that the interface stated in prose and nobody verified.
 
-  `MagicLinkRepository.consumeAtomically` exige "a single SQL UPDATE...RETURNING … so concurrent
-  callers race on the row lock". A suíte anterior cobria o store por um repositório em memória, que é
-  atômico por construção — JavaScript é single-threaded, então um fake não falha do jeito que SQL
-  falha.
+  `MagicLinkRepository.consumeAtomically` requires "a single SQL UPDATE...RETURNING … so concurrent
+  callers race on the row lock". The previous suite covered the store through an in-memory repository, which is
+  atomic by construction: JavaScript is single-threaded, so a fake does not fail the way SQL
+  fails.
 
-  O novo teste implementa o repositório **duas vezes** contra o mesmo SQLite real: um com
-  `UPDATE … WHERE consumedAt IS NULL RETURNING`, outro com SELECT-depois-UPDATE. O primeiro sobrevive a
-  duas consumações concorrentes; o segundo perde o uso único — e um token de magic-link consumível duas
-  vezes é bypass de autenticação. Os dois casos provam um ao outro.
+  The new test implements the repository **twice** against the same real SQLite: one with
+  `UPDATE … WHERE consumedAt IS NULL RETURNING`, the other with SELECT-then-UPDATE. The first survives
+  two concurrent consumptions; the second loses single use, and a magic-link token that can be consumed twice
+  is an authentication bypass. The two cases prove each other.
 
-  Também afirma, lendo a coluna do banco, que o persistido é o hash e nunca o token que o usuário
-  recebeu. Somente testes; nenhuma mudança de comportamento.
+  It also asserts, by reading the database column, that what is persisted is the hash and never the token the user
+  received. Tests only; no behavior change.
 
 ## 0.2.2
 
 ### Patch Changes
 
-- c33d1c0: O link de magic-link passou a ser verificado a partir de uma mensagem **recebida**.
+- c33d1c0: The magic link is now verified from a **received** message.
 
-  Um servidor SMTP real no próprio teste, MIME real por TCP, parse do que chegou, e o link extraído do
-  corpo recebido — que então precisa logar o usuário. Sem credencial: roda com `env -i`.
+  A real SMTP server inside the test, real MIME over TCP, parsing of what arrived, and the link extracted from the
+  received body, which then has to sign the user in. No credentials: it runs with `env -i`.
 
-  Achou um modo de falha real: quoted-printable quebra linha na coluna 76 e a URL de magic-link é mais
-  longa, então a quebra cai dentro do token (`token=3D…BvU1=` + continuação). Nenhum teste de
-  transporte JSON pega isso, e quem usa SMTP passa por ali. O teste prova que a quebra ocorreu antes de
-  provar a recuperação.
+  It found a real failure mode: quoted-printable wraps lines at column 76 and the magic-link URL is
+  longer, so the wrap falls inside the token (`token=3D…BvU1=` + continuation). No JSON
+  transport test catches this, and anyone using SMTP goes through it. The test proves the wrap happened before
+  proving the recovery.
 
-  Somente testes; nenhuma mudança de comportamento no pacote.
+  Tests only; no behavior change in the package.
 
 ## 0.2.1
 

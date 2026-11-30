@@ -120,22 +120,22 @@
 
 ### Minor Changes
 
-- 458dc9a: Os verbos do CLI passaram a emitir argumentos que o `drizzle-kit` real aceita (#48).
+- 458dc9a: The CLI verbs now emit arguments that the real `drizzle-kit` accepts (#48).
 
-  Cinco dos seis verbos de passthrough montavam uma linha de comando recusada pelo binário — só
-  `db push` funcionava. `generate` omitia o `--dialect` que o drizzle-kit exige, `migrate` e
-  `studio` recebiam flags que eles rejeitam (aceitam apenas `--config`), `check` recebia
-  `--schema`/`--url` e não recebia `--out`, e `reset` invocava um subcomando que não existe.
+  Five of the six passthrough verbs built a command line the binary rejected; only
+  `db push` worked. `generate` omitted the `--dialect` that drizzle-kit requires, `migrate` and
+  `studio` received flags they reject (they accept only `--config`), `check` received
+  `--schema`/`--url` and did not receive `--out`, and `reset` invoked a subcommand that does not exist.
 
-  Junto, `db studio` passou a abrir (#49): o peer `drizzle-orm` subiu para `>=0.37.0`, a primeira
-  versão que exporta `./singlestore-core` — subpath que o drizzle-kit importa e sem o qual o studio
-  morre ao ler o config.
+  Along with this, `db studio` now opens (#49): the `drizzle-orm` peer moved to `>=0.37.0`, the first
+  version that exports `./singlestore-core`, a subpath that drizzle-kit imports and without which studio
+  dies while reading the config.
 
-  BREAKING para quem chama `buildDbCommands()` direto: a forma dos argumentos mudou por verbo,
-  `DbCommand.kind` ganhou `'drizzle-kit-with-config'` (o executor precisa escrever
-  `renderDrizzleConfig(opts)` em `opts.configPath` antes do spawn), e `reset` virou
-  `'user-script'` com a nova opção `resetScript`. E o piso do peer `drizzle-orm` subiu de `>=0.36.0`
-  para `>=0.37.0`.
+  BREAKING for anyone calling `buildDbCommands()` directly: the argument shape changed per verb,
+  `DbCommand.kind` gained `'drizzle-kit-with-config'` (the executor must write
+  `renderDrizzleConfig(opts)` to `opts.configPath` before the spawn), and `reset` became
+  `'user-script'` with the new `resetScript` option. And the lower bound of the `drizzle-orm` peer moved from `>=0.36.0`
+  to `>=0.37.0`.
 
 ## 0.2.0
 

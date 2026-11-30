@@ -12,11 +12,11 @@
 
 ### Patch Changes
 
-- eb08aa3: Um erro de campo devolvido por uma action local volta a aterrar no input.
+- eb08aa3: A field error returned by a local action lands on the input again.
 
-  O pacote existe para "server field errors landing on the right input", e isso funcionava por HTTP e falhava para uma action local. A diferença era o transporte: por HTTP o envelope `{ data, error }` é desembrulhado antes de o adapter o ver, e o mapa `fields` chegava achatado. Uma action local resolve com o envelope intacto, o `fields` fica um nível abaixo, o adapter não o encontrava e relançava — sem banner, sem mensagem inline, sem nada no ecrã.
+  The package exists for "server field errors landing on the right input", and that worked over HTTP and failed for a local action. The difference was the transport: over HTTP the `{ data, error }` envelope is unwrapped before the adapter sees it, and the `fields` map arrived flattened. A local action resolves with the envelope intact, `fields` sits one level down, the adapter did not find it and rethrew: no banner, no inline message, nothing on screen.
 
-  `extractFieldsFromError` passa a ler as duas formas. O ramo que relança um erro desconhecido mantém-se: engolir uma falha arbitrária trocaria um defeito visível por um silencioso.
+  `extractFieldsFromError` now reads both shapes. The branch that rethrows an unknown error stays: swallowing an arbitrary failure would trade a visible defect for a silent one.
 
 ## 0.5.0
 
@@ -170,33 +170,33 @@
 
 ### Patch Changes
 
-- 0561310: `applyActionErrorsToForm(form.setError, …)` voltou a compilar (#54).
+- 0561310: `applyActionErrorsToForm(form.setError, …)` compiles again (#54).
 
-  O uso documentado não passava no TypeScript: `SetErrorCallback` declarava `name: string` e o
-  `setError` do react-hook-form aceita uma união estreita dos caminhos do formulário — por
-  contravariância de parâmetro, a função mais estreita não é atribuível onde se espera a mais larga.
-  Runtime sempre funcionou; só os tipos não compunham.
+  The documented usage did not pass TypeScript: `SetErrorCallback` declared `name: string` and
+  react-hook-form's `setError` accepts a narrow union of the form's paths. Because of
+  parameter contravariance, the narrower function is not assignable where the wider one is expected.
+  Runtime always worked; only the types did not compose.
 
-  `SetErrorCallback` é genérico sobre o nome agora, com default `string`, então **nenhum uso existente
-  quebra**. O cast inevitável entre a chave que vem do servidor em runtime e o tipo que o formulário
-  conhece em compilação passou a viver dentro do plugin, uma única vez, em vez de em cada chamada.
+  `SetErrorCallback` is now generic over the name, with a `string` default, so **no existing usage
+  breaks**. The unavoidable cast between the key that comes from the server at runtime and the type the form
+  knows at compile time now lives inside the plugin, once, instead of at every call.
 
 ## 0.2.1
 
 ### Patch Changes
 
-- e9ca941: O erro de um server action passou a ser verificado até o campo que o produziu.
+- e9ca941: A server action error is now verified all the way to the field that produced it.
 
-  O teste de integração anterior fazia a metade do transporte com servidor e fetch reais, mas passava
-  `vi.fn()` como `setError` — provava que o adapter invoca um callback, não que um formulário real
-  mostra alguma coisa. O novo liga tudo: 422 real → fetch → adapter → react-hook-form real →
+  The previous integration test did the transport half with a real server and fetch, but passed
+  `vi.fn()` as `setError`: it proved the adapter invokes a callback, not that a real form
+  shows anything. The new one wires everything: real 422 → fetch → adapter → real react-hook-form →
   `useLoopZeroField(nome).isInvalid`.
 
-  Cobre a chave aninhada `address.city` (onde o adapter aposta numa afirmação sobre o RHF que ninguém
-  tinha checado), a convenção `''` → `root`, e a recuperação do usuário. Somente testes.
+  It covers the nested key `address.city` (where the adapter relies on a claim about RHF that nobody
+  had checked), the `''` → `root` convention, and user recovery. Tests only.
 
-  Ao escrever, ficou visível que `applyActionErrorsToForm(form.setError, …)` — o uso documentado — não
-  compila por contravariância de parâmetro; registrado como #54, sem mudança de tipo público aqui.
+  While writing it, it became visible that `applyActionErrorsToForm(form.setError, …)`, the documented usage, does not
+  compile because of parameter contravariance; filed as #54, with no public type change here.
 
 ## 0.2.0
 

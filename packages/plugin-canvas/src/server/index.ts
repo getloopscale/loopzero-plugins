@@ -1,9 +1,9 @@
 /**
- * Server-side entrypoint of `@getloopscale/loopzero-plugin-canvas`.
+ * Server-side entrypoint of `loopzero-plugin-canvas`.
  *
  * Import via:
  *
- *     import { createArtifactBus } from '@getloopscale/loopzero-plugin-canvas/server'
+ *     import { createArtifactBus } from 'loopzero-plugin-canvas/server'
  *
  * Re-exports only server-safe modules — never pulls React UI.
  */

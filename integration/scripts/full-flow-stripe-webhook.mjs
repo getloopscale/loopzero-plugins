@@ -20,7 +20,7 @@
  *
  * Run it after changing anything in the webhook path:
  *
- *   pnpm --filter @getloopscale/loopzero-plugins-integration flow:stripe-webhook
+ *   pnpm --filter loopzero-plugins-integration flow:stripe-webhook
  *
  * It is a script rather than a test because it needs the `stripe` binary and an
  * outbound tunnel. Two rules, both about not lying to yourself:
@@ -49,8 +49,8 @@ import {
   PaymentEventRegistry,
   definePaymentWebhook,
   createMemoryStore,
-} from '@getloopscale/loopzero-plugin-payments'
-import { StripeProvider } from '@getloopscale/loopzero-plugin-payments/stripe'
+} from 'loopzero-plugin-payments'
+import { StripeProvider } from 'loopzero-plugin-payments/stripe'
 
 const PORT = 4242
 /**

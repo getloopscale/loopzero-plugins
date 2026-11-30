@@ -1,16 +1,16 @@
-# @getloopscale/loopzero-auth-magic-link
+# loopzero-auth-magic-link
 
-Email magic-link (passwordless) provider for [`@getloopscale/loopzero-sdk`](https://www.npmjs.com/package/@getloopscale/loopzero-sdk) auth orchestrator (`Auth.create`).
+Email magic-link (passwordless) provider for [`loopzero-sdk`](https://www.npmjs.com/package/loopzero-sdk) auth orchestrator (`Auth.create`).
 
 Pluggable token storage (`MagicLinkStore` — in-memory for dev, ORM-backed for production) + consumer-supplied email transport callback (any provider).
 
 ## Install
 
 ```bash
-pnpm add @getloopscale/loopzero-auth-magic-link @getloopscale/loopzero-sdk loopzero
+pnpm add loopzero-auth-magic-link loopzero-sdk loopzero
 ```
 
-Peer dependencies: `@getloopscale/loopzero-sdk >= 1.5.0`, `loopzero >= 0.2.4`. Zero runtime dependencies.
+Peer dependencies: `loopzero-sdk >= 1.5.0`, `loopzero >= 0.2.4`. Zero runtime dependencies.
 
 ## Quick start (dev)
 
@@ -18,11 +18,11 @@ Peer dependencies: `@getloopscale/loopzero-sdk >= 1.5.0`, `loopzero >= 0.2.4`. Z
 
 ```ts
 // server/auth/index.ts
-import { Auth } from '@getloopscale/loopzero-sdk/server/auth'
-import { magicLink, createMemoryStore } from '@getloopscale/loopzero-auth-magic-link'
+import { Auth } from 'loopzero-sdk/server/auth'
+import { magicLink, createMemoryStore } from 'loopzero-auth-magic-link'
 import { sessionManager } from './session.js'
 
-// `Auth.create`, not `Auth.create`. The function existed in `@getloopscale/loopzero-sdk` 2.x and is gone
+// `Auth.create`, not `Auth.create`. The function existed in `loopzero-sdk` 2.x and is gone
 // from 4.x, which is what npm serves; the options are unchanged, only the entry point moved.
 export const auth = Auth.create({
   session: sessionManager,
@@ -47,10 +47,10 @@ export const auth = Auth.create({
 ## Required in production: `LOOPZERO_OAUTH_TX_SECRET`
 
 **Set this, or the OAuth transaction cookie is encrypted with a constant published inside
-`@getloopscale/loopzero-sdk`.**
+`loopzero-sdk`.**
 
 That cookie carries `state` and `pkceVerifier` — the two values that make an authorization-code flow
-safe against CSRF and against an intercepted code. Measured 2026-08-24 in `@getloopscale/loopzero-sdk@2.18.0`, its
+safe against CSRF and against an intercepted code. Measured 2026-08-24 in `loopzero-sdk@2.18.0`, its
 encryption key is resolved as:
 
 1. `opts.session.secret` — **unreachable**: `DefineAuthOptions.session` is typed
@@ -67,7 +67,7 @@ export LOOPZERO_OAUTH_TX_SECRET="$(node -e 'console.log(require("node:crypto").r
 ```
 
 This package cannot fix it: it implements a type contract and never constructs the orchestrator, so
-there is no seam here to guard. The defect is tracked against `@getloopscale/loopzero-sdk` and pinned by
+there is no seam here to guard. The defect is tracked against `loopzero-sdk` and pinned by
 `integration/tests/seam/sdk-tx-cookie-defects.offline.test.ts`, which goes red when it is fixed.
 
 **Related, and worth knowing:** in that same version the transaction cookie is written as
@@ -145,14 +145,14 @@ The default `resolveEmail` reads `?email=` from the URL OR the `email` field fro
 
 ### Drizzle adapter
 
-`createOrmStore` takes a small repository you write over your own database. `@getloopscale/loopzero-orm`'s `Repository` has no atomic conditional update, so the consume step goes through your Drizzle `db`. This adapter is compiled and run against SQLite by `tests/fixtures/drizzle-adapter.ts`.
+`createOrmStore` takes a small repository you write over your own database. `loopzero-orm`'s `Repository` has no atomic conditional update, so the consume step goes through your Drizzle `db`. This adapter is compiled and run against SQLite by `tests/fixtures/drizzle-adapter.ts`.
 
 <!-- doc-example: needs="drizzle-orm" partial -->
 
 ```ts
 import { and, eq, isNull, lte } from 'drizzle-orm'
 import { integer, sqliteTable, text } from 'drizzle-orm/sqlite-core'
-import { createOrmStore } from '@getloopscale/loopzero-auth-magic-link'
+import { createOrmStore } from 'loopzero-auth-magic-link'
 
 const magicLinkTokens = sqliteTable('magic_link_tokens', {
   token: text('token').primaryKey(),

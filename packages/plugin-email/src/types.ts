@@ -1,5 +1,5 @@
 /**
- * @getloopscale/loopzero-plugin-email — types.
+ * loopzero-plugin-email — types.
  *
  * Per plan p7-plugin-email v1.0 + blueprint v1.0 (SHIPPABLE 100/100).
  * Form 4 Hybrid — EmailProvider interface + ResendProvider default.

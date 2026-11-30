@@ -1,10 +1,10 @@
-# @getloopscale/loopzero-plugin-email
+# loopzero-plugin-email
 
 ## 0.3.1
 
 ### Patch Changes
 
-- 32d55fb: Resolve `@getloopscale/loopzero-auth-magic-link` to its source in the test config, so the magic-link seam test runs in coverage runs that do not build first.
+- 32d55fb: Resolve `loopzero-auth-magic-link` to its source in the test config, so the magic-link seam test runs in coverage runs that do not build first.
 
 ## 0.3.0
 
@@ -40,7 +40,7 @@
 
 ### Patch Changes
 
-- 03b1b5d: Every published export now carries documentation an editor can show. Previously 63.4% of them did (230 of 363), and two packages showed nothing at all: `@getloopscale/loopzero-auth-github` and `@getloopscale/loopzero-auth-google` measured 0/4, because their module headers began with `@getloopscale/loopzero-...`, which TypeScript parses as a tag name and swallows the whole block — text was written and no reader ever got it.
+- 03b1b5d: Every published export now carries documentation an editor can show. Previously 63.4% of them did (230 of 363), and two packages showed nothing at all: `loopzero-auth-github` and `loopzero-auth-google` measured 0/4, because their module headers began with `loopzero-...`, which TypeScript parses as a tag name and swallows the whole block — text was written and no reader ever got it.
 
   Seven docblocks were also stranded above another docblock, so they attached to nothing: the symbol they described shipped undocumented and the text shipped invisible. `defineCopilot`'s documentation, including its full usage example, was one of them.
 
@@ -50,24 +50,24 @@
 
 ### Patch Changes
 
-- 1ccbedf: O e-mail de magic-link passou a ser enviado de verdade na suíte e2e.
+- 1ccbedf: The magic-link email is now actually sent in the e2e suite.
 
-  A suíte live de e-mail enviava um `<p>marker</p>` montado à mão, então o template que o usuário
-  recebe nunca tinha passado pela API real. Agora percorre `magicLink()` → `sendMagicLink()` →
-  `ResendProvider` → HTTP real, e afirma o UUID de message-id devolvido pelo Resend antes de alegar
-  nada sobre o conteúdo.
+  The live email suite sent a hand-built `<p>marker</p>`, so the template the user
+  receives had never gone through the real API. It now goes through `magicLink()` → `sendMagicLink()` →
+  `ResendProvider` → real HTTP, and asserts the message-id UUID returned by Resend before claiming
+  anything about the content.
 
-  Não prova entrega: o destinatário é o endereço de sandbox `resend.dev` (aceita e descarta) e a chave
-  é restrita a envio, então a mensagem não pode ser lida de volta. Somente testes.
+  It does not prove delivery: the recipient is the `resend.dev` sandbox address (it accepts and discards) and the key
+  is restricted to sending, so the message cannot be read back. Tests only.
 
-- 64fa27a: A compatibilidade entre `sendMagicLink()` e a porta `sendEmail` do `@getloopscale/loopzero-auth-magic-link`
-  passou a ser verificada com os dois pacotes reais, em vez de afirmada contra o tipo local.
+- 64fa27a: Compatibility between `sendMagicLink()` and the `sendEmail` port of `loopzero-auth-magic-link`
+  is now verified with both real packages, instead of asserted against the local type.
 
-  Quatro asserções percorrem o caminho que o usuário percorre: token cunhado e persistido, template
-  renderizado, URL extraída do HTML como um cliente de e-mail faria, `handleCallback` aceitando. Uma
-  mutação de 4 caracteres na URL do href derruba 3 delas — o que a suíte anterior não detectava.
+  Four assertions walk the path the user walks: token minted and persisted, template
+  rendered, URL extracted from the HTML the way an email client would, `handleCallback` accepting it. A
+  4-character mutation in the href URL breaks 3 of them, which the previous suite did not detect.
 
-  Somente testes; nenhuma mudança de comportamento no pacote publicado.
+  Tests only; no behavior change in the published package.
 
 ## 0.1.3
 
@@ -119,7 +119,7 @@ Per plan [`p7-plugin-email-plan.md`](../../../.claude/knowledge-base/plans/p7-pl
 - **`ResendSendPayload`** + **`ResendClientLike`** structural types for tests + custom client injection.
 - **`defineEmailTemplate<T>(name, render)`** typed template factory returning `{name, render: (props: T) => Promise<RenderedTemplate>}`.
 - **`renderReactEmail(component)`** — dynamic `import('@react-email/render')` bridge with actionable error when peer absent (ADR D3 — optional peer keeps zero-cost path).
-- **`sendMagicLink(provider, opts)`** — returns a `SendMagicLinkFn`-compatible function for wiring with `@getloopscale/loopzero-auth-magic-link` (ADR D4 — no circular dep; type-only inline contract).
+- **`sendMagicLink(provider, opts)`** — returns a `SendMagicLinkFn`-compatible function for wiring with `loopzero-auth-magic-link` (ADR D4 — no circular dep; type-only inline contract).
 - **`defaultMagicLinkHtml`** + **`defaultMagicLinkText`** — plain-string magic-link templates with appName HTML escaping + expiry-minutes hint. No React Email required.
 - **`SendMagicLinkOptions`** with customizable `from` / `appName` / `subject` / `renderHtml` / `renderText` / `idempotencyKey` fields.
 
@@ -127,7 +127,7 @@ Per plan [`p7-plugin-email-plan.md`](../../../.claude/knowledge-base/plans/p7-pl
 
 - **Resend is REQUIRED peer.** Consumer installs `resend@>=3.0.0`. Plugin imports types at compile time; runtime via dynamic import OR consumer-supplied `client`.
 - **React Email is OPTIONAL peer.** `@react-email/render` + `@react-email/components` + `react` ship as optional peers. Consumers writing plain HTML strings pay zero cost.
-- **`@getloopscale/loopzero-auth-magic-link` is NOT a dep.** Plugin re-declares the `SendMagicLinkFn` shape inline to avoid runtime coupling. Consumers wire both packages independently.
+- **`loopzero-auth-magic-link` is NOT a dep.** Plugin re-declares the `SendMagicLinkFn` shape inline to avoid runtime coupling. Consumers wire both packages independently.
 - **Idempotency via Resend header passthrough.** No plugin-side store (Resend dedups server-side).
 - **No auto-route-registration.** Consumer wires their own routes; plugin provides composable helpers.
 

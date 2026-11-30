@@ -1,4 +1,4 @@
-// @getloopscale/loopzero-auth-github — public types.
+// loopzero-auth-github — public types.
 //
 // Per plan G11 ADR D9: per-provider profile type.
 // - `id` is numeric (GitHub user IDs are bigints exposed as JSON numbers).

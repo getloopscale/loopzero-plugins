@@ -1,5 +1,5 @@
 /**
- * @getloopscale/loopzero-plugin-realtime — `defineRoom` factory (P#9 public API).
+ * loopzero-plugin-realtime — `defineRoom` factory (P#9 public API).
  *
  * Per ADR D3 (room namespace mirroring G6 router convention).
  *
@@ -43,7 +43,7 @@ export interface DefineRoomOptions<P extends Presence, E extends BroadcastPayloa
  *
  * @example
  * ```ts
- * import { defineRoom } from "@getloopscale/loopzero-plugin-realtime";
+ * import { defineRoom } from "loopzero-plugin-realtime";
  * import { z } from "zod";
  *
  * export default defineRoom({

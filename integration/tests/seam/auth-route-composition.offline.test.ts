@@ -26,8 +26,8 @@
  * Credential-free by construction — `*.offline.test.ts`, so it runs on every pull request.
  */
 
-import { github } from '@getloopscale/loopzero-auth-github'
-import { magicLink, createMemoryStore } from '@getloopscale/loopzero-auth-magic-link'
+import { github } from 'loopzero-auth-github'
+import { magicLink, createMemoryStore } from 'loopzero-auth-magic-link'
 import { route } from 'loopzero/server'
 import { createSessionManagerWeb } from 'loopzero/server/auth'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'

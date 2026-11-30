@@ -1,5 +1,5 @@
 /**
- * @getloopscale/loopzero-plugin-payments — option shapes.
+ * loopzero-plugin-payments — option shapes.
  *
  * Per plan p6-plugin-payments v1.0 § Phase 1 / T1.2.
  * Blueprint Recommendations § concrete plugin shape.

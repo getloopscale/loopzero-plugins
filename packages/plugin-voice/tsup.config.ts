@@ -1,8 +1,8 @@
 import { defineConfig } from 'tsup'
 
 // Two entry points so the server-side plugin and the UI components live in
-// separate dist trees and consumers can `import "@getloopscale/loopzero-plugin-voice"`
-// (server) vs `import "@getloopscale/loopzero-plugin-voice/ui"` (browser-only) without
+// separate dist trees and consumers can `import "loopzero-plugin-voice"`
+// (server) vs `import "loopzero-plugin-voice/ui"` (browser-only) without
 // pulling React into a Node-only deployment.
 export default defineConfig({
   entry: {
@@ -19,5 +19,5 @@ export default defineConfig({
   // `node:crypto` would ship as bare `crypto` — which Deno, Bun and
   // Workers-style runtimes do not resolve (#38). The default flips in tsup 9.
   removeNodeProtocol: false,
-  external: ['react', 'react-dom', '@getloopscale/loopzero-http'],
+  external: ['react', 'react-dom', 'loopzero-http'],
 })

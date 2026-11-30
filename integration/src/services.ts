@@ -121,7 +121,7 @@ export const SERVICES: readonly ServiceSpec[] = [
   {
     id: 'email',
     label: 'Email (Resend)',
-    pkg: '@getloopscale/loopzero-plugin-email',
+    pkg: 'loopzero-plugin-email',
     provider: 'Resend',
     exercise: 'api-key',
     credentials: [
@@ -151,7 +151,7 @@ export const SERVICES: readonly ServiceSpec[] = [
   {
     id: 'payments',
     label: 'Payments (Stripe)',
-    pkg: '@getloopscale/loopzero-plugin-payments',
+    pkg: 'loopzero-plugin-payments',
     provider: 'Stripe',
     exercise: 'api-key',
     credentials: [
@@ -182,7 +182,7 @@ export const SERVICES: readonly ServiceSpec[] = [
   {
     id: 'payments-abacatepay',
     label: 'Payments (AbacatePay)',
-    pkg: '@getloopscale/loopzero-plugin-payments',
+    pkg: 'loopzero-plugin-payments',
     provider: 'AbacatePay',
     exercise: 'api-key',
     credentials: [
@@ -207,7 +207,7 @@ export const SERVICES: readonly ServiceSpec[] = [
   {
     id: 'copilot',
     label: 'Copilot (OpenRouter LLM)',
-    pkg: '@getloopscale/loopzero-plugin-copilot',
+    pkg: 'loopzero-plugin-copilot',
     provider: 'OpenRouter',
     exercise: 'api-key',
     credentials: [
@@ -228,13 +228,13 @@ export const SERVICES: readonly ServiceSpec[] = [
     caveat: 'Costs money per run, in fractions of a cent. Keep the prompt short.',
     coveredElsewhere: {
       path: 'packages/plugin-copilot/tests/integration/copilot-real-llm.test.ts',
-      why: 'It needs an in-memory CopilotRealtimeProvider fixture that the package does not export, and it already drives the whole path — defineCopilot + CopilotRuntime + Agent.prompt + OpenRouter — so a copy here would assert the same thing twice. Gated on E2E_LIVE as well as the key, so `pnpm test` cannot spend money. Run: E2E_LIVE=1 pnpm --filter @getloopscale/loopzero-plugin-copilot exec vitest run tests/integration/copilot-real-llm.test.ts',
+      why: 'It needs an in-memory CopilotRealtimeProvider fixture that the package does not export, and it already drives the whole path — defineCopilot + CopilotRuntime + Agent.prompt + OpenRouter — so a copy here would assert the same thing twice. Gated on E2E_LIVE as well as the key, so `pnpm test` cannot spend money. Run: E2E_LIVE=1 pnpm --filter loopzero-plugin-copilot exec vitest run tests/integration/copilot-real-llm.test.ts',
     },
   },
   {
     id: 'voice',
     label: 'Voice (OpenAI / Groq)',
-    pkg: '@getloopscale/loopzero-plugin-voice',
+    pkg: 'loopzero-plugin-voice',
     provider: 'OpenAI (TTS + STT), Groq (STT)',
     exercise: 'api-key',
     credentials: [
@@ -265,7 +265,7 @@ export const SERVICES: readonly ServiceSpec[] = [
     id: 'auth-github',
     manualFlowScript: 'flow:github',
     label: 'Auth (GitHub OAuth)',
-    pkg: '@getloopscale/loopzero-auth-github',
+    pkg: 'loopzero-auth-github',
     provider: 'GitHub OAuth',
     exercise: 'oauth-redirect',
     credentials: [
@@ -295,7 +295,7 @@ export const SERVICES: readonly ServiceSpec[] = [
     id: 'auth-google',
     manualFlowScript: 'flow:google',
     label: 'Auth (Google OIDC)',
-    pkg: '@getloopscale/loopzero-auth-google',
+    pkg: 'loopzero-auth-google',
     provider: 'Google OIDC',
     exercise: 'oauth-redirect',
     credentials: [

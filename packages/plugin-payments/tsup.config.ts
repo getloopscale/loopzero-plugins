@@ -18,10 +18,10 @@ export default defineConfig({
   // is no reason to publish a known defect into it. The default flips in tsup 9.
   removeNodeProtocol: false,
   external: [
-    '@getloopscale/loopzero-http',
+    'loopzero-http',
     'stripe',
     'loopzero',
-    '@getloopscale/loopzero-orm',
+    'loopzero-orm',
     'drizzle-orm',
     'reflect-metadata',
   ],

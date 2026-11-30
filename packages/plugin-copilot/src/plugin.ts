@@ -1,5 +1,5 @@
 /**
- * @getloopscale/loopzero-plugin-copilot — the LoopZero plugin surface (#42 item 3, #62 scope 3).
+ * loopzero-plugin-copilot — the LoopZero plugin surface (#42 item 3, #62 scope 3).
  *
  * Until now this package declared `loopzero` as a required peer and imported nothing from
  * it. That was triaged rather than overlooked — `plugin-copilot` sat in
@@ -61,7 +61,7 @@ export const COPILOT_DECORATION_KEY = 'copilot'
  * @public
  */
 export interface CopilotPlugin extends LoopZeroPlugin {
-  readonly name: '@getloopscale/loopzero-plugin-copilot'
+  readonly name: 'loopzero-plugin-copilot'
   readonly kind: 'copilot'
   /** The runtime this plugin owns — exposed for wiring that outlives a request. */
   readonly runtime: CopilotRuntime
@@ -83,8 +83,8 @@ export interface CopilotPlugin extends LoopZeroPlugin {
  *
  * ```ts
  * // loopzero.config.ts
- * import { copilot } from '@getloopscale/loopzero-plugin-copilot'
- * import { createMemoryRealtimeProvider } from '@getloopscale/loopzero-plugin-realtime'
+ * import { copilot } from 'loopzero-plugin-copilot'
+ * import { createMemoryRealtimeProvider } from 'loopzero-plugin-realtime'
  *
  * export default { plugins: [copilot({ provider, agent, copilots: [helper] })] }
  * ```
@@ -108,7 +108,7 @@ export function copilot(options: CopilotRuntimeOptions): CopilotPlugin {
   }
 
   return {
-    name: '@getloopscale/loopzero-plugin-copilot',
+    name: 'loopzero-plugin-copilot',
     kind: 'copilot',
     runtime,
     register(app: LoopZeroApp): void {

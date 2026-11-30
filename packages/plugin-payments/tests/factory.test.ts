@@ -36,7 +36,7 @@ describe('payments() factory (P#6 T1.2)', () => {
     const plugin = payments({ secretKey: 'sk_test_xxx' })
 
     // Then: canonical plugin shape
-    expect(plugin.name).toBe('@getloopscale/loopzero-plugin-payments')
+    expect(plugin.name).toBe('loopzero-plugin-payments')
     expect(plugin.kind).toBe('payments')
     expect(typeof plugin.register).toBe('function')
     expect(typeof plugin.getStripeClient).toBe('function')

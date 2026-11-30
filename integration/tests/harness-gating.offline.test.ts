@@ -20,7 +20,7 @@ import type { ServiceSpec } from '../src/services.js'
 const SPEC: ServiceSpec = {
   id: 'probe',
   label: 'Probe',
-  pkg: '@getloopscale/loopzero-probe',
+  pkg: 'loopzero-probe',
   provider: 'Probe Inc',
   exercise: 'api-key',
   credentials: [

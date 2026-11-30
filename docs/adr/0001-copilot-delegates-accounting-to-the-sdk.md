@@ -1,4 +1,4 @@
-# ADR 0001 — `plugin-copilot` delegates spend accounting to `@getloopscale/loopzero-sdk`
+# ADR 0001 — `plugin-copilot` delegates spend accounting to `loopzero-sdk`
 
 - **Status**: accepted
 - **Date**: 2026-08-19
@@ -18,7 +18,7 @@ lives in the tree.
 fire it on room frames — `broadcast:*`, `presence:idle` — so it spends money **on its own
 initiative**, without a human in the loop. `budget` is the brake on that loop.
 
-Three facts, all measured against `@getloopscale/loopzero-sdk@2.18.0`:
+Three facts, all measured against `loopzero-sdk@2.18.0`:
 
 1. **The brake was checking a number that never moved.** `runtime.ts` reconciled spend from
    `evt.usage?.costUsd`. `grep -c costUsd` over the SDK's type surface returns **0**. The
@@ -33,7 +33,7 @@ Three facts, all measured against `@getloopscale/loopzero-sdk@2.18.0`:
    thresholds, `audit`/`warn`/`block` modes and a named registry.
 
 3. **The peer was declared and unused.** `src/` imported nothing from `loopzero` or
-   `@getloopscale/loopzero-sdk` while requiring both.
+   `loopzero-sdk` while requiring both.
 
 (1) is a consequence of (2) and (3): a hand-maintained mirror of someone else's type drifts,
 and nothing was positioned to notice.
@@ -99,7 +99,7 @@ meant inventing an API — the exact defect #42 recorded.
 
 ## Consequences
 
-### Accepted cost: `@getloopscale/loopzero-sdk` becomes a runtime dependency
+### Accepted cost: `loopzero-sdk` becomes a runtime dependency
 
 `Budget`, `preflightCheck`, `chargeAndCheckThresholds` and `computeCost` are values, so this
 is real coupling where there was none. It is accepted because the peer was **already declared
@@ -144,7 +144,7 @@ the change and exposing the SDK's vocabulary.
 
 ## Known upstream defect
 
-`@getloopscale/loopzero-sdk@2.18.0` ships a `.d.ts` that does not compile: `dist/cron-*.d.ts` references
+`loopzero-sdk@2.18.0` ships a `.d.ts` that does not compile: `dist/cron-*.d.ts` references
 `MemoryProviderFactory`, a name defined nowhere in the package. `tsc` hides it behind
 `skipLibCheck`, but typescript-eslint degrades every type reached through that graph to
 `error`, which is why `computeCost`'s return is annotated at the import in

@@ -1,6 +1,6 @@
 {
-  "name": "@getloopscale/loopzero-plugin-email",
-  "version": "0.3.1",
+  "name": "loopzero-plugin-email",
+  "version": "0.1.0",
   "description": "Email plugin for LoopZero — EmailProvider interface + Resend default + React Email opt-in peer + canonical magic-link template helper. Form 4 Hybrid per plan p7-plugin-email v1.0.",
   "type": "module",
   "main": "./dist/index.js",
@@ -27,7 +27,7 @@
     "@react-email/render": ">=1.0.0",
     "react": ">=19.0.0",
     "resend": ">=3.0.0",
-    "loopzero": ">=0.50.1 || >=0.65.0-0 <0.66.0"
+    "loopzero": ">=0.1.0 <1.0.0"
   },
   "peerDependenciesMeta": {
     "@react-email/components": {
@@ -41,10 +41,10 @@
     }
   },
   "devDependencies": {
-    "@getloopscale/loopzero-auth-magic-link": "workspace:^",
+    "loopzero-auth-magic-link": "workspace:^",
     "@types/node": "^22.0.0",
     "resend": "^4.0.0",
-    "loopzero": ">=0.50.1 || >=0.65.0-0 <0.66.0",
+    "loopzero": "^0.1.0",
     "tsup": "^8.5.0",
     "typescript": "^5.8.0",
     "vitest": "^4.1.8"
@@ -63,7 +63,7 @@
     "transactional"
   ],
   "author": "@getloopscale",
-  "loopzero-repository": {
+  "repository": {
     "type": "git",
     "url": "git+https://github.com/getloopscale/loopzero-plugins.git",
     "directory": "packages/plugin-email"

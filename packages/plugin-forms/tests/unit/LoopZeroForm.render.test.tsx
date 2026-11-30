@@ -219,7 +219,10 @@ describe('<LoopZeroForm> context', () => {
     }
 
     render(
-      <LoopZeroForm action={actionOf(() => Promise.resolve({}))} defaultValues={{ email: 'a@b.test' }}>
+      <LoopZeroForm
+        action={actionOf(() => Promise.resolve({}))}
+        defaultValues={{ email: 'a@b.test' }}
+      >
         <Body />
         <Status />
       </LoopZeroForm>,
@@ -246,7 +249,10 @@ describe('<LoopZeroForm> context', () => {
     }
 
     render(
-      <LoopZeroForm action={actionOf(() => Promise.resolve({}))} defaultValues={{ email: 'a@b.test' }}>
+      <LoopZeroForm
+        action={actionOf(() => Promise.resolve({}))}
+        defaultValues={{ email: 'a@b.test' }}
+      >
         <Body />
         <Reset />
       </LoopZeroForm>,

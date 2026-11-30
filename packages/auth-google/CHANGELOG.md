@@ -16,17 +16,17 @@
 
 ### Minor Changes
 
-- 24dfe32: Requires `@getloopscale/loopzero-sdk@4.54.0` or newer, and the auth READMEs name the API that exists.
+- 24dfe32: Requires `loopzero-sdk@4.54.0` or newer, and the auth READMEs name the API that exists.
 
-  All three auth READMEs opened with `import { defineAuth } from '@getloopscale/loopzero-sdk/server/auth'`. That function shipped in sdk 2.x and is gone from 4.x, which is what npm serves — so a reader copying the first example imported something that does not exist. The orchestrator is now `Auth.create`, and the options are unchanged.
+  All three auth READMEs opened with `import { defineAuth } from 'loopzero-sdk/server/auth'`. That function shipped in sdk 2.x and is gone from 4.x, which is what npm serves — so a reader copying the first example imported something that does not exist. The orchestrator is now `Auth.create`, and the options are unchanged.
 
-  Nothing here caught it because these packages tested against `@getloopscale/loopzero-sdk@^2.18.0` — a caret on a 2.x version, so two majors behind what a consumer installs. The doc gate that type-checks README examples was checking them against a version nobody has. It now checks against 4.54.0, and that is what surfaced this.
+  Nothing here caught it because these packages tested against `loopzero-sdk@^2.18.0` — a caret on a 2.x version, so two majors behind what a consumer installs. The doc gate that type-checks README examples was checking them against a version nobody has. It now checks against 4.54.0, and that is what surfaced this.
 
-  `@getloopscale/loopzero-plugin-copilot` gains a fix of its own: `CopilotAgentLike` could not be satisfied by any real agent. It declared `streamObject<T>(opts: { schema: unknown })` and promised `DeepPartial<T>` out — a `T` no parameter determined — so `@getloopscale/loopzero-sdk`'s `Agent`, the only agent this ecosystem ships, was not assignable while the README invited exactly that wiring. It is now parameterised on the schema, as the SDK does.
+  `loopzero-plugin-copilot` gains a fix of its own: `CopilotAgentLike` could not be satisfied by any real agent. It declared `streamObject<T>(opts: { schema: unknown })` and promised `DeepPartial<T>` out — a `T` no parameter determined — so `loopzero-sdk`'s `Agent`, the only agent this ecosystem ships, was not assignable while the README invited exactly that wiring. It is now parameterised on the schema, as the SDK does.
 
-  The same package's `CopilotFrame` also mirrors every `RealtimeFrame` variant again: `yjs-update` and `yjs-awareness` arrived upstream with collaborative editing and were never copied, which made `@getloopscale/loopzero-plugin-realtime`'s provider — a declared peer — unassignable.
+  The same package's `CopilotFrame` also mirrors every `RealtimeFrame` variant again: `yjs-update` and `yjs-awareness` arrived upstream with collaborative editing and were never copied, which made `loopzero-plugin-realtime`'s provider — a declared peer — unassignable.
 
-  If you are on `@getloopscale/loopzero-sdk@2.x` or `3.x`, the previous release of these packages still installs.
+  If you are on `loopzero-sdk@2.x` or `3.x`, the previous release of these packages still installs.
 
 ## 0.4.0
 
@@ -44,11 +44,11 @@
 
 ### Patch Changes
 
-- 2b5779a: Widen the `@getloopscale/loopzero-sdk` peer range from `^2.18.0` to `>=2.18.0`. These packages work with the current sdk major and the old range said otherwise.
+- 2b5779a: Widen the `loopzero-sdk` peer range from `^2.18.0` to `>=2.18.0`. These packages work with the current sdk major and the old range said otherwise.
 
-  If you use `create-loopzero`, your app pins `@getloopscale/loopzero-sdk@^4`. Installing these packages alongside it produced a peer mismatch that **pnpm did not warn about** — you got a combination nobody had declared support for and were not told.
+  If you use `create-loopzero`, your app pins `loopzero-sdk@^4`. Installing these packages alongside it produced a peer mismatch that **pnpm did not warn about** — you got a combination nobody had declared support for and were not told.
 
-  What the widening rests on, measured against `@getloopscale/loopzero-sdk@4.53.1` rather than assumed:
+  What the widening rests on, measured against `loopzero-sdk@4.53.1` rather than assumed:
   - the three auth packages import **types only** (`AuthProvider`, `AuthResult`, `OAuthTransaction`), erased at compile time. No sdk code runs in them; the helpers they execute come from `loopzero/server/auth`.
   - `plugin-copilot` is the one with a real runtime dependency, and each function it calls was exercised: `Budget.create`, `Budget.get`, `remainingIn`, `preflightCheck`, `chargeAndCheckThresholds`, `computeCost`.
 
@@ -60,12 +60,12 @@
 
 - f6de463: Framework peer ranges describe the version each package is built against.
 
-  `@getloopscale/loopzero-sdk` was declared `>=2.18.0` — unbounded — on the four packages that import it, while
+  `loopzero-sdk` was declared `>=2.18.0` — unbounded — on the four packages that import it, while
   the published SDK is 4.53.1 and their devDependency pins `^2.18.0`. A consumer on the current SDK
   satisfied the peer, installed without a warning, and received code compiled two majors earlier.
   Narrowed to `^2.18.0`.
 
-  `plugin-canvas` declared `@getloopscale/loopzero-ui: ^1.1.0` while building against `^1.3.2`; narrowed to
+  `plugin-canvas` declared `loopzero-ui: ^1.1.0` while building against `^1.3.2`; narrowed to
   `^1.3.2`. No live break there — `DiffViewer` is exported from 1.1.0 — but the range promised
   versions nothing compiles against.
 
@@ -91,13 +91,13 @@
 
   The SDK's `AuthProvider` interface types the callback parameter as `IncomingMessage`, and LoopZero's `route()` handler hands a Web `Request` — the runtime converts before dispatch, so the Node objects never reach a handler. Wiring any of these into a LoopZero route did not compile, and nothing in the test suites covered that composition. `handleCallback` (all three) and `startSignIn` / the `resolveEmail` option (magic-link) now take `IncomingMessage | Request`, so the whole flow can stay on the Web shapes LoopZero gives you: drive the provider directly and create the session with `createSessionManagerWeb` from `loopzero/server/auth`.
 
-  `@getloopscale/loopzero-auth-magic-link` reads the request body, and the Web path reads it in capped chunks rather than through `Request.text()` — the 16 KB DoS cap that has always guarded the Node path now guards this one too.
+  `loopzero-auth-magic-link` reads the request body, and the Web path reads it in capped chunks rather than through `Request.text()` — the 16 KB DoS cap that has always guarded the Node path now guards this one too.
 
   The `defineAuth` orchestrator is unchanged and still Node-shaped; it is the other way in, for apps running their own Node server.
 
 ### Patch Changes
 
-- 03b1b5d: Every published export now carries documentation an editor can show. Previously 63.4% of them did (230 of 363), and two packages showed nothing at all: `@getloopscale/loopzero-auth-github` and `@getloopscale/loopzero-auth-google` measured 0/4, because their module headers began with `@getloopscale/loopzero-...`, which TypeScript parses as a tag name and swallows the whole block — text was written and no reader ever got it.
+- 03b1b5d: Every published export now carries documentation an editor can show. Previously 63.4% of them did (230 of 363), and two packages showed nothing at all: `loopzero-auth-github` and `loopzero-auth-google` measured 0/4, because their module headers began with `loopzero-...`, which TypeScript parses as a tag name and swallows the whole block — text was written and no reader ever got it.
 
   Seven docblocks were also stranded above another docblock, so they attached to nothing: the symbol they described shipped undocumented and the text shipped invisible. `defineCopilot`'s documentation, including its full usage example, was one of them.
 
@@ -127,9 +127,9 @@
   The audit's prescribed "discovered endpoint host must equal the base host" sub-fix was deliberately not adopted: Google's real discovery spans `accounts.google.com` / `oauth2.googleapis.com` / `openidconnect.googleapis.com`, so strict host-equality would break production sign-in. The https-except-loopback rule closes the same plaintext-exfil vector without that breakage.
 
 - 298e5d6: Reject `http://0.0.0.0` OIDC endpoints as insecure (review finding F-sec-3). `isLoopbackHost` previously treated `0.0.0.0` as loopback and exempted it from the https-only OIDC URL rule, so a poisoned discovery document pointing an endpoint at `http://0.0.0.0:PORT` could carry a `client_secret`-bearing request over plaintext. `0.0.0.0` is the wildcard/INADDR_ANY bind address, not a loopback destination — it is no longer exempt (the normalized short form `http://0/` is rejected by the same omission). Genuine loopback hosts (`localhost`, `127.0.0.0/8`, `::1`) remain http-exempt. No public API change.
-- d9a8e30: Align the plugin cluster to the hardened `@getloopscale/loopzero-sdk` 2.18.0 Harness (ecosystem M6). Bumped the `@getloopscale/loopzero-sdk` peer + dev dependency from the stale 1.x ranges (`>=1.6.0` / `>=1.0.0` / `>=1.7.0` / `npm:@getloopscale/loopzero-sdk@next`) to `^2.18.0` / `>=2.18.0`. The consumed surface (`AuthProvider` / `AuthResult` / `OAuthTransaction` from `@getloopscale/loopzero-sdk/server/auth`; `subscribe` for realtime) is stable across 1.x→2.x, so the alignment is a pin bump, not a migration. Also removed the phantom `@getloopscale/loopzero-plugin-rate-limit` peer dependency from `plugin-copilot` (no such package exists; its rate-limit config is a type-only opt-in — `no-stubs-no-mocks-no-wired` clean). Validated: all 11 packages typecheck + build + test green against 2.18.0 (661 tests).
+- d9a8e30: Align the plugin cluster to the hardened `loopzero-sdk` 2.18.0 Harness (ecosystem M6). Bumped the `loopzero-sdk` peer + dev dependency from the stale 1.x ranges (`>=1.6.0` / `>=1.0.0` / `>=1.7.0` / `npm:loopzero-sdk@next`) to `^2.18.0` / `>=2.18.0`. The consumed surface (`AuthProvider` / `AuthResult` / `OAuthTransaction` from `loopzero-sdk/server/auth`; `subscribe` for realtime) is stable across 1.x→2.x, so the alignment is a pin bump, not a migration. Also removed the phantom `loopzero-plugin-rate-limit` peer dependency from `plugin-copilot` (no such package exists; its rate-limit config is a type-only opt-in — `no-stubs-no-mocks-no-wired` clean). Validated: all 11 packages typecheck + build + test green against 2.18.0 (661 tests).
 
-All notable changes to `@getloopscale/loopzero-auth-google` will be documented here.
+All notable changes to `loopzero-auth-google` will be documented here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
@@ -137,7 +137,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
-- `google(opts)` factory returns `AuthProvider<GoogleProfile, 'google'>` compatible with `defineAuth({ providers: [...] })` from `@getloopscale/loopzero-sdk/server/auth`.
+- `google(opts)` factory returns `AuthProvider<GoogleProfile, 'google'>` compatible with `defineAuth({ providers: [...] })` from `loopzero-sdk/server/auth`.
 - OIDC discovery + PKCE (S256) + authorization-code flow + userinfo fetch end-to-end (RFC 6749, RFC 7636, OpenID Connect Core 1.0).
 - `GoogleProfile` type with case-sensitive `sub` per ADR D9 (Wasp incident lesson — `sub` is never normalized or lowercased).
 - `GoogleProviderOptions.oidcBaseUrl` for overriding discovery base URL (defaults to `https://accounts.google.com`).
@@ -147,11 +147,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Internal
 
-- `src/sdk-shim.ts` mirrors the `AuthProvider<TProfile, TName>` contract from `@getloopscale/loopzero-sdk/server/auth` (SDK 1.6.0, unpublished at scaffold time). Replaced with direct import in T5.2 once SDK 1.6.0 publishes to npm.
+- `src/sdk-shim.ts` mirrors the `AuthProvider<TProfile, TName>` contract from `loopzero-sdk/server/auth` (SDK 1.6.0, unpublished at scaffold time). Replaced with direct import in T5.2 once SDK 1.6.0 publishes to npm.
 - Composes loopzero primitives only (`discoverOidcProvider` + `pkceChallengeFromVerifier`) — does NOT reinvent OIDC discovery, PKCE, or state crypto.
 
 ### Planned (T5.2)
 
-- Drop `src/sdk-shim.ts`. Switch to `import type { AuthProvider } from '@getloopscale/loopzero-sdk/server/auth'`.
-- Bump peerDep `@getloopscale/loopzero-sdk` to `>=1.6.0`.
+- Drop `src/sdk-shim.ts`. Switch to `import type { AuthProvider } from 'loopzero-sdk/server/auth'`.
+- Bump peerDep `loopzero-sdk` to `>=1.6.0`.
 - Publish to npm `@next` tag (per ADR D3).

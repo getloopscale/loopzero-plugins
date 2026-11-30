@@ -1,9 +1,9 @@
 /**
- * @getloopscale/loopzero-plugin-copilot — Type contract (P#11 v0.1.0).
+ * loopzero-plugin-copilot — Type contract (P#11 v0.1.0).
  *
  * Per ADRs D1-D8 (blueprint p11-plugin-copilot SHIPPABLE 100/100).
  *
- * Integration plugin — composes @getloopscale/loopzero-sdk Agent + G8 subscribe + P#9
+ * Integration plugin — composes loopzero-sdk Agent + G8 subscribe + P#9
  * plugin-realtime + P#10 plugin-rate-limit + opt-in plugin-canvas/voice +
  * loopzero-ui composites. Structural types avoid hard imports of peers.
  *
@@ -19,7 +19,7 @@
  * second definition of a shape the SDK already owns, and `partial` is precisely where
  * this package last got someone else's shape wrong (#62).
  */
-import type { DeepPartial } from '@getloopscale/loopzero-sdk'
+import type { DeepPartial } from 'loopzero-sdk'
 import type { z } from 'zod'
 
 /**
@@ -33,14 +33,14 @@ export interface CopilotIdentity {
   readonly name: string
   /** Avatar URL (loopzero-ui chat-message renders this). */
   readonly avatar?: string
-  /** Theme color for typing indicator + cursor (hex, e.g. "#7c3aed"). */
+  /** Theme color for typing indicator + cursor (hex, e.g. "#C4E34F"). */
   readonly color?: string
   /** Optional opaque metadata propagated via presence. */
   readonly metadata?: Record<string, unknown>
 }
 
 /**
- * Agent configuration — fed directly to @getloopscale/loopzero-sdk `Agent.streamObject` /
+ * Agent configuration — fed directly to loopzero-sdk `Agent.streamObject` /
  * `Agent.send` (D39 + D4 ADR).
  *
  * @public
@@ -79,7 +79,7 @@ export type CopilotTrigger =
 
 /**
  * Frame shape received from P#9 — a structural mirror of `RealtimeFrame` in
- * `@getloopscale/loopzero-plugin-realtime`, kept as a mirror rather than an import so this package does
+ * `loopzero-plugin-realtime`, kept as a mirror rather than an import so this package does
  * not take a hard dependency on it (ADR D4).
  *
  * A mirror only works while it is complete, and nothing made it so until
@@ -302,7 +302,7 @@ export class CopilotTriggerError extends CopilotError {
 /**
  * Usage on a `complete` event, as the two kinds of agent report it (#61, #62).
  *
- * `inputTokens`/`outputTokens` is what `@getloopscale/loopzero-sdk`'s `StreamObjectEvent` carries and
+ * `inputTokens`/`outputTokens` is what `loopzero-sdk`'s `StreamObjectEvent` carries and
  * is the canonical path — `settleCost` prices it through the SDK's `computeCost`.
  *
  * `costUsd` is for an agent that already knows what it spent, because it saw the
@@ -333,7 +333,7 @@ export interface CopilotUsage {
  * dependency of this package and `internal/runtime.ts` imports it at runtime, so the avoidance
  * bought nothing and cost the contract its only real implementation.
  *
- * The shape mirrors `@getloopscale/loopzero-sdk`'s `StreamObjectEvent`, and `tests/sdk-shape.test.ts`
+ * The shape mirrors `loopzero-sdk`'s `StreamObjectEvent`, and `tests/sdk-shape.test.ts`
  * is what holds the mirror to the original: it asserts a real `StreamObjectEvent` is
  * assignable here. Before that assertion existed the two drifted — the SDK reported
  * `usage: { inputTokens, outputTokens }` while this type declared
@@ -342,7 +342,7 @@ export interface CopilotUsage {
  * @public
  */
 export interface CopilotAgentLike {
-  // Parameterised on the SCHEMA, not on the object — which is what `@getloopscale/loopzero-sdk`'s `Agent`
+  // Parameterised on the SCHEMA, not on the object — which is what `loopzero-sdk`'s `Agent`
   // does (`streamObject<T extends ZodType>(…): AsyncGenerator<StreamObjectEvent<z.infer<T>>>`).
   //
   // It used to read `streamObject<T>(opts: { schema: unknown; … })` with `DeepPartial<T>` on the

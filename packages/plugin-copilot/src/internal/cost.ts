@@ -1,8 +1,8 @@
 /**
- * @getloopscale/loopzero-plugin-copilot — turning a completed stream into dollars (#61, #62).
+ * loopzero-plugin-copilot — turning a completed stream into dollars (#61, #62).
  *
  * The runtime used to read `evt.usage?.costUsd` and reconcile the budget to it. No
- * agent produces that field: `@getloopscale/loopzero-sdk`'s `StreamObjectEvent` reports
+ * agent produces that field: `loopzero-sdk`'s `StreamObjectEvent` reports
  * `usage: { inputTokens, outputTokens }`, and `costUsd` appears nowhere in the SDK.
  * So the branch was unreachable and every invocation settled at the configured
  * estimate — a spend ceiling checked against a number that never moved.
@@ -14,8 +14,8 @@
  * @internal
  */
 
-import { computeCost, type CostBreakdown } from '@getloopscale/loopzero-sdk'
-import { parseModelId } from '@getloopscale/loopzero-sdk/models'
+import { computeCost, type CostBreakdown } from 'loopzero-sdk'
+import { parseModelId } from 'loopzero-sdk/models'
 
 import type { CopilotUsage } from '../types.js'
 
@@ -51,7 +51,7 @@ const NO_USAGE: SettledCost = {
  * aliased (`LM-Studio` -> `lmstudio`), so `openrouter/openai/gpt-4o-mini` is provider
  * `openrouter`, model `openai/gpt-4o-mini`. No provider prefix yields `provider: ''`.
  *
- * @deprecated Use `parseModelId` from `@getloopscale/loopzero-sdk/models`.
+ * @deprecated Use `parseModelId` from `loopzero-sdk/models`.
  */
 export function splitModelId(model: string | { readonly id: string }): {
   provider: string

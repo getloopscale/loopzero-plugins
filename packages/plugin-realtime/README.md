@@ -1,13 +1,13 @@
-# @getloopscale/loopzero-plugin-realtime
+# loopzero-plugin-realtime
 
 > Multiplayer realtime plugin for LoopZero — presence + broadcast + Yjs CRDT (opt-in). Form 4 Hybrid per plan `p9-plugin-realtime` v1.0.
 
-Built-in primitives for cursors, typing indicators, live counters, collaborative documents (Yjs). Consumes `@getloopscale/loopzero-sdk/subscription` (G8) for the WebSocket transport. React hooks at the `/react` sub-path.
+Built-in primitives for cursors, typing indicators, live counters, collaborative documents (Yjs). Consumes `loopzero-sdk/subscription` (G8) for the WebSocket transport. React hooks at the `/react` sub-path.
 
 ## Install
 
 ```bash
-pnpm add @getloopscale/loopzero-plugin-realtime @getloopscale/loopzero-sdk loopzero zod
+pnpm add loopzero-plugin-realtime loopzero-sdk loopzero zod
 # Optional CRDT peers (only needed if using YjsRealtimeProvider):
 pnpm add yjs y-protocols
 # Optional React peer (only needed if using the /react sub-path):
@@ -18,7 +18,7 @@ pnpm add react react-dom
 
 ```ts
 // app/rooms/cursor.ts
-import { defineRoom } from '@getloopscale/loopzero-plugin-realtime'
+import { defineRoom } from 'loopzero-plugin-realtime'
 import { z } from 'zod'
 
 export default defineRoom({
@@ -34,7 +34,7 @@ export default defineRoom({
 })
 ```
 
-<!-- doc-example: needs="@getloopscale/loopzero-sdk/subscription" needs="./app/rooms/cursor.js" partial -->
+<!-- doc-example: needs="loopzero-sdk/subscription" needs="./app/rooms/cursor.js" partial -->
 
 ```ts
 // server bootstrap
@@ -42,8 +42,8 @@ import {
   RealtimeRuntime,
   createMemoryRealtimeProvider,
   mountRealtime,
-} from '@getloopscale/loopzero-plugin-realtime'
-import { defineSubscription } from '@getloopscale/loopzero-sdk/subscription'
+} from 'loopzero-plugin-realtime'
+import { defineSubscription } from 'loopzero-sdk/subscription'
 import cursorRoom from './app/rooms/cursor.js'
 
 const provider = createMemoryRealtimeProvider()
@@ -60,13 +60,13 @@ for (const [roomId, sub] of mounted.subscriptions) {
 }
 ```
 
-## React hooks (`@getloopscale/loopzero-plugin-realtime/react`)
+## React hooks (`loopzero-plugin-realtime/react`)
 
-<!-- doc-example: needs="@getloopscale/loopzero-sdk" -->
+<!-- doc-example: needs="loopzero-sdk" -->
 
 ```tsx
-import { RoomProvider, useOthers, useRoom } from '@getloopscale/loopzero-plugin-realtime/react'
-import { LoopZero } from '@getloopscale/loopzero-sdk'
+import { RoomProvider, useOthers, useRoom } from 'loopzero-plugin-realtime/react'
+import { LoopZero } from 'loopzero-sdk'
 
 function App() {
   return (
@@ -124,7 +124,7 @@ import {
   RoomProvider,
   type RealtimeSendClient,
   type RealtimeSubscribeClient,
-} from '@getloopscale/loopzero-plugin-realtime/react'
+} from 'loopzero-plugin-realtime/react'
 
 import { socket } from './my-transport.js'
 
@@ -151,7 +151,7 @@ nothing: on the server, hand what arrives to the runtime.
 <!-- doc-example: needs="./my-server-socket.js" -->
 
 ```ts
-import type { RealtimeRuntime } from '@getloopscale/loopzero-plugin-realtime'
+import type { RealtimeRuntime } from 'loopzero-plugin-realtime'
 
 import { socket } from './my-server-socket.js'
 
@@ -193,7 +193,7 @@ when it does. Declare every field you rely on.
 ## Yjs CRDT provider (opt-in)
 
 ```ts
-import { createYjsRealtimeProvider, defineRoom } from '@getloopscale/loopzero-plugin-realtime'
+import { createYjsRealtimeProvider, defineRoom } from 'loopzero-plugin-realtime'
 import { z } from 'zod'
 
 const doc = defineRoom({
@@ -216,7 +216,7 @@ and your local edits go out through the same `sender` port the presence and broa
 ```tsx
 import * as React from 'react'
 import * as Y from 'yjs'
-import { RoomProvider, useYDoc } from '@getloopscale/loopzero-plugin-realtime/react'
+import { RoomProvider, useYDoc } from 'loopzero-plugin-realtime/react'
 
 function Editor(): React.ReactElement {
   const doc = useYDoc() as Y.Doc
@@ -257,7 +257,7 @@ live edit arrives. You do not have to replay anything from your own route.
 
 It is an ordinary `yjs-update` frame, so nothing on your side needs to distinguish it: in Yjs a full
 state encoding _is_ an update, and `Y.applyUpdate` consumes both. Its `connectionId` is
-`@getloopscale/loopzero-plugin-realtime#server`, because the frame comes from the room rather than from a
+`loopzero-plugin-realtime#server`, because the frame comes from the room rather than from a
 participant — a real id there would be a lie you might act on, since `connectionId` is what lets a
 client skip its own frames.
 
@@ -280,7 +280,7 @@ above catches; keep that `.catch` in yours.
 ## Custom provider (Liveblocks / PartyKit / Redis / CF DO)
 
 ```ts
-import { defineRealtimeProvider, type RealtimeProvider } from '@getloopscale/loopzero-plugin-realtime'
+import { defineRealtimeProvider, type RealtimeProvider } from 'loopzero-plugin-realtime'
 
 export const RedisRealtimeProvider = defineRealtimeProvider({
   name: 'redis',
@@ -310,7 +310,7 @@ export const RedisRealtimeProvider = defineRealtimeProvider({
 | Threat                        | Mitigation                                                                                                                                          |
 | ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Unauthorized broadcast        | `defineRoom({authorize?: (ctx) => boolean})` per-room hook; G11 `Auth.create` runs at WS upgrade boundary before subscription dispatch              |
-| Presence flooding (DoS)       | Consumer wires `@getloopscale/loopzero-plugin-rate-limit` (P#10) middleware at G8 upgrade; SDK ships `RealtimeRuntime.getPresence()` for ops visibility           |
+| Presence flooding (DoS)       | Consumer wires `loopzero-plugin-rate-limit` (P#10) middleware at G8 upgrade; SDK ships `RealtimeRuntime.getPresence()` for ops visibility           |
 | Yjs update poisoning          | `YjsRealtimeProvider({maxUpdateBytes})` caps update size (default 1 MB); throws `RealtimeError({code:'yjs_update_oversized'})`                      |
 | Y.Awareness oversized payload | Same `maxUpdateBytes` cap applies via `applyYjsAwareness`                                                                                           |
 | PII leakage in presence       | Zod schema at `defineRoom` boundary validates fields; README recommends only opt-in non-sensitive fields                                            |
@@ -321,7 +321,7 @@ export const RedisRealtimeProvider = defineRealtimeProvider({
 | Runtime            | v0.1                                                   | v0.x (planned)                                                  |
 | ------------------ | ------------------------------------------------------ | --------------------------------------------------------------- |
 | Node 22+           | yes (canonical via G8 Node `ws` adapter)               | yes                                                             |
-| Cloudflare Workers | consumer-supplied adapter via `defineRealtimeProvider` | yes (`@getloopscale/loopzero-plugin-realtime-cloudflare` with DO hibernation) |
+| Cloudflare Workers | consumer-supplied adapter via `defineRealtimeProvider` | yes (`loopzero-plugin-realtime-cloudflare` with DO hibernation) |
 | Bun                | consumer-supplied adapter                              | yes                                                             |
 | Deno               | consumer-supplied adapter                              | yes                                                             |
 

@@ -1,5 +1,5 @@
 /**
- * @getloopscale/loopzero-plugin-copilot — the reservation layer over `@getloopscale/loopzero-sdk`'s Budget (#62).
+ * loopzero-plugin-copilot — the reservation layer over `loopzero-sdk`'s Budget (#62).
  *
  * This file used to be a spend tracker: its own `Map` of per-room state, its own daily
  * and monthly counters, its own UTC window arithmetic and reset logic. Its header said
@@ -30,8 +30,8 @@
  * @internal
  */
 
-import { Budget, chargeAndCheckThresholds, preflightCheck } from '@getloopscale/loopzero-sdk'
-import type { BudgetHandle, BudgetLimit } from '@getloopscale/loopzero-sdk'
+import { Budget, chargeAndCheckThresholds, preflightCheck } from 'loopzero-sdk'
+import type { BudgetHandle, BudgetLimit } from 'loopzero-sdk'
 
 import type { CopilotBudgetConfig } from '../types.js'
 import { CopilotError } from '../types.js'

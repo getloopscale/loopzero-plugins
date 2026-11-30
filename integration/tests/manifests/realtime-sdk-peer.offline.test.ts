@@ -14,7 +14,10 @@ const pkg = JSON.parse(
 
 describe('plugin-realtime sdk peer', () => {
   it('floors the peer at the version it builds against', () => {
-    expect(pkg.devDependencies['@getloopscale/loopzero-sdk']).toBe('5.12.1')
-    expect(pkg.peerDependencies['@getloopscale/loopzero-sdk']).toBe('>=5.12.1')
+    const builtAgainst = pkg.devDependencies['loopzero-sdk']
+    const floor = /^>=(\S+)/.exec(pkg.peerDependencies['loopzero-sdk'] ?? '')?.[1]
+
+    expect(builtAgainst, 'the devDependency must be an exact version').toMatch(/^\d+\.\d+\.\d+$/)
+    expect(floor).toBe(builtAgainst)
   })
 })

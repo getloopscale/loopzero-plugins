@@ -1,12 +1,12 @@
 /**
- * `@getloopscale/loopzero-plugin-payments/abacatepay` — the AbacatePay gateway.
+ * `loopzero-plugin-payments/abacatepay` — the AbacatePay gateway.
  *
  * No SDK and no peer dependency: it speaks REST over `fetch`. Importing this
  * subpath costs nothing beyond the module itself.
  *
  * ```ts
- * import { AbacatePayProvider } from '@getloopscale/loopzero-plugin-payments/abacatepay'
- * import { supportsPix } from '@getloopscale/loopzero-plugin-payments'
+ * import { AbacatePayProvider } from 'loopzero-plugin-payments/abacatepay'
+ * import { supportsPix } from 'loopzero-plugin-payments'
  *
  * const provider = AbacatePayProvider({
  *   apiKey: process.env.ABACATEPAY_API_KEY!,

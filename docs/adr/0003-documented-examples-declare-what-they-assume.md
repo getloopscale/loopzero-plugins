@@ -24,7 +24,7 @@ Compiling the blocks instead sounds obvious and is not, because a compiler canno
 | In a README                                | What it is                                            |
 | ------------------------------------------ | ----------------------------------------------------- |
 | `import x from './session.js'`             | the reader's own file                                 |
-| `import { OrmModule } from '@getloopscale/loopzero-orm'` | a real package the probe had not installed            |
+| `import { OrmModule } from 'loopzero-orm'` | a real package the probe had not installed            |
 | `const db = yourSqliteDb`                  | a placeholder                                         |
 | `withAgentContext({ userId })`             | **a genuine defect** — `AgentContext` has no `userId` |
 
@@ -37,7 +37,7 @@ A block declares what it assumes, in an HTML comment above it:
 
 ```
 <!-- doc-example: partial -->
-<!-- doc-example: needs="@getloopscale/loopzero-orm" needs="./session.js" -->
+<!-- doc-example: needs="loopzero-orm" needs="./session.js" -->
 <!-- doc-example: continues -->
 ```
 

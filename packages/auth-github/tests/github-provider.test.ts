@@ -1,5 +1,5 @@
 /**
- * @getloopscale/loopzero-auth-github — T3.1 unit tests.
+ * loopzero-auth-github — T3.1 unit tests.
  *
  * Covers plan TDD checklist:
  *   - test_github_authorization_url_pkce_optional   (opt-in per #196; was a no-PKCE invariant)
@@ -15,7 +15,7 @@
 import type { IncomingMessage } from 'node:http'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { github } from '../src/index.js'
-import type { OAuthTransaction } from '@getloopscale/loopzero-sdk/server/auth'
+import type { OAuthTransaction } from 'loopzero-sdk/server/auth'
 
 const OPTS = {
   clientId: 'Iv1.test_github_client',

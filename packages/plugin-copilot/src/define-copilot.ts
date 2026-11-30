@@ -1,5 +1,5 @@
 /**
- * @getloopscale/loopzero-plugin-copilot — `defineCopilot` factory (P#11 public API).
+ * loopzero-plugin-copilot — `defineCopilot` factory (P#11 public API).
  *
  * Per ADRs D1 (Form 4 Hybrid) + D3 (triggers-based reactive model).
  *
@@ -125,8 +125,8 @@ function assertCopilotTriggers(triggers: DefineCopilotOptions['triggers']): void
  *
  * @example
  * ```ts
- * import { defineCopilot } from "@getloopscale/loopzero-plugin-copilot";
- * import { defineRoom } from "@getloopscale/loopzero-plugin-realtime";
+ * import { defineCopilot } from "loopzero-plugin-copilot";
+ * import { defineRoom } from "loopzero-plugin-realtime";
  * import { z } from "zod";
  *
  * export default defineCopilot({
@@ -142,7 +142,7 @@ function assertCopilotTriggers(triggers: DefineCopilotOptions['triggers']): void
  *     apiKey: process.env.OPENROUTER_API_KEY,
  *     systemPrompt: "You help users edit this canvas.",
  *   },
- *   identity: { name: "AI Assistant", avatar: "/ai.png", color: "#7c3aed" },
+ *   identity: { name: "AI Assistant", avatar: "/ai.png", color: "#C4E34F" },
  *   triggers: [
  *     { on: "broadcast:question", action: "respond" },
  *     { on: "presence:idle", action: "suggest", idleMs: 5000 },

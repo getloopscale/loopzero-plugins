@@ -43,7 +43,7 @@ export interface ArtifactRendererProps {
  * Tree-shaking: imports are static so all 12 default renderers ship in
  * any consumer bundle that uses the dispatcher. Apps that need a tiny
  * surface can import the individual renderers directly:
- * `import { CodeArtifact } from '@getloopscale/loopzero-plugin-canvas/ui'` and skip
+ * `import { CodeArtifact } from 'loopzero-plugin-canvas/ui'` and skip
  * the dispatcher entirely.
  */
 export function ArtifactRenderer({ artifact, renderers }: ArtifactRendererProps) {

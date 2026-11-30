@@ -108,7 +108,7 @@ function resolveStt(stt: ResolvedVoiceOptions['stt']): VoiceConfig['stt'] {
   const apiKey = stt.apiKey ?? process.env[envVar]
   if (apiKey === undefined || apiKey.length === 0) {
     throw new VoicePluginConfigError(
-      `Missing ${envVar} for @getloopscale/loopzero-plugin-voice STT (provider=${stt.provider}). Set the env var or pass stt.apiKey explicitly. See @getloopscale/loopzero-plugin-voice README → Configuration.`,
+      `Missing ${envVar} for loopzero-plugin-voice STT (provider=${stt.provider}). Set the env var or pass stt.apiKey explicitly. See loopzero-plugin-voice README → Configuration.`,
     )
   }
   return {
@@ -124,7 +124,7 @@ function resolveTts(tts: ResolvedVoiceOptions['tts']): VoiceConfig['tts'] {
   const apiKey = tts.apiKey ?? process.env[envVar]
   if (apiKey === undefined || apiKey.length === 0) {
     throw new VoicePluginConfigError(
-      `Missing ${envVar} for @getloopscale/loopzero-plugin-voice TTS (provider=${tts.provider}). Set the env var or pass tts.apiKey explicitly. See @getloopscale/loopzero-plugin-voice README → Configuration.`,
+      `Missing ${envVar} for loopzero-plugin-voice TTS (provider=${tts.provider}). Set the env var or pass tts.apiKey explicitly. See loopzero-plugin-voice README → Configuration.`,
     )
   }
   return {

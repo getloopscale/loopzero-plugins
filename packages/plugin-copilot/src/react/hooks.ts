@@ -1,5 +1,5 @@
 /**
- * @getloopscale/loopzero-plugin-copilot/react — React hooks (P#11).
+ * loopzero-plugin-copilot/react — React hooks (P#11).
  *
  * Per ADR D1 — mirrors CopilotKit's useCopilotChat + useFrontendTool +
  * useMakeCopilotReadable canonical surface. Plus our differentiator:

@@ -1,4 +1,4 @@
-# @getloopscale/loopzero-plugin-voice
+# loopzero-plugin-voice
 
 ## 0.12.0
 
@@ -25,10 +25,10 @@
 
 ### Patch Changes
 
-- 2e0b425: The `@getloopscale/loopzero-http` peer admits 2.x, so these three install again
+- 2e0b425: The `loopzero-http` peer admits 2.x, so these three install again
 
-  `>=1.1.1 <2` was an upper bound written before `@getloopscale/loopzero-http@2.0.0` existed. `loopzero@0.64.0`
-  depends on `@getloopscale/loopzero-http@^2.0.0`, so the ranges were disjoint and `npm i` answered ERESOLVE —
+  `>=1.1.1 <2` was an upper bound written before `loopzero-http@2.0.0` existed. `loopzero@0.64.0`
+  depends on `loopzero-http@^2.0.0`, so the ranges were disjoint and `npm i` answered ERESOLVE —
   these three packages could not be installed by any npm user alongside the current framework.
   pnpm never showed it: it has defaulted `strict-peer-dependencies` to false since v8.
 
@@ -44,16 +44,16 @@
   root typecheck clean, build green, 563 tests passing (canvas 232, payments 237, voice 94).
 
   Applications that extend these bases still declare access on their own subclass, and under
-  `@getloopscale/loopzero-http@2` an application that forgets is refused instead of served silently.
+  `loopzero-http@2` an application that forgets is refused instead of served silently.
 
 ## 0.11.1-next.0
 
 ### Patch Changes
 
-- 2e0b425: The `@getloopscale/loopzero-http` peer admits 2.x, so these three install again
+- 2e0b425: The `loopzero-http` peer admits 2.x, so these three install again
 
-  `>=1.1.1 <2` was an upper bound written before `@getloopscale/loopzero-http@2.0.0` existed. `loopzero@0.64.0`
-  depends on `@getloopscale/loopzero-http@^2.0.0`, so the ranges were disjoint and `npm i` answered ERESOLVE —
+  `>=1.1.1 <2` was an upper bound written before `loopzero-http@2.0.0` existed. `loopzero@0.64.0`
+  depends on `loopzero-http@^2.0.0`, so the ranges were disjoint and `npm i` answered ERESOLVE —
   these three packages could not be installed by any npm user alongside the current framework.
   pnpm never showed it: it has defaulted `strict-peer-dependencies` to false since v8.
 
@@ -69,7 +69,7 @@
   root typecheck clean, build green, 563 tests passing (canvas 232, payments 237, voice 94).
 
   Applications that extend these bases still declare access on their own subclass, and under
-  `@getloopscale/loopzero-http@2` an application that forgets is refused instead of served silently.
+  `loopzero-http@2` an application that forgets is refused instead of served silently.
 
 ## 0.11.0
 
@@ -77,7 +77,7 @@
 
 - f5621c3: Declare `zod` as a peer dependency on `^4.0.0` instead of bundling `^3.24.0`.
 
-  Both packages export a schema for `@getloopscale/loopzero-http`'s `@Body()` — `ttsInputSchema` and
+  Both packages export a schema for `loopzero-http`'s `@Body()` — `ttsInputSchema` and
   `artifactSchema` — and `@Body` is typed against zod 4. Bundling zod as a direct dependency put a
   second copy in every consumer's tree, and the published `.d.ts` resolved its bare `import { z } from
 'zod'` to that copy, so the schema was typed against a zod the decorator does not accept. The
@@ -95,7 +95,7 @@
 
 ### Patch Changes
 
-- Raise the `@getloopscale/loopzero-http` peer floor from `>=1.1.0` to `>=1.1.1`.
+- Raise the `loopzero-http` peer floor from `>=1.1.0` to `>=1.1.1`.
 
   `1.1.0` is deprecated on npm, and for a reason that matters to anyone who has to answer a licence question: it was published carrying `license: MIT` while the repository licenses the code under Apache-2.0. The deprecation message says `Use >=1.1.1`.
 
@@ -109,7 +109,7 @@
 
 - ee84154: The voice endpoints as a controller your app extends, instead of two handlers it mounts.
 
-  `VoiceControllerBase` (new, from `@getloopscale/loopzero-plugin-voice/server`) declares `POST stt` and `POST tts`
+  `VoiceControllerBase` (new, from `loopzero-plugin-voice/server`) declares `POST stt` and `POST tts`
   and carries the half every consumer previously wrote by hand: reading a `multipart/form-data` body
   into the transcription input, and rejecting a request with no audio as a typed `MISSING_AUDIO`
   instead of letting `undefined` reach the provider call.
@@ -119,7 +119,7 @@
   this package. `transcribe` / `synthesise` are protected seams for a per-tenant provider, a usage
   counter, or a cache.
 
-  `handleSttRequest` and `handleTtsRequest` are unchanged and still supported. `@getloopscale/loopzero-http` is an
+  `handleSttRequest` and `handleTtsRequest` are unchanged and still supported. `loopzero-http` is an
   OPTIONAL peer, loaded only by the new `./server` entry — an app that keeps using the handlers
   installs nothing extra.
 
@@ -157,7 +157,7 @@
 
 ### Patch Changes
 
-- 03b1b5d: Every published export now carries documentation an editor can show. Previously 63.4% of them did (230 of 363), and two packages showed nothing at all: `@getloopscale/loopzero-auth-github` and `@getloopscale/loopzero-auth-google` measured 0/4, because their module headers began with `@getloopscale/loopzero-...`, which TypeScript parses as a tag name and swallows the whole block — text was written and no reader ever got it.
+- 03b1b5d: Every published export now carries documentation an editor can show. Previously 63.4% of them did (230 of 363), and two packages showed nothing at all: `loopzero-auth-github` and `loopzero-auth-google` measured 0/4, because their module headers began with `loopzero-...`, which TypeScript parses as a tag name and swallows the whole block — text was written and no reader ever got it.
 
   Seven docblocks were also stranded above another docblock, so they attached to nothing: the symbol they described shipped undocumented and the text shipped invisible. `defineCopilot`'s documentation, including its full usage example, was one of them.
 
@@ -182,7 +182,7 @@
 
 ### Patch Changes
 
-- de5df40: Fix boot-time crash under `@getloopscale/loopzero-sdk` M31: `voicePlugin()` no longer imports the
+- de5df40: Fix boot-time crash under `loopzero-sdk` M31: `voicePlugin()` no longer imports the
   removed `defineLoopZeroPlugin` value from the deprecated `loopzero/server` umbrella — it
   returns a `LoopZeroPlugin`-typed object directly (the old wrapper was a pure identity, so
   behavior is unchanged). Server-only handlers (`stt-server`, `tts-server`) moved to

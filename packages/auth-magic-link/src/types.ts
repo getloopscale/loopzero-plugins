@@ -1,4 +1,4 @@
-// @getloopscale/loopzero-auth-magic-link — public types.
+// loopzero-auth-magic-link — public types.
 //
 // Per plan G11 ADR D7 (pluggable store) + D8 (consumer-supplied email callback).
 

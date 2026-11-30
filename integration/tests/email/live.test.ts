@@ -21,7 +21,7 @@
  * harder to read than the litter is worth. Search `loopzero-e2e`.
  */
 
-import { EmailSendError, ResendProvider } from '@getloopscale/loopzero-plugin-email'
+import { EmailSendError, ResendProvider } from 'loopzero-plugin-email'
 import { expect, it } from 'vitest'
 
 import { required, runMarker } from '../../src/credentials.js'

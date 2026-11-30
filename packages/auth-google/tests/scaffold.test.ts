@@ -1,5 +1,5 @@
 /**
- * @getloopscale/loopzero-auth-google — T2.1 scaffold tests.
+ * loopzero-auth-google — T2.1 scaffold tests.
  *
  * These tests prove the package resolves, exports the expected surface,
  * and the stub throws until T2.2 lands. Per plan TDD checklist:
@@ -11,7 +11,7 @@ import { describe, expect, it } from 'vitest'
 import { google } from '../src/index.js'
 import type { GoogleProfile, GoogleProviderOptions } from '../src/index.js'
 
-describe('@getloopscale/loopzero-auth-google — scaffold (T2.1)', () => {
+describe('loopzero-auth-google — scaffold (T2.1)', () => {
   it('exports a google() factory function', () => {
     expect(typeof google).toBe('function')
   })

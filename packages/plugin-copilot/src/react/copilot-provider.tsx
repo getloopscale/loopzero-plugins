@@ -1,5 +1,5 @@
 /**
- * @getloopscale/loopzero-plugin-copilot/react — CopilotProvider (P#11).
+ * loopzero-plugin-copilot/react — CopilotProvider (P#11).
  *
  * Per ADR D5 — React Context wrapper feeding {@link CopilotContext}. Wires
  * to a `CopilotRealtimeProvider` (structural mirror of P#9 provider). Tracks

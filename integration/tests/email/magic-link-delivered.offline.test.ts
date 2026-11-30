@@ -32,9 +32,9 @@
  * takes that path.
  */
 
-import { createMemoryStore, magicLink } from '@getloopscale/loopzero-auth-magic-link'
-import { sendMagicLink } from '@getloopscale/loopzero-plugin-email'
-import type { EmailMessage, EmailProvider, SendResult } from '@getloopscale/loopzero-plugin-email'
+import { createMemoryStore, magicLink } from 'loopzero-auth-magic-link'
+import { sendMagicLink } from 'loopzero-plugin-email'
+import type { EmailMessage, EmailProvider, SendResult } from 'loopzero-plugin-email'
 import { simpleParser, type ParsedMail } from 'mailparser'
 import { createTransport } from 'nodemailer'
 import { SMTPServer } from 'smtp-server'

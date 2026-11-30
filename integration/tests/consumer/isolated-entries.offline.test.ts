@@ -190,16 +190,17 @@ describe('a published entry loads without the monorepo underneath it', () => {
 
 describe('store resolution', () => {
   it('picks the highest version, not the last string', () => {
-    const dirs = ['@getloopscale+loopzero-ui@1.3.2_x', '@getloopscale+loopzero-ui@1.15.0_y', '@getloopscale+loopzero-uix@9.0.0']
-    expect(newestStoreDir(dirs, '@getloopscale/loopzero-ui')).toBe('@getloopscale+loopzero-ui@1.15.0_y')
+    const dirs = ['loopzero-ui@1.3.2_x', 'loopzero-ui@1.15.0_y', 'loopzero-uix@9.0.0']
+    expect(newestStoreDir(dirs, 'loopzero-ui')).toBe('loopzero-ui@1.15.0_y')
   })
 })
 
-describe('one @getloopscale/loopzero-ui in the workspace', () => {
-  it('resolves a single @getloopscale/loopzero-ui version in the lockfile', () => {
+describe('one loopzero-ui in the workspace', () => {
+  it('resolves a single loopzero-ui version in the lockfile', () => {
     const lock = readFileSync(join(REPO_ROOT, 'pnpm-lock.yaml'), 'utf8')
+    // pnpm quotes a lockfile key only when it starts with `@`, so the unscoped name is a bare key.
     const versions = new Set(
-      [...lock.matchAll(/'@getloopscale\/loopzero-ui@(\d+\.\d+\.\d+)[(':]/g)].map((m) => m[1]),
+      [...lock.matchAll(/^ {2}'?loopzero-ui@(\d+\.\d+\.\d+)[(':]/gm)].map((m) => m[1]),
     )
     // Two copies make the consumer layout link whichever sorts first, so an entry that needs the
     // newer one (plugin-canvas/ui importing `Markdown`) fails to load.

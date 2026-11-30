@@ -1,5 +1,5 @@
 /**
- * @getloopscale/loopzero-plugin-payments — currency helpers.
+ * loopzero-plugin-payments — currency helpers.
  *
  * Per plan p6-plugin-payments v1.0 § Phase 2 / T2.4.
  * Mirrors `references/next.js/examples/with-stripe-typescript/utils/stripe-helpers.ts:1-30`

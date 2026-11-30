@@ -19,7 +19,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   that limit is written beside it.
 - **ci:** per-commit package previews via pkg.pr.new. A fix here is unverifiable from a sibling
   repository until it is on a registry, and this ecosystem has nine interdependent publishable
-  repositories — measured 2026-08-31, `@getloopscale/loopzero-http` reached 2.0.0 in one while three packages in
+  repositories — measured 2026-08-31, `loopzero-http` reached 2.0.0 in one while three packages in
   another declared a range excluding it, and nothing found out until a release gate ran. Previews
   cost nothing and burn no npm version, so they are the first thing to reach for; the snapshot path
   is for when the answer has to come from registry.npmjs.org specifically.
@@ -33,6 +33,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
+- The packages in this repository are published without an npm scope as `loopzero-<name>`, following the framework's new name, LoopZero. Imports, `LOOPZERO_*` environment variables, the `.loopzero/` directory and exported symbols carry the new name, and nothing answers to the previous one. Update every import and script when upgrading.
 - **docs:** the root README's core-primitives table names what `loopzero@0.75.1` exports, and the
   doc-api gate checks it (#225). Four of its names (`usePostgres`, `useRedis`, `useStorage`,
   `defineWebSocket`) were not exports at all, and a fifth, `defineRoute`, had been replaced by
@@ -45,7 +46,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## 2026-11-14 (nineteenth cut)
 
-One package: `@getloopscale/loopzero-plugin-voice@0.13.0`.
+One package: `loopzero-plugin-voice@0.13.0`.
 
 It exports `transcribe()` and `synthesize()`, plain functions that return the transcript string and
 the audio bytes. They throw `VoiceInputError` (new) for invalid input and `VoiceProviderError` with
@@ -56,31 +57,31 @@ mapping.
 
 ## 2026-11-13 (eighteenth cut)
 
-Three packages: `@getloopscale/loopzero-auth-magic-link@0.7.1`, `@getloopscale/loopzero-plugin-db-drizzle@0.7.0`,
-`@getloopscale/loopzero-plugin-payments@0.9.1`.
+Three packages: `loopzero-auth-magic-link@0.7.1`, `loopzero-plugin-db-drizzle@0.7.0`,
+`loopzero-plugin-payments@0.9.1`.
 
-`@getloopscale/loopzero-plugin-db-drizzle@0.7.0` stops writing the database URL into the generated
+`loopzero-plugin-db-drizzle@0.7.0` stops writing the database URL into the generated
 `drizzle.config.ts` and the `push` argv: the config reads `process.env[urlEnv]` (new option, default
 `DATABASE_URL`) and `push` runs through `--config`, like `migrate` and `studio`. The other two are
-documentation releases: the production store example in the `@getloopscale/loopzero-auth-magic-link` README and
-the docblocks in `@getloopscale/loopzero-plugin-payments` no longer name `@getloopscale/loopzero-orm` APIs that do not exist,
+documentation releases: the production store example in the `loopzero-auth-magic-link` README and
+the docblocks in `loopzero-plugin-payments` no longer name `loopzero-orm` APIs that do not exist,
 and the magic-link README now shows a Drizzle adapter covered by a test over a real SQLite database.
 
 ## 2026-11-12 (seventeenth cut)
 
-Two packages: `@getloopscale/loopzero-plugin-email@0.3.1`, `@getloopscale/loopzero-plugin-voice@0.12.0`.
+Two packages: `loopzero-plugin-email@0.3.1`, `loopzero-plugin-voice@0.12.0`.
 
-`@getloopscale/loopzero-plugin-voice@0.12.0` adds an on-device wake-word detector: `enrollWakeWord`,
+`loopzero-plugin-voice@0.12.0` adds an on-device wake-word detector: `enrollWakeWord`,
 `createWakeWordDetector` and `startWakeWordListener` spot an enrolled keyword in the microphone
 stream and start a recording, without sending audio to a provider before it fires. The README
 example now declares `clips` and compiles as written, and the detector and listener types carry
-their descriptions in the published declarations. `@getloopscale/loopzero-plugin-email@0.3.1` changes only its
-test config: `@getloopscale/loopzero-auth-magic-link` resolves to its source, so the magic-link seam test runs in
+their descriptions in the published declarations. `loopzero-plugin-email@0.3.1` changes only its
+test config: `loopzero-auth-magic-link` resolves to its source, so the magic-link seam test runs in
 coverage runs that do not build first. No runtime code changed in the email package.
 
 ## 2026-10-30 (sixteenth cut)
 
-Two packages: `@getloopscale/loopzero-plugin-db-drizzle@0.6.2`, `@getloopscale/loopzero-plugin-voice@0.11.2`.
+Two packages: `loopzero-plugin-db-drizzle@0.6.2`, `loopzero-plugin-voice@0.11.2`.
 
 Text fixes for two places that sent a reader to something that does not exist (#231). The
 plugin-voice README and its published docblocks named `defineRoute`, which loopzero does not export;
@@ -90,9 +91,9 @@ names only `drizzleDb({ seedScript })` and `drizzleDb({ resetScript })`.
 
 ## 2026-10-30 (fifteenth cut)
 
-One package: `@getloopscale/loopzero-plugin-db-drizzle@0.6.1`.
+One package: `loopzero-plugin-db-drizzle@0.6.1`.
 
-A documentation and manifest release (#226). The README claimed `@getloopscale/loopzero-orm` was a required peer
+A documentation and manifest release (#226). The README claimed `loopzero-orm` was a required peer
 the plugin wraps and re-exports, showed an `OrmModule.forRoot` call that throws, and gave the
 license as MIT. None of that was true of 0.6.0. The README now describes what ships: option
 resolution, an empty `register()`, and builders for a `db` script you own. The `reflect-metadata`
@@ -100,11 +101,11 @@ peer, which nothing in the package imports, is removed. No runtime code changed.
 
 ## 2026-09-03 (fourteenth cut)
 
-Three packages, now stable: `@getloopscale/loopzero-plugin-canvas@0.8.1`, `@getloopscale/loopzero-plugin-payments@0.8.2`,
-`@getloopscale/loopzero-plugin-voice@0.11.1`.
+Three packages, now stable: `loopzero-plugin-canvas@0.8.1`, `loopzero-plugin-payments@0.8.2`,
+`loopzero-plugin-voice@0.11.1`.
 
 The same fix as the thirteenth cut, promoted off the `next` channel. Nothing new shipped: these are
-the `-next.0` versions below, published without the prerelease suffix, so the `@getloopscale/loopzero-http` peer
+the `-next.0` versions below, published without the prerelease suffix, so the `loopzero-http` peer
 widening reaches anyone installing from `latest`.
 
 **This section was written on 2026-09-05, two days after the tags.** It is backfilled, and saying
@@ -116,15 +117,15 @@ were created. The gate did its job; what was missing was a run to carry it.
 
 ## 2026-08-31 (thirteenth cut)
 
-Three packages, all prerelease: `@getloopscale/loopzero-plugin-canvas@0.8.1-next.0`,
-`@getloopscale/loopzero-plugin-payments@0.8.2-next.0`, `@getloopscale/loopzero-plugin-voice@0.11.1-next.0`.
+Three packages, all prerelease: `loopzero-plugin-canvas@0.8.1-next.0`,
+`loopzero-plugin-payments@0.8.2-next.0`, `loopzero-plugin-voice@0.11.1-next.0`.
 
 The first cut on the `next` channel. `latest` did not move and cannot move from here — the
 repository is in changesets prerelease mode, and a guard now refuses a release whose declared
 channel and `.changeset/pre.json` disagree.
 
-What shipped is one fix. All three declared `"@getloopscale/loopzero-http": ">=1.1.1 <2"`, an upper bound written
-before `@getloopscale/loopzero-http@2.0.0` existed. `loopzero@0.64.0` depends on `@getloopscale/loopzero-http@^2.0.0`, so the
+What shipped is one fix. All three declared `"loopzero-http": ">=1.1.1 <2"`, an upper bound written
+before `loopzero-http@2.0.0` existed. `loopzero@0.64.0` depends on `loopzero-http@^2.0.0`, so the
 ranges were disjoint and `npm i` answered ERESOLVE: **these three packages could not be installed by
 any npm user alongside the current framework.** pnpm never showed it, having defaulted
 `strict-peer-dependencies` to false since v8; the `dep-check` gate caught it on a release pull
@@ -138,7 +139,7 @@ so the claim is exercised rather than asserted: typecheck clean, build green, 56
 
 ## 2026-08-29 (twelfth cut)
 
-One package: `@getloopscale/loopzero-auth-github@0.6.0`.
+One package: `loopzero-auth-github@0.6.0`.
 
 The provider sends PKCE when the transaction carries a verifier. Its own comment said GitHub
 "ignores PKCE params (RFC 7636 not implemented)" and called the absence "not an omission" — true
@@ -157,10 +158,10 @@ verifier.
 
 ## 2026-08-28 (eleventh cut)
 
-Two packages: `@getloopscale/loopzero-plugin-voice@0.11.0` and `@getloopscale/loopzero-plugin-canvas@0.8.0`.
+Two packages: `loopzero-plugin-voice@0.11.0` and `loopzero-plugin-canvas@0.8.0`.
 
 Both published a base controller whose own JSDoc prescribes handing their exported schema to
-`@getloopscale/loopzero-http`'s `@Body()`, and that pattern did not compile in any consumer. `@getloopscale/loopzero-http` types
+`loopzero-http`'s `@Body()`, and that pattern did not compile in any consumer. `loopzero-http` types
 the decorator against zod 4; both packages declared `dependencies: { zod: ^3.24.0 }`, which puts a
 second zod in the consumer's tree, and their published `.d.ts` resolved its bare `import { z } from
 'zod'` to that copy. A zod 3 `ZodObject` is not assignable to a zod 4 `ZodType`.
@@ -180,7 +181,7 @@ must move. Neither package's own API changed.
 
 ## 2026-08-27 (tenth cut)
 
-One package: `@getloopscale/loopzero-plugin-forms@0.5.2`.
+One package: `loopzero-plugin-forms@0.5.2`.
 
 `0.5.1` could not render. The bundle carried five bare `React.createElement` calls and no `React`
 import, so any page mounting `LoopZeroForm` died with `ReferenceError: React is not defined` — and the
@@ -197,7 +198,7 @@ that could see it.
 
 ## 2026-08-27 (ninth cut)
 
-One package: `@getloopscale/loopzero-plugin-forms@0.5.1`.
+One package: `loopzero-plugin-forms@0.5.1`.
 
 A field error returned by a local action lands on the input that produced it again. The package's
 headline feature had been unreachable from a browser: the submit rejected with an unhandled promise
@@ -209,10 +210,10 @@ release is the other half — the case where the action resolves with an envelop
 
 ## 2026-08-27 (eighth cut)
 
-Three packages: `@getloopscale/loopzero-plugin-canvas@0.7.1`, `@getloopscale/loopzero-plugin-voice@0.10.1`,
-`@getloopscale/loopzero-plugin-payments@0.8.1`.
+Three packages: `loopzero-plugin-canvas@0.7.1`, `loopzero-plugin-voice@0.10.1`,
+`loopzero-plugin-payments@0.8.1`.
 
-The `@getloopscale/loopzero-http` peer floor moves off `1.1.0`, which is deprecated on npm because it was
+The `loopzero-http` peer floor moves off `1.1.0`, which is deprecated on npm because it was
 published carrying `license: MIT` while its repository licenses the code under Apache-2.0. A range
 whose floor is that version means a consumer resolving to the bottom installs a package whose
 recorded licence contradicts its source — nothing breaks at runtime, which is why it would have sat
@@ -223,8 +224,8 @@ than the version a lockfile happens to hold. No behaviour changes.
 
 ## 2026-08-27 (seventh cut)
 
-Four packages: `@getloopscale/loopzero-plugin-canvas@0.7.0`, `@getloopscale/loopzero-plugin-voice@0.10.0`,
-`@getloopscale/loopzero-plugin-payments@0.8.0`, `@getloopscale/loopzero-plugin-realtime@0.2.2`.
+Four packages: `loopzero-plugin-canvas@0.7.0`, `loopzero-plugin-voice@0.10.0`,
+`loopzero-plugin-payments@0.8.0`, `loopzero-plugin-realtime@0.2.2`.
 
 All three owned HTTP behaviour and published it as **functions you wire to a route yourself** — which
 put the plugin's own logic on your side of the line, to be re-derived once per app. Each now also
@@ -248,18 +249,18 @@ vary everything through them, and a base there would be a seam nobody has.
 
 - **ci:** `Promotion gate` refuses a pull request into `develop` that does not come from this repository's own `workspace`. `git-safety.md` has always said so and `validate-command.sh:245` has always blocked it — for a `git merge` typed locally, which is not how any of this repository's 79 promotions landed (getloopscale/loopzero#606)
 
-- `@getloopscale/loopzero-plugin-voice` exports `VoiceControllerBase` from `./server` — the `stt` and `tts` endpoints as a controller your app extends. It carries the multipart parsing every consumer wrote by hand, and rejects a request with no audio as a typed `MISSING_AUDIO` instead of letting `undefined` reach the provider. It also exports `ttsInputSchema`, the zod schema `tts` validates against, so an app that wants a narrower or wider body starts from ours instead of retyping the fields. `handleSttRequest` / `handleTtsRequest` are unchanged. (#176)
-- `@getloopscale/loopzero-plugin-payments` exports `StripeWebhookControllerBase` from `./server` — the webhook endpoint as a controller your app extends. It owns the result-to-status mapping `processWebhook` only documented (answering 200 to a handler error tells Stripe to stop retrying a delivery that never succeeded) and reads the body as unparsed text, because Stripe signs the exact bytes it sent. Your subclass still declares the endpoint public and CSRF-exempt. `processWebhook` is unchanged. (#176)
-- `@getloopscale/loopzero-plugin-canvas` exports `ArtifactsControllerBase` from `./server` — the artifact endpoints as a controller your app extends, instead of handlers it mounts by hand. The plugin keeps the verbs and the behaviour behind them; your app supplies the URL, the store, and the access decision per verb, without editing the plugin to vary any of them. `createArtifactRouteHandlers` is unchanged and still supported. (#176)
+- `loopzero-plugin-voice` exports `VoiceControllerBase` from `./server` — the `stt` and `tts` endpoints as a controller your app extends. It carries the multipart parsing every consumer wrote by hand, and rejects a request with no audio as a typed `MISSING_AUDIO` instead of letting `undefined` reach the provider. It also exports `ttsInputSchema`, the zod schema `tts` validates against, so an app that wants a narrower or wider body starts from ours instead of retyping the fields. `handleSttRequest` / `handleTtsRequest` are unchanged. (#176)
+- `loopzero-plugin-payments` exports `StripeWebhookControllerBase` from `./server` — the webhook endpoint as a controller your app extends. It owns the result-to-status mapping `processWebhook` only documented (answering 200 to a handler error tells Stripe to stop retrying a delivery that never succeeded) and reads the body as unparsed text, because Stripe signs the exact bytes it sent. Your subclass still declares the endpoint public and CSRF-exempt. `processWebhook` is unchanged. (#176)
+- `loopzero-plugin-canvas` exports `ArtifactsControllerBase` from `./server` — the artifact endpoints as a controller your app extends, instead of handlers it mounts by hand. The plugin keeps the verbs and the behaviour behind them; your app supplies the URL, the store, and the access decision per verb, without editing the plugin to vary any of them. `createArtifactRouteHandlers` is unchanged and still supported. (#176)
 
 ### Changed
 
-- `@getloopscale/loopzero-http` is now an OPTIONAL peer dependency of `@getloopscale/loopzero-plugin-canvas`, `@getloopscale/loopzero-plugin-voice` and `@getloopscale/loopzero-plugin-payments`. An app that never touches controllers installs no decorator runtime and keeps using the handlers exactly as before.
+- `loopzero-http` is now an OPTIONAL peer dependency of `loopzero-plugin-canvas`, `loopzero-plugin-voice` and `loopzero-plugin-payments`. An app that never touches controllers installs no decorator runtime and keeps using the handlers exactly as before.
 
 ## 2026-08-25 (sixth cut)
 
-Four packages: `@getloopscale/loopzero-plugin-db-drizzle@0.6.0`, `@getloopscale/loopzero-plugin-forms@0.5.0`,
-`@getloopscale/loopzero-plugin-payments@0.7.0`, `@getloopscale/loopzero-plugin-realtime@0.2.1`.
+Four packages: `loopzero-plugin-db-drizzle@0.6.0`, `loopzero-plugin-forms@0.5.0`,
+`loopzero-plugin-payments@0.7.0`, `loopzero-plugin-realtime@0.2.1`.
 
 Three of the four are the same defect wearing different clothes: **a declaration that promised
 something it did not deliver.** `plugin-realtime` declared a `lib0` peer no published version could
@@ -288,18 +289,18 @@ package changelog names it.
   now something would say so (#168)
 
 - **`plugin-forms` no longer depends on an unmaintainable package.** `LoopZeroForm` took `useAction`
-  from `@getloopscale/loopzero-react` — one version, published once in June, no `repository` field, and a
-  `@getloopscale/loopzero-sdk ^1.1.0` peer against a published 4.x. Requiring it meant a consumer installing forms
+  from `loopzero-react` — one version, published once in June, no `repository` field, and a
+  `loopzero-sdk ^1.1.0` peer against a published 4.x. Requiring it meant a consumer installing forms
   next to a current SDK got an unmet peer nobody could fix, because the package has no source
   anybody can reach. The hook now ships in `loopzero/client` itself, so the peer becomes
   `loopzero >=0.52.1` — which every consumer of a `<LoopZeroForm>` already has, since the `action` it
-  takes comes from loopzero's own `@loopzero/actions` module. **To upgrade:** drop `@getloopscale/loopzero-react` from
+  takes comes from loopzero's own `@loopzero/actions` module. **To upgrade:** drop `loopzero-react` from
   your dependencies and make sure `loopzero` is at `0.52.1` or newer — not `0.52.0`, which shipped
   the hook with a defect that turned a validation failure into a generic 500 with its field
   messages dropped (getloopscale/loopzero#453)
 
 - **The imports-nothing peer rule covers every peer, not only the framework's.** It refused a
-  `loopzero` or `@getloopscale/loopzero-*` peer that nothing imported and ignored `stripe`, `drizzle-orm`, `react`,
+  `loopzero` or `loopzero-*` peer that nothing imported and ignored `stripe`, `drizzle-orm`, `react`,
   `zod` and the rest. Widened, it found eight such peers across five packages — and every one turned
   out to be correct and already explained somewhere: the ORM install line in two READMEs, a docblock
   saying `plugin-email` deliberately avoids an unconditional `react` import, another saying
@@ -308,7 +309,7 @@ package changelog names it.
   ambient types are never imported by anyone (#166)
 
 - **The manifest gate checks every peer dependency, not only the framework's.** Its three peer
-  rules were all scoped to `loopzero` and `@getloopscale/loopzero-*`, so a third-party peer — `lib0`, `yjs`,
+  rules were all scoped to `loopzero` and `loopzero-*`, so a third-party peer — `lib0`, `yjs`,
   `react`, `stripe`, `drizzle-orm` — was checked by nothing. It now asserts, for every peer, that
   the version this repository actually builds against satisfies the range the package publishes.
   Comparing against the INSTALLED version is what the previous rule could not do: it compares two
@@ -356,8 +357,8 @@ package changelog names it.
 
 ## 2026-08-25 (fifth cut)
 
-Three packages: `@getloopscale/loopzero-auth-github@0.5.1`, `@getloopscale/loopzero-auth-google@0.5.1`,
-`@getloopscale/loopzero-auth-magic-link@0.6.1`.
+Three packages: `loopzero-auth-github@0.5.1`, `loopzero-auth-google@0.5.1`,
+`loopzero-auth-magic-link@0.6.1`.
 
 The route examples in all three READMEs named `server/routes/api/auth/<provider>/…`. LoopZero
 already serves `server/routes/` under `/api`, so those files answer at
@@ -374,15 +375,15 @@ Found by building a consumer app against these examples and watching a real OAut
      same instant, two calendar days, written from a UTC-3 clock. The tool's own docblock warns
      about exactly that and it happened anyway, which is why the note is here rather than there. -->
 
-Four packages: `@getloopscale/loopzero-auth-github@0.5.0`, `@getloopscale/loopzero-auth-google@0.5.0`,
-`@getloopscale/loopzero-auth-magic-link@0.6.0`, `@getloopscale/loopzero-plugin-copilot@0.5.0`.
+Four packages: `loopzero-auth-github@0.5.0`, `loopzero-auth-google@0.5.0`,
+`loopzero-auth-magic-link@0.6.0`, `loopzero-plugin-copilot@0.5.0`.
 
 All three auth READMEs opened by importing `defineAuth` — a function that shipped in
-`@getloopscale/loopzero-sdk` 2.x and is gone from 4.x, the version npm serves. A reader following the
+`loopzero-sdk` 2.x and is gone from 4.x, the version npm serves. A reader following the
 first example imported something that does not exist. The orchestrator is `Auth.create`
 and the options are unchanged.
 
-Nothing here caught it because these packages were verified against `@getloopscale/loopzero-sdk@^2.18.0`,
+Nothing here caught it because these packages were verified against `loopzero-sdk@^2.18.0`,
 two majors behind a consumer's install. The gate that type-checks README examples was
 reading a version where the function still existed.
 
@@ -392,21 +393,21 @@ stopped at four of six variants.
 
 ### Changed
 
-- The auth packages and `plugin-copilot` are built, tested and documented against `@getloopscale/loopzero-sdk@4.54.0`; the peer floor moves to match, instead of admitting two majors nobody here verifies (#158).
+- The auth packages and `plugin-copilot` are built, tested and documented against `loopzero-sdk@4.54.0`; the peer floor moves to match, instead of admitting two majors nobody here verifies (#158).
 
 ### Fixed
 
-- All three auth READMEs opened by importing `defineAuth`, which shipped in `@getloopscale/loopzero-sdk` 2.x and is gone from 4.x — the version npm serves. The orchestrator is `Auth.create`; the options are unchanged (#158).
-- `plugin-copilot`'s agent contract could not be satisfied by any agent: it promised an output type no parameter determined, so `@getloopscale/loopzero-sdk`'s `Agent` was not assignable while the README invited exactly that wiring. It is now parameterised on the schema, as the SDK is (#158).
-- `plugin-copilot` accepts `@getloopscale/loopzero-plugin-realtime`'s provider again — the package it declares as a peer. Its mirror of the realtime frame had stopped at four variants while the original grew to six (#158).
+- All three auth READMEs opened by importing `defineAuth`, which shipped in `loopzero-sdk` 2.x and is gone from 4.x — the version npm serves. The orchestrator is `Auth.create`; the options are unchanged (#158).
+- `plugin-copilot`'s agent contract could not be satisfied by any agent: it promised an output type no parameter determined, so `loopzero-sdk`'s `Agent` was not assignable while the README invited exactly that wiring. It is now parameterised on the schema, as the SDK is (#158).
+- `plugin-copilot` accepts `loopzero-plugin-realtime`'s provider again — the package it declares as a peer. Its mirror of the realtime frame had stopped at four variants while the original grew to six (#158).
 
 ## 2026-08-24 (third cut)
 
-Nine packages: `@getloopscale/loopzero-auth-github@0.4.0`, `@getloopscale/loopzero-auth-google@0.4.0`,
-`@getloopscale/loopzero-auth-magic-link@0.5.0`, `@getloopscale/loopzero-plugin-canvas@0.6.0`,
-`@getloopscale/loopzero-plugin-copilot@0.4.0`, `@getloopscale/loopzero-plugin-db-drizzle@0.5.0`,
-`@getloopscale/loopzero-plugin-email@0.3.0`, `@getloopscale/loopzero-plugin-payments@0.6.0`,
-`@getloopscale/loopzero-plugin-voice@0.9.0`.
+Nine packages: `loopzero-auth-github@0.4.0`, `loopzero-auth-google@0.4.0`,
+`loopzero-auth-magic-link@0.5.0`, `loopzero-plugin-canvas@0.6.0`,
+`loopzero-plugin-copilot@0.4.0`, `loopzero-plugin-db-drizzle@0.5.0`,
+`loopzero-plugin-email@0.3.0`, `loopzero-plugin-payments@0.6.0`,
+`loopzero-plugin-voice@0.9.0`.
 
 The `route()` examples in four READMEs declared no policy. `loopzero@0.50.0` made
 `.policy()` mandatory on every route, so a reader copying one of our examples got a build
@@ -432,8 +433,8 @@ on `loopzero@0.48.x` can still install the previous release.
 
 ## 2026-08-24 (second cut)
 
-Four packages: `@getloopscale/loopzero-auth-github@0.3.1`, `@getloopscale/loopzero-auth-google@0.3.1`,
-`@getloopscale/loopzero-auth-magic-link@0.4.1`, `@getloopscale/loopzero-plugin-copilot@0.3.2`.
+Four packages: `loopzero-auth-github@0.3.1`, `loopzero-auth-google@0.3.1`,
+`loopzero-auth-magic-link@0.4.1`, `loopzero-plugin-copilot@0.3.2`.
 
 A patch release carrying one change to what these packages declare, and no change to what they do.
 
@@ -445,14 +446,14 @@ recoverable half of the defect B-023 measured.
 
 ### Added
 
-- The `@getloopscale/loopzero-sdk` peer range on the three auth packages and `plugin-copilot` widened to `>=2.18.0`: they work with the current sdk major, and the old `^2.18.0` produced a peer mismatch pnpm did not warn about in any app scaffolded by `create-loopzero` (B-019)
+- The `loopzero-sdk` peer range on the three auth packages and `plugin-copilot` widened to `>=2.18.0`: they work with the current sdk major, and the old `^2.18.0` produced a peer mismatch pnpm did not warn about in any app scaffolded by `create-loopzero` (B-019)
 
 - A `.mailmap` canonicalises author identity, so `git log`, `git blame` and `git shortlog` show one author for commits made under two of the maintainer's email addresses — no commit is rewritten, so tags and published provenance attestations stay valid
 
 ## 2026-08-24
 
-Four packages cut together: `@getloopscale/loopzero-plugin-realtime@0.2.0`, `@getloopscale/loopzero-plugin-forms@0.4.0`,
-`@getloopscale/loopzero-plugin-payments@0.5.0`, `@getloopscale/loopzero-plugin-copilot@0.3.1`.
+Four packages cut together: `loopzero-plugin-realtime@0.2.0`, `loopzero-plugin-forms@0.4.0`,
+`loopzero-plugin-payments@0.5.0`, `loopzero-plugin-copilot@0.3.1`.
 
 The release a maintenance run produced: 36 of 37 registry items closed, two of them by measurement
 refuting the hypothesis rather than by shipping code. Two defects were reported upstream instead of
@@ -475,23 +476,23 @@ requests instead of one.
 
 - A live-test suite that tells you to run a `flow:*` script now fails when that script does not exist — `auth-google`'s OAuth success path was exercised by neither CI nor a documented procedure, and nothing detected it (B-031)
 
-- `@getloopscale/loopzero-plugin-realtime`: a client subscribing to a Yjs room receives the document's current state instead of an empty one — the second person to open a document no longer waits for somebody to type (B-029)
+- `loopzero-plugin-realtime`: a client subscribing to a Yjs room receives the document's current state instead of an empty one — the second person to open a document no longer waits for somebody to type (B-029)
 
 - `pnpm check:lockfile` fails locally when a `package.json` gains a dependency the lockfile does not carry — the same `ERR_PNPM_OUTDATED_LOCKFILE` CI reports, in about a quarter of a second instead of two minutes into a red pull request (B-027)
 
 - `CONTRIBUTING.md` states which parts of this repository CI does not cover: the `.claude/` maintenance kit is installed tooling, absent from a fresh clone, and checked by no gate here — the product itself is unaffected and fully gated (B-025)
 
-- `@getloopscale/loopzero-plugin-payments` exports `STRIPE_DECORATION_KEY` from its `/stripe` subpath, so the key `ctx.stripe` is published under can be imported rather than retyped; the key's value is unchanged and nothing breaks (B-024)
+- `loopzero-plugin-payments` exports `STRIPE_DECORATION_KEY` from its `/stripe` subpath, so the key `ctx.stripe` is published under can be imported rather than retyped; the key's value is unchanged and nothing breaks (B-024)
 
 - A `release-dryrun` workflow (`workflow_dispatch`) computes and reports the release this repository would cut — the planned version table and the files a bump would touch — running the same typecheck and test gates the real release runs, and publishing nothing (#16, B-023)
 - Backlog B-001 closed: every one of the 11 packages now declares its integration seam, and the conformance suite hands each export to the real `createPluginRunnerFromConfig` / `defineAuth`. Re-verified by mutation: a capability check that `pnpm test` accepts turns the seam suite red (#116, #120)
 
 - `pnpm quality:deps` — a dependency-advisory gate that fails only when a HIGH advisory reaches a package's **runtime** chain, and reports the ones contained in dev chains. Wired into CI, where no audit ran at all before. All nineteen HIGH advisories in this workspace enter through a devDependency, so it is green today — deliberately, because a gate red on arrival gets deleted and then the real one is invisible too (#B-018)
 - `pnpm flow:google` in the integration suite — the manual OAuth round trip script `auth-github` already had. The skip message told Google users to run "the flow:\* script for this service"; there was none, so `auth-google`'s success path was exercised by neither CI nor a documented procedure (#B-015)
-- Embedded checkout in `@getloopscale/loopzero-plugin-payments`: `createCheckout({ uiMode: 'embedded', returnUrl })` returns a `clientSecret` to mount the payment form inside your own page. Proven against real Stripe, not only typed (#B-013)
-- `<LoopZeroForm encType="multipart/form-data">` in `@getloopscale/loopzero-plugin-forms` converts values to the multipart shape the framework reconstructs, so file uploads work. The README said "No file uploads in v0.1"; the file always reached the action, and what was missing was one schema-guided conversion (#B-012)
-- `useYDoc()` in `@getloopscale/loopzero-plugin-realtime` returns the room's Yjs document instead of throwing. Pass a stable `ydoc` to `<RoomProvider>`; live edits flow both ways. There is no initial sync yet — a client joining an existing document sees it empty until somebody types. `yjs` stays an optional peer (#B-011)
-- `@getloopscale/loopzero-plugin-realtime`'s `RoomProvider` takes an optional `sender` port, so presence and broadcasts reach other participants instead of staying local (#B-010)
+- Embedded checkout in `loopzero-plugin-payments`: `createCheckout({ uiMode: 'embedded', returnUrl })` returns a `clientSecret` to mount the payment form inside your own page. Proven against real Stripe, not only typed (#B-013)
+- `<LoopZeroForm encType="multipart/form-data">` in `loopzero-plugin-forms` converts values to the multipart shape the framework reconstructs, so file uploads work. The README said "No file uploads in v0.1"; the file always reached the action, and what was missing was one schema-guided conversion (#B-012)
+- `useYDoc()` in `loopzero-plugin-realtime` returns the room's Yjs document instead of throwing. Pass a stable `ydoc` to `<RoomProvider>`; live edits flow both ways. There is no initial sync yet — a client joining an existing document sees it empty until somebody types. `yjs` stays an optional peer (#B-011)
+- `loopzero-plugin-realtime`'s `RoomProvider` takes an optional `sender` port, so presence and broadcasts reach other participants instead of staying local (#B-010)
 - `pnpm quality:doc-api` now type-checks the TypeScript blocks of every published README, not just their import names. A block declares what it assumes with a `doc-example` comment (#B-009)
 - `pnpm quality:changelog` now fails when a package tag is newer than the newest dated section — a release that shipped without being recorded (#B-008)
 
@@ -499,16 +500,16 @@ requests instead of one.
 
 - A quality gate that examined nothing now fails instead of reporting a pass. Two gates were printing `PASS` for a run that checked zero files or zero packages — one of them printing `0/0 = 0.0% (floor 100%)` and `PASS` on adjacent lines — and every gate now derives its summary from what it actually checked, through one shared helper (B-026)
 
-- **BREAKING:** `CheckoutResult` in `@getloopscale/loopzero-plugin-payments` is discriminated by `uiMode`. Narrow on it to read `url` (hosted) or `clientSecret` (embedded). `url` stays required on the hosted branch rather than becoming optional, so the guarantee every existing caller relies on is unchanged — but reading it without narrowing is now a compile error (#B-013)
+- **BREAKING:** `CheckoutResult` in `loopzero-plugin-payments` is discriminated by `uiMode`. Narrow on it to read `url` (hosted) or `clientSecret` (embedded). `url` stays required on the hosted branch rather than becoming optional, so the guarantee every existing caller relies on is unchanged — but reading it without narrowing is now a compile error (#B-013)
 - `CheckoutInput` makes the invalid URL combination unrepresentable: an embedded call takes `returnUrl`, a hosted one takes `successUrl`/`cancelUrl`. Stripe refuses the two together, so the type refuses first (#B-013)
 - The root CHANGELOG uses dated release sections instead of version headers. This repository releases packages, not itself: the root manifest is a private `0.0.0`, and five version headers named a version no tag or manifest carried. Decision in `docs/adr/0002` (#B-008)
 
 ## 2026-08-23
 
-Eleven packages cut together: `@getloopscale/loopzero-auth-github@0.3.0`, `@getloopscale/loopzero-auth-google@0.3.0`,
-`@getloopscale/loopzero-auth-magic-link@0.4.0`, `@getloopscale/loopzero-plugin-canvas@0.5.0`, `@getloopscale/loopzero-plugin-copilot@0.3.0`,
-`@getloopscale/loopzero-plugin-db-drizzle@0.4.0`, `@getloopscale/loopzero-plugin-email@0.2.0`, `@getloopscale/loopzero-plugin-forms@0.3.0`,
-`@getloopscale/loopzero-plugin-payments@0.4.0`, `@getloopscale/loopzero-plugin-realtime@0.1.4`, `@getloopscale/loopzero-plugin-voice@0.8.0`.
+Eleven packages cut together: `loopzero-auth-github@0.3.0`, `loopzero-auth-google@0.3.0`,
+`loopzero-auth-magic-link@0.4.0`, `loopzero-plugin-canvas@0.5.0`, `loopzero-plugin-copilot@0.3.0`,
+`loopzero-plugin-db-drizzle@0.4.0`, `loopzero-plugin-email@0.2.0`, `loopzero-plugin-forms@0.3.0`,
+`loopzero-plugin-payments@0.4.0`, `loopzero-plugin-realtime@0.1.4`, `loopzero-plugin-voice@0.8.0`.
 
 ### Added
 
@@ -537,7 +538,7 @@ Eleven packages cut together: `@getloopscale/loopzero-auth-github@0.3.0`, `@getl
   97.74% — and the lowest, `plugin-forms`, had never mounted either of its components.
   `pnpm coverage` now runs every package through `@vitest/coverage-v8` with an 80% line floor,
   and `ci.yml` runs it beside the unit suite (#109)
-- `@getloopscale/loopzero-plugin-forms` gains component-level tests: `<LoopZeroField>` was at 8.33% line coverage
+- `loopzero-plugin-forms` gains component-level tests: `<LoopZeroField>` was at 8.33% line coverage
   and `<LoopZeroForm>` at 40%, neither had ever been mounted. Line and function coverage for the
   package went from 58.82% / 50% to 100% / 100%, and the new assertions are about accessible
   relationships and submit behaviour rather than markup — which is how the two defects above were
@@ -549,10 +550,10 @@ Eleven packages cut together: `@getloopscale/loopzero-auth-github@0.3.0`, `@getl
 
 ### Changed
 
-- Framework peer ranges now describe the version each package is built against. `@getloopscale/loopzero-sdk`
+- Framework peer ranges now describe the version each package is built against. `loopzero-sdk`
   was `>=2.18.0` — unbounded — on the four packages that import it, while the published SDK is
   4.53.1 and their devDependency pins `^2.18.0`: a consumer on the current SDK satisfied the peer
-  and received code compiled two majors earlier. `plugin-canvas` declared `@getloopscale/loopzero-ui: ^1.1.0`
+  and received code compiled two majors earlier. `plugin-canvas` declared `loopzero-ui: ^1.1.0`
   while building against `^1.3.2`. Both narrowed, and `check:manifests` now compares the floor of
   EVERY framework peer against its devDependency rather than only `loopzero`'s (#107, #108)
 - The `loopzero` peer floor on nine packages is `>=0.48.7`, the version they are built against.
@@ -561,9 +562,9 @@ Eleven packages cut together: `@getloopscale/loopzero-auth-github@0.3.0`, `@getl
   as its devDependency. They admitted versions the code does not compile against, and the failure
   would land in a consumer's build pointing at our package. `check:manifests` now fails when a
   peer floor drops below the devDependency the package is built with (#69)
-- `@getloopscale/loopzero-plugin-forms` declares `zod: ^4.0.0` and is developed against zod 4. It advertised
-  `^3.25.0 || ^4.0.0` while its own peer chain forbids zod 3 — `@getloopscale/loopzero-react` requires
-  `@getloopscale/loopzero-sdk@^1.1.0`, which requires `zod@^4.0.0` — and the repository built and tested it
+- `loopzero-plugin-forms` declares `zod: ^4.0.0` and is developed against zod 4. It advertised
+  `^3.25.0 || ^4.0.0` while its own peer chain forbids zod 3 — `loopzero-react` requires
+  `loopzero-sdk@^1.1.0`, which requires `zod@^4.0.0` — and the repository built and tested it
   against `zod@3.25.76`, so the version tested was not a version a consumer could install. This
   does not by itself make `npm install` succeed; the remaining conflict is upstream and is
   measured on #64
@@ -586,22 +587,22 @@ Eleven packages cut together: `@getloopscale/loopzero-auth-github@0.3.0`, `@getl
 
 ### Removed
 
-- `RoomContextValue.subscribe` in `@getloopscale/loopzero-plugin-realtime`, along with the listener set it was
+- `RoomContextValue.subscribe` in `loopzero-plugin-realtime`, along with the listener set it was
   the only writer to. Nothing called it, and neither the context nor its type is exported, so the
   notify loop ran over an empty set on every frame (#115)
 
 ### Fixed
 
-- The three auth packages now document `LOOPZERO_OAUTH_TX_SECRET` as **required in production**. Without it, `@getloopscale/loopzero-sdk@2.18.0` encrypts the OAuth transaction cookie — which carries `state` and `pkceVerifier` — with a constant published inside the package. These packages cannot fix it (they implement a type contract and never construct the orchestrator); the defect is pinned by a test that goes red when the sdk fixes it (#B-021)
-- The auth conformance suite now says why it breaks on an `@getloopscale/loopzero-sdk` major bump, instead of failing with a bare `TypeError`. Measured: `defineAuth` is absent in sdk 4, but **no package imports it** — all four take types only, and those types exist in both majors. The packages were never affected; the test was (#B-019)
-- `@getloopscale/loopzero-plugin-forms` documented a headless tier "usable in any React stack" that cannot be reached: the package has one entry point and it imports `@getloopscale/ui` at module scope, so the import fails before any component renders. Three README claims were false, one contradicting the package's own manifest. The behaviour is now documented and pinned by a consumer test (#B-016)
+- The three auth packages now document `LOOPZERO_OAUTH_TX_SECRET` as **required in production**. Without it, `loopzero-sdk@2.18.0` encrypts the OAuth transaction cookie — which carries `state` and `pkceVerifier` — with a constant published inside the package. These packages cannot fix it (they implement a type contract and never construct the orchestrator); the defect is pinned by a test that goes red when the sdk fixes it (#B-021)
+- The auth conformance suite now says why it breaks on an `loopzero-sdk` major bump, instead of failing with a bare `TypeError`. Measured: `defineAuth` is absent in sdk 4, but **no package imports it** — all four take types only, and those types exist in both majors. The packages were never affected; the test was (#B-019)
+- `loopzero-plugin-forms` documented a headless tier "usable in any React stack" that cannot be reached: the package has one entry point and it imports `@getloopscale/ui` at module scope, so the import fails before any component renders. Three README claims were false, one contradicting the package's own manifest. The behaviour is now documented and pinned by a consumer test (#B-016)
 - The auth caveats now say the round trip is blocked by a **session credential**, not by the absence of a browser, and carry the date last measured. A headless browser without a session gets the same redirect to a login screen, so "needs a browser" invited reaching for one and discovering the real cost late (#B-015)
 - The AbacatePay readiness caveat listed the refund happy path as uncovered. It was covered by a test in the same commit that added the caveat, so the claim was false from the day it was written — not stale. The remaining two entries now carry the kind of block (provider capability vs structural) and the date last measured (#B-014)
-- Yjs frames now carry base64 in both directions in `@getloopscale/loopzero-plugin-realtime`. Only the server-to-client half was encoded, so a frame produced by a browser could not survive `JSON.stringify` — the transport the package's own README documents. `dispatchFrame` still accepts raw bytes (#B-028)
+- Yjs frames now carry base64 in both directions in `loopzero-plugin-realtime`. Only the server-to-client half was encoded, so a frame produced by a browser could not survive `JSON.stringify` — the transport the package's own README documents. `dispatchFrame` still accepts raw bytes (#B-028)
 - A CRDT frame sent to a room whose descriptor never declared `storage: 'yjs'` is now refused by name. It was silently dropped on a provider without Yjs support, and silently _applied_ on one with it — writing document state into a room that never opted in (#B-011)
-- A corrupt Yjs frame no longer ends the whole room subscription in `@getloopscale/loopzero-plugin-realtime`'s React provider. One bad payload used to take presence and broadcast down with it, with no error anywhere (#B-011)
+- A corrupt Yjs frame no longer ends the whole room subscription in `loopzero-plugin-realtime`'s React provider. One bad payload used to take presence and broadcast down with it, with no error anywhere (#B-011)
 - Three documented examples did not compile: `withAgentContext({ userId })` against an `AgentContext` that has no `userId`, two untyped parameters in `auth-google`'s wrapper example, and a React example calling `useState` without importing it (#B-009)
-- `@getloopscale/loopzero-plugin-copilot`'s README and npm description named `defineCopilot` and never the plugin, so a consumer following them never registered it (#B-007)
+- `loopzero-plugin-copilot`'s README and npm description named `defineCopilot` and never the plugin, so a consumer following them never registered it (#B-007)
 - The seam registry is now load-bearing: a package declared as plugging into a seam fails the suite unless a conformance case builds it or names where one lives (#B-001)
 
 - **`<CopilotChat />` showed the user to themselves as another participant.**
@@ -634,7 +635,7 @@ Eleven packages cut together: `@getloopscale/loopzero-auth-github@0.3.0`, `@getl
   M6" and an "M0–M3 Harness" that nothing in this repository defines any more. It now states only
   what is checkable here, and the test count is gone rather than corrected — a hardcoded number
   rots the same way twice
-- **The `@getloopscale/loopzero-plugin-forms` README documented a form that no screen reader could use.**
+- **The `loopzero-plugin-forms` README documented a form that no screen reader could use.**
   `FormField.Control` clones its direct child to inject `id` / `aria-invalid` /
   `aria-describedby`, and Cookbook 1 put a consumer component in that slot, which swallowed all
   three — the label pointed at an id nothing had (#105). Its `<FormField.Error />` was
@@ -653,27 +654,27 @@ Eleven packages cut together: `@getloopscale/loopzero-auth-github@0.3.0`, `@getl
   real OpenAI credit — while the generated `.env.example` header promises "Nothing runs without
   E2E_LIVE=1". It is now equality against that documented value, and an unrecognised value stays
   off rather than being guessed at (#79)
-- `@getloopscale/loopzero-plugin-forms` built with `tsup src/index.ts --format esm --dts --clean`, and a CLI
+- `loopzero-plugin-forms` built with `tsup src/index.ts --format esm --dts --clean`, and a CLI
   entry argument overrides `tsup.config.ts`, so that config's `entry` was dead. Every sibling
   package runs bare `tsup` and lets the config decide; adding an entry to the config here would
   have been silently ignored. The script now matches its siblings
-- `@getloopscale/loopzero-plugin-forms` declared `@getloopscale/ui` an OPTIONAL peer while its public barrel imports
+- `loopzero-plugin-forms` declared `@getloopscale/ui` an OPTIONAL peer while its public barrel imports
   it at module scope, so a clean install succeeded and the first `import` threw
   `ERR_MODULE_NOT_FOUND`. The declaration now matches the code. The "headless works peer-free"
   path the flag promised has never existed in any published version — the barrel has re-exported
   `LoopZeroField` since the v0.1.0 scaffold — so the promise is retracted rather than left broken, and
   making it real is tracked as its own API decision (#103)
-- **`npm install @getloopscale/loopzero-plugin-forms` succeeds.** `@hookform/resolvers` was declared a peer,
+- **`npm install loopzero-plugin-forms` succeeds.** `@hookform/resolvers` was declared a peer,
   putting it in the consumer's top-level resolution, where npm eagerly satisfies its own optional
-  peer `@typeschema/main` — and `@typeschema/zod` pins `zod@^3.23.8` while `@getloopscale/loopzero-sdk`
+  peer `@typeschema/main` — and `@typeschema/zod` pins `zod@^3.23.8` while `loopzero-sdk`
   requires `zod@^4.0.0`. Two transitive chains, mutually exclusive, neither of them this
   repository's. It was never a consumer contract either: `LoopZeroForm` imports `zodResolver` from it
   internally and the consumer never names the package. As a dependency it resolves inside the
   package's own subtree and the conflict does not arise (#64)
 - **The peer-without-use gate checked exactly one name.** `checkFrameworkContract` asked whether
-  `loopzero` was declared and unimported, so any `@getloopscale/loopzero-*` peer in the same state was invisible
+  `loopzero` was declared and unimported, so any `loopzero-*` peer in the same state was invisible
   to it — seven of them were, across five packages. A peer nobody imports is not inert: it drags
-  its own dependency tree into the consumer's resolution, which is how `@getloopscale/loopzero-plugin-forms`
+  its own dependency tree into the consumer's resolution, which is how `loopzero-plugin-forms`
   became impossible to install. The gate now covers every framework peer, with per-peer
   exemptions, and the seven decorative peers are gone (#66)
 - Clicking "Cancel" on the GitHub consent screen made `pnpm flow:github` sit for two minutes and
@@ -747,7 +748,7 @@ Eleven packages cut together: `@getloopscale/loopzero-auth-github@0.3.0`, `@getl
   a named list rather than disappear (#93)
 - **The packaging contract resolved one subpath out of four.** Presence in the tarball and a
   shipped `.d.ts` are static facts that keep holding while `dist/stripe.js` imports a chunk that
-  stopped being packed, or pulls a peer nobody declared — so `@getloopscale/loopzero-plugin-payments/stripe`
+  stopped being packed, or pulls a peer nobody declared — so `loopzero-plugin-payments/stripe`
   could throw `ERR_MODULE_NOT_FOUND` for a consumer with all three assertions green. That is the
   exact shape of the incident this file was written for. Every subpath with a runtime entry is
   now imported: seven secondary subpaths across five packages that had never been loaded (#83)
@@ -760,7 +761,7 @@ Eleven packages cut together: `@getloopscale/loopzero-auth-github@0.3.0`, `@getl
   and string literals excluded by construction (#84)
 - **The generated `.env.example` had drifted and nothing compared it to its generator.** The
   committed copy still carried the pre-rename header, telling a contributor to copy it to
-  `e2e/.env` and to regenerate with `pnpm --filter @getloopscale/loopzero-plugins-e2e env:example` — a filter
+  `e2e/.env` and to regenerate with `pnpm --filter loopzero-plugins-e2e env:example` — a filter
   matching no project in this workspace, so following it looks like a broken generator and ends
   in the hand-edit that generation exists to prevent. Regenerated, and a drift gate now compares
   the committed file against a pure `renderEnvExample()` extracted from the script. The write
@@ -832,50 +833,50 @@ Eleven packages cut together: `@getloopscale/loopzero-auth-github@0.3.0`, `@getl
 
 ## 2026-08-21 (recorded at the time as 0.7.0)
 
-Derivado por `cycle-release.md`: `Added` não-vazio — **minor**. `Removed` também não é vazio,
-o que a regra lê como major; aqui isso significaria `1.0.0`, e três coisas dizem que não é.
-Em `0.x` o slot de breaking é o minor, é o que os releases `0.2.0` e `0.4.0` fizeram com
-`Removed` não-vazio, e uma alegação de `1.0.0` é barrada por `dogfood-golden-rule.md` — não
-existe manifest de dogfood neste repositório, então não há evidência de uso sustentado que a
-sustente.
+Derived by `cycle-release.md`: non-empty `Added`, so **minor**. `Removed` is also non-empty,
+which the rule reads as major; here that would mean `1.0.0`, and three things say it is not.
+In `0.x` the breaking slot is the minor, that is what the `0.2.0` and `0.4.0` releases did with
+a non-empty `Removed`, and a `1.0.0` claim is blocked by `dogfood-golden-rule.md`: there is
+no dogfood manifest in this repository, so there is no evidence of sustained use to
+back it.
 
 ### Added
 
-- `@getloopscale/loopzero-auth-github`, `@getloopscale/loopzero-auth-google` and `@getloopscale/loopzero-auth-magic-link` accept a Web `Request` wherever they accepted Node's `IncomingMessage`, so the three of them can be wired into a LoopZero route for the first time. The session is created with `createSessionManagerWeb` from `loopzero/server/auth`, keeping the whole flow on Web shapes; the Node-shaped `defineAuth` orchestrator is unchanged (#68)
+- `loopzero-auth-github`, `loopzero-auth-google` and `loopzero-auth-magic-link` accept a Web `Request` wherever they accepted Node's `IncomingMessage`, so the three of them can be wired into a LoopZero route for the first time. The session is created with `createSessionManagerWeb` from `loopzero/server/auth`, keeping the whole flow on Web shapes; the Node-shaped `defineAuth` orchestrator is unchanged (#68)
 
 - Three documentation gates run on every pull request (`pnpm quality:docs`): `check-doc-api-drift.mjs` compiles every `import { … }` in the versioned Markdown and asks the compiler whether the names exist; `check-orphan-docblocks.mjs` finds docblocks stranded above another docblock; `check-doc-coverage.mjs` measures how much of the published surface an editor can actually show, read from the emitted `.d.ts` rather than from source, with a ratchet floor (#67)
-- `@getloopscale/loopzero-plugin-copilot` is now a real LoopZero plugin: `copilot()` returns something `loopzero.config.ts` accepts, publishing read-only spend and copilot data on `ctx.copilot` (#62)
+- `loopzero-plugin-copilot` is now a real LoopZero plugin: `copilot()` returns something `loopzero.config.ts` accepts, publishing read-only spend and copilot data on `ctx.copilot` (#62)
 
 ### Changed
 
 - The framework usage examples in eight READMEs and `CONTRIBUTING.md` are written against the API `loopzero@0.48` actually exports, and each one was verified by compiling it. `defineConfig`/`defineLoopZeroConfig` → `config().set({…}).build()`, `definePlugin` → `plugin(name)…build()`, `defineAction` → `action().input(schema).handler(fn).build()`, `defineAgentTool` → `tool(name)…build()`, `useAgentStream` → `useAgent`. Ten documented names existed in none of that version's 24 export subpaths (#67)
-- `@getloopscale/loopzero-auth-google` and `@getloopscale/loopzero-auth-magic-link` document the HTTP wiring on a Node server, which is the only shape that compiles: the auth orchestrator takes `IncomingMessage`/`ServerResponse` and LoopZero's route handler hands a Web `Request` (#68)
-- Every published export of the plugin packages now carries documentation an editor can show; measured coverage went from 63.4% to 100% (356 of 356), and `@getloopscale/loopzero-auth-github` and `@getloopscale/loopzero-auth-google` went from showing nothing at all (#67)
-- `@getloopscale/loopzero-plugin-canvas` README no longer tells the reader to import `createArtifactBus` from the package root — it is exported from `@getloopscale/loopzero-plugin-canvas/server`, so the documented example did not compile (#67)
-- `@getloopscale/loopzero-plugin-payments` "Migrating from 0.2.x" no longer moves `payments` to the `/stripe` subpath, which does not export it. The prose two lines above already said only Stripe exports moved; the example contradicted it (#67)
-- **BREAKING** `@getloopscale/loopzero-plugin-copilot` spend limits are enforced by the SDK's budget engine instead of a local tracker. `monthlyUsd` is now a rolling 30-day window rather than a calendar month; `perRoom.limits` accepts the SDK's own windows (`1h`/`1d`/`1w`/`30d`/`365d`) where the exact boundary matters (#62)
-- `@getloopscale/loopzero-plugin-copilot` reports in-flight spend separately from committed spend in `getUsage`, so a meter can tell money promised from money charged (#62)
+- `loopzero-auth-google` and `loopzero-auth-magic-link` document the HTTP wiring on a Node server, which is the only shape that compiles: the auth orchestrator takes `IncomingMessage`/`ServerResponse` and LoopZero's route handler hands a Web `Request` (#68)
+- Every published export of the plugin packages now carries documentation an editor can show; measured coverage went from 63.4% to 100% (356 of 356), and `loopzero-auth-github` and `loopzero-auth-google` went from showing nothing at all (#67)
+- `loopzero-plugin-canvas` README no longer tells the reader to import `createArtifactBus` from the package root — it is exported from `loopzero-plugin-canvas/server`, so the documented example did not compile (#67)
+- `loopzero-plugin-payments` "Migrating from 0.2.x" no longer moves `payments` to the `/stripe` subpath, which does not export it. The prose two lines above already said only Stripe exports moved; the example contradicted it (#67)
+- **BREAKING** `loopzero-plugin-copilot` spend limits are enforced by the SDK's budget engine instead of a local tracker. `monthlyUsd` is now a rolling 30-day window rather than a calendar month; `perRoom.limits` accepts the SDK's own windows (`1h`/`1d`/`1w`/`30d`/`365d`) where the exact boundary matters (#62)
+- `loopzero-plugin-copilot` reports in-flight spend separately from committed spend in `getUsage`, so a meter can tell money promised from money charged (#62)
 
 ### Deprecated
 
 ### Removed
 
-- `@getloopscale/loopzero-plugin-forms` no longer declares `loopzero` and `@getloopscale/loopzero-ui` as peer dependencies — neither was imported, and the first made the package impossible to install even with `zod@4` pinned (#64)
+- `loopzero-plugin-forms` no longer declares `loopzero` and `loopzero-ui` as peer dependencies — neither was imported, and the first made the package impossible to install even with `zod@4` pinned (#64)
 
-- `@getloopscale/loopzero-plugin-copilot` `BudgetBridge.charge()` — fire-and-forget charging that bypassed the reservation accounting (#62)
+- `loopzero-plugin-copilot` `BudgetBridge.charge()` — fire-and-forget charging that bypassed the reservation accounting (#62)
 
 ### Fixed
 
-- `@getloopscale/loopzero-plugin-forms` can now be installed with npm by naming `zod@^4`. The default `npm install` still fails on a zod major split outside this package's control; the README states the exact cause and the one-flag fix (#64)
+- `loopzero-plugin-forms` can now be installed with npm by naming `zod@^4`. The default `npm install` still fails on a zod major split outside this package's control; the README states the exact cause and the one-flag fix (#64)
 
-- `@getloopscale/loopzero-plugin-copilot` charged every invocation at its estimate instead of its real cost, so a spend ceiling never moved no matter how much an agent spent. Cost is now priced from the tokens the SDK reports (#61)
-- `@getloopscale/loopzero-plugin-copilot` typed a streaming `partial` chunk as the complete object, promising consumers fields the stream had not produced yet (#62)
+- `loopzero-plugin-copilot` charged every invocation at its estimate instead of its real cost, so a spend ceiling never moved no matter how much an agent spent. Cost is now priced from the tokens the SDK reports (#61)
+- `loopzero-plugin-copilot` typed a streaming `partial` chunk as the complete object, promising consumers fields the stream had not produced yet (#62)
 
 ### Security
 
 ## 2026-08-19 (recorded at the time as 0.6.1)
 
-Derivado por `cycle-release.md`: só entradas em `Fixed` — **patch**.
+Derived by `cycle-release.md`: only `Fixed` entries, so **patch**.
 
 ### Added
 
@@ -887,28 +888,28 @@ Derivado por `cycle-release.md`: só entradas em `Fixed` — **patch**.
 
 ### Fixed
 
-- **`plugin-forms`: `applyActionErrorsToForm(form.setError, …)` voltou a compilar (#54).** O uso que a própria documentação do adapter descreve não passava no TypeScript: `SetErrorCallback` declarava `name: string`, o `setError` do react-hook-form aceita uma união estreita dos caminhos do formulário, e por **contravariância de parâmetro** a função mais estreita não é atribuível onde se espera a mais larga. Funcionava em runtime — o teste de integração prova o round-trip inteiro —, só os tipos se recusavam a compor, que é o pior lugar para uma biblioteca de formulário ser rigorosa à toa.
+- **`plugin-forms`: `applyActionErrorsToForm(form.setError, …)` compiles again (#54).** The usage that the adapter's own documentation describes did not pass TypeScript: `SetErrorCallback` declared `name: string`, react-hook-form's `setError` accepts a narrow union of the form's paths, and because of **parameter contravariance** the narrower function is not assignable where the wider one is expected. It worked at runtime (the integration test proves the whole round-trip); only the types refused to compose, which is the worst place for a form library to be strict for no reason.
 
-  `SetErrorCallback` virou genérico sobre o nome, com default `string`, então **todo uso existente continua válido** (verificado compilando o formato antigo). O cast que a ponte não tem como evitar — as chaves chegam do servidor como string em runtime, e o `TName` é o conjunto que o formulário conhece em tempo de compilação — passou a viver **dentro do plugin, uma vez**, em vez de em cada chamada. Medido para o caso que o cast admite: `setError` com caminho que o formulário não tem **não lança e não é descartado**; o RHF o guarda aninhado, então uma chave estranha vira erro que nenhum campo renderiza e nada mais quebra.
+  `SetErrorCallback` became generic over the name, with a `string` default, so **every existing usage stays valid** (verified by compiling the old shape). The cast the bridge cannot avoid (the keys arrive from the server as strings at runtime, and `TName` is the set the form knows at compile time) now lives **inside the plugin, once**, instead of at every call. Measured for the case the cast admits: `setError` with a path the form does not have **does not throw and is not discarded**; RHF stores it nested, so a stray key becomes an error that no field renders and nothing else breaks.
 
-  A alternativa de importar `UseFormSetError` do react-hook-form foi descartada: abandonaria a decisão do ADR D3 de manter o adapter livre de peer-dep no nível de tipo.
+  The alternative of importing `UseFormSetError` from react-hook-form was rejected: it would abandon the ADR D3 decision to keep the adapter free of peer-deps at the type level.
 
 ### Security
 
 ## 2026-08-18 (recorded at the time as 0.6.0)
 
-Derivado por `cycle-release.md`: `Removed` vazio, nenhuma entrada de `Changed` começando com
-**BREAKING**, `Added` não-vazio — **minor**, sem a tensão que 0.4.0 e 0.5.0 tiveram.
+Derived by `cycle-release.md`: empty `Removed`, no `Changed` entry starting with
+**BREAKING**, non-empty `Added`, so **minor**, without the tension that 0.4.0 and 0.5.0 had.
 
 ### Added
 
-- **`plugin-forms`: o erro do servidor passou a ser seguido até o campo que o produziu.** O teste de integração existente já fazia a metade do transporte bem — `http.createServer` real, fetch real — mas chamava o adapter com `vi.fn()` como `setError`, então provava que ele _invoca um callback_, não que um formulário real exibe algo. O novo teste fecha o laço: 422 real → fetch → `applyActionErrorsToForm` → **react-hook-form real** → `useLoopZeroField(nome).isInvalid`. Cobre a chave aninhada `address.city`, que é onde o adapter aposta numa afirmação sobre biblioteca de terceiros (_"RHF accepts flat dot-notation keys directly"_) que ninguém tinha verificado, a convenção `''` → `root`, e a recuperação: editar o campo limpa o erro do servidor sem limpar os outros.
+- **`plugin-forms`: the server error is now followed to the field that produced it.** The existing integration test already did the transport half well (real `http.createServer`, real fetch) but called the adapter with `vi.fn()` as `setError`, so it proved that it _invokes a callback_, not that a real form shows anything. The new test closes the loop: real 422 → fetch → `applyActionErrorsToForm` → **real react-hook-form** → `useLoopZeroField(nome).isInvalid`. It covers the nested key `address.city`, which is where the adapter relies on a claim about a third-party library (_"RHF accepts flat dot-notation keys directly"_) that nobody had verified, the `''` → `root` convention, and recovery: editing the field clears the server error without clearing the others.
 
-- **`plugin-canvas`: o store SQLite passou a ser exercitado contra um banco de verdade.** A cobertura existente eram 5 casos, todos de validação de nome de tabela, todos contra `{} as db` — um objeto vazio com cast para o tipo do driver. Nenhum SQL era executado, `autoMigrate` nunca rodava, e insert/get/getVersions/list/nextVersion/delete contra SQL real eram inteiramente não verificados: o pacote publicava um store SQLite sem nunca ter rodado um. O novo teste é de **conformidade** — a mesma sequência passa pelos dois stores e eles têm que observar a mesma coisa, o que torna o store em memória a especificação executável que ele já era na prática. Inclui o caminho de linha corrompida fora de banda, que o próprio store documenta e ninguém testava, e prova que um nome de tabela customizado é honrado (os 5 casos antigos provavam só que um nome inválido é recusado).
+- **`plugin-canvas`: the SQLite store is now exercised against a real database.** The existing coverage was 5 cases, all table-name validation, all against `{} as db`, an empty object cast to the driver type. No SQL was executed, `autoMigrate` never ran, and insert/get/getVersions/list/nextVersion/delete against real SQL were entirely unverified: the package shipped a SQLite store without ever having run one. The new test is a **conformance** test: the same sequence goes through both stores and they must observe the same thing, which makes the in-memory store the executable specification it already was in practice. It includes the out-of-band corrupted row path, which the store itself documents and nobody tested, and proves that a custom table name is honored (the 5 old cases only proved that an invalid name is rejected).
 
 ### Changed
 
-- **`pnpm typecheck` passou a olhar arquivos `.tsx`.** O `include` da raiz cobria `**/*.ts` e não `.tsx`, então **13 arquivos de teste React nunca foram verificados** — e um deles já tinha erro, de um commit anterior. Alargar expôs 22 erros: assinatura do mock de `fetch` mais estreita que a função real (o que fazia a análise de fluxo estreitar leituras posteriores para `never`), `HTMLElement` onde faltava estreitar para `HTMLInputElement`, e variância de genérico em `UseFormReturn`. Todos corrigidos, nenhum silenciado com `any`. Reverter o alargamento deixaria os 13 arquivos cegos para sempre, que é a mesma cegueira dos gates consertados acima.
+- **`pnpm typecheck` now looks at `.tsx` files.** The root `include` covered `**/*.ts` and not `.tsx`, so **13 React test files were never checked**, and one of them already had an error from an earlier commit. Widening it exposed 22 errors: a `fetch` mock signature narrower than the real function (which made flow analysis narrow later reads to `never`), `HTMLElement` where narrowing to `HTMLInputElement` was missing, and generic variance in `UseFormReturn`. All fixed, none silenced with `any`. Reverting the widening would leave the 13 files blind forever, which is the same blindness as the gates fixed above.
 
 ### Deprecated
 
@@ -916,58 +917,58 @@ Derivado por `cycle-release.md`: `Removed` vazio, nenhuma entrada de `Changed` c
 
 ### Fixed
 
-- **`plugin-realtime`: uma edição Yjs nunca chegava aos outros clientes (#53).** `applyYjsUpdate` aplicava os bytes no `Y.Doc` do servidor e não notificava subscriber nenhum — nenhum observer no doc, nenhum `fanout` de `yjs-update`. Numa sala `storage: 'yjs'` a edição colaborativa parecia funcionar para quem digitava e não sincronizava com ninguém. `applyYjsAwareness` tinha a mesma omissão, então cursores remotos nunca apareciam. Efeito colateral: o ramo base64 do `frameToOutput` era código morto, porque nada produzia o frame que ele convertia.
+- **`plugin-realtime`: a Yjs edit never reached the other clients (#53).** `applyYjsUpdate` applied the bytes to the server's `Y.Doc` and notified no subscriber: no observer on the doc, no `fanout` of `yjs-update`. In a `storage: 'yjs'` room, collaborative editing seemed to work for whoever was typing and synced with nobody. `applyYjsAwareness` had the same omission, so remote cursors never appeared. Side effect: the base64 branch of `frameToOutput` was dead code, because nothing produced the frame it converted.
 
-  Achado escrevendo o teste de integração do B-003 — os 57 testes existentes paravam antes do fio, e dois deles declaram `(in-process)` no próprio nome.
+  Found while writing the B-003 integration test: the 57 existing tests stopped before the wire, and two of them declare `(in-process)` in their own name.
 
 ### Security
 
 ## 2026-08-18 (recorded at the time as 0.5.0)
 
-**Por que 0.5.0 e não 1.0.0.** A regra mecânica de `cycle-release.md` derivaria `major`: há
-entradas em `Changed` começando com **BREAKING**. Mas `1.0.0` é uma afirmação sobre maturidade,
-e `rules/public-copy.md § 3` proíbe `production-ready` sem evidência medida de uso sustentado
-em produção — que o `dogfood-golden-rule.md` também exige e que não existe. O breaking está
-contido em `@getloopscale/loopzero-plugin-db-drizzle`, ele mesmo em 0.x, onde `^0.2.0` **não** resolve para
-`0.3.0`: quem depende do range antigo não recebe a mudança sem agir. Mesmo raciocínio aplicado
-em 0.4.0.
+**Why 0.5.0 and not 1.0.0.** The mechanical rule in `cycle-release.md` would derive `major`: there are
+`Changed` entries starting with **BREAKING**. But `1.0.0` is a claim about maturity,
+and `rules/public-copy.md § 3` forbids `production-ready` without measured evidence of sustained use
+in production, which `dogfood-golden-rule.md` also requires and which does not exist. The breaking change is
+contained in `loopzero-plugin-db-drizzle`, itself at 0.x, where `^0.2.0` does **not** resolve to
+`0.3.0`: anyone depending on the old range does not get the change without acting. Same reasoning applied
+in 0.4.0.
 
 ### Added
 
-- **`db generate`, `db migrate`, `db studio`, `db check` e `db reset` passaram a funcionar (#48).** Antes, cinco dos seis verbos que o plugin declarava como passthrough do `drizzle-kit` montavam uma linha de comando que o binário **recusa** — `loopzero db generate` respondia `Please provide required params: dialect`, e `loopzero db reset` invocava um subcomando que não existe em nenhuma versão do drizzle-kit. Só `db push` funcionava. Cada verbo agora recebe exatamente os flags que o `drizzle-kit@0.31.10` aceita, medidos contra o binário.
+- **`db generate`, `db migrate`, `db studio`, `db check` and `db reset` now work (#48).** Before, five of the six verbs the plugin declared as `drizzle-kit` passthroughs built a command line the binary **rejects**: `loopzero db generate` answered `Please provide required params: dialect`, and `loopzero db reset` invoked a subcommand that does not exist in any drizzle-kit version. Only `db push` worked. Each verb now receives exactly the flags that `drizzle-kit@0.31.10` accepts, measured against the binary.
 
-- **`renderDrizzleConfig(options)` exportado.** `migrate` e `studio` aceitam **só** `--config`, então o plugin sintetiza o `drizzle.config.ts` a partir das opções que você já passou em `drizzleDb(...)` — a conexão continua declarada num único lugar. O arquivo é escrito em `configPath` (default `./.loopzero/drizzle.config.ts`) e reescrito a cada execução: **adicione `.loopzero/` ao seu `.gitignore`**.
+- **`renderDrizzleConfig(options)` exported.** `migrate` and `studio` accept **only** `--config`, so the plugin synthesizes `drizzle.config.ts` from the options you already passed to `drizzleDb(...)`, and the connection stays declared in a single place. The file is written to `configPath` (default `./.loopzero/drizzle.config.ts`) and rewritten on every run: **add `.loopzero/` to your `.gitignore`**.
 
-- **Opção `resetScript`.** `db reset` roda o seu script, como `db seed` já fazia. Sem script configurado, o erro nomeia a configuração que falta em vez de nomear o drizzle-kit.
+- **`resetScript` option.** `db reset` runs your script, as `db seed` already did. With no script configured, the error names the missing configuration instead of naming drizzle-kit.
 
-- **A costura `@getloopscale/loopzero-plugin-email` ↔ `@getloopscale/loopzero-auth-magic-link` passou a ser exercitada de verdade.** O `sendMagicLink()` existe para satisfazer a porta `sendEmail` que o `auth-magic-link` declara, e os dois pacotes tinham boa cobertura — cada um contra a **própria ideia** do outro. A única asserção de compatibilidade dizia "returns a SendMagicLinkFn-compatible async function", verificada dentro do pacote de e-mail contra o tipo dele mesmo; nada nunca entregou o adaptador real à porta real. Agora quatro asserções percorrem o caminho inteiro: `startSignIn` cunha e persiste o token, o template renderiza, a URL é recuperada do HTML como um cliente de e-mail faria, e `handleCallback` a aceita. Cobre também o corpo em texto puro, uma base de callback que já tem query string (onde o `&` vira `&amp;` no href), e uso único ponta a ponta.
+- **The `loopzero-plugin-email` ↔ `loopzero-auth-magic-link` seam is now actually exercised.** `sendMagicLink()` exists to satisfy the `sendEmail` port that `auth-magic-link` declares, and both packages had good coverage, each against its **own idea** of the other. The only compatibility assertion said "returns a SendMagicLinkFn-compatible async function", checked inside the email package against its own type; nothing ever handed the real adapter to the real port. Now four assertions walk the whole path: `startSignIn` mints and persists the token, the template renders, the URL is recovered from the HTML the way an email client would, and `handleCallback` accepts it. It also covers the plain-text body, a callback base that already has a query string (where `&` becomes `&amp;` in the href), and single use end to end.
 
-- **O e-mail de magic-link passou a ser enviado de verdade no e2e.** A suíte live de e-mail enviava um `<p>marker</p>` montado à mão — o template que o usuário realmente recebe nunca tinha passado pela API do Resend. `e2e/tests/email/magic-link-live.test.ts` agora percorre `magicLink()` → `sendMagicLink()` → `ResendProvider` → HTTP real, e afirma o UUID de message-id que o Resend devolve **antes** de alegar qualquer coisa sobre o conteúdo. Verificado por mutação: chave inválida derruba os três com `EmailSendError … statusCode: 401`.
+- **The magic-link email is now actually sent in e2e.** The live email suite sent a hand-built `<p>marker</p>`; the template the user actually receives had never gone through the Resend API. `e2e/tests/email/magic-link-live.test.ts` now goes through `magicLink()` → `sendMagicLink()` → `ResendProvider` → real HTTP, and asserts the message-id UUID that Resend returns **before** claiming anything about the content. Verified by mutation: an invalid key breaks all three with `EmailSendError … statusCode: 401`.
 
-  **O que ele não prova, e está escrito no cabeçalho do arquivo:** ninguém leu esse e-mail de uma caixa de entrada. `EMAIL_TEST_RECIPIENT` é o endereço de sandbox `resend.dev`, que aceita e descarta, e a chave é restrita a envio (`GET /emails` → `401 restricted_api_key`). O link afirmado é o que **nós** transmitimos, recuperado do HTML de saída. Essa última perna segue aberta como B-004.
+  **What it does not prove, and the file header says so:** nobody read this email from an inbox. `EMAIL_TEST_RECIPIENT` is the `resend.dev` sandbox address, which accepts and discards, and the key is restricted to sending (`GET /emails` → `401 restricted_api_key`). The asserted link is the one **we** transmitted, recovered from the outgoing HTML. That last leg remains open as B-004.
 
-- **`db studio` abre (#49).** Com os argumentos já corrigidos por #48, o verbo ainda morria ao ler o config: o `drizzle-kit@0.31.10` importa `drizzle-orm/singlestore-core`, subpath que só existe a partir do `drizzle-orm@0.37.0` — e o peer do pacote aceitava `>=0.36.0`. O piso subiu para `>=0.37.0`. Medido: falha em 0.36.4, sobe em 0.45.2 (`Drizzle Studio is up and running`), honrando o `studioHost`/`studioPort` que você passar.
+- **`db studio` opens (#49).** With the arguments already fixed by #48, the verb still died while reading the config: `drizzle-kit@0.31.10` imports `drizzle-orm/singlestore-core`, a subpath that only exists from `drizzle-orm@0.37.0` onward, and the package peer accepted `>=0.36.0`. The lower bound moved to `>=0.37.0`. Measured: fails on 0.36.4, starts on 0.45.2 (`Drizzle Studio is up and running`), honoring the `studioHost`/`studioPort` you pass.
 
-- **E o link passou a ser lido de uma mensagem que chegou (#B-004).** `e2e/tests/email/magic-link-delivered.test.ts` sobe um servidor SMTP real, envia por TCP com MIME de verdade, faz o parse do que **chegou** e extrai o link do corpo recebido — que então tem que logar o usuário. Não precisa de credencial nenhuma: verificado passando com `env -i`.
+- **And the link is now read from a message that arrived (#B-004).** `e2e/tests/email/magic-link-delivered.test.ts` starts a real SMTP server, sends over TCP with real MIME, parses what **arrived** and extracts the link from the received body, which then has to sign the user in. It needs no credentials at all: verified passing with `env -i`.
 
-  **Achou um modo de falha real.** Quoted-printable quebra linha na coluna 76, e uma URL de magic-link é mais longa que isso. Medido no fio: `…token=3DFwjS2sHm5q2XCdvqB6cIvbhtiOOYL1BvU1=` na coluna 76, com o resto na linha seguinte. Todo teste de transporte JSON deste repo fica verde apesar disso, e quem usar SMTP — a escolha óbvia para self-hosting — passa por esse caminho. O teste afirma que a quebra **ocorreu** antes de afirmar a recuperação, então não pode passar sem exercitar o caso; extrair dos bytes crus derruba 3 das 6 asserções.
+  **It found a real failure mode.** Quoted-printable wraps lines at column 76, and a magic-link URL is longer than that. Measured on the wire: `…token=3DFwjS2sHm5q2XCdvqB6cIvbhtiOOYL1BvU1=` at column 76, with the rest on the next line. Every JSON transport test in this repo stays green despite this, and anyone using SMTP (the obvious choice for self-hosting) goes through that path. The test asserts that the wrap **happened** before asserting recovery, so it cannot pass without exercising the case; extracting from the raw bytes breaks 3 of the 6 assertions.
 
 ### Changed
 
-- **Os testes e2e sem credencial passaram a rodar em toda PR, não só de madrugada.** O `magic-link-delivered` foi escrito em `e2e/tests/email/`, onde só o job noturno chega — uma PR passava verde por cima dele, e a quebra seria encontrada por quem lesse a execução das 04:00. `pnpm e2e:offline` roda tudo que não precisa de credencial (`tests/consumer/` mais qualquer `*.offline.test.ts`) e entrou no `ci.yml`. A convenção é mecânica de propósito: `readiness.test.ts` falha quando uma suíte sem credencial é escrita fora dela, e falha também se o `ci.yml` parar de invocar o comando.
-- **`pnpm lint` e `pnpm typecheck` passaram a cobrir a suíte de integração.** O `tsconfig.json` da raiz incluía apenas `packages/*/src` e `packages/*/tests`, e o padrão do lint apontava só para `packages/**` — então `integration/` era verificado por ninguém na CI, e o script `typecheck` que o próprio pacote declara nunca era invocado. Ao alargar os dois, apareceram **9 erros de lint** que nunca tinham sido vistos.
+- **Credential-free e2e tests now run on every PR, not only overnight.** `magic-link-delivered` was written in `e2e/tests/email/`, which only the nightly job reaches: a PR went green over it, and the breakage would be found by whoever read the 04:00 run. `pnpm e2e:offline` runs everything that needs no credentials (`tests/consumer/` plus any `*.offline.test.ts`) and was added to `ci.yml`. The convention is mechanical on purpose: `readiness.test.ts` fails when a credential-free suite is written outside it, and also fails if `ci.yml` stops invoking the command.
+- **`pnpm lint` and `pnpm typecheck` now cover the integration suite.** The root `tsconfig.json` included only `packages/*/src` and `packages/*/tests`, and the lint pattern pointed only at `packages/**`, so `integration/` was checked by nobody in CI, and the `typecheck` script the package itself declares was never invoked. Widening both surfaced **9 lint errors** that had never been seen.
 
-- **`check:cycles` deixou de baixar o `madge` da rede a cada execução.** Era `npx --yes madge`, que busca a última versão em toda run de CI — um gate que instala ferramenta não-fixada da internet é problema de reproduzibilidade e de cadeia de suprimentos ao mesmo tempo. Agora é devDependency (`^8`), presa no lockfile.
+- **`check:cycles` no longer downloads `madge` from the network on every run.** It was `npx --yes madge`, which fetches the latest version on every CI run; a gate that installs an unpinned tool from the internet is a reproducibility problem and a supply chain problem at the same time. It is now a devDependency (`^8`), pinned in the lockfile.
 
-- **BREAKING (`@getloopscale/loopzero-plugin-db-drizzle`) — os argumentos que cada verbo emite mudaram (#48).** Quem consome `buildDbCommands()` diretamente e depende da forma antiga precisa reler: `--schema` sai de `migrate`/`studio`/`check`, `--dialect` **entra** em `generate` (o drizzle-kit o exige lá), `--url` fica só em `push`, e `--out` passa a valer também para `check`. `DbCommand.kind` ganhou um terceiro valor, `'drizzle-kit-with-config'`: quem executa esses comandos **deve** escrever `renderDrizzleConfig(opts)` em `opts.configPath` antes do spawn, senão `--config` aponta para nada. `reset` deixou de ser `'drizzle-kit'` e passou a `'user-script'`.
+- **BREAKING (`loopzero-plugin-db-drizzle`): the arguments each verb emits changed (#48).** Anyone consuming `buildDbCommands()` directly and depending on the old shape needs to reread: `--schema` leaves `migrate`/`studio`/`check`, `--dialect` **enters** `generate` (drizzle-kit requires it there), `--url` stays only in `push`, and `--out` now also applies to `check`. `DbCommand.kind` gained a third value, `'drizzle-kit-with-config'`: whoever runs these commands **must** write `renderDrizzleConfig(opts)` to `opts.configPath` before the spawn, otherwise `--config` points at nothing. `reset` is no longer `'drizzle-kit'` and is now `'user-script'`.
 
-- **A pasta `e2e/` virou `integration/`, porque era isso que ela sempre foi.** Medido contra `rules/testing.md § 2`: sete das dez suítes são clientes contra APIs reais (a definição literal de integração), uma é nosso código contra transporte SMTP real, uma é relatório de prontidão que não testa comportamento de produto, e só o `tests/consumer/` tem alguma pretensão a E2E — para biblioteca, instalar-e-importar é o fluxo do usuário. Ele ficou dentro, com o motivo escrito, em vez de virar pasta de um.
+- **The `e2e/` folder became `integration/`, because that is what it always was.** Measured against `rules/testing.md § 2`: seven of the ten suites are clients against real APIs (the literal definition of integration), one is our code against real SMTP transport, one is a readiness report that does not test product behavior, and only `tests/consumer/` has any claim to E2E (for a library, install-and-import is the user flow). It stayed inside, with the reason written down, instead of becoming a folder of one.
 
-  Isso não é arrumação: "e2e passou" lê como afirmação mais forte que "integração passou", e o nome é a primeira coisa que se lê. Superestimar no nome da pasta é o mesmo defeito que superestimar num relatório.
+  This is not tidying: "e2e passed" reads as a stronger claim than "integration passed", and the name is the first thing people read. Overstating in a folder name is the same defect as overstating in a report.
 
-  **Comandos renomeados:** `pnpm e2e` → `pnpm integration`, e `e2e:consumer` / `e2e:readiness` / `e2e:offline` → `integration:*`. O workflow `e2e.yml` virou `integration.yml`. **Não** renomeados de propósito: o `environment: e2e` (é GitHub Environment declarado nas settings — renomear só um lado quebra o job) e os valores `loopzero_e2e_probe` / `loopzero-e2e-hmac-probe-fixture` nas fixtures do `plugin-payments`, que são bytes capturados de uma entrega real e cuja alteração invalidaria a assinatura HMAC.
+  **Renamed commands:** `pnpm e2e` → `pnpm integration`, and `e2e:consumer` / `e2e:readiness` / `e2e:offline` → `integration:*`. The `e2e.yml` workflow became `integration.yml`. **Not** renamed on purpose: `environment: e2e` (it is a GitHub Environment declared in the settings; renaming only one side breaks the job) and the values `loopzero_e2e_probe` / `loopzero-e2e-hmac-probe-fixture` in the `plugin-payments` fixtures, which are bytes captured from a real delivery and changing them would invalidate the HMAC signature.
 
-- **BREAKING (`@getloopscale/loopzero-plugin-db-drizzle`) — o peer `drizzle-orm` passou a exigir `>=0.37.0` (#49).** O intervalo anterior (`>=0.36.0`) admitia versões em que `db studio` não abre, então nunca foi um intervalo válido para o verbo. Projetos em `drizzle-orm@0.36.x` precisam subir. Deliberadamente NÃO mexemos no peer do `plugin-payments`, que também declara `>=0.36.0`: ele não dirige o drizzle-kit, e não há medição que justifique apertá-lo.
+- **BREAKING (`loopzero-plugin-db-drizzle`): the `drizzle-orm` peer now requires `>=0.37.0` (#49).** The previous range (`>=0.36.0`) admitted versions in which `db studio` does not open, so it was never a valid range for the verb. Projects on `drizzle-orm@0.36.x` need to upgrade. We deliberately did NOT touch the `plugin-payments` peer, which also declares `>=0.36.0`: it does not drive drizzle-kit, and there is no measurement that justifies tightening it.
 
 ### Deprecated
 
@@ -975,13 +976,13 @@ em 0.4.0.
 
 ### Fixed
 
-- **Três jobs da CI rodavam antes do build, e nenhum podia passar num checkout limpo.** `lint`, `typecheck` e `test` faziam `install` e iam direto ao trabalho, mas os imports entre pacotes do workspace resolvem pelo `exports` de cada um, que aponta para `dist/`. Na minha máquina passava por causa de um `dist/` remanescente; na CI a mesma coisa falhava com `Failed to resolve entry for package "@getloopscale/loopzero-auth-magic-link"` e uma parede de `type that could not be resolved`. O `pnpm build` passou a rodar antes dos três, e no job de typecheck ele **subiu** para antes do `typecheck` em vez de ficar depois. Reproduzido localmente apagando os 11 `dist/` antes de confirmar o fix — sem isso eu não teria como saber se consertei.
+- **Three CI jobs ran before the build, and none of them could pass on a clean checkout.** `lint`, `typecheck` and `test` ran `install` and went straight to work, but imports between workspace packages resolve through each package's `exports`, which points to `dist/`. On my machine it passed because of a leftover `dist/`; in CI the same thing failed with `Failed to resolve entry for package "loopzero-auth-magic-link"` and a wall of `type that could not be resolved`. `pnpm build` now runs before all three, and in the typecheck job it **moved up** to before `typecheck` instead of staying after it. Reproduced locally by deleting the 11 `dist/` folders before confirming the fix; without that I would have no way to know whether I had fixed it.
 
-- **`pnpm lint` estava vermelho e nada apontava.** Quatro dos nove erros eram do `magic-link-seam.test.ts`, escrito nesta mesma sequência de trabalho: o commit que o trouxe rodou testes e typecheck, e não rodou o lint. Os outros cinco eram meus também, nos dois arquivos de magic-link em `integration/`. Corrigidos — geradores `async` sem `await`, casts `as string` sobre um campo já tipado `string`, e um spread de `any` vindo de `Array.isArray` sobre `readonly string[]`.
+- **`pnpm lint` was red and nothing pointed it out.** Four of the nine errors came from `magic-link-seam.test.ts`, written in this same sequence of work: the commit that brought it ran tests and typecheck, and did not run lint. The other five were mine too, in the two magic-link files in `integration/`. Fixed: `async` generators without `await`, `as string` casts on a field already typed `string`, and a spread of `any` coming from `Array.isArray` on `readonly string[]`.
 
-- **Um timeout na suíte de integração podia reportar `[object Object]`.** `integration/src/harness.ts` fazia `String(last)` sobre um erro capturado; um objeto lançado sem `toString` próprio virava `[object Object]`, transformando o relatório de timeout em beco sem saída. Passa a ler `.message` quando existe e a serializar o resto.
+- **A timeout in the integration suite could report `[object Object]`.** `integration/src/harness.ts` did `String(last)` on a caught error; a thrown object without its own `toString` became `[object Object]`, turning the timeout report into a dead end. It now reads `.message` when it exists and serializes the rest.
 
-- **Os testes do `plugin-db-drizzle` conferiam os argumentos contra a nossa própria expectativa, nunca contra o drizzle-kit (#48).** Seis asserções afirmavam a forma errada e passavam verdes enquanto o CLI estava quebrado — a mesma classe de defeito de #43, um teste que confirma a fabricação em vez de pegá-la. Foram reescritas contra a gramática medida, e `tests/integration/drizzle-kit-grammar.test.ts` passou a **executar o drizzle-kit real** por verbo, além de provar num sqlite de verdade que `generate` escreve o migration e `migrate` cria a tabela. O antigo `tests/integration/lifecycle.test.ts` prometia "drizzle-kit-compatible args" sem nunca consultar o drizzle-kit; o nome foi corrigido para o que ele mede.
+- **The `plugin-db-drizzle` tests checked the arguments against our own expectation, never against drizzle-kit (#48).** Six assertions asserted the wrong shape and stayed green while the CLI was broken, the same defect class as #43: a test that confirms the fabrication instead of catching it. They were rewritten against the measured grammar, and `tests/integration/drizzle-kit-grammar.test.ts` now **runs the real drizzle-kit** per verb, and also proves on a real sqlite that `generate` writes the migration and `migrate` creates the table. The old `tests/integration/lifecycle.test.ts` promised "drizzle-kit-compatible args" without ever consulting drizzle-kit; its name was corrected to what it measures.
 
 ### Security
 
@@ -989,150 +990,150 @@ em 0.4.0.
 
 ### Added
 
-- **A contradição do HMAC da AbacatePay resolvida por entrega real, e um canal de secret que não está documentado (#44).** Um túnel público (`npx localtunnel`) mais `POST /webhooks/create` permitiram receber um `transparent.completed` de verdade e comparar o `X-Webhook-Signature` **que eles enviaram** contra as duas chaves candidatas. Resultado: bate com `base64(HMAC-SHA256(rawBody, CONSTANTE_PUBLICADA))`, e **não** com o secret do lojista, em base64 nem em hex. Ou seja, a assinatura é computada com uma chave que qualquer pessoa pode ler nos docs deles: prova que o corpo não foi alterado em trânsito e **não** que a AbacatePay enviou. É por isso que checá-la continua opt-in — ligar por default adicionaria uma verificação que **parece** autenticação e não é. (abacatepay-live-2026-08)
+- **The AbacatePay HMAC contradiction resolved by a real delivery, and an undocumented secret channel (#44).** A public tunnel (`npx localtunnel`) plus `POST /webhooks/create` made it possible to receive a real `transparent.completed` and compare the `X-Webhook-Signature` **they sent** against the two candidate keys. Result: it matches `base64(HMAC-SHA256(rawBody, CONSTANTE_PUBLICADA))`, and **not** the merchant secret, in base64 or in hex. In other words, the signature is computed with a key anyone can read in their docs: it proves the body was not altered in transit and **not** that AbacatePay sent it. That is why checking it stays opt-in: turning it on by default would add a check that **looks like** authentication and is not. (abacatepay-live-2026-08)
 
-  O achado que muda a segurança: o secret por-lojista chega **também num header `x-webhook-secret`**, não documentado. O provider passou a preferi-lo à query string — secret em URL vai para log de proxy, histórico de browser e Referer, e query string é a parte da requisição que as pessoas colam em ticket. `verifyWebhook` aceita header, ou URL, ou os dois, e recusa quando nenhum traz o secret; antes exigia a URL.
+  The finding that changes security: the per-merchant secret **also arrives in an `x-webhook-secret` header**, undocumented. The provider now prefers it over the query string: a secret in a URL ends up in proxy logs, browser history and Referer, and the query string is the part of the request people paste into tickets. `verifyWebhook` accepts the header, or the URL, or both, and rejects when neither carries the secret; before, it required the URL.
 
-  A captura virou **fixture de regressão offline** (`tests/abacatepay-real-delivery.test.ts`, 5 asserções, sem credencial): a medição aconteceu uma vez e agora roda em todo push. Uma delas afirma que a assinatura **não** bate sob o secret do lojista — se a AbacatePay mudar para assinar com ele, o teste fica vermelho e avisa que o default precisa ser revisto, em vez de a mudança passar em silêncio.
+  The capture became an **offline regression fixture** (`tests/abacatepay-real-delivery.test.ts`, 5 assertions, no credentials): the measurement happened once and now runs on every push. One of them asserts that the signature does **not** match under the merchant secret: if AbacatePay switches to signing with it, the test turns red and warns that the default needs review, instead of the change passing silently.
 
-  Dois detalhes que os docs não mencionam e a medição pegou: `POST /webhooks/create` exige `secret` com **≥ 32 caracteres** ("Expected string length greater or equal to 32"), e `POST /webhooks/delete` exige permissão além de "Leitura e escrita" — com escopo de leitura e escrita responde "Insufficient permissions", então o webhook do probe foi removido pelo dashboard e a remoção confirmada pela API.
+  Two details the docs do not mention and the measurement caught: `POST /webhooks/create` requires a `secret` of **≥ 32 characters** ("Expected string length greater or equal to 32"), and `POST /webhooks/delete` requires a permission beyond "Leitura e escrita" (read and write): with read and write scope it answers "Insufficient permissions", so the probe webhook was removed through the dashboard and the removal confirmed through the API.
 
-- **Suíte live da AbacatePay contra a API real em sandbox, e ela refutou a documentação três vezes (#41).** Doze asserções: checkout hospedado, PIX inline com BR Code pagável, reconciliação de status nos dois tipos de recurso, estorno integral **relido da API** para confirmar `refunded`, e as recusas tipadas. Até aqui o provider era escrito a partir dos docs publicados e coberto só contra `fetch` falso — o README dizia isso num bloco de aviso, que saiu. Guard de sandbox espelhando o do Stripe: chave que não começa com `abc_dev_` é tratada como **não configurada**, e todo recurso criado volta com `devMode: true`, que é confirmação independente do prefixo. (abacatepay-live-2026-08)
+- **AbacatePay live suite against the real sandbox API, and it refuted the documentation three times (#41).** Twelve assertions: hosted checkout, inline PIX with a payable BR Code, status reconciliation on both resource types, full refund **reread from the API** to confirm `refunded`, and the typed rejections. Until now the provider was written from the published docs and covered only against a fake `fetch`; the README said so in a warning block, which was removed. Sandbox guard mirroring Stripe's: a key that does not start with `abc_dev_` is treated as **not configured**, and every created resource comes back with `devMode: true`, which is confirmation independent of the prefix. (abacatepay-live-2026-08)
 
-  O `POST /transparents/simulate-payment` de devMode é o equivalente do `pm_card_visa`: leva a cobrança de `PENDING` a `PAID` sem browser, e é o que torna o estorno verificável de verdade. O `id` dele viaja na **query string** — no corpo, a API responde `Expected property 'id' to be string but found: undefined`, e os docs não dizem onde.
+  The devMode `POST /transparents/simulate-payment` is the equivalent of `pm_card_visa`: it takes the charge from `PENDING` to `PAID` without a browser, and it is what makes the refund truly verifiable. Its `id` travels in the **query string**: in the body, the API answers `Expected property 'id' to be string but found: undefined`, and the docs do not say where.
 
-- **A perna de ENTRADA do webhook do Stripe, que a suíte não cobria e não pode cobrir.** As treze asserções ao vivo são todas de saída. O caminho de webhook é o outro sentido, e a cobertura parecia completa exatamente onde faltava: `webhook-crypto.test.ts` assina os payloads com `generateTestHeaderString` — SDK do próprio Stripe, HMAC genuíno — mas **os bytes nascem no nosso processo**. Isso prova que a nossa fiação repassa corpo cru e header sem mutilar; não prova que o que a infraestrutura do Stripe transmite é o que sabemos verificar. `pnpm flow:stripe-webhook` fecha: `stripe listen` abre o túnel, `stripe trigger` faz o Stripe **criar um evento real na conta**, e ele entrega — corpo e `stripe-signature` produzidos por eles. Quem recebe é o plugin shipado, via `payments({ providers }).handleWebhook`. Modo de teste é imposto e não presumido: a config do CLI numa máquina de dev pode ter chave `rk_live_`, então `--api-key` vem explicitamente de `STRIPE_SECRET_KEY` e é recusada se não começar com `sk_test_`. (payments-multi-provider-2026-08)
+- **The INBOUND leg of the Stripe webhook, which the suite did not cover and cannot cover.** The thirteen live assertions are all outbound. The webhook path is the other direction, and coverage looked complete exactly where it was missing: `webhook-crypto.test.ts` signs the payloads with `generateTestHeaderString` (Stripe's own SDK, genuine HMAC) but **the bytes are born in our process**. That proves our wiring passes the raw body and header through without mangling them; it does not prove that what Stripe's infrastructure transmits is what we know how to verify. `pnpm flow:stripe-webhook` closes that: `stripe listen` opens the tunnel, `stripe trigger` makes Stripe **create a real event on the account**, and Stripe delivers it, with body and `stripe-signature` produced by them. The receiver is the shipped plugin, through `payments({ providers }).handleWebhook`. Test mode is enforced, not assumed: the CLI config on a dev machine may hold an `rk_live_` key, so `--api-key` comes explicitly from `STRIPE_SECRET_KEY` and is rejected if it does not start with `sk_test_`. (payments-multi-provider-2026-08)
 
-  **O `EVENT_MAP` passou a ser verificado contra eventos reais, em três níveis que o relatório mantém separados** — porque juntá-los seria transformar duas incertezas numa alegação. Entrega ao vivo (assinatura **e** mapeamento): `checkout.session.completed`, `payment_intent.payment_failed`, `charge.refunded`. Buscados da conta (só o mapeamento, contra um nome que o Stripe escolheu; evento buscado nunca teve assinatura): `checkout.session.expired`, `charge.dispute.created` — medido, o Stripe **emite** os dois, três de cada na conta, só que minutos a horas depois, no relógio dele. E dois que **nada aqui verifica**: `checkout.session.async_payment_succeeded` e `..._failed`, com **zero** ocorrências na conta depois do trigger, porque exigem método de liquidação diferida efetivamente concluído por um cliente. Cinco de sete contra evento real, e os outros dois nomeados em vez de omitidos.
+  **`EVENT_MAP` is now verified against real events, at three levels the report keeps separate**, because merging them would turn two uncertainties into a claim. Live delivery (signature **and** mapping): `checkout.session.completed`, `payment_intent.payment_failed`, `charge.refunded`. Fetched from the account (mapping only, against a name Stripe chose; a fetched event never had a signature): `checkout.session.expired`, `charge.dispute.created`. Measured: Stripe **emits** both, three of each on the account, but minutes to hours later, on its own clock. And two that **nothing here verifies**: `checkout.session.async_payment_succeeded` and `..._failed`, with **zero** occurrences on the account after the trigger, because they require a deferred settlement method actually completed by a customer. Five of seven against a real event, and the other two named instead of omitted.
 
-  Isso fecha por outra rota a checagem que eu havia declarado impossível: `/v1/events?types[]=` aceita nome de evento fabricado com HTTP 200 e portanto não confirma nada; um evento que o Stripe realmente emitiu, carregando o nome que mapeamos, confirma.
+  This closes, by another route, the check I had declared impossible: `/v1/events?types[]=` accepts a fabricated event name with HTTP 200 and therefore confirms nothing; an event Stripe actually emitted, carrying the name we map, does confirm it.
 
-- **Guard contra suíte dark no CI: toda variável do registry precisa estar mapeada no workflow.** A falha que ele previne foi cometida por quem escreveu o teste, no mesmo dia: `STRIPE_TEST_RECURRING_PRICE_ID` entrou no registry e no `.env` local, e em nenhum dos dois lugares que importam — nem no `e2e.yml`, nem nos secrets do repositório. Localmente a suíte rodava; no ciclo noturno ela skiparia para sempre, imprimindo o nome da variável como ausente ao lado de um tique verde. Variável fora do workflow é suíte **apagada no CI e acesa na máquina do autor** — a forma mais convincente de acreditar numa cobertura que não existe. Um segundo teste confere que cada variável mapeada aponta para `secrets.`, e não para um literal, que seria credencial no histórico público. Verificado nos dois sentidos: removendo o mapeamento, o guard nomeia exatamente a variável que falta. (e2e-2026-08)
+- **Guard against a dark suite in CI: every registry variable must be mapped in the workflow.** The failure it prevents was made by whoever wrote the test, on the same day: `STRIPE_TEST_RECURRING_PRICE_ID` went into the registry and the local `.env`, and into neither of the two places that matter: not `e2e.yml`, not the repository secrets. Locally the suite ran; in the nightly cycle it would skip forever, printing the variable name as missing next to a green tick. A variable outside the workflow is a suite that is **off in CI and on on the author's machine**, the most convincing way to believe in coverage that does not exist. A second test checks that each mapped variable points to `secrets.` and not to a literal, which would be a credential in public history. Verified both ways: removing the mapping, the guard names exactly the missing variable. (e2e-2026-08)
 
-- **O plugin também é multi-provider, não só os tipos.** `payments({ providers })` no import de topo guarda os gateways, um store de idempotência e um registry, então uma rota de webhook vira `plugin.handleWebhook(gateway, request)`. Até aqui o contrato conhecia vários gateways e a coisa que quem consome de fato coloca no `loopzero.config.ts` conhecia exatamente um — o factory do `/stripe`, que devolve `getStripeClient()`. Os providers são chaveados pelo nome sob o qual a aplicação os roteia, **não** por `provider.name`: duas contas Stripe é forma real (marketplace, entidades jurídicas distintas) e derivar a chave do provider colapsaria as duas em silêncio. Nenhuma rota é registrada automaticamente — plugin que reivindica `/api/payments/webhook` colide com a aplicação que já tinha uma. O factory de gateway único virou `stripePayments()`: dois `payments` em dois subpaths é armadilha, e o que se deve pegar por padrão é o multi-provider. Ele mantém razão de existir, porque casa com `defineStripeWebhook`, que estreita `Stripe.Event` de um jeito que o contrato neutro não expressa. (payments-multi-provider-2026-08)
+- **The plugin is multi-provider too, not only the types.** `payments({ providers })` at the top-level import holds the gateways, an idempotency store and a registry, so a webhook route becomes `plugin.handleWebhook(gateway, request)`. Until now the contract knew several gateways and the thing a consumer actually puts in `loopzero.config.ts` knew exactly one: the `/stripe` factory, which returns `getStripeClient()`. Providers are keyed by the name under which the application routes them, **not** by `provider.name`: two Stripe accounts is a real setup (marketplace, distinct legal entities) and deriving the key from the provider would silently collapse the two. No route is registered automatically: a plugin that claims `/api/payments/webhook` collides with an application that already had one. The single-gateway factory became `stripePayments()`: two `payments` in two subpaths is a trap, and what people should reach for by default is the multi-provider one. It still has a reason to exist, because it pairs with `defineStripeWebhook`, which narrows `Stripe.Event` in a way the neutral contract does not express. (payments-multi-provider-2026-08)
 
-  Cinco testes novos rodam o caminho de webhook contra a **criptografia real** de assinatura do Stripe — `generateTestHeaderString` produzindo um `t=…,v1=…` genuíno, verificado pelo `constructEvent` intocado — cobrindo corpo adulterado, secret errado e timestamp velho. Todos os outros testes desse caminho mockam o `constructEvent`, ou seja, nenhum deles jamais rodou o HMAC e nenhum poderia pegar a nossa fiação mutilando o corpo cru. Foram escritos no pacote e2e e **tirados de lá**: não fazem chamada de rede, e pôr portão de credencial em asserção que não precisa de credencial troca feedback em todo push por feedback uma vez por noite.
+  Five new tests run the webhook path against Stripe's **real signature cryptography** (`generateTestHeaderString` producing a genuine `t=…,v1=…`, verified by an untouched `constructEvent`), covering a tampered body, a wrong secret and a stale timestamp. All the other tests on that path mock `constructEvent`, meaning none of them ever ran the HMAC and none could catch our wiring mangling the raw body. They were written in the e2e package and **moved out of it**: they make no network calls, and putting a credential gate on an assertion that needs no credentials trades feedback on every push for feedback once a night.
 
-- **`@getloopscale/loopzero-plugin-payments` cobre o ciclo de vida inteiro, não só o começo dele.** Um plugin de pagamento que só cria checkout obriga quem consome a contornar o contrato e falar com o SDK do gateway justamente nas partes que tocam dinheiro depois da venda. Entraram no contrato base: **`retrieveCheckout(reference)`**, porque entrega de webhook é at-least-once e at-least-once não é at-least-one — entrega perdida, deploy dentro da janela de retentativa ou endpoint que devolve 500 até o provedor desistir terminam do mesmo jeito, cliente pago e pedido não cumprido, e reconciliar exige poder **perguntar**; e **`refund(input)`**, que os dois gateways fazem integralmente. Reembolso **parcial** é capacidade (`supportsPartialRefund`) porque a AbacatePay reembolsa só integralmente e documenta isso. Assinatura ganhou as duas pontas: `mode: 'subscription'` no input (fecha (#39)) e `cancelSubscription` atrás de `supportsSubscriptions`. A divisão segue regra, não humor — um **valor** que o provedor não serve é validado e recusado em runtime (é assim que a AbacatePay já recusa moeda que não seja BRL); um **método** que ele não tem precisa ser visível ao compilador, senão quem consome escreve uma chamada que compila e estoura. (payments-multi-provider-2026-08)
+- **`loopzero-plugin-payments` covers the whole lifecycle, not only its start.** A payment plugin that only creates checkouts forces the consumer to bypass the contract and talk to the gateway SDK precisely in the parts that touch money after the sale. Added to the base contract: **`retrieveCheckout(reference)`**, because webhook delivery is at-least-once and at-least-once is not at-least-one: a lost delivery, a deploy inside the retry window, or an endpoint that returns 500 until the provider gives up all end the same way, customer charged and order unfulfilled, and reconciling requires being able to **ask**; and **`refund(input)`**, which both gateways do in full. **Partial** refund is a capability (`supportsPartialRefund`) because AbacatePay refunds only in full and documents it. Subscriptions gained both ends: `mode: 'subscription'` on the input (closes (#39)) and `cancelSubscription` behind `supportsSubscriptions`. The split follows a rule, not mood: a **value** the provider does not serve is validated and rejected at runtime (that is how AbacatePay already rejects any currency other than BRL); a **method** it does not have must be visible to the compiler, otherwise the consumer writes a call that compiles and blows up. (payments-multi-provider-2026-08)
 
-  **Provado contra a API real do Stripe, sem browser.** Treze asserções rodam no ciclo noturno, incluindo as que fake nenhum sustenta: a mesma chave de idempotência devolvendo a mesma sessão; uma cobrança real confirmada com `pm_card_visa` e depois estornada integral e parcialmente; uma assinatura de fato `active` cancelada e então **relida do Stripe** para confirmar que pegou — afirmar o próprio retorno provaria só que o código concorda consigo mesmo. O provider da AbacatePay é implementado a partir da documentação publicada e coberto apenas contra fake: ninguém aqui tem conta, e o README diz isso onde o leitor vê antes de ligar o plugin, não em nota de rodapé.
+  **Proven against the real Stripe API, without a browser.** Thirteen assertions run in the nightly cycle, including the ones no fake can back: the same idempotency key returning the same session; a real charge confirmed with `pm_card_visa` and then refunded in full and partially; a subscription actually `active` cancelled and then **reread from Stripe** to confirm it took effect (asserting the call's own return value would only prove that the code agrees with itself). The AbacatePay provider is implemented from the published documentation and covered only against a fake: nobody here has an account, and the README says so where the reader sees it before turning the plugin on, not in a footnote.
 
-  Essa distinção se pagou na hora: a documentação da AbacatePay se contradiz sobre o endpoint de status — o índice `llms.txt` diz `/checkouts/one`, o OpenAPI da mesma página diz `/checkouts/get` — e medir resolveu. Sem autenticação, `/checkouts/get` responde **401** (existe, exige auth) e `/checkouts/one` responde **400**, idêntico a uma rota inexistente. Seguir o índice teria shipado uma consulta de status que falha em toda chamada.
+  That distinction paid off immediately: the AbacatePay documentation contradicts itself about the status endpoint (the `llms.txt` index says `/checkouts/one`, the OpenAPI on the same page says `/checkouts/get`) and measuring settled it. Without authentication, `/checkouts/get` answers **401** (it exists, requires auth) and `/checkouts/one` answers **400**, identical to a nonexistent route. Following the index would have shipped a status lookup that fails on every call.
 
-- **Suíte live do `payments` contra o Stripe real, e a asserção que foi medida e não escrita.** A central é a mesma do `email` e pelo mesmo motivo: `StripeProvider` passa `idempotencyKey` como **segundo** argumento de `sessions.create` — request option, não param — e as duas grafias compilam. É exatamente a forma do #37, que no `plugin-email` viajou como payload decorativo por meses enquanto o README dizia que funcionava; só o round trip distingue. Passou de primeira, e verde de primeira é quando a asserção precisa ser provada capaz de falhar: o defeito do #37 foi **replantado** no provider (chave movida para o payload), a suíte ficou vermelha com dois ids de sessão distintos, e restaurar devolveu os quatro verdes. Uma quarta asserção foi projetada, medida e **descartada antes de existir** — checar que todo key do `EVENT_MAP` ainda é um tipo de evento real do Stripe via `GET /v1/events?types[]=…`. Medido em 2026-08-18: `types[]=checkout.session.this_does_not_exist` devolve **HTTP 200 com lista vazia**, indistinguível de um tipo válido sem eventos, então a asserção passaria com um nome fabricado. É o defeito do `auth-github` de novo, desta vez pego antes do código e não depois. O Stripe não publica endpoint que enumere tipos válidos; aquele mapa fica coberto por revisão. (e2e-2026-08)
+- **`payments` live suite against real Stripe, and the assertion that was measured and not written.** The central one is the same as in `email` and for the same reason: `StripeProvider` passes `idempotencyKey` as the **second** argument of `sessions.create` (a request option, not a param) and both spellings compile. It is exactly the shape of #37, which in `plugin-email` traveled as a decorative payload for months while the README said it worked; only the round trip tells them apart. It passed on the first run, and green on the first run is when the assertion has to be proven capable of failing: the #37 defect was **replanted** in the provider (key moved into the payload), the suite turned red with two distinct session ids, and restoring it brought back all four greens. A fourth assertion was designed, measured and **discarded before it existed**: checking that every `EVENT_MAP` key is still a real Stripe event type via `GET /v1/events?types[]=…`. Measured on 2026-08-18: `types[]=checkout.session.this_does_not_exist` returns **HTTP 200 with an empty list**, indistinguishable from a valid type with no events, so the assertion would pass with a fabricated name. It is the `auth-github` defect again, this time caught before the code rather than after. Stripe publishes no endpoint that enumerates valid types; that map stays covered by review. (e2e-2026-08)
 
-  Duas armadilhas registradas no registry e no `.env.example`: `STRIPE_TEST_PRICE_ID` precisa ser price **avulso** — `StripeProvider` fixa `mode: 'payment'` e o Stripe recusa recorrente nesse modo —, e os dez prices ativos da conta de teste do projeto são todos recorrentes, então a suíte não pôde emprestar nenhum e aponta para um produto descartável (`loopzero-e2e — do not use`). Que o catálogo real seja inutilizável pelo contrato neutro é achado próprio, filado como (#39). A segunda: uma chave `sk_live_` faz a suíte inteira skipar com esse motivo impresso — `unsafeReason()` trata chave de produção como **não configurada**, não como algo a manusear com cuidado.
+  Two traps recorded in the registry and in `.env.example`: `STRIPE_TEST_PRICE_ID` must be a **one-time** price (`StripeProvider` fixes `mode: 'payment'` and Stripe rejects recurring prices in that mode), and the ten active prices on the project's test account are all recurring, so the suite could not borrow any of them and points to a throwaway product (`loopzero-e2e — do not use`). That the real catalog is unusable through the neutral contract is a finding of its own, filed as (#39). The second: an `sk_live_` key makes the whole suite skip with that reason printed; `unsafeReason()` treats a production key as **not configured**, not as something to handle carefully.
 
-- **`@getloopscale/loopzero-plugin-payments` passou a ser multi-provider: Stripe e AbacatePay atrás de um contrato único.** O pacote era Stripe até o osso — `payments()` devolvia um `getStripeClient()`, o dispatcher de webhook falava `Stripe.Event`, e a única forma de aceitar PIX no Brasil era não usar este plugin. Encaixar um segundo gateway ao lado do primeiro produziria duas superfícies paralelas sem nada em comum. O contrato neutro é a interseção **medida** do que os dois de fato fazem, não uma generalização de um deles: criar um checkout hospedado e receber uma URL de redirecionamento (`checkout.sessions.create → session.url` no Stripe, `POST /checkouts/create → data.url` na AbacatePay) e verificar um webhook de entrada. Isso é tudo — o que só um dos dois faz fica **fora**, porque interface que descreve capacidade que metade das implementações não tem obriga essas implementações a mentir (lançar `NotImplemented`, devolver null) e não ensina nada a quem lê o tipo. (payments-multi-provider-2026-08)
+- **`loopzero-plugin-payments` is now multi-provider: Stripe and AbacatePay behind a single contract.** The package was Stripe to the bone: `payments()` returned a `getStripeClient()`, the webhook dispatcher spoke `Stripe.Event`, and the only way to accept PIX in Brazil was to not use this plugin. Bolting a second gateway next to the first would produce two parallel surfaces with nothing in common. The neutral contract is the **measured** intersection of what both actually do, not a generalization of one of them: create a hosted checkout and get a redirect URL (`checkout.sessions.create → session.url` on Stripe, `POST /checkouts/create → data.url` on AbacatePay) and verify an inbound webhook. That is all: what only one of the two does stays **out**, because an interface that describes a capability half of its implementations lack forces those implementations to lie (throw `NotImplemented`, return null) and teaches nothing to whoever reads the type. (payments-multi-provider-2026-08)
 
-- **PIX é capacidade opcional tipada, não denominador comum.** A AbacatePay serve payload inline de QR (`POST /transparents/create` → `brCode` + `brCodeBase64`); o Stripe não tem equivalente. Em vez de dar ao `PaymentProvider` um `createPixCharge` de que o Stripe teria que lançar, ele vive em `PixCapableProvider`, alcançado pelo type guard `supportsPix` — então o compilador barra a chamada no Stripe, e a AbacatePay não é amputada para caber no formato do outro. `definePaymentProvider` recusa, no boot, um `createPixCharge` que não seja função: meia implementação é pior que nenhuma, porque o guard reportaria a capacidade como presente e a chamada falharia na hora em que alguém tenta pagar. (payments-multi-provider-2026-08)
+- **PIX is a typed optional capability, not a common denominator.** AbacatePay serves an inline QR payload (`POST /transparents/create` → `brCode` + `brCodeBase64`); Stripe has no equivalent. Instead of giving `PaymentProvider` a `createPixCharge` that Stripe would have to throw from, it lives in `PixCapableProvider`, reached through the `supportsPix` type guard, so the compiler blocks the call on Stripe, and AbacatePay is not cut down to fit the other's shape. `definePaymentProvider` rejects, at boot, a `createPixCharge` that is not a function: half an implementation is worse than none, because the guard would report the capability as present and the call would fail the moment someone tries to pay. (payments-multi-provider-2026-08)
 
-- **`processPaymentWebhook`: verificação, deduplicação e despacho para qualquer provider.** O caminho Stripe tinha isso desde a 0.1; sem o equivalente neutro, a AbacatePay entraria como um provider **sem nenhuma idempotência** — o segundo gateway pior que o primeiro justamente naquilo que perde dinheiro, um pagamento processado duas vezes. A lógica de "reivindica o id antes de despachar, libera se o handler falhar, nunca deixa o texto do erro cruzar a fronteira HTTP" foi extraída para um núcleo compartilhado em vez de duplicada: são duas chances de errar o caminho de release, e o caminho de release é o que ninguém exercita à mão. (payments-multi-provider-2026-08)
+- **`processPaymentWebhook`: verification, deduplication and dispatch for any provider.** The Stripe path has had this since 0.1; without the neutral equivalent, AbacatePay would come in as a provider **with no idempotency at all**, the second gateway worse than the first precisely where money is lost, a payment processed twice. The logic of "claim the id before dispatching, release it if the handler fails, never let the error text cross the HTTP boundary" was extracted into a shared core instead of duplicated: two copies are two chances to get the release path wrong, and the release path is the one nobody exercises by hand. (payments-multi-provider-2026-08)
 
-- **`e2e/` — testes ao vivo contra as APIs reais dos provedores, no mesmo padrão do `loopzero-gateways`.** As suítes em `packages/*/tests` provam o que este código faz contra fakes, e um fake concorda com quem o escreveu; o que elas não podem provar é que o contrato contra o qual programamos continua sendo o que o provedor serve. Só o Resend diz se o header de deduplicação ainda é `Idempotency-Key`. Cada suíte cobre três coisas e nada mais: a credencial chega ao provedor, o payload que montamos é aceito, e um erro real chega na forma que dizemos traduzir. Nada roda sem `E2E_LIVE=1`, e o pacote **não tem script `test`** — de propósito, para que `pnpm test`, que roda em todo push, não consiga gastar dinheiro nem enviar e-mail. O campo que estrutura o registry é como a credencial é exercitável sem humano: `api-key` cobre o caminho inteiro em CI; `oauth-redirect` só cobre a metade server-side, porque obter o código de autorização exige um browser e alguém clicando "permitir" — e essas suítes dizem qual metade cobriram em vez de sugerir as duas. Todo skip nomeia a variável exata que faltou, porque "5 skipped, 1 passed" lido de relance é indistinguível de seis serviços passando. Uma chave `sk_live_` do Stripe é **recusada**, não tratada com cuidado. `pnpm e2e:readiness` imprime o que está configurado e onde obter cada credencial que falta, e `.env.example` é gerado do mesmo registry, então não pode divergir do que o código lê. (e2e-2026-08)
+- **`e2e/`: live tests against the providers' real APIs, following the same pattern as `loopzero-gateways`.** The suites in `packages/*/tests` prove what this code does against fakes, and a fake agrees with whoever wrote it; what they cannot prove is that the contract we program against is still what the provider serves. Only Resend can say whether the deduplication header is still `Idempotency-Key`. Each suite covers three things and nothing more: the credential reaches the provider, the payload we build is accepted, and a real error arrives in the shape we say we translate. Nothing runs without `E2E_LIVE=1`, and the package **has no `test` script**, on purpose, so that `pnpm test`, which runs on every push, cannot spend money or send email. The field that structures the registry is how the credential can be exercised without a human: `api-key` covers the whole path in CI; `oauth-redirect` covers only the server-side half, because getting the authorization code requires a browser and someone clicking "allow", and those suites say which half they covered instead of implying both. Every skip names the exact missing variable, because "5 skipped, 1 passed" read at a glance is indistinguishable from six services passing. A Stripe `sk_live_` key is **rejected**, not handled carefully. `pnpm e2e:readiness` prints what is configured and where to get each missing credential, and `.env.example` is generated from the same registry, so it cannot drift from what the code reads. (e2e-2026-08)
 
-  Quatro plugins ficaram deliberadamente de fora, e isso é achado, não lacuna: `plugin-db-drizzle` lê `DATABASE_URL` mas nunca conecta — registra verbos de CLI e uma aba de devtools, e repassa a URL ao drizzle-kit de quem consome; no `plugin-realtime` o Redis aparece só em comentário e exemplo, os providers que shipam são in-memory e Yjs; `plugin-canvas` renderiza em processo; `plugin-forms` é zod + react-hook-form. Suíte ao vivo para qualquer um deles seria teste unitário com latência extra.
+  Four plugins were deliberately left out, and that is a finding, not a gap: `plugin-db-drizzle` reads `DATABASE_URL` but never connects (it registers CLI verbs and a devtools tab, and passes the URL to the consumer's drizzle-kit); in `plugin-realtime` Redis appears only in a comment and an example, and the providers that ship are in-memory and Yjs; `plugin-canvas` renders in-process; `plugin-forms` is zod + react-hook-form. A live suite for any of them would be a unit test with extra latency.
 
-- **Suíte live do `auth-github`, com uma única asserção — e o motivo é o achado.** O primeiro rascunho tinha quatro; duas foram **medidas e apagadas** por serem piores que nada. A que dizia "o GitHub aceita a URL de authorize que montamos" **passava com um client_id fabricado, e também com um vazio**: sem sessão autenticada, `/login/oauth/authorize` responde `302 → /login` antes de validar qualquer coisa, então a asserção não tinha como falhar — parecia cobrir o registro do app e não cobria nada. A do `redirect_uri` não registrado é inalcançável pelo mesmo motivo, porque o GitHub só valida isso depois do login. A terceira, do guard de `state`, dispara localmente sem tocar a rede: pertence ao teste unitário e aqui só somaria latência. Sobra a troca de token, que é a que vale: o GitHub recusa um código inválido com HTTP **200** e `{"error":"bad_verification_code"}`, não com 4xx — então `tokenRes.ok` é verdadeiro, o guard `token_exchange_failed` nunca dispara para a falha mais comum do fluxo, e o motivo que o próprio GitHub informou é descartado, de modo que quem consome não distingue código expirado de app revogado ou secret errado. Nenhum fake diria isso. O harness ganhou gate por variável (`requires`), porque uma credencial ausente não deve apagar asserções que nunca precisaram dela. (e2e-2026-08)
+- **`auth-github` live suite, with a single assertion, and the reason is the finding.** The first draft had four; two were **measured and deleted** for being worse than nothing. The one that said "GitHub accepts the authorize URL we build" **passed with a fabricated client_id, and also with an empty one**: without an authenticated session, `/login/oauth/authorize` answers `302 → /login` before validating anything, so the assertion had no way to fail; it looked like it covered the app registration and covered nothing. The unregistered `redirect_uri` one is unreachable for the same reason, because GitHub only validates it after login. The third, for the `state` guard, fires locally without touching the network: it belongs in the unit test and here would only add latency. What remains is the token exchange, which is the one that matters: GitHub rejects an invalid code with HTTP **200** and `{"error":"bad_verification_code"}`, not with a 4xx, so `tokenRes.ok` is true, the `token_exchange_failed` guard never fires for the most common failure in the flow, and the reason GitHub itself reported is discarded, so the consumer cannot tell an expired code from a revoked app or a wrong secret. No fake would say that. The harness gained a per-variable gate (`requires`), because a missing credential should not wipe out assertions that never needed it. (e2e-2026-08)
 
-- **As credenciais OAuth do GitHub no e2e chamam-se `GH_OAUTH_*`, e o motivo é uma restrição que só aparece no CI.** Nomes de variável do registry viram nomes de secret do GitHub Actions, e a API recusa qualquer secret que comece com `GITHUB_`: `HTTP 422: Secret names must not start with GITHUB_.` Elas nasceram `GITHUB_OAUTH_*`, o que nada local reprovaria — um `.env` aceita qualquer nome — e a suíte passaria numa máquina local enquanto `secrets.GITHUB_OAUTH_CLIENT_ID` resolvia para string vazia toda noite no CI, reportando credencial ausente que ninguém conseguiria adicionar. Descoberto ao subir os secrets de verdade, não ao escrever o workflow. Registrado no registry e no README, porque é invisível até a execução agendada. (e2e-2026-08)
+- **The GitHub OAuth credentials in e2e are named `GH_OAUTH_*`, and the reason is a restriction that only shows up in CI.** Registry variable names become GitHub Actions secret names, and the API rejects any secret starting with `GITHUB_`: `HTTP 422: Secret names must not start with GITHUB_.` They started as `GITHUB_OAUTH_*`, which nothing local would reject (a `.env` accepts any name), and the suite would pass on a local machine while `secrets.GITHUB_OAUTH_CLIENT_ID` resolved to an empty string every night in CI, reporting a missing credential that nobody could add. Discovered when uploading the actual secrets, not when writing the workflow. Recorded in the registry and the README, because it is invisible until the scheduled run. (e2e-2026-08)
 
-- **Contrato de erro do GitHub OAuth confirmado contra a API real:** um código de autorização inválido volta com **HTTP 200** e `{"error":"bad_verification_code","error_description":"The code passed is incorrect or expired."}`, não com 4xx. Logo, no `githubExchangeToken` do `@getloopscale/loopzero-auth-github`, o guard `token_exchange_failed` **nunca dispara** para a falha mais comum do fluxo — o que surge é `missing_access_token` — e o `error_description` que o GitHub oferece é descartado, então quem consome não distingue código expirado de app revogado ou secret errado. A suíte live registra isso; o comportamento em si não foi alterado nesta entrada. (e2e-2026-08)
+- **GitHub OAuth error contract confirmed against the real API:** an invalid authorization code comes back with **HTTP 200** and `{"error":"bad_verification_code","error_description":"The code passed is incorrect or expired."}`, not with a 4xx. So in `loopzero-auth-github`'s `githubExchangeToken`, the `token_exchange_failed` guard **never fires** for the most common failure in the flow (what surfaces is `missing_access_token`) and the `error_description` GitHub provides is discarded, so the consumer cannot tell an expired code from a revoked app or a wrong secret. The live suite records this; the behavior itself was not changed in this entry. (e2e-2026-08)
 
-- **Contrato de empacotamento coberto para os onze pacotes — a metade que faltava do "teste ao vivo".** As suítes de provedor perguntam se o terceiro ainda aceita o que enviamos; esta pergunta a que custou mais caro: **se alguém instalar, isso carrega?** Nada em `packages/<nome>/tests` responde isso — testes unitários importam de `src/` pelo workspace, então nunca tocam `dist/`, nunca consultam `exports` e nunca percebem um subpath apontando para arquivo que o `files` não distribui. O #9 tinha exatamente essa forma: imports errados, suítes unitárias verdes, e a falha só visível quando um consumidor resolvia o pacote. São três asserções mecânicas por pacote — todo subpath de `exports` resolve para arquivo que o **tarball** de fato distribui (medido com `npm pack --dry-run`, não lido da árvore de trabalho), todo `.d.ts` declarado também é distribuído (um ausente rebaixa o consumidor a `any` silenciosamente, o que é pior que um erro), e a entrada principal importa com barrel não vazio. Cobre inclusive os quatro plugins sem serviço externo: eles não têm contrato de provedor, mas têm contrato de empacotamento, e é esse que quebrou. Roda sem credencial e sem rede, então entra no `ci.yml` de todo push e **não** é gated por `E2E_LIVE` — falha de empacotamento é nossa, não tarde ruim de provedor. Verificado adversarialmente em vez de presumido: plantar cada defeito (subpath para arquivo inexistente, `.d.ts` declarado e não distribuído, `files` sem o `dist`) deixa a suíte vermelha, e restaurar devolve os 45 verdes. (e2e-2026-08)
+- **Packaging contract covered for all eleven packages: the missing half of "live testing".** The provider suites ask whether the third party still accepts what we send; this one asks the question that cost the most: **if someone installs it, does it load?** Nothing in `packages/<nome>/tests` answers that: unit tests import from `src/` through the workspace, so they never touch `dist/`, never consult `exports` and never notice a subpath pointing to a file that `files` does not ship. #9 had exactly that shape: wrong imports, green unit suites, and the failure only visible when a consumer resolved the package. There are three mechanical assertions per package: every `exports` subpath resolves to a file the **tarball** actually ships (measured with `npm pack --dry-run`, not read from the working tree), every declared `.d.ts` is also shipped (a missing one silently downgrades the consumer to `any`, which is worse than an error), and the main entry imports with a non-empty barrel. It also covers the four plugins with no external service: they have no provider contract, but they do have a packaging contract, and that is the one that broke. It runs without credentials and without network, so it goes into `ci.yml` on every push and is **not** gated by `E2E_LIVE`: a packaging failure is ours, not a provider's bad afternoon. Verified adversarially instead of assumed: planting each defect (subpath to a nonexistent file, `.d.ts` declared and not shipped, `files` without `dist`) turns the suite red, and restoring brings back the 45 greens. (e2e-2026-08)
 
-- **Suíte live do `auth-google` verifica uma decisão de segurança contra a realidade, e roda sem nenhuma credencial.** O documento de discovery do Google é público e o `createAuthorizationURL` o busca a cada chamada — o `clientId` só vira parâmetro de query, nunca é checado na busca —, então três asserções rodam com placeholder. A que importa: o `index.ts` **deliberadamente não** implementa o check SSRF de "host do endpoint descoberto == host do base" que a revisão prescrevia, e justifica em comentário que o discovery real do Google atravessa vários hosts, de modo que host-equality quebraria produção. Nada verificava isso. Agora sim, medido: `authorization_endpoint` em `accounts.google.com`, `token_endpoint` em `oauth2.googleapis.com`, `userinfo_endpoint` em `openidconnect.googleapis.com` — três hosts distintos, o que torna o guard mais frouxo o correto. Se o Google consolidar, a suíte fica vermelha e o comentário deixa de ser verdade, que é decisão de design a ser avisada e não descoberta depois. A asserção irmã cobre o outro lado: todos os endpoints em https, porque o guard aceita qualquer host https e passaria a recusar tráfego real no dia em que um deles não fosse. A metade dependente de credencial (mapeamento de erro do token exchange) fica separada, para que as asserções de discovery não fiquem reféns de um client secret inexistente. (e2e-2026-08)
+- **`auth-google` live suite checks a security decision against reality, and runs with no credentials at all.** Google's discovery document is public and `createAuthorizationURL` fetches it on every call (the `clientId` only becomes a query parameter, never checked during the fetch), so three assertions run with a placeholder. The one that matters: `index.ts` **deliberately does not** implement the SSRF check "discovered endpoint host == base host" that the review prescribed, and justifies in a comment that Google's real discovery spans several hosts, so host-equality would break production. Nothing verified that. Now it does, measured: `authorization_endpoint` on `accounts.google.com`, `token_endpoint` on `oauth2.googleapis.com`, `userinfo_endpoint` on `openidconnect.googleapis.com`, three distinct hosts, which makes the looser guard the correct one. If Google consolidates, the suite turns red and the comment stops being true, which is a design decision to be warned about and not discovered later. The sibling assertion covers the other side: all endpoints on https, because the guard accepts any https host and would start rejecting real traffic the day one of them was not. The credential-dependent half (token exchange error mapping) is kept separate, so the discovery assertions are not held hostage by a nonexistent client secret. (e2e-2026-08)
 
-- **Suíte live do `voice`, com um round trip que nenhum fixture reproduz.** As suítes unitárias injetam `fetchImpl`, então provam que a requisição **montada** é a pretendida — não que a OpenAI ainda a aceita, e o formato é dela: multipart em `/v1/audio/transcriptions`, JSON em `/v1/audio/speech`. A asserção central faz as duas metades se checarem: o TTS sintetiza áudio de verdade, esse áudio alimenta o STT, e a transcrição precisa conter as palavras faladas. Nenhuma das metades consegue falsear isso sozinha — TTS quebrado gera áudio que o STT não lê, STT quebrado falha sobre áudio comprovadamente bom, e um `.wav` enlatado só testaria o STT. A comparação é por palavras de conteúdo, não igualdade de string, porque o Whisper pontua e capitaliza à vontade e fixar o texto exato transformaria mudança de formatação em contrato quebrado. Custa fração de centavo por execução. O backend Groq é opcional e fica em `describeLive` próprio: sem `GROQ_API_KEY` aquele teste skipa e o caminho OpenAI segue rodando. (e2e-2026-08)
+- **`voice` live suite, with a round trip no fixture reproduces.** The unit suites inject `fetchImpl`, so they prove the **built** request is the intended one, not that OpenAI still accepts it, and the format is theirs: multipart on `/v1/audio/transcriptions`, JSON on `/v1/audio/speech`. The central assertion makes the two halves check each other: TTS synthesizes real audio, that audio feeds STT, and the transcription must contain the spoken words. Neither half can fake this alone: broken TTS produces audio STT cannot read, broken STT fails on audio proven good, and a canned `.wav` would only test STT. The comparison is by content words, not string equality, because Whisper punctuates and capitalizes as it likes, and pinning the exact text would turn a formatting change into a broken contract. It costs a fraction of a cent per run. The Groq backend is optional and sits in its own `describeLive`: without `GROQ_API_KEY` that test skips and the OpenAI path keeps running. (e2e-2026-08)
 
-  Armadilha de nomenclatura registrada no registry: a chave estava no ambiente como `OPEN_AI_API_KEY`, e o plugin lê `OPENAI_API_KEY` (`DEFAULT_STT_ENV_VAR` / `DEFAULT_TTS_ENV_VAR`). Com a outra grafia a credencial **parece** configurada e silenciosamente não está — a suíte skiparia nomeando uma variável que o dono jura ter definido.
+  Naming trap recorded in the registry: the key was in the environment as `OPEN_AI_API_KEY`, and the plugin reads `OPENAI_API_KEY` (`DEFAULT_STT_ENV_VAR` / `DEFAULT_TTS_ENV_VAR`). With the other spelling the credential **looks** configured and silently is not; the suite would skip, naming a variable the owner swears they set.
 
-- **`copilot`: cobertura live registrada onde ela existe, em vez de duplicada.** A sonda de LLM real do pacote já percorre o caminho inteiro — `defineCopilot` + `CopilotRuntime` + `Agent.prompt` + OpenRouter — e passa contra `gpt-4o-mini`. Copiá-la para o `e2e/` só afirmaria a mesma coisa duas vezes, e ela depende de um fixture in-memory de `CopilotRealtimeProvider` que o pacote não exporta. O registry ganhou `coveredElsewhere`, e o readiness passa a imprimir "live suite lives outside e2e/" com o caminho, em vez de listar o serviço como sem cobertura: **"sem suíte aqui" e "não coberto" são afirmações diferentes**, e imprimir a primeira como se fosse a segunda é exatamente a confusão que este pacote existe para evitar. Duas coisas mantêm isso honesto — a sonda é gated por `E2E_LIVE` além da chave, então `pnpm test` não gasta com ela, o que obriga o workflow noturno a invocá-la pelo nome (e ele invoca); e uma asserção do readiness confere que o arquivo apontado existe, porque ponteiro para cobertura que mudou de lugar é pior que ponteiro nenhum — o relatório afirmaria a lacuna fechada enquanto nada roda. Verificado nos dois sentidos: apontar para um arquivo inexistente deixa o readiness vermelho. (e2e-2026-08)
+- **`copilot`: live coverage recorded where it exists, instead of duplicated.** The package's real LLM probe already walks the whole path (`defineCopilot` + `CopilotRuntime` + `Agent.prompt` + OpenRouter) and passes against `gpt-4o-mini`. Copying it into `e2e/` would only assert the same thing twice, and it depends on an in-memory `CopilotRealtimeProvider` fixture the package does not export. The registry gained `coveredElsewhere`, and readiness now prints "live suite lives outside e2e/" with the path, instead of listing the service as uncovered: **"no suite here" and "not covered" are different claims**, and printing the first as if it were the second is exactly the confusion this package exists to prevent. Two things keep this honest: the probe is gated by `E2E_LIVE` in addition to the key, so `pnpm test` does not spend on it, which forces the nightly workflow to invoke it by name (and it does); and a readiness assertion checks that the referenced file exists, because a pointer to coverage that moved is worse than no pointer: the report would claim the gap closed while nothing runs. Verified both ways: pointing to a nonexistent file turns readiness red. (e2e-2026-08)
 
-  Duas chaves do OpenRouter encontradas no ecossistema estavam **revogadas** (HTTP 401 em `/api/v1/key`); a válida tinha limite de US$ 5 e uso zero. Testar as três antes de escolher evitou uma suíte que falharia por credencial morta e pareceria bug de produto.
+  Two OpenRouter keys found in the ecosystem were **revoked** (HTTP 401 on `/api/v1/key`); the valid one had a US$ 5 limit and zero usage. Testing all three before choosing avoided a suite that would fail on a dead credential and look like a product bug.
 
-- Secret scanning em duas camadas: um hook `pre-commit` que varre com o TruffleHog o conteúdo que está staged e recusa o commit, e `.github/workflows/secret-scan.yml`, que revarre no CI o intervalo empurrado. O hook é o que impede a credencial de entrar no histórico; o workflow é o que `git commit --no-verify` não consegue pular. Falsos positivos confirmados são silenciados linha a linha com um comentário `trufflehog:ignore`, nunca excluindo o caminho — excluir o caminho esconderia também um segredo real acrescentado depois àquele mesmo fixture. (secret-scanning-2026-08)
+- Two-layer secret scanning: a `pre-commit` hook that scans the staged content with TruffleHog and rejects the commit, and `.github/workflows/secret-scan.yml`, which rescans the pushed range in CI. The hook is what keeps the credential out of history; the workflow is what `git commit --no-verify` cannot skip. Confirmed false positives are silenced line by line with a `trufflehog:ignore` comment, never by excluding the path: excluding the path would also hide a real secret added later to that same fixture. (secret-scanning-2026-08)
 
 ### Changed
 
-- **Breaking em `@getloopscale/loopzero-plugin-payments@0.3.0`: todo export específico do Stripe mudou para o subpath `/stripe`.** Nada foi removido nem renomeado — `payments`, `defineStripeWebhook`, `WebhookRegistry`, `processWebhook`, `createCheckoutSession`, `verifyAndParseWebhook` e os erros do Stripe passam a vir de `@getloopscale/loopzero-plugin-payments/stripe`; `createMemoryStore`, `createOrmStore`, `IdempotencyStore` e os helpers de moeda continuam no import de topo, porque idempotência e aritmética de unidade mínima não são do Stripe. São subpaths e não um bundle só de propósito: uma loja brasileira que aceita apenas PIX não deve carregar os tipos do SDK do Stripe no build dela, e nenhuma das duas peerDependencies é exigida enquanto o subpath correspondente não for importado — verificado no artefato, `dist/abacatepay.js` importa `node:crypto` e nada mais. A quebra é aceitável agora porque o pacote está em 0.2.1 e não tem consumidor no ecossistema; adiar tornaria o custo real. (payments-multi-provider-2026-08)
+- **Breaking in `loopzero-plugin-payments@0.3.0`: every Stripe-specific export moved to the `/stripe` subpath.** Nothing was removed or renamed: `payments`, `defineStripeWebhook`, `WebhookRegistry`, `processWebhook`, `createCheckoutSession`, `verifyAndParseWebhook` and the Stripe errors now come from `loopzero-plugin-payments/stripe`; `createMemoryStore`, `createOrmStore`, `IdempotencyStore` and the currency helpers stay at the top-level import, because idempotency and minor-unit arithmetic are not Stripe's. They are subpaths and not a single bundle on purpose: a Brazilian store that accepts only PIX should not load the Stripe SDK types in its build, and neither of the two peerDependencies is required until the corresponding subpath is imported (verified in the artifact: `dist/abacatepay.js` imports `node:crypto` and nothing else). The break is acceptable now because the package is at 0.2.1 and has no consumer in the ecosystem; postponing it would make the cost real. (payments-multi-provider-2026-08)
 
-- **O repositório passou para a organização oficial `getloopscale`.** Clones existentes continuam funcionando: o GitHub redireciona permanentemente o remote antigo `getloopscale/loopzero-plugins`. Os campos `repository`, `bugs` e `homepage` de todos os pacotes, o README e o `CONTRIBUTING.md` agora apontam para `getloopscale`. (getloopscale/loopzero#316)
+- **The repository moved to the official `getloopscale` organization.** Existing clones keep working: GitHub permanently redirects the old remote `getloopscale/loopzero-plugins`. The `repository`, `bugs` and `homepage` fields of every package, the README and `CONTRIBUTING.md` now point to `getloopscale`. (getloopscale/loopzero#316)
 
-- **A licença passou de MIT para Apache-2.0, alinhando-se ao restante do ecossistema.** Os doze pacotes deste repositório eram os únicos sob MIT enquanto todo o resto do LoopZero é Apache-2.0 — a divergência obrigava quem consome mais de um pilar a conciliar dois regimes de licença, sem que houvesse decisão registrada a favor disso. A Apache-2.0 adiciona concessão explícita de patente, que a MIT não tem. O relicenciamento foi verificado quanto à titularidade: o histórico deste repositório tem apenas duas identidades de autor, ambas do mantenedor, sem contribuições de terceiros a relicenciar. (getloopscale/loopzero#316)
+- **The license changed from MIT to Apache-2.0, aligning with the rest of the ecosystem.** The twelve packages in this repository were the only ones under MIT while all the rest of LoopZero is Apache-2.0; the divergence forced anyone consuming more than one pillar to reconcile two licensing regimes, with no recorded decision in favor of that. Apache-2.0 adds an explicit patent grant, which MIT lacks. The relicensing was checked for ownership: this repository's history has only two author identities, both the maintainer's, with no third-party contributions to relicense. (getloopscale/loopzero#316)
 
-- Hook de validação de comandos ficou mais rápido: ~6 processos por chamada de ferramenta em vez de ~50, sem mudança de comportamento
+- Command validation hook is faster: ~6 processes per tool call instead of ~50, with no behavior change
 
-- O README do `@getloopscale/loopzero-plugin-voice` não referencia mais `@getloopscale/loopzero-plugin-cors`, pacote que não existe neste repo. (docs-reorg-2026-08)
-- `ROADMAP.md` deixa de apontar para um roadmap cross-pillar em `loopzero-tools/ROADMAP.md` — esse arquivo de nível de grupo não sobreviveu à reorganização de 2026-08 e não existe em lugar nenhum. (docs-reorg-2026-08)
+- The `loopzero-plugin-voice` README no longer references `loopzero-plugin-cors`, a package that does not exist in this repo. (docs-reorg-2026-08)
+- `ROADMAP.md` no longer points to a cross-pillar roadmap in `loopzero-tools/ROADMAP.md`; that group-level file did not survive the 2026-08 reorganization and does not exist anywhere. (docs-reorg-2026-08)
 
 ### Deprecated
 
 ### Removed
 
-- O gate `tests/lint/no-ptbr.test.ts` (varredura English-only do repositório) foi removido junto com a pasta `tests/` da raiz. Ele nunca foi executado por gate algum: `pnpm test` percorre somente `./packages/*`, não há `vitest.config` na raiz, `pnpm lint` cobre apenas `packages/**` e o `include` do `tsconfig.json` raiz é `packages/*/src` + `packages/*/tests` — a `tests/` da raiz ficava fora de todos eles. O repositório declarava uma proteção que não estava ligada em lugar nenhum; removê-la não reduz nenhuma verificação que estivesse de fato rodando. (B-065)
+- The `tests/lint/no-ptbr.test.ts` gate (the repository's English-only sweep) was removed along with the root `tests/` folder. It was never run by any gate: `pnpm test` walks only `./packages/*`, there is no root `vitest.config`, `pnpm lint` covers only `packages/**` and the root `tsconfig.json` `include` is `packages/*/src` + `packages/*/tests`, so the root `tests/` sat outside all of them. The repository declared a protection that was not wired in anywhere; removing it does not reduce any check that was actually running. (B-065)
 
 ### Fixed
 
-- **O release deixou de passar em verde quando o PR de versão não é aberto (#16).** Quando o token não pode criar pull request, o `changesets/action` ainda empurra a branch `changeset-release/main` e o job **termina verde**: os changesets ficam pendentes, nenhuma versão sobe, nada publica, e o único sinal é uma branch que ninguém observa — que é exatamente como um release quebrado sobreviveu cinco execuções em dois meses. Um step novo falha quando `hasChangesets` é verdadeiro, `pullRequestNumber` é vazio e nada foi publicado — a única combinação que representa esse estado — e escreve no summary do job o diagnóstico com as duas saídas possíveis. Verificado executando o corpo do step (sai 1, escreve 27 linhas) e avaliando a condição nos quatro estados: falha só naquele. (release-hardening-2026-08)
+- **The release no longer goes green when the version PR is not opened (#16).** When the token cannot create pull requests, `changesets/action` still pushes the `changeset-release/main` branch and the job **finishes green**: the changesets stay pending, no version is bumped, nothing is published, and the only signal is a branch nobody watches, which is exactly how a broken release survived five runs over two months. A new step fails when `hasChangesets` is true, `pullRequestNumber` is empty and nothing was published (the only combination that represents that state) and writes the diagnosis with the two possible ways out to the job summary. Verified by running the step body (exits 1, writes 27 lines) and evaluating the condition in all four states: it fails only in that one. (release-hardening-2026-08)
 
-  O workflow passou a aceitar `RELEASE_PAT` com fallback para `GITHUB_TOKEN`, então adicionar o secret é o único passo necessário e, sem ele, o comportamento é idêntico ao de antes. A escolha entre as duas saídas continua sendo do dono e está documentada no lugar onde ela aparece: virar a flag da **organização** também concede ao Actions **aprovar** pull request em todos os repositórios dela, o que é vetor de bypass de review ao lado de review obrigatório; um PAT confina a concessão a este workflow. Medido, a flag do repositório não sobrepõe a da org — a API responde `409 The organization does not allow GitHub Actions to create or approve pull requests`.
+  The workflow now accepts `RELEASE_PAT` with a fallback to `GITHUB_TOKEN`, so adding the secret is the only step needed and, without it, behavior is identical to before. The choice between the two ways out remains the owner's and is documented where it shows up: flipping the **organization** flag also lets Actions **approve** pull requests in all of its repositories, which is a review-bypass vector next to required review; a PAT confines the grant to this workflow. Measured: the repository flag does not override the org flag; the API answers `409 The organization does not allow GitHub Actions to create or approve pull requests`.
 
-- **Uma afirmação minha, não medida, corrigida no `AbacatePayProvider`.** O docstring dizia como fato que um erro da AbacatePay "pode chegar com HTTP 200" — veio da descrição do envelope `{data, success, error}` nos docs, não de uma resposta. Medido: toda recusa chega com 4xx (400 `"No products found"`, 422 em corpo malformado). O guard que checa `res.ok` **e** `error` fica, porque custa nada e um corpo `success:false` atrás de um 200 devolveria `undefined` como URL de checkout; o que mudou é a etiqueta — cobertura **defensiva** de uma forma que a API nunca produziu, não contrato medido. Mesmo padrão aplicado a três afirmações deles no mesmo dia, agora a uma minha. Sem mudança de comportamento. (abacatepay-live-2026-08)
+- **An unmeasured claim of mine, corrected in `AbacatePayProvider`.** The docstring stated as fact that an AbacatePay error "can arrive with HTTP 200"; that came from the description of the `{data, success, error}` envelope in the docs, not from a response. Measured: every rejection arrives with a 4xx (400 `"No products found"`, 422 on a malformed body). The guard that checks `res.ok` **and** `error` stays, because it costs nothing and a `success:false` body behind a 200 would return `undefined` as the checkout URL; what changed is the label: **defensive** coverage of a shape the API never produced, not a measured contract. Same standard applied to three of their claims on the same day, now to one of mine. No behavior change. (abacatepay-live-2026-08)
 
-- **Três defeitos do `AbacatePayProvider`, todos vindos de confiar na documentação em vez de medir (#41).** O terceiro é o mais grave e nenhum teste unitário podia pegá-lo. (abacatepay-live-2026-08)
+- **Three `AbacatePayProvider` defects, all from trusting the documentation instead of measuring (#41).** The third is the most serious and no unit test could catch it. (abacatepay-live-2026-08)
 
-  **1. Estorno bem-sucedido lançava erro.** Os docs mostram `{ refundPublicId }`; a API devolve `{ id, status: "COMPLETE", amount, originalId, createdAt }`. Lendo só a chave documentada, o provider lançava `refund_failed` em **todo estorno que funcionou**. Invisível para o teste unitário porque o fake tinha sido escrito a partir dos mesmos docs — é o mesmo padrão do `re_xxx` no `plugin-email`, onde o fake ensinou o contrato errado. Agora aceita as duas chaves, e o fake ensina a forma **medida**.
+  **1. A successful refund threw an error.** The docs show `{ refundPublicId }`; the API returns `{ id, status: "COMPLETE", amount, originalId, createdAt }`. Reading only the documented key, the provider threw `refund_failed` on **every refund that worked**. Invisible to the unit test because the fake had been written from the same docs; it is the same pattern as `re_xxx` in `plugin-email`, where the fake taught the wrong contract. It now accepts both keys, and the fake teaches the **measured** shape.
 
-  **2. O roteamento por prefixo do estorno foi restaurado depois de eu tê-lo apagado.** A tabela de prefixos dos docs afirma que `/checkouts/refund` aceita `bill_`, `char_`, `pix_char_` e `card_`, o que fez o branch parecer um que "só podia estar errado" — e eu o removi com esse argumento escrito na mensagem de commit. A API discorda: `POST /checkouts/refund { id: "pix_char_…" }` responde `"Use a rota /v2/transparents/refund para reembolsar cobranças transparentes."`, e `/transparents/refund` aceita e completa. Documentação perdeu para medição; o branch é load-bearing.
+  **2. Refund routing by prefix was restored after I had deleted it.** The docs' prefix table claims `/checkouts/refund` accepts `bill_`, `char_`, `pix_char_` and `card_`, which made the branch look like one that "could only be wrong", and I removed it with that argument written in the commit message. The API disagrees: `POST /checkouts/refund { id: "pix_char_…" }` answers `"Use a rota /v2/transparents/refund para reembolsar cobranças transparentes."`, and `/transparents/refund` accepts and completes. Documentation lost to measurement; the branch is load-bearing.
 
-  **3. `createCheckout` não conseguia criar nada nesta loja.** Sem `methods`, a API herda o default que inclui CARD e responde `"CARD is not available for this store"`. A AbacatePay desde então **comentou o CARD fora dos próprios docs**, o que faz PIX-only ser a norma, não borda. Virou opção do provider — `AbacatePayProvider({ apiKey, methods: ['PIX'] })` — e não campo do `CheckoutInput`, porque quais métodos uma loja suporta é configuração de conta, definida uma vez onde a chave é configurada.
+  **3. `createCheckout` could not create anything on this store.** Without `methods`, the API inherits the default that includes CARD and answers `"CARD is not available for this store"`. AbacatePay has since **commented CARD out of its own docs**, which makes PIX-only the norm, not an edge case. It became a provider option (`AbacatePayProvider({ apiKey, methods: ['PIX'] })`) and not a `CheckoutInput` field, because which methods a store supports is account configuration, defined once where the key is configured.
 
-  Registrado também o que **não** dá para cobrir, medido em vez de presumido: assinaturas (a AbacatePay comentou a seção inteira dos docs, e `/subscriptions/create` responde `"PIX Automático is not available for this store"` — endpoint existe, capacidade não); entrega de webhook (exige endpoint HTTPS público, e assinar localmente para verificar localmente só provaria que nosso HMAC concorda com o nosso HMAC); e `GET /store/get`, endpoint documentado que responde `"Not found"`, então as capacidades da loja não podem ser lidas programaticamente.
+  Also recorded is what **cannot** be covered, measured instead of assumed: subscriptions (AbacatePay commented out the whole section of its docs, and `/subscriptions/create` answers `"PIX Automático is not available for this store"`: the endpoint exists, the capability does not); webhook delivery (requires a public HTTPS endpoint, and signing locally to verify locally would only prove that our HMAC agrees with our HMAC); and `GET /store/get`, a documented endpoint that answers `"Not found"`, so the store's capabilities cannot be read programmatically.
 
-- **Os plugins passaram a ser adaptadores do LoopZero de fato, e dois deles paravam de tipar contra uma API inexistente (#42).** Medido: dos 11 pacotes, **nenhum** usava a API de autoria de plugin do framework, e dois declaravam um `LoopZeroPluginApp` local descrevendo métodos que o `LoopZeroApp` não tem — `registerRoute`/`hasRoute` no payments, `registerModule`/`registerCliCommand`/`registerDevtoolsTab`/`hasCliCommand` no db-drizzle. Os dois compilavam porque TypeScript é estrutural e o parâmetro nunca era usado. O contrato real é `{ addHook, decorateRequest }`, e `import type` é apagado no build — então importar o de verdade não custa nada em runtime, o que o `plugin-voice` já documentava a dois diretórios de distância. (adapters-2026-08)
+- **The plugins are now actual LoopZero adapters, and two of them stopped typing against a nonexistent API (#42).** Measured: of the 11 packages, **none** used the framework's plugin authoring API, and two declared a local `LoopZeroPluginApp` describing methods `LoopZeroApp` does not have: `registerRoute`/`hasRoute` in payments, `registerModule`/`registerCliCommand`/`registerDevtoolsTab`/`hasCliCommand` in db-drizzle. Both compiled because TypeScript is structural and the parameter was never used. The real contract is `{ addHook, decorateRequest }`, and `import type` is erased at build time, so importing the real one costs nothing at runtime, which `plugin-voice` already documented two directories away. (adapters-2026-08)
 
-  **`plugin-payments`**: o `register()` publica a superfície em `ctx.payments`, o equivalente do `@InjectStripeClient` do NestJS. Ela é deliberadamente mais estreita que o plugin — `providers`, `provider(key)`, `handleWebhook`, e **não** `store` nem `registry`. A estreiteza compra uma propriedade de segurança e não arrumação: um handler com `store` reivindica ou libera um id de evento fora do dispatcher e derruba a idempotência; um com `registry` reescreve o roteamento no meio da requisição. O `stripePayments()` publica o client em `ctx.stripe` e o **resolve no boot**, então chave ausente virou crash na subida em vez de 500 no meio de um pagamento.
+  **`plugin-payments`**: `register()` publishes the surface on `ctx.payments`, the equivalent of NestJS's `@InjectStripeClient`. It is deliberately narrower than the plugin: `providers`, `provider(key)`, `handleWebhook`, and **not** `store` or `registry`. The narrowness buys a security property, not tidiness: a handler with `store` claims or releases an event id outside the dispatcher and breaks idempotency; one with `registry` rewrites routing in the middle of a request. `stripePayments()` publishes the client on `ctx.stripe` and **resolves it at boot**, so a missing key became a crash at startup instead of a 500 in the middle of a payment.
 
-  **Prosa corrigida junto**: o README dizia que "nenhuma rota é registrada automaticamente" como decisão de design e prometia um opt-in `autoRegisterRoutes`. Um plugin do LoopZero **não pode** registrar rota — o `PluginBuilder` tem hooks, `decorateRequest` e `build()`, nada mais. Era limitação de plataforma apresentada como escolha, escrita sem ler o contrato.
+  **Prose corrected along with it**: the README said that "no route is registered automatically" as a design decision and promised an `autoRegisterRoutes` opt-in. A LoopZero plugin **cannot** register a route: `PluginBuilder` has hooks, `decorateRequest` and `build()`, nothing more. It was a platform limitation presented as a choice, written without reading the contract.
 
-  **Regra 4 no `check:manifests`**, para os 9 restantes não poderem ficar errados em silêncio: nenhum pacote declara um tipo que o framework possui, e todo peer em `loopzero` é usado ou consta numa lista de triagem com o motivo e a forma do trabalho que removeria a isenção. Verificado nos três sentidos — tipo fabricado reintroduzido, isenção removida, isenção obsoleta: o gate nomeia cada um. A mensagem para `LoopZeroPluginApp` é diferente de propósito: mandar importá-lo seria mandar procurar algo que nunca existiu.
+  **Rule 4 in `check:manifests`**, so the remaining 9 cannot stay wrong silently: no package declares a type the framework owns, and every peer on `loopzero` is either used or listed in a triage list with the reason and the shape of the work that would remove the exemption. Verified in all three directions (fabricated type reintroduced, exemption removed, stale exemption): the gate names each one. The message for `LoopZeroPluginApp` is different on purpose: telling people to import it would send them looking for something that never existed.
 
-- **`node:` sobrevive ao build em todos os onze pacotes, com guard que impede a volta (#38).** O tsup 8 remove o prefixo por padrão, então `node:crypto` era publicado como `crypto` puro — que Deno, Bun e runtimes tipo Workers não resolvem. Atingia `auth-magic-link`, `plugin-realtime` e `plugin-voice`; o `plugin-payments` já tinha sido corrigido no commit anterior. O que faltava não era o fix de uma linha, era alguém perceber: o **código-fonte estava certo** e nenhum teste unitário lê o artefato construído. O contrato de empacotamento passou a ler — uma asserção por pacote, comparando cada especificador de import contra a lista de builtins do Node, e a comparação é contra a lista e não contra um regex de `node:` porque um `crypto` puro poderia em tese ser um pacote npm real; o que quebra resolução é a colisão com o nome do builtin. Verificado nos dois sentidos: rodado contra o `dist` defeituoso, acusa exatamente os três pacotes que a issue nomeia; depois do rebuild, 45 → **56 asserções** verdes. (payments-multi-provider-2026-08)
+- **`node:` survives the build in all eleven packages, with a guard that prevents regression (#38).** tsup 8 strips the prefix by default, so `node:crypto` was published as bare `crypto`, which Deno, Bun and Workers-style runtimes do not resolve. It affected `auth-magic-link`, `plugin-realtime` and `plugin-voice`; `plugin-payments` had already been fixed in the previous commit. What was missing was not the one-line fix but someone noticing: the **source code was right** and no unit test reads the built artifact. The packaging contract now reads it: one assertion per package, comparing each import specifier against Node's builtin list, and the comparison is against the list and not a `node:` regex because a bare `crypto` could in theory be a real npm package; what breaks resolution is the collision with the builtin name. Verified both ways: run against the defective `dist`, it flags exactly the three packages the issue names; after the rebuild, 45 → **56 assertions** green. (payments-multi-provider-2026-08)
 
-- **`verifyWebhook` lançava de forma síncrona apesar de declarar retorno `Promise`.** Header de assinatura ausente ou secret não configurado escapavam do `.catch()` de quem chamava e derrubavam a requisição em vez de virar um 400. Descoberto pelo primeiro teste que usou `rejects` — o `async` nos dois providers agora é load-bearing e está comentado como tal, porque removê-lo não quebra nenhum tipo, só o comportamento. (payments-multi-provider-2026-08)
+- **`verifyWebhook` threw synchronously despite declaring a `Promise` return.** A missing signature header or an unconfigured secret escaped the caller's `.catch()` and took down the request instead of becoming a 400. Discovered by the first test that used `rejects`; the `async` on both providers is now load-bearing and commented as such, because removing it breaks no type, only behavior. (payments-multi-provider-2026-08)
 
-- **Ids de evento passaram a ser namespaced por provider no store de idempotência compartilhado.** Nada garante unicidade **entre** gateways: os dois podem emitir `evt_1`, e sem prefixo o segundo seria engolido como duplicata e aquele pagamento nunca seria cumprido. Custa uma concatenação. (payments-multi-provider-2026-08)
+- **Event ids are now namespaced per provider in the shared idempotency store.** Nothing guarantees uniqueness **across** gateways: both can emit `evt_1`, and without a prefix the second would be swallowed as a duplicate and that payment would never be fulfilled. It costs one concatenation. (payments-multi-provider-2026-08)
 
-- **O prefixo `node:` sobrevive ao build do `plugin-payments`.** O tsup 8 remove `node:` por padrão (`removeNodeProtocol`), então `node:crypto` era publicado como `crypto` puro — que Deno, Bun e runtimes tipo Workers não resolvem. Todos os pacotes deste repositório ainda publicam assim (por exemplo `auth-magic-link`, que emite `from "crypto"`); este deixou de publicar, porque `/abacatepay` é entrada nova e não havia motivo para nascer com o defeito. O default inverte no tsup 9. Os três pacotes restantes estão registrados em (#38). (payments-multi-provider-2026-08)
+- **The `node:` prefix survives the `plugin-payments` build.** tsup 8 strips `node:` by default (`removeNodeProtocol`), so `node:crypto` was published as bare `crypto`, which Deno, Bun and Workers-style runtimes do not resolve. Every package in this repository still publishes that way (for example `auth-magic-link`, which emits `from "crypto"`); this one stopped, because `/abacatepay` is a new entry and there was no reason for it to be born with the defect. The default flips in tsup 9. The three remaining packages are tracked in (#38). (payments-multi-provider-2026-08)
 
-- **`@getloopscale/loopzero-plugin-canvas` e `@getloopscale/loopzero-plugin-forms` passaram a funcionar com o `@getloopscale/loopzero-ui` atual.** O `@getloopscale/loopzero-ui@1.0.0` moveu seus 54 componentes não-AI para o `@getloopscale/ui` e ficou AI-exclusive; estes dois pacotes nunca rodaram essa migração e seguiram importando `Alert`, `Button`, `CodeBlock`, `CopyButton`, `DropdownMenu`, `FormField` e `Tooltip` de um pacote que não os exporta mais. No workspace isso deixava `pnpm typecheck` (10 erros), `pnpm build` (DTS) e 4 suítes vermelhos — e, como o workflow de release roda `pnpm build`, nenhuma versão nova podia sair. `DiffViewer` continua no `@getloopscale/loopzero-ui`: é componente AI e não migrou. **Quem consome precisa instalar `@getloopscale/ui` (`>=0.22.0 <1`)** — peer obrigatória no canvas, opcional no forms (só o tier estilizado usa; o hook `useLoopZeroField()` segue sem peer). Verificado no registro após a publicação: `@getloopscale/loopzero-plugin-canvas@0.4.0` instalado num projeto limpo importa `@getloopscale/loopzero-plugin-canvas/ui` com 32 exports e nenhum símbolo ausente. (#9)
+- **`loopzero-plugin-canvas` and `loopzero-plugin-forms` now work with the current `loopzero-ui`.** `loopzero-ui@1.0.0` moved its 54 non-AI components to `@getloopscale/ui` and became AI-exclusive; these two packages never ran that migration and kept importing `Alert`, `Button`, `CodeBlock`, `CopyButton`, `DropdownMenu`, `FormField` and `Tooltip` from a package that no longer exports them. In the workspace this left `pnpm typecheck` (10 errors), `pnpm build` (DTS) and 4 suites red, and, since the release workflow runs `pnpm build`, no new version could ship. `DiffViewer` stays in `loopzero-ui`: it is an AI component and did not move. **Consumers need to install `@getloopscale/ui` (`>=0.22.0 <1`)**: a required peer in canvas, optional in forms (only the styled tier uses it; the `useLoopZeroField()` hook still has no peer). Verified on the registry after publishing: `loopzero-plugin-canvas@0.4.0` installed in a clean project imports `loopzero-plugin-canvas/ui` with 32 exports and no missing symbol. (#9)
 
-  Precisão sobre o que estava publicado, corrigindo o que uma versão anterior desta entrada afirmava: as versões no registro (`plugin-canvas@0.3.3`, `plugin-forms@0.1.4`) declaram peer `@getloopscale/loopzero-ui@^0.14.2` — a era **pré-split**, quando aquele pacote ainda exportava as primitivas. Eram internamente consistentes com a época em que saíram; o que elas não eram é compatíveis com o `@getloopscale/loopzero-ui@1.x` que qualquer instalação nova resolve. A contradição real vivia **no repositório e nunca foi publicada**: peer declarada em `^1.1.0` (pós-split) com imports escritos para `0.14.x` (pré-split). Não foi verificado se a `0.3.3` carregava de fato com `@getloopscale/loopzero-ui@0.14.x` — três tentativas de montar esse ambiente falharam com `ERESOLVE` em cascata — então isso fica registrado como não verificado, e não como funcionando ou quebrado.
+  A precision about what was published, correcting what an earlier version of this entry claimed: the versions on the registry (`plugin-canvas@0.3.3`, `plugin-forms@0.1.4`) declare the peer `loopzero-ui@^0.14.2`, the **pre-split** era, when that package still exported the primitives. They were internally consistent with the time they shipped; what they were not is compatible with the `loopzero-ui@1.x` that any new install resolves. The real contradiction lived **in the repository and was never published**: a peer declared at `^1.1.0` (post-split) with imports written for `0.14.x` (pre-split). Whether `0.3.3` actually loaded with `loopzero-ui@0.14.x` was not verified (three attempts to build that environment failed with cascading `ERESOLVE`), so it is recorded as unverified, not as working or broken.
 
-- **O CI voltou a poder passar.** Nove dos onze pacotes declaravam `"loopzero": "link:../../../loopzero/packages/loopzero"` como devDependency — um caminho fora do repositório, que existe só na máquina de quem o criou. No runner o `loopzero` não resolvia, e os três jobs caíam juntos: `typecheck` com `TS2307` em `loopzero/server` e `loopzero/server/auth`, os testes do `auth-google` com `ERR_MODULE_NOT_FOUND`, e o `lint` com 30 erros `no-unsafe-*` que eram apenas o reflexo dos tipos irresolvíveis. Passou a apontar para `loopzero@^0.48.7`, do registro — exatamente a mesma versão que o diretório linkado continha, então nada muda de comportamento. Isso não afetava quem consome os pacotes (devDependency não é distribuída); afetava a capacidade do repositório de verificar a si mesmo. Para desenvolver contra uma versão local do `loopzero`, use um override local não comitado em vez de um `link:` no `package.json`. (#13)
+- **CI can pass again.** Nine of the eleven packages declared `"loopzero": "link:../../../loopzero/packages/loopzero"` as a devDependency, a path outside the repository that exists only on the machine of whoever created it. On the runner `loopzero` did not resolve, and the three jobs failed together: `typecheck` with `TS2307` on `loopzero/server` and `loopzero/server/auth`, the `auth-google` tests with `ERR_MODULE_NOT_FOUND`, and `lint` with 30 `no-unsafe-*` errors that were only the reflection of the unresolvable types. It now points to `loopzero@^0.48.7` from the registry, exactly the same version the linked directory contained, so no behavior changes. This did not affect consumers of the packages (a devDependency is not shipped); it affected the repository's ability to verify itself. To develop against a local version of `loopzero`, use an uncommitted local override instead of a `link:` in `package.json`. (#13)
 
-- **O passo de versionamento do release nunca rodou.** O `release.yml` passava `version: pnpm version` ao Changesets, e `version` é comando nativo do npm/pnpm: sem argumento semver ele imprime `process.versions`, sai com 0 e **não executa** o script de mesmo nome. Resultado: `changeset version` jamais foi chamado, cada release empurrava uma branch `changeset-release/main` idêntica à `main` — changesets intactos, nenhuma versão bumpada — e o passo ainda parecia ter funcionado. O script foi renomeado para `version:packages`, fora da palavra reservada, e o workflow passa a invocá-lo com `pnpm run` explícito; renomear é o que impede a armadilha de voltar caso alguém remova o `run`. (#15)
+- **The release versioning step never ran.** `release.yml` passed `version: pnpm version` to Changesets, and `version` is a native npm/pnpm command: without a semver argument it prints `process.versions`, exits with 0 and **does not run** the script of the same name. Result: `changeset version` was never called, every release pushed a `changeset-release/main` branch identical to `main` (changesets intact, no version bumped) and the step still looked like it had worked. The script was renamed to `version:packages`, away from the reserved word, and the workflow now invokes it with an explicit `pnpm run`; the rename is what keeps the trap from coming back if someone removes the `run`. (#15)
 
-- **O hook de secret scanning deixou de ser instalado no CI, onde bloqueava o release.** O script `prepare` apontava `core.hooksPath` para `.githooks` em qualquer ambiente, inclusive no runner. Quando o Changesets tentava criar o commit `Version Packages`, o `pre-commit` procurava o `trufflehog`, não o encontrava no PATH do runner e — corretamente, porque é fail-closed — recusava o commit. O bump chegava a ser calculado e era descartado ali. O `prepare` passa a não fazer nada quando `CI` está definido; a cobertura no CI continua sendo o `secret-scan.yml`, que é a camada projetada para isso. Nenhuma verificação foi perdida: localmente o hook segue idêntico. (#19)
+- **The secret scanning hook is no longer installed in CI, where it blocked the release.** The `prepare` script pointed `core.hooksPath` to `.githooks` in every environment, including the runner. When Changesets tried to create the `Version Packages` commit, `pre-commit` looked for `trufflehog`, did not find it on the runner's PATH and (correctly, because it is fail-closed) rejected the commit. The bump was computed and then discarded right there. `prepare` now does nothing when `CI` is set; CI coverage is still `secret-scan.yml`, which is the layer designed for it. No check was lost: locally the hook stays identical. (#19)
 
-- **Um bump de peer dependency deixou de arrastar dependentes que já estavam dentro do range.** O `@getloopscale/loopzero-plugin-copilot` declara `@getloopscale/loopzero-plugin-canvas` como peer em `>=0.3.3`; ao subir o canvas para `0.4.0`, o Changesets reescrevia o range e bumpava o dependente — e a regra dele para dependentes por peer é _major_, o que num pacote `0.x` levava `0.1.2` direto a `1.0.0`, sob um CHANGELOG rotulado "Patch Changes". O pacote não tinha mudança alguma, e `>=0.3.3` já aceitava `0.4.0`, então o bump era desnecessário além de desproporcional: publicaria um `1.0.0` declarando API estável que ninguém decidiu declarar. `onlyUpdatePeerDependentsWhenOutOfRange` passa a valer, e o dependente só é bumpado quando a nova versão de fato sai do range declarado. Verificado: com a opção ligada, `changeset version` produz canvas `0.4.0`, forms `0.2.0` e copilot intocado em `0.1.2`. (#22)
+- **A peer dependency bump no longer drags along dependents that were already within range.** `loopzero-plugin-copilot` declares `loopzero-plugin-canvas` as a peer at `>=0.3.3`; when canvas moved to `0.4.0`, Changesets rewrote the range and bumped the dependent, and its rule for peer dependents is _major_, which on a `0.x` package took `0.1.2` straight to `1.0.0`, under a CHANGELOG labeled "Patch Changes". The package had no change at all, and `>=0.3.3` already accepted `0.4.0`, so the bump was unnecessary as well as disproportionate: it would publish a `1.0.0` declaring a stable API that nobody decided to declare. `onlyUpdatePeerDependentsWhenOutOfRange` now applies, and the dependent is only bumped when the new version actually leaves the declared range. Verified: with the option on, `changeset version` produces canvas `0.4.0`, forms `0.2.0` and copilot untouched at `0.1.2`. (#22)
 
-- **O CI passa a rodar na promoção `workspace → develop`, que até agora entrava sem verificação nenhuma.** O `ci.yml` disparava só com base `main`, e as duas pernas do fluxo são PRs — então um PR para `develop` não rodava `lint`, `typecheck`, `build` nem `test`, e quem revisava via "todos os checks passaram" vindo apenas do secret scan. A branch cuja função é integrar aceitava código nunca verificado. Foi esse furo que escondeu por meses o `link:` local do `loopzero` e, atrás dele, o release quebrado. Os dois bases passam a ser listados, como o `secret-scan.yml` já fazia; `workspace` fica fora do `push` de propósito, porque toda promoção a partir dela é PR e o gatilho de `pull_request` já cobre aquele commit. Como ampliar os gatilhos multiplica execuções, runs em voo passam a ser superseded — nunca em `main` ou `develop`, cujos runs são o registro do que a branch protegida de fato passou. O comentário que dizia "quando `packages/` está vazio os jobs passam" saiu: descreve um estado que não existe desde os 11 pacotes, e é a mesma premissa que este CHANGELOG já registrou ter escondido dois gates quebrados. (#11)
+- **CI now runs on the `workspace → develop` promotion, which until now went in with no verification at all.** `ci.yml` triggered only with base `main`, and both legs of the flow are PRs, so a PR to `develop` did not run `lint`, `typecheck`, `build` or `test`, and the reviewer saw "all checks passed" coming only from the secret scan. The branch whose job is to integrate accepted code that was never verified. That hole is what hid the local `loopzero` `link:` for months and, behind it, the broken release. Both bases are now listed, as `secret-scan.yml` already did; `workspace` stays out of `push` on purpose, because every promotion from it is a PR and the `pull_request` trigger already covers that commit. Since widening the triggers multiplies runs, in-flight runs are now superseded, never on `main` or `develop`, whose runs are the record of what the protected branch actually passed. The comment that said "when `packages/` is empty the jobs pass" was removed: it describes a state that has not existed since the 11 packages, and it is the same premise this CHANGELOG already recorded as having hidden two broken gates. (#11)
 
-- **A publicação no npm passou a poder autenticar.** O `changeset publish` chama `npm publish`, e o trusted publishing por OIDC só existe a partir do npm `11.5.1` — mas o Node 22 do `setup-node` traz o `10.9.7`, que não tem código de OIDC algum (medido nos tarballs: `10.9.7` → 0 arquivos, `11.4.1` → 0, `11.5.1` → 2). Sem isso o CLI publicava sem credencial e o registro respondia `E404 Not Found - PUT`, que é o que ele devolve em vez de `403` para não revelar a existência de um pacote a quem não pode publicá-lo. A mensagem dizia que `@getloopscale/loopzero-plugin-canvas@0.4.0` "não está neste registro" — sobre um pacote cuja `0.3.3` está publicada — e mandava procurar erro de digitação em vez de um CLI velho. Duas pistas reforçavam o engano: o `changesets/action` anuncia `OIDC is available - using npm trusted publishing` sem verificar se o CLI sabe usá-lo, e a assinatura de provenance funcionava no mesmo run, porque provenance usa OIDC desde o npm 9.5 e é mecanismo distinto de autenticação. O workflow passa a instalar `npm@^11.5.1` antes de publicar. Isso não substitui o vínculo de trusted publisher no npmjs.com: as duas metades são necessárias — o vínculo autoriza o workflow, esta linha é o que faz o CLI apresentar o token que o vínculo confere. (#29)
+- **npm publishing can now authenticate.** `changeset publish` calls `npm publish`, and OIDC trusted publishing only exists from npm `11.5.1` onward, but the Node 22 from `setup-node` ships `10.9.7`, which has no OIDC code at all (measured in the tarballs: `10.9.7` → 0 files, `11.4.1` → 0, `11.5.1` → 2). Without it the CLI published with no credential and the registry answered `E404 Not Found - PUT`, which is what it returns instead of `403` so as not to reveal a package's existence to someone who cannot publish it. The message said `loopzero-plugin-canvas@0.4.0` "is not in this registry" (about a package whose `0.3.3` is published) and sent people looking for a typo instead of an old CLI. Two clues reinforced the mistake: `changesets/action` announces `OIDC is available - using npm trusted publishing` without checking whether the CLI knows how to use it, and the provenance signature worked in the same run, because provenance has used OIDC since npm 9.5 and is a mechanism separate from authentication. The workflow now installs `npm@^11.5.1` before publishing. This does not replace the trusted publisher link on npmjs.com: both halves are needed. The link authorizes the workflow; this line is what makes the CLI present the token the link grants. (#29)
 
-- **Nove dos onze pacotes não declaravam `repository`, e com provenance ativada nenhum deles podia ser publicado.** A provenance assinada pelo GitHub Actions carrega o repositório de origem, e o npm valida essa afirmação contra o `repository.url` do `package.json`; ausente, a comparação era contra string vazia e o registro recusava o bundle com `E422 ... "repository.url" is "", expected to match "https://github.com/getloopscale/loopzero-plugins"`. É por isso que o `plugin-canvas@0.4.0` publicou no mesmo run em que o `plugin-forms` falhou: canvas e voice eram os dois únicos que já tinham o campo — a diferença não era permissão, era metadado. Os nove passam a declarar `repository` (com `directory`, por ser monorepo), `homepage` e `bugs`, no padrão que os outros dois já usavam. Sem changeset de propósito: o `plugin-forms` já tinha `0.2.0` pendente e sai com o campo, e os outros oito recebem o metadado no próximo release com razão própria de existir — cortar oito versões só para metadado seria o desperdício que a entrada anterior descreve. (#34)
+- **Nine of the eleven packages did not declare `repository`, and with provenance on none of them could be published.** The provenance signed by GitHub Actions carries the source repository, and npm validates that claim against the `repository.url` in `package.json`; when it is missing, the comparison was against an empty string and the registry rejected the bundle with `E422 ... "repository.url" is "", expected to match "https://github.com/getloopscale/loopzero-plugins"`. That is why `plugin-canvas@0.4.0` published in the same run in which `plugin-forms` failed: canvas and voice were the only two that already had the field. The difference was not permissions, it was metadata. The nine now declare `repository` (with `directory`, since it is a monorepo), `homepage` and `bugs`, following the pattern the other two already used. No changeset, on purpose: `plugin-forms` already had `0.2.0` pending and ships with the field, and the other eight get the metadata in their next release that has its own reason to exist; cutting eight versions just for metadata would be the waste the previous entry describes. (#34)
 
-- **A sonda de LLM real do `plugin-copilot` deixou de cobrar de quem só rodou `pnpm test`.** `tests/integration/copilot-real-llm.test.ts` era gated apenas pela presença de `OPENROUTER_API_KEY`, e `pnpm test` alcança esse arquivo — então qualquer pessoa com a chave exportada no shell, o que inclui todo mundo que já rodou a sonda uma vez, pagava por uma ida ao LLM em cada execução de teste sem relação com isso. Passa a exigir também `E2E_LIVE`, o mesmo portão do `e2e/`. Continua morando no pacote, e não no `e2e/`, porque depende de um fixture in-memory de `CopilotRealtimeProvider` que não é exportado. (e2e-2026-08)
+- **The `plugin-copilot` real LLM probe no longer charges people who only ran `pnpm test`.** `tests/integration/copilot-real-llm.test.ts` was gated only by the presence of `OPENROUTER_API_KEY`, and `pnpm test` reaches that file, so anyone with the key exported in their shell (which includes everyone who has run the probe once) paid for an LLM round trip on every unrelated test run. It now also requires `E2E_LIVE`, the same gate as `e2e/`. It still lives in the package, not in `e2e/`, because it depends on an in-memory `CopilotRealtimeProvider` fixture that is not exported. (e2e-2026-08)
 
-- **`pnpm check:manifests` passa a barrar, em todo push, o que antes só aparecia no primeiro release de um pacote.** Três regras, cada uma correspondendo a um defeito que custou um release: `repository` presente e com `directory` correto (sem ele o npm recusa o upload com `E422`, porque não consegue casar a provenance assinada com o pacote), nenhum `link:`/`file:` (um caminho local resolve para nada no runner, e foi o que tornou os três jobs impossíveis de passar), e `publishConfig.provenance` declarado por pacote (o workflow já liga provenance globalmente, mas a declaração local mantém a garantia quando alguém publica à mão — foi assim que as nove versões de 2026-07-10 chegaram ao registro sem atestação). O gate encontrou de imediato duas violações que ninguém tinha visto: `plugin-copilot` e `plugin-realtime` sem `publishConfig.provenance`, ambos corrigidos. Entra no job `Typecheck + Build`. (#34, #13)
+- **`pnpm check:manifests` now blocks, on every push, what used to show up only on a package's first release.** Three rules, each matching a defect that cost a release: `repository` present with the correct `directory` (without it npm rejects the upload with `E422`, because it cannot match the signed provenance to the package), no `link:`/`file:` (a local path resolves to nothing on the runner, and that is what made the three jobs impossible to pass), and `publishConfig.provenance` declared per package (the workflow already turns provenance on globally, but the local declaration keeps the guarantee when someone publishes by hand; that is how the nine versions from 2026-07-10 reached the registry without attestation). The gate immediately found two violations nobody had seen: `plugin-copilot` and `plugin-realtime` without `publishConfig.provenance`, both fixed. It runs in the `Typecheck + Build` job. (#34, #13)
 
-- **`@getloopscale/loopzero-plugin-email`: `idempotencyKey` não fazia nada, e o e-mail era enviado duas vezes.** A chave era escrita em `payload.headers` — cabeçalhos **MIME da mensagem** — enquanto o Resend deduplica pelo cabeçalho **HTTP `Idempotency-Key` da requisição**, que o SDK aceita somente no segundo argumento de `emails.send`. Ou seja: a chave viajava como um cabeçalho decorativo e a deduplicação nunca acontecia. Quem contava com ela para tornar um retry seguro — redelivery de webhook, reprocessamento de fila — **entregava a mensagem duas vezes**, e o README afirmava que funcionava. Passa a ser `send(payload, { idempotencyKey })`; os `headers` do consumidor seguem intactos na mensagem. Encontrado pela suíte live na primeira execução real: a mesma chave duas vezes devolveu dois ids diferentes. O teste unitário afirmava `payload.headers['Idempotency-Key']` sob o nome "maps to Idempotency-Key HTTP header" — as duas coisas não podem ser verdade, então ele passava. Verificado contra a API real: dois envios com uma chave agora devolvem o mesmo id. (#37)
+- **`loopzero-plugin-email`: `idempotencyKey` did nothing, and the email was sent twice.** The key was written to `payload.headers` (the **message MIME** headers) while Resend deduplicates on the **request HTTP `Idempotency-Key`** header, which the SDK accepts only in the second argument of `emails.send`. In other words, the key traveled as a decorative header and deduplication never happened. Anyone relying on it to make a retry safe (webhook redelivery, queue reprocessing) **delivered the message twice**, and the README claimed it worked. It is now `send(payload, { idempotencyKey })`; the consumer's `headers` stay intact on the message. Found by the live suite on its first real run: the same key twice returned two different ids. The unit test asserted `payload.headers['Idempotency-Key']` under the name "maps to Idempotency-Key HTTP header"; both things cannot be true, so it passed. Verified against the real API: two sends with one key now return the same id. (#37)
 
-  Achado secundário da mesma origem: os mocks devolviam `id: 're_xxx'`, mas ids de mensagem do Resend são **UUID** — `re_` é prefixo de **API key**. O fake ensinou o formato errado e a primeira versão da suíte live herdou o engano antes de a API corrigi-lo. Todos os ids irreais nos testes do pacote foram trocados por UUIDs, porque um fake com formato inventado é uma armadilha para quem escrever o próximo teste.
+  Secondary finding from the same source: the mocks returned `id: 're_xxx'`, but Resend message ids are **UUIDs**; `re_` is an **API key** prefix. The fake taught the wrong format and the first version of the live suite inherited the mistake before the API corrected it. Every unrealistic id in the package tests was replaced with a UUID, because a fake with an invented format is a trap for whoever writes the next test.
 
-- O gate de migração falhou silenciosamente e vale registrar: o codemod oficial (`@getloopscale/loopzero-ui/codemod/split-getloopscale.mjs`) não reescreve nada num repositório sem ponto e vírgula — a regex dele exige `;` no fim do import — e ainda assim imprime `codemod applied to N file(s)`, porque conta os argumentos recebidos, não os arquivos alterados. Os imports daqui foram reapontados à mão, conferindo com a lista `MOVED` do próprio codemod. Reportado em `getloopscale/loopzero-ui#41`. (#9)
+- The migration gate failed silently and it is worth recording: the official codemod (`loopzero-ui/codemod/split-getloopscale.mjs`) rewrites nothing in a repository without semicolons (its regex requires `;` at the end of the import) and still prints `codemod applied to N file(s)`, because it counts the arguments received, not the files changed. The imports here were repointed by hand, checked against the codemod's own `MOVED` list. Reported in `getloopscale/loopzero-ui#41`. (#9)
 
 ### Security
 
@@ -1141,7 +1142,7 @@ em 0.4.0.
 ### Added
 
 - Roadmap converted to a milestone-tracked format and amended: added `## M0 — [x]` (shipped plugin cluster baseline) and `## M1 — [ ] Architecture remediation (audit 2026-07-10)` covering the four findings of the 2026-07-10 architecture audit (score 88/100, verdict KEEP); added the `## State-of-the-art references` anchor (`/roadmap-feature architecture-remediation`)
-- Architecture audit (2026-07-10, loop-codebase-architect) of the 11 `@getloopscale/loopzero-*` packages — verdict KEEP (88/100); 1 critical (canvas circular dependency) + 3 low normalizations, full report + migration plan in `architect-output/`
+- Architecture audit (2026-07-10, loop-codebase-architect) of the 11 `loopzero-*` packages — verdict KEEP (88/100); 1 critical (canvas circular dependency) + 3 low normalizations, full report + migration plan in `architect-output/`
 
 ### Changed
 
@@ -1150,13 +1151,13 @@ em 0.4.0.
 ### Fixed
 
 - Workspace `pnpm typecheck` was silently broken — the root `tsconfig.json` never set `jsx`, so every `.tsx` source failed `tsc --noEmit` (33 errors) and the CI `typecheck-build` job only passed while `packages/` was empty. Added `"jsx": "react-jsx"` to the root config and fixed the remaining 7 type errors (voice `fetchImpl` mock-type mismatch, a dead `??` in the canvas markdown renderer). Root typecheck is green again (0 errors) (M1)
-- M1 architecture remediation — see per-package changesets: `@getloopscale/loopzero-plugin-voice` (loopzero M31 `defineLoopZeroPlugin` boot crash + `src/server/` relocation), `@getloopscale/loopzero-plugin-canvas` (broke the `canvas-panel` ↔ `canvas-toolbar` import cycle), `@getloopscale/loopzero-plugin-email` (`defineEmailProvider` fail-fast validation)
+- M1 architecture remediation — see per-package changesets: `loopzero-plugin-voice` (loopzero M31 `defineLoopZeroPlugin` boot crash + `src/server/` relocation), `loopzero-plugin-canvas` (broke the `canvas-panel` ↔ `canvas-toolbar` import cycle), `loopzero-plugin-email` (`defineEmailProvider` fail-fast validation)
 
 ## [0.2.0] - 2026-06-17
 
 ### Added
 
-- Code review audit (2026-06-16) of all 11 `@getloopscale/loopzero-*` packages — 72 findings (1 critical, 26 high, 34 medium, 11 low) in `code-review-output/final_report.md`
+- Code review audit (2026-06-16) of all 11 `loopzero-*` packages — 72 findings (1 critical, 26 high, 34 medium, 11 low) in `code-review-output/final_report.md`
 - Remediation plan for all 72 findings — `knowledge-base/plans/remediate-code-review-2026-06-16-plan.md` (verdict SHIPPABLE 96.8) + edge-case review
 
 ### Changed
@@ -1193,7 +1194,7 @@ em 0.4.0.
 - plugin-realtime: concurrent `applyYjsUpdate`/`applyYjsAwareness` calls on a fresh room now share a single `Y.Doc` via an in-flight single-flight memo, fixing a check-then-act race that orphaned a duplicate `Y.Doc` (and its `Awareness`); a failed doc init clears the memo so a later call can recreate it (no permanently bricked room). The redundant second `loadYjs()` per apply is removed — `ensureYjs` now returns the loaded modules in its bundle (#193, #196)
 - plugin-realtime: a room declared with `storage: "yjs"` wired to a provider that does not implement Yjs (`applyYjsUpdate`/`applyYjsAwareness`, e.g. the in-memory provider) now throws a `RealtimeError` (`yjs_provider_unsupported`) when a Yjs frame is dispatched, instead of silently dropping it and losing document state. Rooms without `storage: "yjs"` are unaffected — a stray Yjs frame is still a no-op (#197)
 - plugin-db-drizzle: the studio devtools `studioUrl` is now built from the resolved `studioHost`/`studioPort` options (default `localhost:4983`) instead of a hardcoded URL, so a custom studio host/port is honored (#207)
-- plugin-db-drizzle: the CLI `db`-namespace conflict guard is no longer a no-op — when the `db` namespace is already registered (e.g. by `@getloopscale/loopzero-orm`), the plugin now warns that it is extending an existing namespace before merging its verbs, instead of both branches handling the case identically (#171)
+- plugin-db-drizzle: the CLI `db`-namespace conflict guard is no longer a no-op — when the `db` namespace is already registered (e.g. by `loopzero-orm`), the plugin now warns that it is extending an existing namespace before merging its verbs, instead of both branches handling the case identically (#171)
 - plugin-db-drizzle: `db seed` now runs the user's configured seed script instead of invoking a nonexistent `drizzle-kit seed` subcommand. The `seed` command is flagged `kind: "user-script"` and runs `seedScript` (settable on `drizzleDb(...)` or resolved from `package.json#loopzero.db.seed`); when no script is configured it fails with a clear, actionable error (#170)
 - plugin-db-drizzle: the configured `driver`/`url` connection options are now forwarded to drizzle-kit (as `--dialect`/`--url`) for the verbs that open a connection (`migrate`/`push`/`studio`/`check`) — previously they were accepted but dropped. `generate` (schema-diff only) is unaffected, and flags are omitted when their source is unset (#169)
 - plugin-db-drizzle: the destructive `db reset` command is now flagged `requiresForce`, so the CLI runner refuses it unless the user passes `--force` (the documented destructive-op guard that previously did not exist) (#168)
@@ -1231,7 +1232,7 @@ em 0.4.0.
 
 ### Changed
 
-- Bump `@getloopscale/loopzero-ui` peer dependency to `^0.14.2` in plugin-canvas, plugin-copilot, and plugin-forms
+- Bump `loopzero-ui` peer dependency to `^0.14.2` in plugin-canvas, plugin-copilot, and plugin-forms
 - plugin-copilot: `CopilotAgentConfig.apiKey` now accepts `string | (() => string)` for lazy key resolution
 - plugin-payments: `WebhookRegistry.dispatch()` now runs all handlers even when one throws (first error rethrown, subsequent logged)
 - plugin-voice README updated to reflect v0.7.0 capabilities; removed false auto-endpoint claim

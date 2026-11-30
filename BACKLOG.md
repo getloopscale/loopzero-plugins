@@ -68,7 +68,7 @@ _None._
 | [`B-013`](#b-013--plugin-payments-ships-only-hosted-checkout-x) | `plugin-payments` ships only hosted checkout | `shipped` | — |
 | [`B-014`](#b-014--three-abacatepay-legs-are-declared-uncoverable-and-never-revisited-x) | three AbacatePay legs are declared uncoverable and never revisited | `shipped` | — |
 | [`B-015`](#b-015--the-oauth-consent-round-trip-is-automated-for-nobody-x) | the OAuth consent round trip is automated for nobody | `shipped` | — |
-| [`B-016`](#b-016--loopzeroplugin-forms-headless-tier-cannot-be-consumed-without-useloopzeroui-x) | `@getloopscale/loopzero-plugin-forms`' headless tier cannot be consumed without `@getloopscale/ui` | `shipped` | — |
+| [`B-016`](#b-016--loopzeroplugin-forms-headless-tier-cannot-be-consumed-without-useloopzeroui-x) | `loopzero-plugin-forms`' headless tier cannot be consumed without `@getloopscale/ui` | `shipped` | — |
 | [`B-017`](#b-017--the-measurement-target-gate-reads-an-npm-subpath-specifier-as-a-missing-file-x) | the measurement-target gate reads an npm subpath specifier as a missing file | `shipped` | — |
 | [`B-018`](#b-018--nineteen-transitive-high-advisories-sit-in-the-workspace-with-nothing-watching-them-x) | nineteen transitive HIGH advisories sit in the workspace with nothing watching them | `shipped` | — |
 | [`B-019`](#b-019--four-packages-integrate-through-a-seam-the-current-sdk-major-no-longer-has-x) | four packages integrate through a seam the current SDK major no longer has | `shipped` | — |
@@ -115,7 +115,7 @@ dod:
 
 - a test per integrating package that hands its export to the real framework surface it claims —
   `createPluginRunnerFromConfig` from `loopzero/server/plugins` for a plugin, the `AuthProvider`
-  contract from `@getloopscale/loopzero-sdk/server/auth` for an auth provider
+  contract from `loopzero-sdk/server/auth` for an auth provider
 - the test fails when the export's shape stops matching, not only when a type annotation changes
 - a package that integrates through neither seam is exempt by an explicit declaration, not by
   silence
@@ -195,7 +195,7 @@ evidence: none-yet
 why_now: measured 2026-08-18 — the package has 57 tests including
 `tests/integration/presence-multi-client.test.ts` and
 `tests/integration/yjs-awareness-convergence.test.ts`, and both run in-process. The package's
-description says it consumes `@getloopscale/loopzero-sdk@>=1.7.0 subscribe` for WS transport, so the transport is
+description says it consumes `loopzero-sdk@>=1.7.0 subscribe` for WS transport, so the transport is
 the part a consumer depends on and the part nothing exercises. This is the same shape as #48: a
 suite that agrees with its author about a boundary it never crosses.
 status: shipped
@@ -387,7 +387,7 @@ source: human
 evidence: `.claude/knowledge-base/discoveries/opportunities/root-tag-convention-dead-opportunity.md` — five versions exist only in prose, the root manifest is a private `0.0.0`, and `changeset version` cannot update the root CHANGELOG at all: 61 entries sit under `[Unreleased]` after this morning's 11-package release shipped them
 why_now: measured 2026-08-18 while cutting 0.5.0 — `git tag` holds `v0.1.0`, `v0.2.0` and
 `v0.3.0` and then stops, while `CHANGELOG.md` records `## [0.4.0] - 2026-08-18` as released.
-`changesets/action` tags per package (`@getloopscale/loopzero-plugin-email@0.1.3` and so on) and never
+`changesets/action` tags per package (`loopzero-plugin-email@0.1.3` and so on) and never
 tagged the root, so the root convention ended without anyone deciding it should. A reader
 who trusts the CHANGELOG headers looks for a tag that does not exist, and `git describe`
 answers with a package tag instead of a release.
@@ -500,7 +500,7 @@ dod:
 
 resolution: shipped 2026-08-23 in PR #123. `RoomProvider` takes an optional `sender` port carrying
 the server's own frame union; supply nothing and behaviour is unchanged. Nothing was owed by
-`@getloopscale/loopzero-sdk` — the upstream channel genuinely does not exist, and the server half was always
+`loopzero-sdk` — the upstream channel genuinely does not exist, and the server half was always
 complete and public.
 
 The review found a BLOCKER the port made reachable: `dispatchFrame` validated the presence PATCH
@@ -693,7 +693,7 @@ dod:
   its own failure modes, and this decision is made deliberately
 - `auth-google` is covered by the same mechanism or explicitly excluded with a reason
 
-## B-016 — `@getloopscale/loopzero-plugin-forms`' headless tier cannot be consumed without `@getloopscale/ui` [x]
+## B-016 — `loopzero-plugin-forms`' headless tier cannot be consumed without `@getloopscale/ui` [x]
 
 > Registered 2026-08-22 by `/backlog-item` (slug: `forms-headless-entrypoint`).
 
@@ -711,7 +711,7 @@ dependency", ":25 optional" (the manifest declares it a REQUIRED peer, and measu
 is honest). A first probe symlinked the package and reported a clean pass, because Node resolves a
 symlink to its real path and walked up into the monorepo — recorded so the mistake is not repeated.
 why_now: measured 2026-08-22 while closing #103 — the barrel re-exports `LoopZeroField`, which
-imports `@getloopscale/ui` at module scope, so `import { useLoopZeroField } from '@getloopscale/loopzero-plugin-forms'`
+imports `@getloopscale/ui` at module scope, so `import { useLoopZeroField } from 'loopzero-plugin-forms'`
 drags the UI package in. Splitting the entry point was attempted and reverted, because
 `LoopZeroForm.tsx:39` imports `LoopZeroField` to build `LoopZeroForm.Field` — an ADR-D1 compound documented
 in Cookbook 1 — so the barrel reaches it either way, and `splitting: false` would duplicate
@@ -726,7 +726,7 @@ shipped_by: PR #129, merged 2026-08-24. Worse than the item recorded: the barrel
 dod:
 
 - a decision recorded as an ADR: `LoopZeroForm.Field` is removed and the styled tier moves to
-  `@getloopscale/loopzero-plugin-forms/field`, or the headless-peer-free promise is dropped from the docs
+  `loopzero-plugin-forms/field`, or the headless-peer-free promise is dropped from the docs
 - whichever is chosen, `@getloopscale/ui` is declared honestly — optional only if the barrel really
   does not need it
 - the packaging gate already loads every subpath (#83), so a new entry is covered on arrival
@@ -751,12 +751,12 @@ matches any backticked token containing a slash (`PATH_TARGET_RE`) and resolves 
 repo root. A plan naming `loopzero/server/plugins` — a real npm module specifier with a subpath,
 not a path — is scored `fabricated_target`, which is a HARD CAP: the plan drops to 49 and
 `INVALID`. Scoped packages escape only by accident, because `@` is outside the regex's first
-character class, so `@getloopscale/loopzero-sdk/server/auth` passes while the unscoped sibling fails. The same
+character class, so `loopzero-sdk/server/auth` passes while the unscoped sibling fails. The same
 file defines `TARGETS_HEADER_RE` and never uses it, so the scan covers the whole document rather
 than the Measurement Questions section it documents.
 Measured the same day in the sibling script `skills/discover-confidence/scripts/check_evidence_pointers.py`:
 `CODE_POINTER_RE` opens with `\b` and a class excluding `@`, so
-`packages/auth-github/node_modules/@getloopscale/loopzero-sdk/dist/server/auth/index.d.ts:14` is matched from
+`packages/auth-github/node_modules/loopzero-sdk/dist/server/auth/index.d.ts:14` is matched from
 after the scope as `loopzero/sdk/dist/server/auth/index.d.ts:14`, resolves nowhere, and fires
 `fabricated_evidence` — a HARD CAP. Any opportunity citing a file inside a scoped npm package is
 INVALID by construction. Same root cause, two scripts.
@@ -844,8 +844,8 @@ reads `__Host-loopzero_oauth_tx` (`:107`), so `finishSignIn` always throws `Auth
 transaction cookie missing or expired`. Reproduced end to end 2026-08-23. Every OAuth sign-in
 driven through this orchestrator fails at the callback — on 2.x, the version these packages pin.
 why_now: measured 2026-08-23 — `auth-github`, `auth-google`, `auth-magic-link` and
-`plugin-copilot` all declare `@getloopscale/loopzero-sdk: ^2.18.0`, and the three auth packages are written
-against `defineAuth` from `@getloopscale/loopzero-sdk/server/auth`. In `@getloopscale/loopzero-sdk@4.53.1` (current latest)
+`plugin-copilot` all declare `loopzero-sdk: ^2.18.0`, and the three auth packages are written
+against `defineAuth` from `loopzero-sdk/server/auth`. In `loopzero-sdk@4.53.1` (current latest)
 that subpath exports `Auth, AuthCallbackError, AuthCancelledError, AuthConfigError,
 AuthProviderNotFoundError, AuthSecretTooShortError, validateReturnTo` plus types — **`defineAuth`
 is gone**, replaced by a class `Auth`. A consumer whose app resolves sdk 4.x cannot wire these
@@ -938,7 +938,7 @@ repo: auth-google
 suggested_mode: review
 source: human
 evidence: `.claude/knowledge-base/discoveries/opportunities/sdk-tx-secret-constant-opportunity.md`
-— both re-measured 2026-08-24 against the installed `@getloopscale/loopzero-sdk@2.18.0` and both hold. The
+— both re-measured 2026-08-24 against the installed `loopzero-sdk@2.18.0` and both hold. The
 fallback constant is in the shipped bundle; `SessionManager` declares no `secret`, so the first
 branch is unreachable for a conforming value. And the store reads `__Host-loopzero_oauth_tx` while the
 writer emits `loopzero_oauth_tx` — the missing prefix loses the guarantee its own docstring cites, AND
@@ -946,7 +946,7 @@ keeps the secret defect latent, because the callback cannot find what it wrote.
 correction: this item said the flow is unreachable "because [[B-019]]'s cookie-name mismatch".
 B-019 turned out to be about `defineAuth` being absent in sdk 4, which measurement refuted. The
 cookie-name mismatch is its own defect in 2.x, independent of B-019.
-why_now: measured 2026-08-23 in `@getloopscale/loopzero-sdk@2.18.0` — `txCookieSecret` (`dist/server/auth/index.js:193`)
+why_now: measured 2026-08-23 in `loopzero-sdk@2.18.0` — `txCookieSecret` (`dist/server/auth/index.js:193`)
 falls back to the literal `DEV_ONLY_INSECURE_OAUTH_TX_SECRET_REPLACE_IN_PROD` when neither
 `opts.session.secret` nor `LOOPZERO_OAUTH_TX_SECRET` is set. `DefineAuthOptions.session` is typed
 `SessionManager<TSession>`, which declares four methods and **no `secret`**, so the first branch is
@@ -957,7 +957,7 @@ unreachable for any value satisfying the declared type — confirmed against a r
 does not fire: the constant is 48 chars. Latent today only because [[B-019]]'s cookie-name
 mismatch makes the callback unreachable; it becomes live the moment that is fixed.
 status: shipped
-shipped: 2026-08-24 — PR #132. No code changed: both defects are in `@getloopscale/loopzero-sdk@2.18.0`, a peer this repository never builds, and the three auth packages implement a type contract without constructing the orchestrator. Shipped instead: `integration/tests/seam/sdk-tx-cookie-defects.offline.test.ts` (asserts both defects are PRESENT, so it goes red the day either is fixed) and a `LOOPZERO_OAUTH_TX_SECRET` production note in all three auth READMEs. The `dod` bullets above are NOT met and cannot be met here — they are obligations on the sdk.
+shipped: 2026-08-24 — PR #132. No code changed: both defects are in `loopzero-sdk@2.18.0`, a peer this repository never builds, and the three auth packages implement a type contract without constructing the orchestrator. Shipped instead: `integration/tests/seam/sdk-tx-cookie-defects.offline.test.ts` (asserts both defects are PRESENT, so it goes red the day either is fixed) and a `LOOPZERO_OAUTH_TX_SECRET` production note in all three auth READMEs. The `dod` bullets above are NOT met and cannot be met here — they are obligations on the sdk.
 dod:
 
 - a sign-in cannot proceed when the transaction secret is the published constant — it fails at
@@ -966,7 +966,7 @@ dod:
 - a regression test forges a transaction under the published constant and asserts the callback
   refuses it
 
-note: the fix is in `@getloopscale/loopzero-sdk`, another repository. What belongs here is the measurement, the
+note: the fix is in `loopzero-sdk`, another repository. What belongs here is the measurement, the
 regression test, and a decision on whether these packages may ship against a version that has it.
 
 ## B-022 — `assertProductionSecret` warns about a boot refusal nothing implements [x]
@@ -1105,7 +1105,7 @@ dod:
 - the key is namespaced by the plugin rather than by the vendor, and exported as a const so it can
   be imported
 - the rename is shipped as a breaking change with a migration note, since `ctx.stripe` is public
-  surface as much as an exported function — `@getloopscale/loopzero-plugin-payments` is published at 0.4.0
+  surface as much as an exported function — `loopzero-plugin-payments` is published at 0.4.0
 - `rules/decoration-keys.md`'s table is updated in the same change, so the rule stops recording a
   known exception
 shipped: 2026-08-24 — measurement split this item in two, and only one half shipped.
@@ -1124,7 +1124,7 @@ site, and still a key no consumer can import.
 
 **Not shipped, and registered rather than mentioned.** The rename. `dod` bullets 1b and 2 ask for the
 key to be namespaced by the plugin and shipped as a breaking change; `ctx.stripe` is published
-surface on `@getloopscale/loopzero-plugin-payments@0.4.0`, documented at `packages/plugin-payments/src/types.ts:34`
+surface on `loopzero-plugin-payments@0.4.0`, documented at `packages/plugin-payments/src/types.ts:34`
 and reachable through the `./stripe` subpath. Bundling a major into a slice whose other parts are
 additive would force consumers to take a breaking change to receive a gate fix. → [[B-037]].
 
@@ -1555,7 +1555,7 @@ All three `dod` bullets:
 One design detail worth keeping: a declared dependency absent from the pnpm store is **reported in
 the failure message** rather than skipped silently — otherwise a peer nobody installed would look
 exactly like a peer the entry does not need. Two showed up that way (`mermaid`,
-`@getloopscale/loopzero-plugin-realtime`), both lazily imported, both correctly loading without it.
+`loopzero-plugin-realtime`), both lazily imported, both correctly loading without it.
 
 ## B-033 — two kit skills ship the same module name, so their suites cannot run together   [x]
 
@@ -1769,7 +1769,7 @@ consumer using the Stripe SDK is a plausible claimant of `ctx.stripe`, and per [
 measurement the framework resolves that collision silently, last-writer-wins — in THEIR app, moving
 when they reorder their own config. `pnpm check:manifests` cannot see it by construction: it
 compares keys across our packages, and a consumer's key is outside this repository.
-`@getloopscale/loopzero-plugin-payments` is published at 0.4.0 and the key is documented at
+`loopzero-plugin-payments` is published at 0.4.0 and the key is documented at
 `packages/plugin-payments/src/types.ts:34`, so this is a major, not a patch.
 status: raw
 dod:
@@ -1801,7 +1801,7 @@ repo: auth-github
 suggested_mode: bug
 source: human
 evidence: `integration/tests/seam/auth-orchestrator-conformance.offline.test.ts:202` — an `it.fails`
-pinning it, reproduced end to end before it was written. Measured against `@getloopscale/loopzero-sdk@2.18.0`, the
+pinning it, reproduced end to end before it was written. Measured against `loopzero-sdk@2.18.0`, the
 peer all three auth packages declare: `startSignIn` writes `loopzero_oauth_tx=` while the transaction
 store reads `__Host-loopzero_oauth_tx`. The cookie is never found, so the callback raises
 `AuthCallbackError` and the sign-in cannot complete. The defect is the sdk's; no package here can fix
@@ -1882,7 +1882,7 @@ establishes: the four plugin-seam packages register TOGETHER in the real
 `createPluginRunnerFromConfig`, and `auth-github` produces a real authorize URL.
 
 It surfaced the finding this item was filed to find, and it is a version range rather than a code
-defect: the app resolves `@getloopscale/loopzero-sdk@4.53.1` while four packages declare `^2.18.0` — **and pnpm
+defect: the app resolves `loopzero-sdk@4.53.1` while four packages declare `^2.18.0` — **and pnpm
 installed it with no peer warning**. The packages import cleanly at 4.x, which confirms [[B-019]]'s
 refutation (they import types present in both majors, not the removed `defineAuth`). So the code
 works and the declared range is wrong, which is why it survived: every gate we own resolves 2.x from

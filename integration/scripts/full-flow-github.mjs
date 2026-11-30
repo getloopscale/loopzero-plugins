@@ -19,7 +19,7 @@
  *
  * Run it after changing anything in that path:
  *
- *   pnpm --filter @getloopscale/loopzero-plugins-integration flow:github
+ *   pnpm --filter loopzero-plugins-integration flow:github
  *
  * Two rules for doing it properly, both learned by doing it wrong first:
  *
@@ -45,7 +45,7 @@
 import { createServer } from 'node:http'
 import { readFileSync } from 'node:fs'
 
-import { github } from '@getloopscale/loopzero-auth-github'
+import { github } from 'loopzero-auth-github'
 
 const PORT = 3000
 

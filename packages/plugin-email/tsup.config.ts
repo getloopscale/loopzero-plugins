@@ -17,6 +17,6 @@ export default defineConfig({
     'react',
     '@react-email/render',
     '@react-email/components',
-    '@getloopscale/loopzero-auth-magic-link',
+    'loopzero-auth-magic-link',
   ],
 })

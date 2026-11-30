@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest'
 
-import { createMemoryRealtimeProvider } from '@getloopscale/loopzero-plugin-realtime'
-import { Agent } from '@getloopscale/loopzero-sdk'
+import { createMemoryRealtimeProvider } from 'loopzero-plugin-realtime'
+import { Agent } from 'loopzero-sdk'
 
 import type { CopilotAgentLike, CopilotRealtimeProvider } from '../src/types.js'
 
 /**
- * This package declares `@getloopscale/loopzero-plugin-realtime` as a PEER — it is telling a consumer that the
+ * This package declares `loopzero-plugin-realtime` as a PEER — it is telling a consumer that the
  * two are meant to be used together. Until this file existed, nothing checked that they can be.
  *
  * They could not. `CopilotFrame` is a structural mirror of `RealtimeFrame`, and the mirror stopped
@@ -33,7 +33,7 @@ describe('the peer this package declares can actually be handed to it', () => {
 })
 
 describe('the agent this ecosystem ships can actually be handed to it', () => {
-  it('accepts @getloopscale/loopzero-sdk Agent where a CopilotAgentLike is required', () => {
+  it('accepts loopzero-sdk Agent where a CopilotAgentLike is required', () => {
     // `Agent` the CLASS, not an instance: `streamObject` is a static.
     //
     // This failed before the contract was reparameterised. `CopilotAgentLike.streamObject<T>`

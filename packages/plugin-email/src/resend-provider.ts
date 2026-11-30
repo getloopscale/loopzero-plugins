@@ -1,5 +1,5 @@
 /**
- * @getloopscale/loopzero-plugin-email — Resend default provider.
+ * loopzero-plugin-email — Resend default provider.
  *
  * Per plan p7-plugin-email v1.0 § Phase 1 / T1.3.
  * Blueprint ADR D2 — Resend is required peer.

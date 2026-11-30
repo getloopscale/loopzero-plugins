@@ -1,4 +1,4 @@
-# `@getloopscale/loopzero-plugin-canvas`
+# `loopzero-plugin-canvas`
 
 Canvas plugin for LoopZero — agent artifact protocol + side panel UI + agent custom tool.
 
@@ -7,18 +7,18 @@ Render 12 artifact kinds (markdown, code, svg, diff, whiteboard-scene, slide-dec
 ## Installation
 
 ```bash
-pnpm add @getloopscale/loopzero-plugin-canvas @getloopscale/ui @getloopscale/loopzero-ui
+pnpm add loopzero-plugin-canvas @getloopscale/ui loopzero-ui
 ```
 
 ### Required peer dependencies
 
 | Package                                                                                                                                         | Version            | Why                                                                                                           |
 | ----------------------------------------------------------------------------------------------------------------------------------------------- | ------------------ | ------------------------------------------------------------------------------------------------------------- |
-| `@getloopscale/ui`                                                                                                                                   | `>= 0.14.0`        | Generic UI primitives (`Button`, `Card`, `CopyButton`, `Tooltip`, `DropdownMenu`, `Alert`, `CodeBlock`, etc.) |
-| `@getloopscale/loopzero-ui`                                                                                                                                   | `^1.15.0`          | AI surfaces + engines (`DiffViewer`, `@getloopscale/loopzero-ui/whiteboard`, `@getloopscale/loopzero-ui/slide-deck`)                      |
-| `mdast-util-from-markdown`, `mdast-util-gfm`, `micromark-extension-gfm`, `mdast-util-to-hast`, `hast-util-sanitize`, `hast-util-to-jsx-runtime` | see `package.json` | Needed by the `Markdown` component of `@getloopscale/loopzero-ui`, which renders markdown artifacts                         |
-| `@getloopscale/loopzero-sdk`                                                                                                                                  | `>= 1.0.0`         | Agent tool runtime / schema validation                                                                        |
-| `loopzero`                                                                                                                                       | `>= 0.1.0-alpha.5` | `defineAgentTool`, `defineAgentEndpoint`, route handlers                                                      |
+| `@getloopscale/ui`                                                                                                                              | `>= 0.14.0`        | Generic UI primitives (`Button`, `Card`, `CopyButton`, `Tooltip`, `DropdownMenu`, `Alert`, `CodeBlock`, etc.) |
+| `loopzero-ui`                                                                                                                                   | `^1.15.0`          | AI surfaces + engines (`DiffViewer`, `loopzero-ui/whiteboard`, `loopzero-ui/slide-deck`)                      |
+| `mdast-util-from-markdown`, `mdast-util-gfm`, `micromark-extension-gfm`, `mdast-util-to-hast`, `hast-util-sanitize`, `hast-util-to-jsx-runtime` | see `package.json` | Needed by the `Markdown` component of `loopzero-ui`, which renders markdown artifacts                         |
+| `loopzero-sdk`                                                                                                                                  | `>= 1.0.0`         | Agent tool runtime / schema validation                                                                        |
+| `loopzero`                                                                                                                                      | `>= 0.1.0-alpha.5` | `defineAgentTool`, `defineAgentEndpoint`, route handlers                                                      |
 | `react`                                                                                                                                         | `^18 \|\| ^19`     | UI components                                                                                                 |
 
 ### Optional peer dependencies
@@ -33,8 +33,8 @@ pnpm add @getloopscale/loopzero-plugin-canvas @getloopscale/ui @getloopscale/loo
 
 ```ts
 // agents/chat.ts — the tool your agent calls to put something on the canvas
-import { defineArtifactTool, createSqliteArtifactStore } from '@getloopscale/loopzero-plugin-canvas'
-import { createArtifactBus } from '@getloopscale/loopzero-plugin-canvas/server'
+import { defineArtifactTool, createSqliteArtifactStore } from 'loopzero-plugin-canvas'
+import { createArtifactBus } from 'loopzero-plugin-canvas/server'
 import { tool } from 'loopzero/server'
 
 // Module-scope singletons — see "Server-side artifact bus" below
@@ -70,7 +70,7 @@ This package does not mount a route: a plugin cannot register one.
 
 ```tsx
 // app/page.tsx
-import { CanvasPanel, useCanvas, type Artifact } from '@getloopscale/loopzero-plugin-canvas/ui'
+import { CanvasPanel, useCanvas, type Artifact } from 'loopzero-plugin-canvas/ui'
 import { useEffect } from 'react'
 import { useAgent } from 'loopzero/client'
 
@@ -113,7 +113,7 @@ export default function Page() {
 <!-- doc-example: partial -->
 
 ```ts
-import { createArtifactBus } from '@getloopscale/loopzero-plugin-canvas/server'
+import { createArtifactBus } from 'loopzero-plugin-canvas/server'
 
 const bus = createArtifactBus()
 bus.subscribe('conversation-123', (artifact) => {
@@ -138,8 +138,8 @@ bus.emit('conversation-123', artifact)
 | `html`             | 256 KB    | `<iframe sandbox>` with closed enum: `'minimal' \| 'scripts' \| 'forms'`      |
 | `mermaid`          | 64 KB     | Optional `mermaid` peer dep for SVG; falls back to `<CodeBlock>` if missing   |
 | `diff`             | per hunk  | Renders via `DiffViewer` primitive                                            |
-| `whiteboard-scene` | n/a       | Lazy-loads `@getloopscale/loopzero-ui/whiteboard`                                           |
-| `slide-deck`       | n/a       | Lazy-loads `@getloopscale/loopzero-ui/slide-deck`                                           |
+| `whiteboard-scene` | n/a       | Lazy-loads `loopzero-ui/whiteboard`                                           |
+| `slide-deck`       | n/a       | Lazy-loads `loopzero-ui/slide-deck`                                           |
 | `image`            | 5 MB      | `data:` URL with MIME prefix OR `https://` URL                                |
 
 ### Structured data kinds: `list`, `table`, `metric`

@@ -113,7 +113,7 @@ describe.skipIf(!HAS_OPENROUTER)(
   () => {
     it('copilot answers a real question via Agent.streamObject (openrouter/openai/gpt-4o-mini)', async () => {
       // Dynamic import to avoid pulling SDK into the bundle path when key absent.
-      const { Agent } = await import('@getloopscale/loopzero-sdk')
+      const { Agent } = await import('loopzero-sdk')
 
       // Adapter: bridges CopilotAgentLike (instance-shaped streamObject) to
       // SDK 1.6.0 Agent.prompt (static one-shot). We use prompt instead of
@@ -171,7 +171,7 @@ describe.skipIf(!HAS_OPENROUTER)(
           model: 'openai/gpt-4o-mini',
           systemPrompt: 'You are HaikuBot. Always reply with a single 3-line haiku — nothing else.',
         },
-        identity: { name: 'Haiku Bot', color: '#7c3aed' },
+        identity: { name: 'Haiku Bot', color: '#C4E34F' },
         triggers: [{ on: 'broadcast:ask', action: 'respond' }],
         // Cap real-LLM cost defensively — abort if estimate exceeds $0.05.
         budget: { perRoom: { perRequestUsd: 0.05, dailyUsd: 0.5 } },

@@ -25,10 +25,10 @@ import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-import { drizzleDb } from '@getloopscale/loopzero-plugin-db-drizzle'
-import { payments } from '@getloopscale/loopzero-plugin-payments'
-import type { PaymentProvider } from '@getloopscale/loopzero-plugin-payments'
-import voicePlugin from '@getloopscale/loopzero-plugin-voice'
+import { drizzleDb } from 'loopzero-plugin-db-drizzle'
+import { payments } from 'loopzero-plugin-payments'
+import type { PaymentProvider } from 'loopzero-plugin-payments'
+import voicePlugin from 'loopzero-plugin-voice'
 import { InvalidPluginShapeError, createPluginRunnerFromConfig } from 'loopzero/server/plugins'
 import { describe, expect, it } from 'vitest'
 
@@ -141,7 +141,7 @@ describe('the real plugin runner is what accepts a plugin', () => {
   })
 
   for (const row of pluginRows) {
-    it(`accepts @getloopscale/loopzero-${row.pkg}`, async () => {
+    it(`accepts loopzero-${row.pkg}`, async () => {
       const build = PLUGIN_FACTORIES[row.pkg]
 
       if (!build) {

@@ -29,7 +29,7 @@ import { createServer, type Server } from 'node:http'
 import type { AddressInfo } from 'node:net'
 import type { IncomingMessage } from 'node:http'
 
-import { google } from '@getloopscale/loopzero-auth-google'
+import { google } from 'loopzero-auth-google'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 
 /** What the sidecar received, so the assertions can be about the wire and not about a spy. */

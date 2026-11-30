@@ -41,8 +41,8 @@ import {
   PaymentProviderError,
   supportsPartialRefund,
   supportsSubscriptions,
-} from '@getloopscale/loopzero-plugin-payments'
-import { StripeProvider } from '@getloopscale/loopzero-plugin-payments/stripe'
+} from 'loopzero-plugin-payments'
+import { StripeProvider } from 'loopzero-plugin-payments/stripe'
 import Stripe from 'stripe'
 import { expect, it } from 'vitest'
 
@@ -110,7 +110,7 @@ describeLive(PAYMENTS, 'checkout', () => {
   it('returns the SAME session for a repeated idempotency key, so a retry cannot charge twice', async () => {
     // The assertion this suite exists for. StripeProvider passes the key as the
     // SECOND argument of sessions.create — a request option, not a param — and
-    // both spellings type-check. @getloopscale/loopzero-plugin-email shipped the wrong one for
+    // both spellings type-check. loopzero-plugin-email shipped the wrong one for
     // months (#37): the key rode along as decorative payload and Resend
     // deduplicated nothing, while the README said it worked. Only a round trip
     // can tell the two apart, and this is that round trip.

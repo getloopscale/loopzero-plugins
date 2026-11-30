@@ -3,8 +3,8 @@
  *
  * This is the other half of "live testing", and the half whose absence cost the
  * most. The provider suites ask "does the third party still accept what we
- * send?". These ask the question that broke `@getloopscale/loopzero-plugin-canvas@0.3.3` and
- * `@getloopscale/loopzero-plugin-forms@0.1.4` in the registry for weeks:
+ * send?". These ask the question that broke `loopzero-plugin-canvas@0.3.3` and
+ * `loopzero-plugin-forms@0.1.4` in the registry for weeks:
  *
  *     if somebody installs this, does it load at all?
  *

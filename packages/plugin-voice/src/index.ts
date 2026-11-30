@@ -1,5 +1,5 @@
 /**
- * @getloopscale/loopzero-plugin-voice — voice (STT + TTS) plugin for LoopZero.
+ * loopzero-plugin-voice — voice (STT + TTS) plugin for LoopZero.
  *
  * Architecture (0.5.0 — corrected after T3.5 dogfood):
  *
@@ -98,7 +98,7 @@ export default function voicePlugin(options: VoiceOptions = {}): LoopZeroPlugin 
   // public surface). The wrapper was a pure identity, so return the typed
   // object directly — no runtime dependency on the deprecated umbrella export.
   const plugin: LoopZeroPlugin = {
-    name: '@getloopscale/loopzero-plugin-voice',
+    name: 'loopzero-plugin-voice',
     register() {
       // intentionally empty — see file docstring
     },

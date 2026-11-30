@@ -7,7 +7,7 @@
  *
  * Nothing checked that the committed file was what the generator produces, so it drifted anyway.
  * The versioned copy kept its pre-rename header for months, telling a contributor to copy it to
- * `e2e/.env` and to regenerate with `pnpm --filter @getloopscale/loopzero-plugins-e2e env:example` — a filter
+ * `e2e/.env` and to regenerate with `pnpm --filter loopzero-plugins-e2e env:example` — a filter
  * matching no project in this workspace. Someone following it concludes the generator is broken
  * and hand-edits the file, which is the drift generation was chosen to prevent (#90).
  */
@@ -24,7 +24,7 @@ describe('.env.example', () => {
     const committed = readFileSync(new URL('../.env.example', import.meta.url), 'utf8')
     expect(
       committed,
-      'run `pnpm --filter @getloopscale/loopzero-plugins-integration env:example` and commit the result',
+      'run `pnpm --filter loopzero-plugins-integration env:example` and commit the result',
     ).toBe(renderEnvExample(SERVICES))
   })
 

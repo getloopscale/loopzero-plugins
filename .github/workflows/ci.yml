@@ -4,7 +4,7 @@ name: CI
 # promotion legs are pull requests, so both bases are listed — exactly as
 # secret-scan.yml already does.
 #
-# Listing only `main` was a hole, not a theory: a PR based on `develop` ran none of the
+# Listing only `main` was a hole, not a hypothesis: a PR based on `develop` ran none of the
 # three jobs, so `develop` — the branch whose whole job is to integrate — accepted code
 # that had never been checked by CI. Whoever reviewed a promotion saw "all checks
 # passed" from a secret scan alone. It hid a `loopzero: link:../../../` devDependency
@@ -62,7 +62,7 @@ jobs:
       # at `dist/` — so the workspace has to be BUILT before anything type-aware or
       # runtime-loading touches it. Skipping this is invisible on a developer machine
       # that has a stale `dist/` lying around, and fails only in CI: measured here as
-      # `Failed to resolve entry for package "@getloopscale/loopzero-auth-magic-link"` and as a wall of
+      # `Failed to resolve entry for package "loopzero-auth-magic-link"` and as a wall of
       # `type that could not be resolved` from typescript-eslint.
       - name: Build all packages (types the other gates resolve against)
         run: pnpm build
@@ -111,7 +111,7 @@ jobs:
       # at `dist/` — so the workspace has to be BUILT before anything type-aware or
       # runtime-loading touches it. Skipping this is invisible on a developer machine
       # that has a stale `dist/` lying around, and fails only in CI: measured here as
-      # `Failed to resolve entry for package "@getloopscale/loopzero-auth-magic-link"` and as a wall of
+      # `Failed to resolve entry for package "loopzero-auth-magic-link"` and as a wall of
       # `type that could not be resolved` from typescript-eslint.
       - name: Build all packages (types the other gates resolve against)
         run: pnpm build
@@ -164,8 +164,8 @@ jobs:
       # rollup: `stripInternal` deletes a declaration outright when `@internal` appears in
       # its leading comments, and the rollup relocates comments on its own. Measured here:
       # the module header of `auth-github/src/index.ts` was re-anchored onto the exported
-      # `GitHubAuthError` class, where its `@getloopscale/loopzero-...` first line was parsed as a tag and
-      # swallowed the whole block. Source-side, that package looked documented; the file a
+      # `GitHubAuthError` class, where its first line, then a scoped package name starting
+      # with `@`, was parsed as a tag and swallowed the whole block. Source-side, that package looked documented; the file a
       # consumer installs had nothing.
       #
       # Order is deliberate. `doc-orphans` reads source only and is the cheapest, so it
@@ -256,7 +256,7 @@ jobs:
       # at `dist/` — so the workspace has to be BUILT before anything type-aware or
       # runtime-loading touches it. Skipping this is invisible on a developer machine
       # that has a stale `dist/` lying around, and fails only in CI: measured here as
-      # `Failed to resolve entry for package "@getloopscale/loopzero-auth-magic-link"` and as a wall of
+      # `Failed to resolve entry for package "loopzero-auth-magic-link"` and as a wall of
       # `type that could not be resolved` from typescript-eslint.
       - name: Build all packages (types the other gates resolve against)
         run: pnpm build

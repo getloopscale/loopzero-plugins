@@ -1,6 +1,6 @@
 {
-  "name": "@getloopscale/loopzero-plugin-forms",
-  "version": "0.5.2",
+  "name": "loopzero-plugin-forms",
+  "version": "0.1.0",
   "description": "Declarative form binding for LoopZero: zod + react-hook-form + useAction. Ships <LoopZeroForm action={actions.X}> + <LoopZeroField name> + applyActionErrorsToForm adapter.",
   "type": "module",
   "main": "./dist/index.js",
@@ -23,24 +23,24 @@
     "test:watch": "vitest"
   },
   "peerDependencies": {
-    "@getloopscale/ui": ">=0.22.0 <1",
+    "@getloopscale/ui": ">=0.37.1 <1",
     "react": ">=19.0.0",
     "react-hook-form": "^7.50.0",
-    "loopzero": ">=0.52.1 || >=0.65.0-0 <0.66.0",
+    "loopzero": ">=0.1.0 <1.0.0",
     "zod": "^4.0.0"
   },
   "devDependencies": {
     "@hookform/resolvers": "^5.0.0",
     "@testing-library/react": "^16.1.0",
-    "@getloopscale/loopzero-ui": "^1.15.0",
+    "loopzero-ui": "^0.1.0",
     "@types/react": "^19.0.0",
-    "@getloopscale/ui": "^0.35.1",
+    "@getloopscale/ui": "^0.38.0",
     "happy-dom": "^20.9.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "react-hook-form": "^7.50.0",
     "react-router": "^7.0.0",
-    "loopzero": ">=0.52.1 || >=0.65.0-0 <0.66.0",
+    "loopzero": "^0.1.0",
     "tsup": "^8.5.0",
     "vitest": "^4.1.8",
     "zod": "^4.0.0"
@@ -58,7 +58,7 @@
     "validation"
   ],
   "author": "@getloopscale",
-  "loopzero-repository": {
+  "repository": {
     "type": "git",
     "url": "git+https://github.com/getloopscale/loopzero-plugins.git",
     "directory": "packages/plugin-forms"

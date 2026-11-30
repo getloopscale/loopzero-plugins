@@ -18,9 +18,9 @@ export default defineConfig({
   external: [
     'react',
     'react-dom',
-    '@getloopscale/loopzero-ui',
+    'loopzero-ui',
     '@getloopscale/ui',
-    '@getloopscale/loopzero-sdk',
+    'loopzero-sdk',
     'mermaid',
     'loopzero',
   ],

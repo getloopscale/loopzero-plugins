@@ -28,9 +28,9 @@
  *     <FormField.Error />
  *   </LoopZeroField>
  */
-// `FormField` comes from `@getloopscale/ui`, not `@getloopscale/loopzero-ui`. The v1 split of
-// `@getloopscale/loopzero-ui` moved the 54 non-AI components — FormField among them — to
-// `@getloopscale/ui`, leaving `@getloopscale/loopzero-ui` AI-exclusive. See that package's
+// `FormField` comes from `@getloopscale/ui`, not `loopzero-ui`. The v1 split of
+// `loopzero-ui` moved the 54 non-AI components — FormField among them — to
+// `@getloopscale/ui`, leaving `loopzero-ui` AI-exclusive. See that package's
 // wiki/migrations/v1-getloopscale-ui-split.md.
 //
 // IMPORTANT: import from the main barrel "@getloopscale/ui" (NOT sub-path
@@ -93,7 +93,7 @@ export interface LoopZeroFieldProps {
   name: string
   /**
    * Children compose `<FormField.Label>`, `<FormField.Control>`,
-   * `<FormField.Hint>`, `<FormField.Error>` from `@getloopscale/loopzero-ui`.
+   * `<FormField.Hint>`, `<FormField.Error>` from `loopzero-ui`.
    * Input inside `<FormField.Control>` should spread `useLoopZeroFieldRegister()`.
    */
   children: ReactNode

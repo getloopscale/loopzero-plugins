@@ -15,7 +15,7 @@ import { z } from 'zod'
 import { defineRoom } from '../src/define-room.js'
 import { createMemoryRealtimeProvider } from '../src/memory-provider.js'
 import { RealtimeRuntime } from '../src/internal/runtime.js'
-import type { SubscriptionCtx } from '@getloopscale/loopzero-sdk/subscription'
+import type { SubscriptionCtx } from 'loopzero-sdk/subscription'
 import { mountRealtime, type MountedSubscriptionCtx } from '../src/internal/server-integration.js'
 
 function makeCtx(
@@ -129,8 +129,8 @@ describe('MountedSubscriptionCtx', () => {
 })
 
 describe('sdk floor', () => {
-  it('the resolved @getloopscale/loopzero-sdk/subscription exports defineSubscription (README, server-integration)', async () => {
-    const mod = (await import('@getloopscale/loopzero-sdk/subscription')) as Record<string, unknown>
+  it('the resolved loopzero-sdk/subscription exports defineSubscription (README, server-integration)', async () => {
+    const mod = (await import('loopzero-sdk/subscription')) as Record<string, unknown>
     expect(typeof mod.defineSubscription).toBe('function')
   })
 })

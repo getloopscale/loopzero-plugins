@@ -1,9 +1,9 @@
-import { DiffViewer } from '@getloopscale/loopzero-ui'
+import { DiffViewer } from 'loopzero-ui'
 
 import type { ArtifactRendererProps } from './types.js'
 
 /**
- * DiffArtifact — delegates to `@getloopscale/loopzero-ui/DiffViewer` primitive.
+ * DiffArtifact — delegates to `loopzero-ui/DiffViewer` primitive.
  * Artifact's `hunks` shape is identical to `DiffHunk[]` (same id/header/lines
  * with kind+oldNumber+newNumber+content), so no adapter needed. T2.2 of
  * canvas-ecosystem-refactor.

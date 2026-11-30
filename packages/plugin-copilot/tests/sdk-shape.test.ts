@@ -4,7 +4,7 @@
  * `CopilotAgentLike` describes the stream this package consumes, and it is written by
  * hand rather than imported so a consumer can bring any agent. That freedom has a cost,
  * and the cost was paid once already: the type declared `usage?: { costUsd?: number }`
- * while `@getloopscale/loopzero-sdk` emitted `usage: { inputTokens, outputTokens }`, the runtime read
+ * while `loopzero-sdk` emitted `usage: { inputTokens, outputTokens }`, the runtime read
  * `costUsd`, and the spend ceiling of a self-triggering agent silently checked the
  * configured estimate for a whole release (#61).
  *
@@ -17,7 +17,7 @@
  * skipped by a runner that only counts `it()` blocks.
  */
 
-import type { StreamObjectEvent } from '@getloopscale/loopzero-sdk'
+import type { StreamObjectEvent } from 'loopzero-sdk'
 import { describe, expect, it } from 'vitest'
 import { z } from 'zod'
 
@@ -70,7 +70,7 @@ const sdkComplete: StreamObjectEvent<Answer> = {
   finishReason: 'tool_use',
 }
 
-describe('CopilotAgentLike accepts what @getloopscale/loopzero-sdk actually emits', () => {
+describe('CopilotAgentLike accepts what loopzero-sdk actually emits', () => {
   it('a real partial event fits the local union', () => {
     const accepted = acceptsSdkEvent(sdkPartial)
     expect(accepted.type).toBe('partial')

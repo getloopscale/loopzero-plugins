@@ -1,5 +1,5 @@
 /**
- * @getloopscale/loopzero-plugin-realtime — RealtimeRuntime (P#9 internal orchestrator).
+ * loopzero-plugin-realtime — RealtimeRuntime (P#9 internal orchestrator).
  *
  * Per ADR D3 (defineRoom factory) + D5 (G8 subscribe ONLY transport).
  *

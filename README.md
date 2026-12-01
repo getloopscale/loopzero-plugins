@@ -1,13 +1,35 @@
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/loopzero-logo-on-dark.svg">
-    <img src="./assets/loopzero-logo-on-light.svg" alt="LoopZero" height="40">
-  </picture>
+  <img src="./assets/loopzero-plugins-header.png" alt="LoopZero Plugins, sign-in, payments and more, plugged into your app. 11 packages: 3 sign-in providers and 8 plugins." width="100%">
 </p>
 
-# loopzero-plugins
+<h1 align="center">Sign-in, payments and more, plugged into your app.</h1>
 
-> Official first-party plugins for the [LoopZero](https://github.com/getloopscale/loopzero) framework.
+<p align="center">
+  First-party plugins for a <a href="https://github.com/getloopscale/loopzero">LoopZero</a> application: three sign-in providers and eight capability plugins.<br>
+  Canvas, copilot, real-time, a Drizzle database layer, e-mail, forms, payments and voice.<br>
+  They extend the app (routes, UI, devtools, CLI verbs). Installing one does nothing for an agent.
+</p>
+
+<p align="center">
+  <a href="#these-are-framework-plugins"><strong>Framework plugins</strong></a> ·
+  <a href="#status"><strong>Status</strong></a> ·
+  <a href="#how-to-propose-a-plugin"><strong>Propose a plugin</strong></a> ·
+  <a href="#versioning"><strong>Versioning</strong></a>
+</p>
+
+<p align="center">
+  <a href="./LICENSE"><img alt="License" src="https://img.shields.io/badge/license-Apache--2.0-C4E34F?style=flat-square&labelColor=111415"></a>
+  <a href="#status"><img alt="Status" src="https://img.shields.io/badge/status-beta-C4E34F?style=flat-square&labelColor=111415"></a>
+</p>
+
+<table>
+  <tr>
+    <td align="center"><strong>11</strong><br>packages</td>
+    <td align="center"><strong>3</strong><br>sign-in providers</td>
+    <td align="center"><strong>8</strong><br>capability plugins</td>
+    <td align="center"><strong>Apache-2.0</strong><br>open source</td>
+  </tr>
+</table>
 
 ## These are FRAMEWORK plugins
 

@@ -34,7 +34,7 @@ importers:
         version: 9.39.4
       loopzero:
         specifier: ^0.1.0
-        version: 0.1.0(f187e941323b0cba96250538783edb77)
+        version: 0.1.0(@swc/core@1.16.1)(@types/ws@8.18.1)(csstype@3.2.3)(loopzero-sdk@0.1.0(@types/ws@8.18.1)(ws@8.21.0))(react-dom@19.2.6(react@19.2.6))(react-router@7.18.2(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(react@19.2.6)(tsx@4.23.12)(typescript@5.9.3)(vite@7.3.7(@types/node@25.9.1)(tsx@4.23.12)(yaml@2.9.0))(vitest@4.1.8)(ws@8.21.0)(zod@4.4.3)
       madge:
         specifier: ^8
         version: 8.0.0(typescript@5.9.3)
@@ -79,7 +79,7 @@ importers:
         version: 3.5.13
       loopzero:
         specifier: ^0.1.0
-        version: 0.1.0(f187e941323b0cba96250538783edb77)
+        version: 0.1.0(@swc/core@1.16.1)(@types/ws@8.18.1)(csstype@3.2.3)(loopzero-sdk@0.1.0(@types/ws@8.18.1)(ws@8.21.0))(loopzero-ui@0.3.0(@types/react-dom@19.2.3(@types/react@19.2.15))(@types/react@19.2.15)(hast-util-sanitize@5.0.2)(hast-util-to-jsx-runtime@2.3.7)(mdast-util-from-markdown@2.1.0)(mdast-util-gfm@3.1.0)(mdast-util-to-hast@13.2.2)(micromark-extension-gfm@3.0.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(typescript@5.9.3)(unist-util-visit-parents@6.1.0)(unist-util-visit@5.2.0)(vite@7.3.7(@types/node@25.9.1)(tsx@4.23.12)(yaml@2.9.0))(yaml@2.9.0))(react-dom@19.2.6(react@19.2.6))(react-router@7.18.2(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(react@19.2.6)(tsx@4.23.12)(typescript@5.9.3)(vite@7.3.7(@types/node@25.9.1)(tsx@4.23.12)(yaml@2.9.0))(vitest@4.1.8(@types/node@25.9.1)(@vitest/coverage-v8@4.1.11)(happy-dom@20.9.0)(jsdom@29.1.1)(tsx@4.23.12)(yaml@2.9.0))(ws@8.21.0)(zod@4.4.3)
       loopzero-auth-github:
         specifier: workspace:*
         version: link:../packages/auth-github
@@ -139,7 +139,7 @@ importers:
     devDependencies:
       loopzero:
         specifier: ^0.1.0
-        version: 0.1.0(f187e941323b0cba96250538783edb77)
+        version: 0.1.0(@swc/core@1.16.1)(@types/ws@8.18.1)(csstype@3.2.3)(loopzero-sdk@0.1.0(@types/ws@8.18.1)(ws@8.21.0))(loopzero-ui@0.3.0(@types/react-dom@19.2.3(@types/react@19.2.15))(@types/react@19.2.15)(hast-util-sanitize@5.0.2)(hast-util-to-jsx-runtime@2.3.7)(mdast-util-from-markdown@2.1.0)(mdast-util-gfm@3.1.0)(mdast-util-to-hast@13.2.2)(micromark-extension-gfm@3.0.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(typescript@5.9.3)(unist-util-visit-parents@6.1.0)(unist-util-visit@5.2.0)(vite@7.3.7(@types/node@25.9.1)(tsx@4.23.12)(yaml@2.9.0))(yaml@2.9.0))(react-dom@19.2.6(react@19.2.6))(react-router@7.18.2(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(react@19.2.6)(tsx@4.23.12)(typescript@5.9.3)(vite@7.3.7(@types/node@25.9.1)(tsx@4.23.12)(yaml@2.9.0))(vitest@4.1.8(@types/node@25.9.1)(@vitest/coverage-v8@4.1.11)(happy-dom@20.9.0)(jsdom@29.1.1)(tsx@4.23.12)(yaml@2.9.0))(ws@8.21.0)(zod@4.4.3)
       loopzero-sdk:
         specifier: ^0.1.0
         version: 0.1.0(@types/ws@8.18.1)(better-sqlite3@11.10.0)(ws@8.21.0)
@@ -157,7 +157,7 @@ importers:
     devDependencies:
       loopzero:
         specifier: ^0.1.0
-        version: 0.1.0(f187e941323b0cba96250538783edb77)
+        version: 0.1.0(@swc/core@1.16.1)(@types/ws@8.18.1)(csstype@3.2.3)(loopzero-sdk@0.1.0(@types/ws@8.18.1)(ws@8.21.0))(loopzero-ui@0.3.0(@types/react-dom@19.2.3(@types/react@19.2.15))(@types/react@19.2.15)(hast-util-sanitize@5.0.2)(hast-util-to-jsx-runtime@2.3.7)(mdast-util-from-markdown@2.1.0)(mdast-util-gfm@3.1.0)(mdast-util-to-hast@13.2.2)(micromark-extension-gfm@3.0.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(typescript@5.9.3)(unist-util-visit-parents@6.1.0)(unist-util-visit@5.2.0)(vite@7.3.7(@types/node@25.9.1)(tsx@4.23.12)(yaml@2.9.0))(yaml@2.9.0))(react-dom@19.2.6(react@19.2.6))(react-router@7.18.2(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(react@19.2.6)(tsx@4.23.12)(typescript@5.9.3)(vite@7.3.7(@types/node@25.9.1)(tsx@4.23.12)(yaml@2.9.0))(vitest@4.1.8(@types/node@25.9.1)(@vitest/coverage-v8@4.1.11)(happy-dom@20.9.0)(jsdom@29.1.1)(tsx@4.23.12)(yaml@2.9.0))(ws@8.21.0)(zod@4.4.3)
       loopzero-sdk:
         specifier: ^0.1.0
         version: 0.1.0(@types/ws@8.18.1)(better-sqlite3@11.10.0)(ws@8.21.0)
@@ -184,7 +184,7 @@ importers:
         version: 0.45.2(@types/better-sqlite3@9.6.0)(better-sqlite3@11.10.0)
       loopzero:
         specifier: ^0.1.0
-        version: 0.1.0(7391e4c79eb0d8524fa869d4040c517d)
+        version: 0.1.0(@swc/core@1.16.1)(@types/ws@8.18.1)(better-sqlite3@11.10.0)(csstype@3.2.3)(loopzero-sdk@0.1.0(@types/ws@8.18.1)(better-sqlite3@11.10.0)(ws@8.21.0))(react-dom@19.2.6(react@19.2.6))(react-router@7.18.2(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(react@19.2.6)(tsx@4.23.12)(typescript@5.9.3)(vite@7.3.7(@types/node@25.9.1)(tsx@4.23.12)(yaml@2.9.0))(vitest@4.1.8(@types/node@25.9.1)(@vitest/coverage-v8@4.1.11)(happy-dom@20.9.0)(jsdom@29.1.1)(tsx@4.23.12)(yaml@2.9.0))(ws@8.21.0)(zod@4.4.3)
       loopzero-sdk:
         specifier: ^0.1.0
         version: 0.1.0(@types/ws@8.18.1)(better-sqlite3@11.10.0)(ws@8.21.0)
@@ -204,9 +204,6 @@ importers:
         specifier: ^3.16.0
         version: 3.16.0
     devDependencies:
-      '@getloopscale/ui':
-        specifier: ^0.38.0
-        version: 0.38.0(@types/react-dom@19.2.3(@types/react@19.2.15))(@types/react@19.2.15)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
       '@testing-library/jest-dom':
         specifier: ^6.6.0
         version: 6.9.1
@@ -239,13 +236,13 @@ importers:
         version: 25.0.1
       loopzero:
         specifier: ^0.1.0
-        version: 0.1.0(80228da45d14d45bb7a1ec927eaba645)
+        version: 0.1.0(@swc/core@1.16.1)(@types/ws@8.18.1)(better-sqlite3@11.10.0)(csstype@3.2.3)(loopzero-sdk@0.1.0(@types/ws@8.18.1)(better-sqlite3@11.10.0)(ws@8.21.0))(loopzero-ui@0.3.0(@types/react-dom@19.2.3(@types/react@19.2.15))(@types/react@19.2.15)(hast-util-sanitize@5.0.2)(hast-util-to-jsx-runtime@2.3.7)(mdast-util-from-markdown@2.1.0)(mdast-util-gfm@3.1.0)(mdast-util-to-hast@13.2.2)(micromark-extension-gfm@3.0.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(typescript@5.9.3)(unist-util-visit-parents@6.1.0)(unist-util-visit@5.2.0)(vite@7.3.7(@types/node@25.9.1)(tsx@4.23.12)(yaml@2.9.0))(yaml@2.9.0))(react-dom@19.2.6(react@19.2.6))(react-router@7.18.2(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(react@19.2.6)(tsx@4.23.12)(typescript@5.9.3)(vite@7.3.7(@types/node@25.9.1)(tsx@4.23.12)(yaml@2.9.0))(vitest@4.1.8(@types/node@25.9.1)(@vitest/coverage-v8@4.1.11)(happy-dom@20.9.0)(jsdom@25.0.1)(tsx@4.23.12)(yaml@2.9.0))(ws@8.21.0)(zod@4.4.3)
       loopzero-http:
         specifier: ^0.1.0
         version: 0.1.0(@swc/core@1.16.1)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(reflect-metadata@0.2.2)(zod@4.4.3)
       loopzero-ui:
-        specifier: ^0.1.0
-        version: 0.1.0(@getloopscale/ui@0.38.0(@types/react-dom@19.2.3(@types/react@19.2.15))(@types/react@19.2.15)(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(@types/react-dom@19.2.3(@types/react@19.2.15))(@types/react@19.2.15)(hast-util-sanitize@5.0.2)(hast-util-to-jsx-runtime@2.3.7)(mdast-util-from-markdown@2.1.0)(mdast-util-gfm@3.1.0)(mdast-util-to-hast@13.2.2)(micromark-extension-gfm@3.0.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(typescript@5.9.3)(unist-util-visit-parents@6.1.0)(unist-util-visit@5.2.0)(vite@7.3.7(@types/node@25.9.1)(tsx@4.23.12)(yaml@2.9.0))(yaml@2.9.0)
+        specifier: ^0.3.0
+        version: 0.3.0(@types/react-dom@19.2.3(@types/react@19.2.15))(@types/react@19.2.15)(hast-util-sanitize@5.0.2)(hast-util-to-jsx-runtime@2.3.7)(mdast-util-from-markdown@2.1.0)(mdast-util-gfm@3.1.0)(mdast-util-to-hast@13.2.2)(micromark-extension-gfm@3.0.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(typescript@5.9.3)(unist-util-visit-parents@6.1.0)(unist-util-visit@5.2.0)(vite@7.3.7(@types/node@25.9.1)(tsx@4.23.12)(yaml@2.9.0))(yaml@2.9.0)
       mdast-util-from-markdown:
         specifier: ^2.0.0
         version: 2.1.0
@@ -296,7 +293,7 @@ importers:
         version: 25.0.1
       loopzero:
         specifier: ^0.1.0
-        version: 0.1.0(0f24ae9c9be2146adb0028decce6b9f7)
+        version: 0.1.0(@swc/core@1.16.1)(@types/ws@8.18.1)(csstype@3.2.3)(loopzero-sdk@0.1.0(@types/ws@8.18.1)(ws@8.21.0))(react-dom@19.2.6(react@19.2.6))(react-router@7.18.2(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(react@19.2.6)(tsx@4.23.12)(typescript@5.9.3)(vite@7.3.7(@types/node@22.19.19)(tsx@4.23.12)(yaml@2.9.0))(vitest@4.1.8(@types/node@22.19.19)(@vitest/coverage-v8@4.1.11)(happy-dom@20.9.0)(jsdom@25.0.1)(tsx@4.23.12)(yaml@2.9.0))(ws@8.21.0)(zod@4.4.3)
       loopzero-plugin-realtime:
         specifier: workspace:*
         version: link:../plugin-realtime
@@ -341,7 +338,7 @@ importers:
         version: 0.45.2(@types/better-sqlite3@9.6.0)(better-sqlite3@11.10.0)
       loopzero:
         specifier: ^0.1.0
-        version: 0.1.0(ba2e25507bcd038d59da543a26bb1fdb)
+        version: 0.1.0(@swc/core@1.16.1)(@types/ws@8.18.1)(better-sqlite3@11.10.0)(csstype@3.2.3)(loopzero-sdk@0.1.0(@types/ws@8.18.1)(better-sqlite3@11.10.0)(ws@8.21.0))(react-dom@19.2.6(react@19.2.6))(react-router@7.18.2(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(react@19.2.6)(tsx@4.23.12)(typescript@5.9.3)(vite@7.3.7(@types/node@22.19.19)(tsx@4.23.12)(yaml@2.9.0))(vitest@4.1.8(@types/node@22.19.19)(@vitest/coverage-v8@4.1.11)(happy-dom@20.9.0)(jsdom@29.1.1)(tsx@4.23.12)(yaml@2.9.0))(ws@8.21.0)(zod@4.4.3)
       tsup:
         specifier: ^8.5.0
         version: 8.5.1(@swc/core@1.16.1)(postcss@8.5.26)(tsx@4.23.12)(typescript@5.9.3)(yaml@2.9.0)
@@ -359,7 +356,7 @@ importers:
         version: 22.19.19
       loopzero:
         specifier: ^0.1.0
-        version: 0.1.0(4d94dbd107a5f1084aef5c03217424d7)
+        version: 0.1.0(@swc/core@1.16.1)(@types/ws@8.18.1)(csstype@3.2.3)(loopzero-sdk@0.1.0(@types/ws@8.18.1)(ws@8.21.0))(react-dom@19.2.6(react@19.2.6))(react-router@7.18.2(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(react@19.2.6)(tsx@4.23.12)(typescript@5.9.3)(vite@7.3.7(@types/node@22.19.19)(tsx@4.23.12)(yaml@2.9.0))(vitest@4.1.8(@types/node@22.19.19)(@vitest/coverage-v8@4.1.11)(happy-dom@20.9.0)(jsdom@29.1.1)(tsx@4.23.12)(yaml@2.9.0))(ws@8.21.0)(zod@4.4.3)
       loopzero-auth-magic-link:
         specifier: workspace:^
         version: link:../auth-magic-link
@@ -382,9 +379,6 @@ importers:
         specifier: ^5.0.0
         version: 5.4.0(react-hook-form@7.77.0(react@19.2.6))
     devDependencies:
-      '@getloopscale/ui':
-        specifier: ^0.38.0
-        version: 0.38.0(@types/react-dom@19.2.3(@types/react@19.2.15))(@types/react@19.2.15)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
       '@testing-library/react':
         specifier: ^16.1.0
         version: 16.3.2(@testing-library/dom@10.4.1)(@types/react-dom@19.2.3(@types/react@19.2.15))(@types/react@19.2.15)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
@@ -396,10 +390,10 @@ importers:
         version: 20.9.0
       loopzero:
         specifier: ^0.1.0
-        version: 0.1.0(f187e941323b0cba96250538783edb77)
+        version: 0.1.0(@swc/core@1.16.1)(@types/ws@8.18.1)(csstype@3.2.3)(loopzero-sdk@0.1.0(@types/ws@8.18.1)(ws@8.21.0))(loopzero-ui@0.3.0(@types/react-dom@19.2.3(@types/react@19.2.15))(@types/react@19.2.15)(hast-util-sanitize@5.0.2)(hast-util-to-jsx-runtime@2.3.7)(mdast-util-from-markdown@2.1.0)(mdast-util-gfm@3.1.0)(mdast-util-to-hast@13.2.2)(micromark-extension-gfm@3.0.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(typescript@5.9.3)(unist-util-visit-parents@6.1.0)(unist-util-visit@5.2.0)(vite@7.3.7(@types/node@25.9.1)(tsx@4.23.12)(yaml@2.9.0))(yaml@2.9.0))(react-dom@19.2.6(react@19.2.6))(react-router@7.18.2(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(react@19.2.6)(tsx@4.23.12)(typescript@5.9.3)(vite@7.3.7(@types/node@25.9.1)(tsx@4.23.12)(yaml@2.9.0))(vitest@4.1.8(@types/node@25.9.1)(@vitest/coverage-v8@4.1.11)(happy-dom@20.9.0)(jsdom@29.1.1)(tsx@4.23.12)(yaml@2.9.0))(ws@8.21.0)(zod@4.4.3)
       loopzero-ui:
-        specifier: ^0.1.0
-        version: 0.1.0(@getloopscale/ui@0.38.0(@types/react-dom@19.2.3(@types/react@19.2.15))(@types/react@19.2.15)(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(@types/react-dom@19.2.3(@types/react@19.2.15))(@types/react@19.2.15)(hast-util-sanitize@5.0.2)(hast-util-to-jsx-runtime@2.3.7)(mdast-util-from-markdown@2.1.0)(mdast-util-gfm@3.1.0)(mdast-util-to-hast@13.2.2)(micromark-extension-gfm@3.0.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(typescript@5.9.3)(unist-util-visit-parents@6.1.0)(unist-util-visit@5.2.0)(vite@7.3.7(@types/node@25.9.1)(tsx@4.23.12)(yaml@2.9.0))(yaml@2.9.0)
+        specifier: ^0.3.0
+        version: 0.3.0(@types/react-dom@19.2.3(@types/react@19.2.15))(@types/react@19.2.15)(hast-util-sanitize@5.0.2)(hast-util-to-jsx-runtime@2.3.7)(mdast-util-from-markdown@2.1.0)(mdast-util-gfm@3.1.0)(mdast-util-to-hast@13.2.2)(micromark-extension-gfm@3.0.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(typescript@5.9.3)(unist-util-visit-parents@6.1.0)(unist-util-visit@5.2.0)(vite@7.3.7(@types/node@25.9.1)(tsx@4.23.12)(yaml@2.9.0))(yaml@2.9.0)
       react:
         specifier: ^19.0.0
         version: 19.2.6
@@ -432,7 +426,7 @@ importers:
         version: 22.19.19
       loopzero:
         specifier: ^0.1.0
-        version: 0.1.0(4d94dbd107a5f1084aef5c03217424d7)
+        version: 0.1.0(@swc/core@1.16.1)(@types/ws@8.18.1)(csstype@3.2.3)(loopzero-sdk@0.1.0(@types/ws@8.18.1)(ws@8.21.0))(react-dom@19.2.6(react@19.2.6))(react-router@7.18.2(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(react@19.2.6)(tsx@4.23.12)(typescript@5.9.3)(vite@7.3.7(@types/node@22.19.19)(tsx@4.23.12)(yaml@2.9.0))(vitest@4.1.8(@types/node@22.19.19)(@vitest/coverage-v8@4.1.11)(happy-dom@20.9.0)(jsdom@29.1.1)(tsx@4.23.12)(yaml@2.9.0))(ws@8.21.0)(zod@4.4.3)
       loopzero-http:
         specifier: ^0.1.0
         version: 0.1.0(@swc/core@1.16.1)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(reflect-metadata@0.2.2)(zod@4.4.3)
@@ -537,7 +531,7 @@ importers:
         version: 25.0.1
       loopzero:
         specifier: ^0.1.0
-        version: 0.1.0(44ecfdcbbf04a8b6f1c344ec8770ec26)
+        version: 0.1.0(@swc/core@1.16.1)(@types/ws@8.18.1)(csstype@3.2.3)(loopzero-sdk@0.1.0(@types/ws@8.18.1)(ws@8.21.0))(react-dom@19.2.6(react@19.2.6))(react-router@7.18.2(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(react@19.2.6)(tsx@4.23.12)(typescript@5.9.3)(vite@7.3.7(@types/node@25.9.1)(tsx@4.23.12)(yaml@2.9.0))(vitest@4.1.8(@types/node@25.9.1)(@vitest/coverage-v8@4.1.11)(happy-dom@20.9.0)(jsdom@25.0.1)(tsx@4.23.12)(yaml@2.9.0))(ws@8.21.0)(zod@4.4.3)
       loopzero-http:
         specifier: ^0.1.0
         version: 0.1.0(@swc/core@1.16.1)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(reflect-metadata@0.2.2)(zod@4.4.3)
@@ -1419,13 +1413,6 @@ packages:
   '@floating-ui/utils@0.2.11':
     resolution: {integrity: sha512-RiB/yIh78pcIxl6lLMG0CgBXAZ2Y0eVHqMPYugu+9U0AeT6YBeiJpf7lbdJNIugFP5SIjwNRgo4DhR1Qxi26Gg==}
 
-  '@getloopscale/ui@0.38.0':
-    resolution: {integrity: sha512-15T/wUgVuL9eQdDGYE2hkxUTQ0Hk7YcjDg674102HiLtiFv6/bOxjoyiQlOWl3PqdZtmYPO6geB12BiutglVSw==}
-    engines: {node: '>=20'}
-    peerDependencies:
-      react: '>=18'
-      react-dom: '>=18'
-
   '@hookform/resolvers@5.4.0':
     resolution: {integrity: sha512-EIsqr/t/qbinPIhGjMdtvutIN1Kk4uwbROE9/UQ93CAVGR7GkA7Y92+fX80OzXi/OB67jVFYwKGO1WzkxmkFZw==}
     peerDependencies:
@@ -1518,19 +1505,6 @@ packages:
 
   '@radix-ui/react-arrow@1.1.7':
     resolution: {integrity: sha512-F+M1tLhO+mlQaOWspE8Wstg+z6PwxwRd8oQ8IXceWz92kfAmalTRf0EjrouQeo7QssEPfCn05B4Ihs1K9WQ/7w==}
-    peerDependencies:
-      '@types/react': '*'
-      '@types/react-dom': '*'
-      react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
-      react-dom: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
-    peerDependenciesMeta:
-      '@types/react':
-        optional: true
-      '@types/react-dom':
-        optional: true
-
-  '@radix-ui/react-avatar@1.2.6':
-    resolution: {integrity: sha512-4ULOTJ/mqy2hT9GlWa/MFHxHSvH3nJzHnZM1waNsc5Bonv7i70aNenghXmD97S6OJ81ekXONGGt4nT1r0PfEdA==}
     peerDependencies:
       '@types/react': '*'
       '@types/react-dom': '*'
@@ -1918,34 +1892,8 @@ packages:
       '@types/react-dom':
         optional: true
 
-  '@radix-ui/react-scroll-area@1.2.18':
-    resolution: {integrity: sha512-Zn5Cd171wxsO3Dfg8HaW6RifTb9CYTKQJHs/G4+LN1GfmJpaQMZQyQxMprVPHpaz7QY4l9BxK2JwQuzHsXC8nA==}
-    peerDependencies:
-      '@types/react': '*'
-      '@types/react-dom': '*'
-      react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
-      react-dom: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
-    peerDependenciesMeta:
-      '@types/react':
-        optional: true
-      '@types/react-dom':
-        optional: true
-
   '@radix-ui/react-select@2.3.7':
     resolution: {integrity: sha512-WFGImkmbzcfxeIwq/+4HvRN0pizBwbwQUED4I13ezQsDdfl38ZntN6TmR8XaSzPBqoCToe8rF75j6NPNDSzhbg==}
-    peerDependencies:
-      '@types/react': '*'
-      '@types/react-dom': '*'
-      react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
-      react-dom: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
-    peerDependenciesMeta:
-      '@types/react':
-        optional: true
-      '@types/react-dom':
-        optional: true
-
-  '@radix-ui/react-slider@1.4.7':
-    resolution: {integrity: sha512-mTSLf1GC/C0moWjTbvCM6Qn/gBjvlFt1azuWF2v7MN5C3Zq2U2J2lN3ZEYkpujuOU5Ro7A28wkviSxaKnG0BYg==}
     peerDependencies:
       '@types/react': '*'
       '@types/react-dom': '*'
@@ -1977,19 +1925,6 @@ packages:
 
   '@radix-ui/react-switch@1.3.7':
     resolution: {integrity: sha512-48tB/4dn2UVLBCYhTu9AuR63IHl73l/qLbLgxd86noTUor4/K4LFDAcYjK+isP5313qxaFpjPVogE7+Y0/V3Kw==}
-    peerDependencies:
-      '@types/react': '*'
-      '@types/react-dom': '*'
-      react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
-      react-dom: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
-    peerDependenciesMeta:
-      '@types/react':
-        optional: true
-      '@types/react-dom':
-        optional: true
-
-  '@radix-ui/react-tabs@1.1.21':
-    resolution: {integrity: sha512-UKxJlZid7FVtsk/WTxj4i4uSEgj2Au+KBbS7SQyTlzMhhn+86Cz3tISZdTa87bfEfcuvZezf2ZsxD4xuEKtkog==}
     peerDependencies:
       '@types/react': '*'
       '@types/react-dom': '*'
@@ -3083,12 +3018,6 @@ packages:
     resolution: {integrity: sha512-eYm0QWBtUrBWZWG0d386OGAw16Z995PiOVo2B7bjWSbHedGl5e0ZWaq65kOGgUSNesEIDkB9ISbTg/JK9dhCZA==}
     engines: {node: '>=6'}
 
-  cmdk@1.1.1:
-    resolution: {integrity: sha512-Vsv7kFaXm+ptHDMZ7izaRsP70GgrW9NBNGswt9OZaVBLlE0SNpDq8eu/VGXyF9r7M0azK3Wy7OlYXsuyYLFzHg==}
-    peerDependencies:
-      react: ^18 || ^19 || ^19.0.0-rc
-      react-dom: ^18 || ^19 || ^19.0.0-rc
-
   color-convert@2.0.1:
     resolution: {integrity: sha512-RRECPsj7iu/xb5oKYcsFHSppFNnsj/52OVTRKb4zP5onXwVF3zVmmToNcOfGC+CRDpfK/U584fMg38ZHCaElKQ==}
     engines: {node: '>=7.0.0'}
@@ -3307,8 +3236,8 @@ packages:
     resolution: {integrity: sha512-cgwlv/1iFQiFnU96XXgROh8xTeetsnJiDsTc7TYCLFd9+/WNkIqPTxiM/8pSd8VIrhXGTf1Ny1q1hquVqDJB5w==}
     engines: {node: '>= 4'}
 
-  dompurify@3.4.17:
-    resolution: {integrity: sha512-B/pSlYVHQ58kqISD/yDjuJ1yfzI34m1gF4lAod2bwSRhiN4K5Cl3H8Af7hqB2PmTL911tdEudnnXn5FnhRoz0w==}
+  dompurify@3.5.1:
+    resolution: {integrity: sha512-9fRTM0QJhaSDzR2y4Ym59AW3J3wvNIsQrFQmDilCsExEA/Daks2t5UXh75tE38PB7v8S2/3+JP1UT89Zo9YvEg==}
 
   domutils@3.2.2:
     resolution: {integrity: sha512-6kZKyUajlDuqlHKVX1w7gyslj9MPIXzIFiz/rGu35uC1wMi+kMhQwGhl4lt9unC9Vb9INnY9Z3/ZA3+FhASLaw==}
@@ -4165,11 +4094,10 @@ packages:
       ws:
         optional: true
 
-  loopzero-ui@0.1.0:
-    resolution: {integrity: sha512-L3d7oK2FGpVKmwWA5z2abOG4U8Nn/atmiZAvmgKJc1uEfmjJAGuhqvQ0lqpWDWWUV4N7syym9vBKpZyBm4rWfw==}
+  loopzero-ui@0.3.0:
+    resolution: {integrity: sha512-2/BrPW3qhgUiiXFO8jn9MY8BqxOvMiaFYEIzdhhqXSoxTvudtgjjjpASWbma1LMUuoEL4HfrNXVHwCi81r5ZQQ==}
     engines: {node: '>=22.12.0', pnpm: '>=10.34.1'}
     peerDependencies:
-      '@getloopscale/ui': '>=0.37.1 <1'
       '@tailwindcss/vite': ^4.0.0
       hast-util-from-html: ^2.0.0
       hast-util-sanitize: ^5.0.0
@@ -4822,6 +4750,16 @@ packages:
     peerDependencies:
       '@types/react': '*'
       react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0 || ^19.0.0-rc
+    peerDependenciesMeta:
+      '@types/react':
+        optional: true
+
+  react-resizable-panels@4.27.2:
+    resolution: {integrity: sha512-WpkTZZsBCbQxi9/gkBoKgb7QmJO6g4AYGyzm0b45DI0/zQmfinejFy7vIbPZmaDLUmcwRCPfPOQ+Lj869SNTng==}
+    peerDependencies:
+      '@types/react': ^18.2.6 || ^19.0.0
+      react: ^18.0.0 || ^19.0.0
+      react-dom: ^18.0.0 || ^19.0.0
     peerDependenciesMeta:
       '@types/react':
         optional: true
@@ -6223,36 +6161,6 @@ snapshots:
 
   '@floating-ui/utils@0.2.11': {}
 
-  '@getloopscale/ui@0.38.0(@types/react-dom@19.2.3(@types/react@19.2.15))(@types/react@19.2.15)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)':
-    dependencies:
-      '@radix-ui/react-avatar': 1.2.6(@types/react-dom@19.2.3(@types/react@19.2.15))(@types/react@19.2.15)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
-      '@radix-ui/react-checkbox': 1.3.11(@types/react-dom@19.2.3(@types/react@19.2.15))(@types/react@19.2.15)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
-      '@radix-ui/react-dialog': 1.1.23(@types/react-dom@19.2.3(@types/react@19.2.15))(@types/react@19.2.15)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
-      '@radix-ui/react-dropdown-menu': 2.1.16(@types/react-dom@19.2.3(@types/react@19.2.15))(@types/react@19.2.15)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
-      '@radix-ui/react-label': 2.1.15(@types/react-dom@19.2.3(@types/react@19.2.15))(@types/react@19.2.15)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
-      '@radix-ui/react-radio-group': 1.4.7(@types/react-dom@19.2.3(@types/react@19.2.15))(@types/react@19.2.15)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
-      '@radix-ui/react-scroll-area': 1.2.18(@types/react-dom@19.2.3(@types/react@19.2.15))(@types/react@19.2.15)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
-      '@radix-ui/react-select': 2.3.7(@types/react-dom@19.2.3(@types/react@19.2.15))(@types/react@19.2.15)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
-      '@radix-ui/react-slider': 1.4.7(@types/react-dom@19.2.3(@types/react@19.2.15))(@types/react@19.2.15)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
-      '@radix-ui/react-slot': 1.3.3(@types/react@19.2.15)(react@19.2.6)
-      '@radix-ui/react-switch': 1.3.7(@types/react-dom@19.2.3(@types/react@19.2.15))(@types/react@19.2.15)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
-      '@radix-ui/react-tabs': 1.1.21(@types/react-dom@19.2.3(@types/react@19.2.15))(@types/react@19.2.15)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
-      '@radix-ui/react-toast': 1.2.23(@types/react-dom@19.2.3(@types/react@19.2.15))(@types/react@19.2.15)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
-      '@radix-ui/react-tooltip': 1.2.16(@types/react-dom@19.2.3(@types/react@19.2.15))(@types/react@19.2.15)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
-      '@tanstack/react-virtual': 3.14.9(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
-      class-variance-authority: 0.7.1
-      clsx: 2.1.1
-      cmdk: 1.1.1(@types/react-dom@19.2.3(@types/react@19.2.15))(@types/react@19.2.15)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
-      lucide-react: 0.471.2(react@19.2.6)
-      react: 19.2.6
-      react-dom: 19.2.6(react@19.2.6)
-      tailwind-merge: 2.6.1
-      tailwindcss-animate: 1.0.7
-    transitivePeerDependencies:
-      - '@types/react'
-      - '@types/react-dom'
-      - tailwindcss
-
   '@hookform/resolvers@5.4.0(react-hook-form@7.77.0(react@19.2.6))':
     dependencies:
       '@standard-schema/utils': 0.3.0
@@ -6346,20 +6254,6 @@ snapshots:
   '@radix-ui/react-arrow@1.1.7(@types/react-dom@19.2.3(@types/react@19.2.15))(@types/react@19.2.15)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)':
     dependencies:
       '@radix-ui/react-primitive': 2.1.3(@types/react-dom@19.2.3(@types/react@19.2.15))(@types/react@19.2.15)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
-      react: 19.2.6
-      react-dom: 19.2.6(react@19.2.6)
-    optionalDependencies:
-      '@types/react': 19.2.15
-      '@types/react-dom': 19.2.3(@types/react@19.2.15)
-
-  '@radix-ui/react-avatar@1.2.6(@types/react-dom@19.2.3(@types/react@19.2.15))(@types/react@19.2.15)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)':
-    dependencies:
-      '@radix-ui/primitive': 1.1.7
-      '@radix-ui/react-context': 1.2.2(@types/react@19.2.15)(react@19.2.6)
-      '@radix-ui/react-primitive': 2.1.10(@types/react-dom@19.2.3(@types/react@19.2.15))(@types/react@19.2.15)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
-      '@radix-ui/react-use-callback-ref': 1.1.4(@types/react@19.2.15)(react@19.2.6)
-      '@radix-ui/react-use-is-hydrated': 0.1.3(@types/react@19.2.15)(react@19.2.6)
-      '@radix-ui/react-use-layout-effect': 1.1.4(@types/react@19.2.15)(react@19.2.6)
       react: 19.2.6
       react-dom: 19.2.6(react@19.2.6)
     optionalDependencies:
@@ -6734,23 +6628,6 @@ snapshots:
       '@types/react': 19.2.15
       '@types/react-dom': 19.2.3(@types/react@19.2.15)
 
-  '@radix-ui/react-scroll-area@1.2.18(@types/react-dom@19.2.3(@types/react@19.2.15))(@types/react@19.2.15)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)':
-    dependencies:
-      '@radix-ui/number': 1.1.3
-      '@radix-ui/primitive': 1.1.7
-      '@radix-ui/react-compose-refs': 1.1.5(@types/react@19.2.15)(react@19.2.6)
-      '@radix-ui/react-context': 1.2.2(@types/react@19.2.15)(react@19.2.6)
-      '@radix-ui/react-direction': 1.1.4(@types/react@19.2.15)(react@19.2.6)
-      '@radix-ui/react-presence': 1.1.10(@types/react-dom@19.2.3(@types/react@19.2.15))(@types/react@19.2.15)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
-      '@radix-ui/react-primitive': 2.1.10(@types/react-dom@19.2.3(@types/react@19.2.15))(@types/react@19.2.15)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
-      '@radix-ui/react-use-callback-ref': 1.1.4(@types/react@19.2.15)(react@19.2.6)
-      '@radix-ui/react-use-layout-effect': 1.1.4(@types/react@19.2.15)(react@19.2.6)
-      react: 19.2.6
-      react-dom: 19.2.6(react@19.2.6)
-    optionalDependencies:
-      '@types/react': 19.2.15
-      '@types/react-dom': 19.2.3(@types/react@19.2.15)
-
   '@radix-ui/react-select@2.3.7(@types/react-dom@19.2.3(@types/react@19.2.15))(@types/react@19.2.15)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)':
     dependencies:
       '@radix-ui/number': 1.1.3
@@ -6781,25 +6658,6 @@ snapshots:
       '@types/react': 19.2.15
       '@types/react-dom': 19.2.3(@types/react@19.2.15)
 
-  '@radix-ui/react-slider@1.4.7(@types/react-dom@19.2.3(@types/react@19.2.15))(@types/react@19.2.15)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)':
-    dependencies:
-      '@radix-ui/number': 1.1.3
-      '@radix-ui/primitive': 1.1.7
-      '@radix-ui/react-collection': 1.1.15(@types/react-dom@19.2.3(@types/react@19.2.15))(@types/react@19.2.15)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
-      '@radix-ui/react-compose-refs': 1.1.5(@types/react@19.2.15)(react@19.2.6)
-      '@radix-ui/react-context': 1.2.2(@types/react@19.2.15)(react@19.2.6)
-      '@radix-ui/react-direction': 1.1.4(@types/react@19.2.15)(react@19.2.6)
-      '@radix-ui/react-primitive': 2.1.10(@types/react-dom@19.2.3(@types/react@19.2.15))(@types/react@19.2.15)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
-      '@radix-ui/react-use-controllable-state': 1.2.6(@types/react@19.2.15)(react@19.2.6)
-      '@radix-ui/react-use-layout-effect': 1.1.4(@types/react@19.2.15)(react@19.2.6)
-      '@radix-ui/react-use-previous': 1.1.4(@types/react@19.2.15)(react@19.2.6)
-      '@radix-ui/react-use-size': 1.1.4(@types/react@19.2.15)(react@19.2.6)
-      react: 19.2.6
-      react-dom: 19.2.6(react@19.2.6)
-    optionalDependencies:
-      '@types/react': 19.2.15
-      '@types/react-dom': 19.2.3(@types/react@19.2.15)
-
   '@radix-ui/react-slot@1.2.3(@types/react@19.2.15)(react@19.2.6)':
     dependencies:
       '@radix-ui/react-compose-refs': 1.1.2(@types/react@19.2.15)(react@19.2.6)
@@ -6822,22 +6680,6 @@ snapshots:
       '@radix-ui/react-primitive': 2.1.10(@types/react-dom@19.2.3(@types/react@19.2.15))(@types/react@19.2.15)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
       '@radix-ui/react-use-controllable-state': 1.2.6(@types/react@19.2.15)(react@19.2.6)
       '@radix-ui/react-use-size': 1.1.4(@types/react@19.2.15)(react@19.2.6)
-      react: 19.2.6
-      react-dom: 19.2.6(react@19.2.6)
-    optionalDependencies:
-      '@types/react': 19.2.15
-      '@types/react-dom': 19.2.3(@types/react@19.2.15)
-
-  '@radix-ui/react-tabs@1.1.21(@types/react-dom@19.2.3(@types/react@19.2.15))(@types/react@19.2.15)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)':
-    dependencies:
-      '@radix-ui/primitive': 1.1.7
-      '@radix-ui/react-context': 1.2.2(@types/react@19.2.15)(react@19.2.6)
-      '@radix-ui/react-direction': 1.1.4(@types/react@19.2.15)(react@19.2.6)
-      '@radix-ui/react-id': 1.1.4(@types/react@19.2.15)(react@19.2.6)
-      '@radix-ui/react-presence': 1.1.10(@types/react-dom@19.2.3(@types/react@19.2.15))(@types/react@19.2.15)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
-      '@radix-ui/react-primitive': 2.1.10(@types/react-dom@19.2.3(@types/react@19.2.15))(@types/react@19.2.15)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
-      '@radix-ui/react-roving-focus': 1.1.19(@types/react-dom@19.2.3(@types/react@19.2.15))(@types/react@19.2.15)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
-      '@radix-ui/react-use-controllable-state': 1.2.6(@types/react@19.2.15)(react@19.2.6)
       react: 19.2.6
       react-dom: 19.2.6(react@19.2.6)
     optionalDependencies:
@@ -7799,18 +7641,6 @@ snapshots:
 
   clsx@2.1.1: {}
 
-  cmdk@1.1.1(@types/react-dom@19.2.3(@types/react@19.2.15))(@types/react@19.2.15)(react-dom@19.2.6(react@19.2.6))(react@19.2.6):
-    dependencies:
-      '@radix-ui/react-compose-refs': 1.1.5(@types/react@19.2.15)(react@19.2.6)
-      '@radix-ui/react-dialog': 1.1.23(@types/react-dom@19.2.3(@types/react@19.2.15))(@types/react@19.2.15)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
-      '@radix-ui/react-id': 1.1.4(@types/react@19.2.15)(react@19.2.6)
-      '@radix-ui/react-primitive': 2.1.10(@types/react-dom@19.2.3(@types/react@19.2.15))(@types/react@19.2.15)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
-      react: 19.2.6
-      react-dom: 19.2.6(react@19.2.6)
-    transitivePeerDependencies:
-      - '@types/react'
-      - '@types/react-dom'
-
   color-convert@2.0.1:
     dependencies:
       color-name: 1.1.4
@@ -8013,7 +7843,7 @@ snapshots:
     dependencies:
       domelementtype: 2.3.0
 
-  dompurify@3.4.17:
+  dompurify@3.5.1:
     optionalDependencies:
       '@types/trusted-types': 2.0.7
 
@@ -8658,7 +8488,7 @@ snapshots:
 
   isomorphic-dompurify@3.16.0:
     dependencies:
-      dompurify: 3.4.17
+      dompurify: 3.5.1
       jsdom: 29.1.1
     transitivePeerDependencies:
       - '@noble/hashes'
@@ -9098,45 +8928,25 @@ snapshots:
       better-sqlite3: 11.10.0
       ws: 8.21.0
 
-  loopzero-ui@0.1.0(@getloopscale/ui@0.38.0(@types/react-dom@19.2.3(@types/react@19.2.15))(@types/react@19.2.15)(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(@types/react-dom@19.2.3(@types/react@19.2.15))(@types/react@19.2.15)(hast-util-sanitize@5.0.2)(hast-util-to-jsx-runtime@2.3.7)(mdast-util-from-markdown@2.1.0)(mdast-util-gfm@3.1.0)(mdast-util-to-hast@13.2.2)(micromark-extension-gfm@3.0.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(typescript@5.9.3)(unist-util-visit-parents@6.1.0)(unist-util-visit@5.2.0)(vite@7.3.7(@types/node@22.19.19)(tsx@4.23.12)(yaml@2.9.0))(yaml@2.9.0):
+  loopzero-ui@0.3.0(@types/react-dom@19.2.3(@types/react@19.2.15))(@types/react@19.2.15)(hast-util-sanitize@5.0.2)(hast-util-to-jsx-runtime@2.3.7)(mdast-util-from-markdown@2.1.0)(mdast-util-gfm@3.1.0)(mdast-util-to-hast@13.2.2)(micromark-extension-gfm@3.0.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(typescript@5.9.3)(unist-util-visit-parents@6.1.0)(unist-util-visit@5.2.0)(vite@7.3.7(@types/node@25.9.1)(tsx@4.23.12)(yaml@2.9.0))(yaml@2.9.0):
     dependencies:
-      '@getloopscale/ui': 0.38.0(@types/react-dom@19.2.3(@types/react@19.2.15))(@types/react@19.2.15)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
+      '@radix-ui/react-checkbox': 1.3.11(@types/react-dom@19.2.3(@types/react@19.2.15))(@types/react@19.2.15)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
+      '@radix-ui/react-dialog': 1.1.23(@types/react-dom@19.2.3(@types/react@19.2.15))(@types/react@19.2.15)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
       '@radix-ui/react-dropdown-menu': 2.1.16(@types/react-dom@19.2.3(@types/react@19.2.15))(@types/react@19.2.15)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
+      '@radix-ui/react-label': 2.1.15(@types/react-dom@19.2.3(@types/react@19.2.15))(@types/react@19.2.15)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
+      '@radix-ui/react-radio-group': 1.4.7(@types/react-dom@19.2.3(@types/react@19.2.15))(@types/react@19.2.15)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
+      '@radix-ui/react-select': 2.3.7(@types/react-dom@19.2.3(@types/react@19.2.15))(@types/react@19.2.15)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
+      '@radix-ui/react-slot': 1.3.3(@types/react@19.2.15)(react@19.2.6)
+      '@radix-ui/react-switch': 1.3.7(@types/react-dom@19.2.3(@types/react@19.2.15))(@types/react@19.2.15)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
+      '@radix-ui/react-toast': 1.2.23(@types/react-dom@19.2.3(@types/react@19.2.15))(@types/react@19.2.15)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
+      '@radix-ui/react-tooltip': 1.2.16(@types/react-dom@19.2.3(@types/react@19.2.15))(@types/react@19.2.15)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
+      '@tanstack/react-virtual': 3.14.9(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
       class-variance-authority: 0.7.1
       clsx: 2.1.1
       lucide-react: 0.471.2(react@19.2.6)
       react: 19.2.6
       react-dom: 19.2.6(react@19.2.6)
-      tailwind-merge: 2.6.1
-      tailwindcss-animate: 1.0.7
-      valibot: 1.4.2(typescript@5.9.3)
-      zod: 4.4.3
-    optionalDependencies:
-      hast-util-sanitize: 5.0.2
-      hast-util-to-jsx-runtime: 2.3.7
-      mdast-util-from-markdown: 2.1.0
-      mdast-util-gfm: 3.1.0
-      mdast-util-to-hast: 13.2.2
-      micromark-extension-gfm: 3.0.0
-      unist-util-visit: 5.2.0
-      unist-util-visit-parents: 6.1.0
-      vite: 7.3.7(@types/node@22.19.19)(tsx@4.23.12)(yaml@2.9.0)
-      yaml: 2.9.0
-    transitivePeerDependencies:
-      - '@types/react'
-      - '@types/react-dom'
-      - typescript
-    optional: true
-
-  loopzero-ui@0.1.0(@getloopscale/ui@0.38.0(@types/react-dom@19.2.3(@types/react@19.2.15))(@types/react@19.2.15)(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(@types/react-dom@19.2.3(@types/react@19.2.15))(@types/react@19.2.15)(hast-util-sanitize@5.0.2)(hast-util-to-jsx-runtime@2.3.7)(mdast-util-from-markdown@2.1.0)(mdast-util-gfm@3.1.0)(mdast-util-to-hast@13.2.2)(micromark-extension-gfm@3.0.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(typescript@5.9.3)(unist-util-visit-parents@6.1.0)(unist-util-visit@5.2.0)(vite@7.3.7(@types/node@25.9.1)(tsx@4.23.12)(yaml@2.9.0))(yaml@2.9.0):
-    dependencies:
-      '@getloopscale/ui': 0.38.0(@types/react-dom@19.2.3(@types/react@19.2.15))(@types/react@19.2.15)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
-      '@radix-ui/react-dropdown-menu': 2.1.16(@types/react-dom@19.2.3(@types/react@19.2.15))(@types/react@19.2.15)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
-      class-variance-authority: 0.7.1
-      clsx: 2.1.1
-      lucide-react: 0.471.2(react@19.2.6)
-      react: 19.2.6
-      react-dom: 19.2.6(react@19.2.6)
+      react-resizable-panels: 4.27.2(@types/react@19.2.15)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
       tailwind-merge: 2.6.1
       tailwindcss-animate: 1.0.7
       valibot: 1.4.2(typescript@5.9.3)
@@ -9157,211 +8967,7 @@ snapshots:
       - '@types/react-dom'
       - typescript
 
-  loopzero@0.1.0(0f24ae9c9be2146adb0028decce6b9f7):
-    dependencies:
-      busboy: 1.6.0
-      cac: 6.7.14
-      cron-parser: 5.10.0
-      devalue: 5.9.4
-      dotenv: 16.6.1
-      dotenv-expand: 11.0.7
-      goober: 2.1.19(csstype@3.2.3)
-      loopzero-agents: 0.1.0(@types/ws@8.18.1)(loopzero-http@0.1.0(@swc/core@1.16.1)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(reflect-metadata@0.2.2)(zod@4.4.3))(react@19.2.6)(vitest@4.1.8(@types/node@22.19.19)(@vitest/coverage-v8@4.1.11)(happy-dom@20.9.0)(jsdom@25.0.1)(tsx@4.23.12)(yaml@2.9.0))(ws@8.21.0)(zod@4.4.3)
-      loopzero-http: 0.1.0(@swc/core@1.16.1)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(reflect-metadata@0.2.2)(zod@4.4.3)
-      loopzero-presenter: 0.1.0(loopzero-sdk@0.1.0(@types/ws@8.18.1)(better-sqlite3@11.10.0)(ws@8.21.0))(zod@4.4.3)
-      picomatch: 4.0.4
-      react: 19.2.6
-      react-dom: 19.2.6(react@19.2.6)
-      react-router: 7.18.2(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
-      reflect-metadata: 0.2.2
-      superjson: 2.2.6
-      zod: 4.4.3
-    optionalDependencies:
-      loopzero-sdk: 0.1.0(@types/ws@8.18.1)(better-sqlite3@11.10.0)(ws@8.21.0)
-      loopzero-ui: 0.1.0(@getloopscale/ui@0.38.0(@types/react-dom@19.2.3(@types/react@19.2.15))(@types/react@19.2.15)(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(@types/react-dom@19.2.3(@types/react@19.2.15))(@types/react@19.2.15)(hast-util-sanitize@5.0.2)(hast-util-to-jsx-runtime@2.3.7)(mdast-util-from-markdown@2.1.0)(mdast-util-gfm@3.1.0)(mdast-util-to-hast@13.2.2)(micromark-extension-gfm@3.0.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(typescript@5.9.3)(unist-util-visit-parents@6.1.0)(unist-util-visit@5.2.0)(vite@7.3.7(@types/node@22.19.19)(tsx@4.23.12)(yaml@2.9.0))(yaml@2.9.0)
-      tsx: 4.23.12
-      typescript: 5.9.3
-      vite: 7.3.7(@types/node@22.19.19)(tsx@4.23.12)(yaml@2.9.0)
-      ws: 8.21.0
-    transitivePeerDependencies:
-      - '@jitl/quickjs-wasmfile-release-sync'
-      - '@lancedb/lancedb'
-      - '@opentelemetry/api'
-      - '@opentelemetry/exporter-metrics-otlp-http'
-      - '@opentelemetry/exporter-prometheus'
-      - '@opentelemetry/exporter-trace-otlp-http'
-      - '@opentelemetry/resources'
-      - '@opentelemetry/sdk-logs'
-      - '@opentelemetry/sdk-metrics'
-      - '@opentelemetry/sdk-trace-base'
-      - '@swc/core'
-      - '@types/ws'
-      - better-sqlite3
-      - csstype
-      - loopzero-di
-      - mammoth
-      - onnxruntime-node
-      - proper-lockfile
-      - quickjs-emscripten-core
-      - simple-git
-      - sqlite-vec
-      - unpdf
-      - vitest
-
-  loopzero@0.1.0(44ecfdcbbf04a8b6f1c344ec8770ec26):
-    dependencies:
-      busboy: 1.6.0
-      cac: 6.7.14
-      cron-parser: 5.10.0
-      devalue: 5.9.4
-      dotenv: 16.6.1
-      dotenv-expand: 11.0.7
-      goober: 2.1.19(csstype@3.2.3)
-      loopzero-agents: 0.1.0(@types/ws@8.18.1)(loopzero-http@0.1.0(@swc/core@1.16.1)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(reflect-metadata@0.2.2)(zod@4.4.3))(react@19.2.6)(vitest@4.1.8(@types/node@25.9.1)(@vitest/coverage-v8@4.1.11)(happy-dom@20.9.0)(jsdom@25.0.1)(tsx@4.23.12)(yaml@2.9.0))(ws@8.21.0)(zod@4.4.3)
-      loopzero-http: 0.1.0(@swc/core@1.16.1)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(reflect-metadata@0.2.2)(zod@4.4.3)
-      loopzero-presenter: 0.1.0(loopzero-sdk@0.1.0(@types/ws@8.18.1)(better-sqlite3@11.10.0)(ws@8.21.0))(zod@4.4.3)
-      picomatch: 4.0.4
-      react: 19.2.6
-      react-dom: 19.2.6(react@19.2.6)
-      react-router: 7.18.2(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
-      reflect-metadata: 0.2.2
-      superjson: 2.2.6
-      zod: 4.4.3
-    optionalDependencies:
-      loopzero-sdk: 0.1.0(@types/ws@8.18.1)(better-sqlite3@11.10.0)(ws@8.21.0)
-      loopzero-ui: 0.1.0(@getloopscale/ui@0.38.0(@types/react-dom@19.2.3(@types/react@19.2.15))(@types/react@19.2.15)(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(@types/react-dom@19.2.3(@types/react@19.2.15))(@types/react@19.2.15)(hast-util-sanitize@5.0.2)(hast-util-to-jsx-runtime@2.3.7)(mdast-util-from-markdown@2.1.0)(mdast-util-gfm@3.1.0)(mdast-util-to-hast@13.2.2)(micromark-extension-gfm@3.0.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(typescript@5.9.3)(unist-util-visit-parents@6.1.0)(unist-util-visit@5.2.0)(vite@7.3.7(@types/node@25.9.1)(tsx@4.23.12)(yaml@2.9.0))(yaml@2.9.0)
-      tsx: 4.23.12
-      typescript: 5.9.3
-      vite: 7.3.7(@types/node@25.9.1)(tsx@4.23.12)(yaml@2.9.0)
-      ws: 8.21.0
-    transitivePeerDependencies:
-      - '@jitl/quickjs-wasmfile-release-sync'
-      - '@lancedb/lancedb'
-      - '@opentelemetry/api'
-      - '@opentelemetry/exporter-metrics-otlp-http'
-      - '@opentelemetry/exporter-prometheus'
-      - '@opentelemetry/exporter-trace-otlp-http'
-      - '@opentelemetry/resources'
-      - '@opentelemetry/sdk-logs'
-      - '@opentelemetry/sdk-metrics'
-      - '@opentelemetry/sdk-trace-base'
-      - '@swc/core'
-      - '@types/ws'
-      - better-sqlite3
-      - csstype
-      - loopzero-di
-      - mammoth
-      - onnxruntime-node
-      - proper-lockfile
-      - quickjs-emscripten-core
-      - simple-git
-      - sqlite-vec
-      - unpdf
-      - vitest
-
-  loopzero@0.1.0(4d94dbd107a5f1084aef5c03217424d7):
-    dependencies:
-      busboy: 1.6.0
-      cac: 6.7.14
-      cron-parser: 5.10.0
-      devalue: 5.9.4
-      dotenv: 16.6.1
-      dotenv-expand: 11.0.7
-      goober: 2.1.19(csstype@3.2.3)
-      loopzero-agents: 0.1.0(@types/ws@8.18.1)(loopzero-http@0.1.0(@swc/core@1.16.1)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(reflect-metadata@0.2.2)(zod@4.4.3))(react@19.2.6)(vitest@4.1.8(@types/node@22.19.19)(@vitest/coverage-v8@4.1.11)(happy-dom@20.9.0)(jsdom@29.1.1)(tsx@4.23.12)(yaml@2.9.0))(ws@8.21.0)(zod@4.4.3)
-      loopzero-http: 0.1.0(@swc/core@1.16.1)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(reflect-metadata@0.2.2)(zod@4.4.3)
-      loopzero-presenter: 0.1.0(loopzero-sdk@0.1.0(@types/ws@8.18.1)(better-sqlite3@11.10.0)(ws@8.21.0))(zod@4.4.3)
-      picomatch: 4.0.4
-      react: 19.2.6
-      react-dom: 19.2.6(react@19.2.6)
-      react-router: 7.18.2(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
-      reflect-metadata: 0.2.2
-      superjson: 2.2.6
-      zod: 4.4.3
-    optionalDependencies:
-      loopzero-sdk: 0.1.0(@types/ws@8.18.1)(better-sqlite3@11.10.0)(ws@8.21.0)
-      loopzero-ui: 0.1.0(@getloopscale/ui@0.38.0(@types/react-dom@19.2.3(@types/react@19.2.15))(@types/react@19.2.15)(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(@types/react-dom@19.2.3(@types/react@19.2.15))(@types/react@19.2.15)(hast-util-sanitize@5.0.2)(hast-util-to-jsx-runtime@2.3.7)(mdast-util-from-markdown@2.1.0)(mdast-util-gfm@3.1.0)(mdast-util-to-hast@13.2.2)(micromark-extension-gfm@3.0.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(typescript@5.9.3)(unist-util-visit-parents@6.1.0)(unist-util-visit@5.2.0)(vite@7.3.7(@types/node@22.19.19)(tsx@4.23.12)(yaml@2.9.0))(yaml@2.9.0)
-      tsx: 4.23.12
-      typescript: 5.9.3
-      vite: 7.3.7(@types/node@22.19.19)(tsx@4.23.12)(yaml@2.9.0)
-      ws: 8.21.0
-    transitivePeerDependencies:
-      - '@jitl/quickjs-wasmfile-release-sync'
-      - '@lancedb/lancedb'
-      - '@opentelemetry/api'
-      - '@opentelemetry/exporter-metrics-otlp-http'
-      - '@opentelemetry/exporter-prometheus'
-      - '@opentelemetry/exporter-trace-otlp-http'
-      - '@opentelemetry/resources'
-      - '@opentelemetry/sdk-logs'
-      - '@opentelemetry/sdk-metrics'
-      - '@opentelemetry/sdk-trace-base'
-      - '@swc/core'
-      - '@types/ws'
-      - better-sqlite3
-      - csstype
-      - loopzero-di
-      - mammoth
-      - onnxruntime-node
-      - proper-lockfile
-      - quickjs-emscripten-core
-      - simple-git
-      - sqlite-vec
-      - unpdf
-      - vitest
-
-  loopzero@0.1.0(7391e4c79eb0d8524fa869d4040c517d):
-    dependencies:
-      busboy: 1.6.0
-      cac: 6.7.14
-      cron-parser: 5.10.0
-      devalue: 5.9.4
-      dotenv: 16.6.1
-      dotenv-expand: 11.0.7
-      goober: 2.1.19(csstype@3.2.3)
-      loopzero-agents: 0.1.0(@types/ws@8.18.1)(better-sqlite3@11.10.0)(loopzero-http@0.1.0(@swc/core@1.16.1)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(reflect-metadata@0.2.2)(zod@4.4.3))(react@19.2.6)(vitest@4.1.8(@types/node@25.9.1)(@vitest/coverage-v8@4.1.11)(happy-dom@20.9.0)(jsdom@29.1.1)(tsx@4.23.12)(yaml@2.9.0))(ws@8.21.0)(zod@4.4.3)
-      loopzero-http: 0.1.0(@swc/core@1.16.1)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(reflect-metadata@0.2.2)(zod@4.4.3)
-      loopzero-presenter: 0.1.0(loopzero-sdk@0.1.0(@types/ws@8.18.1)(better-sqlite3@11.10.0)(ws@8.21.0))(zod@4.4.3)
-      picomatch: 4.0.4
-      react: 19.2.6
-      react-dom: 19.2.6(react@19.2.6)
-      react-router: 7.18.2(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
-      reflect-metadata: 0.2.2
-      superjson: 2.2.6
-      zod: 4.4.3
-    optionalDependencies:
-      loopzero-sdk: 0.1.0(@types/ws@8.18.1)(better-sqlite3@11.10.0)(ws@8.21.0)
-      loopzero-ui: 0.1.0(@getloopscale/ui@0.38.0(@types/react-dom@19.2.3(@types/react@19.2.15))(@types/react@19.2.15)(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(@types/react-dom@19.2.3(@types/react@19.2.15))(@types/react@19.2.15)(hast-util-sanitize@5.0.2)(hast-util-to-jsx-runtime@2.3.7)(mdast-util-from-markdown@2.1.0)(mdast-util-gfm@3.1.0)(mdast-util-to-hast@13.2.2)(micromark-extension-gfm@3.0.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(typescript@5.9.3)(unist-util-visit-parents@6.1.0)(unist-util-visit@5.2.0)(vite@7.3.7(@types/node@25.9.1)(tsx@4.23.12)(yaml@2.9.0))(yaml@2.9.0)
-      tsx: 4.23.12
-      typescript: 5.9.3
-      vite: 7.3.7(@types/node@25.9.1)(tsx@4.23.12)(yaml@2.9.0)
-      ws: 8.21.0
-    transitivePeerDependencies:
-      - '@jitl/quickjs-wasmfile-release-sync'
-      - '@lancedb/lancedb'
-      - '@opentelemetry/api'
-      - '@opentelemetry/exporter-metrics-otlp-http'
-      - '@opentelemetry/exporter-prometheus'
-      - '@opentelemetry/exporter-trace-otlp-http'
-      - '@opentelemetry/resources'
-      - '@opentelemetry/sdk-logs'
-      - '@opentelemetry/sdk-metrics'
-      - '@opentelemetry/sdk-trace-base'
-      - '@swc/core'
-      - '@types/ws'
-      - better-sqlite3
-      - csstype
-      - loopzero-di
-      - mammoth
-      - onnxruntime-node
-      - proper-lockfile
-      - quickjs-emscripten-core
-      - simple-git
-      - sqlite-vec
-      - unpdf
-      - vitest
-
-  loopzero@0.1.0(80228da45d14d45bb7a1ec927eaba645):
+  loopzero@0.1.0(@swc/core@1.16.1)(@types/ws@8.18.1)(better-sqlite3@11.10.0)(csstype@3.2.3)(loopzero-sdk@0.1.0(@types/ws@8.18.1)(better-sqlite3@11.10.0)(ws@8.21.0))(loopzero-ui@0.3.0(@types/react-dom@19.2.3(@types/react@19.2.15))(@types/react@19.2.15)(hast-util-sanitize@5.0.2)(hast-util-to-jsx-runtime@2.3.7)(mdast-util-from-markdown@2.1.0)(mdast-util-gfm@3.1.0)(mdast-util-to-hast@13.2.2)(micromark-extension-gfm@3.0.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(typescript@5.9.3)(unist-util-visit-parents@6.1.0)(unist-util-visit@5.2.0)(vite@7.3.7(@types/node@25.9.1)(tsx@4.23.12)(yaml@2.9.0))(yaml@2.9.0))(react-dom@19.2.6(react@19.2.6))(react-router@7.18.2(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(react@19.2.6)(tsx@4.23.12)(typescript@5.9.3)(vite@7.3.7(@types/node@25.9.1)(tsx@4.23.12)(yaml@2.9.0))(vitest@4.1.8(@types/node@25.9.1)(@vitest/coverage-v8@4.1.11)(happy-dom@20.9.0)(jsdom@25.0.1)(tsx@4.23.12)(yaml@2.9.0))(ws@8.21.0)(zod@4.4.3):
     dependencies:
       busboy: 1.6.0
       cac: 6.7.14
@@ -9382,7 +8988,7 @@ snapshots:
       zod: 4.4.3
     optionalDependencies:
       loopzero-sdk: 0.1.0(@types/ws@8.18.1)(better-sqlite3@11.10.0)(ws@8.21.0)
-      loopzero-ui: 0.1.0(@getloopscale/ui@0.38.0(@types/react-dom@19.2.3(@types/react@19.2.15))(@types/react@19.2.15)(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(@types/react-dom@19.2.3(@types/react@19.2.15))(@types/react@19.2.15)(hast-util-sanitize@5.0.2)(hast-util-to-jsx-runtime@2.3.7)(mdast-util-from-markdown@2.1.0)(mdast-util-gfm@3.1.0)(mdast-util-to-hast@13.2.2)(micromark-extension-gfm@3.0.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(typescript@5.9.3)(unist-util-visit-parents@6.1.0)(unist-util-visit@5.2.0)(vite@7.3.7(@types/node@25.9.1)(tsx@4.23.12)(yaml@2.9.0))(yaml@2.9.0)
+      loopzero-ui: 0.3.0(@types/react-dom@19.2.3(@types/react@19.2.15))(@types/react@19.2.15)(hast-util-sanitize@5.0.2)(hast-util-to-jsx-runtime@2.3.7)(mdast-util-from-markdown@2.1.0)(mdast-util-gfm@3.1.0)(mdast-util-to-hast@13.2.2)(micromark-extension-gfm@3.0.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(typescript@5.9.3)(unist-util-visit-parents@6.1.0)(unist-util-visit@5.2.0)(vite@7.3.7(@types/node@25.9.1)(tsx@4.23.12)(yaml@2.9.0))(yaml@2.9.0)
       tsx: 4.23.12
       typescript: 5.9.3
       vite: 7.3.7(@types/node@25.9.1)(tsx@4.23.12)(yaml@2.9.0)
@@ -9412,7 +9018,7 @@ snapshots:
       - unpdf
       - vitest
 
-  loopzero@0.1.0(ba2e25507bcd038d59da543a26bb1fdb):
+  loopzero@0.1.0(@swc/core@1.16.1)(@types/ws@8.18.1)(better-sqlite3@11.10.0)(csstype@3.2.3)(loopzero-sdk@0.1.0(@types/ws@8.18.1)(better-sqlite3@11.10.0)(ws@8.21.0))(react-dom@19.2.6(react@19.2.6))(react-router@7.18.2(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(react@19.2.6)(tsx@4.23.12)(typescript@5.9.3)(vite@7.3.7(@types/node@22.19.19)(tsx@4.23.12)(yaml@2.9.0))(vitest@4.1.8(@types/node@22.19.19)(@vitest/coverage-v8@4.1.11)(happy-dom@20.9.0)(jsdom@29.1.1)(tsx@4.23.12)(yaml@2.9.0))(ws@8.21.0)(zod@4.4.3):
     dependencies:
       busboy: 1.6.0
       cac: 6.7.14
@@ -9433,7 +9039,6 @@ snapshots:
       zod: 4.4.3
     optionalDependencies:
       loopzero-sdk: 0.1.0(@types/ws@8.18.1)(better-sqlite3@11.10.0)(ws@8.21.0)
-      loopzero-ui: 0.1.0(@getloopscale/ui@0.38.0(@types/react-dom@19.2.3(@types/react@19.2.15))(@types/react@19.2.15)(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(@types/react-dom@19.2.3(@types/react@19.2.15))(@types/react@19.2.15)(hast-util-sanitize@5.0.2)(hast-util-to-jsx-runtime@2.3.7)(mdast-util-from-markdown@2.1.0)(mdast-util-gfm@3.1.0)(mdast-util-to-hast@13.2.2)(micromark-extension-gfm@3.0.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(typescript@5.9.3)(unist-util-visit-parents@6.1.0)(unist-util-visit@5.2.0)(vite@7.3.7(@types/node@22.19.19)(tsx@4.23.12)(yaml@2.9.0))(yaml@2.9.0)
       tsx: 4.23.12
       typescript: 5.9.3
       vite: 7.3.7(@types/node@22.19.19)(tsx@4.23.12)(yaml@2.9.0)
@@ -9463,7 +9068,57 @@ snapshots:
       - unpdf
       - vitest
 
-  loopzero@0.1.0(f187e941323b0cba96250538783edb77):
+  loopzero@0.1.0(@swc/core@1.16.1)(@types/ws@8.18.1)(better-sqlite3@11.10.0)(csstype@3.2.3)(loopzero-sdk@0.1.0(@types/ws@8.18.1)(better-sqlite3@11.10.0)(ws@8.21.0))(react-dom@19.2.6(react@19.2.6))(react-router@7.18.2(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(react@19.2.6)(tsx@4.23.12)(typescript@5.9.3)(vite@7.3.7(@types/node@25.9.1)(tsx@4.23.12)(yaml@2.9.0))(vitest@4.1.8(@types/node@25.9.1)(@vitest/coverage-v8@4.1.11)(happy-dom@20.9.0)(jsdom@29.1.1)(tsx@4.23.12)(yaml@2.9.0))(ws@8.21.0)(zod@4.4.3):
+    dependencies:
+      busboy: 1.6.0
+      cac: 6.7.14
+      cron-parser: 5.10.0
+      devalue: 5.9.4
+      dotenv: 16.6.1
+      dotenv-expand: 11.0.7
+      goober: 2.1.19(csstype@3.2.3)
+      loopzero-agents: 0.1.0(@types/ws@8.18.1)(better-sqlite3@11.10.0)(loopzero-http@0.1.0(@swc/core@1.16.1)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(reflect-metadata@0.2.2)(zod@4.4.3))(react@19.2.6)(vitest@4.1.8(@types/node@25.9.1)(@vitest/coverage-v8@4.1.11)(happy-dom@20.9.0)(jsdom@29.1.1)(tsx@4.23.12)(yaml@2.9.0))(ws@8.21.0)(zod@4.4.3)
+      loopzero-http: 0.1.0(@swc/core@1.16.1)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(reflect-metadata@0.2.2)(zod@4.4.3)
+      loopzero-presenter: 0.1.0(loopzero-sdk@0.1.0(@types/ws@8.18.1)(better-sqlite3@11.10.0)(ws@8.21.0))(zod@4.4.3)
+      picomatch: 4.0.4
+      react: 19.2.6
+      react-dom: 19.2.6(react@19.2.6)
+      react-router: 7.18.2(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
+      reflect-metadata: 0.2.2
+      superjson: 2.2.6
+      zod: 4.4.3
+    optionalDependencies:
+      loopzero-sdk: 0.1.0(@types/ws@8.18.1)(better-sqlite3@11.10.0)(ws@8.21.0)
+      tsx: 4.23.12
+      typescript: 5.9.3
+      vite: 7.3.7(@types/node@25.9.1)(tsx@4.23.12)(yaml@2.9.0)
+      ws: 8.21.0
+    transitivePeerDependencies:
+      - '@jitl/quickjs-wasmfile-release-sync'
+      - '@lancedb/lancedb'
+      - '@opentelemetry/api'
+      - '@opentelemetry/exporter-metrics-otlp-http'
+      - '@opentelemetry/exporter-prometheus'
+      - '@opentelemetry/exporter-trace-otlp-http'
+      - '@opentelemetry/resources'
+      - '@opentelemetry/sdk-logs'
+      - '@opentelemetry/sdk-metrics'
+      - '@opentelemetry/sdk-trace-base'
+      - '@swc/core'
+      - '@types/ws'
+      - better-sqlite3
+      - csstype
+      - loopzero-di
+      - mammoth
+      - onnxruntime-node
+      - proper-lockfile
+      - quickjs-emscripten-core
+      - simple-git
+      - sqlite-vec
+      - unpdf
+      - vitest
+
+  loopzero@0.1.0(@swc/core@1.16.1)(@types/ws@8.18.1)(csstype@3.2.3)(loopzero-sdk@0.1.0(@types/ws@8.18.1)(ws@8.21.0))(loopzero-ui@0.3.0(@types/react-dom@19.2.3(@types/react@19.2.15))(@types/react@19.2.15)(hast-util-sanitize@5.0.2)(hast-util-to-jsx-runtime@2.3.7)(mdast-util-from-markdown@2.1.0)(mdast-util-gfm@3.1.0)(mdast-util-to-hast@13.2.2)(micromark-extension-gfm@3.0.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(typescript@5.9.3)(unist-util-visit-parents@6.1.0)(unist-util-visit@5.2.0)(vite@7.3.7(@types/node@25.9.1)(tsx@4.23.12)(yaml@2.9.0))(yaml@2.9.0))(react-dom@19.2.6(react@19.2.6))(react-router@7.18.2(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(react@19.2.6)(tsx@4.23.12)(typescript@5.9.3)(vite@7.3.7(@types/node@25.9.1)(tsx@4.23.12)(yaml@2.9.0))(vitest@4.1.8(@types/node@25.9.1)(@vitest/coverage-v8@4.1.11)(happy-dom@20.9.0)(jsdom@29.1.1)(tsx@4.23.12)(yaml@2.9.0))(ws@8.21.0)(zod@4.4.3):
     dependencies:
       busboy: 1.6.0
       cac: 6.7.14
@@ -9484,7 +9139,207 @@ snapshots:
       zod: 4.4.3
     optionalDependencies:
       loopzero-sdk: 0.1.0(@types/ws@8.18.1)(better-sqlite3@11.10.0)(ws@8.21.0)
-      loopzero-ui: 0.1.0(@getloopscale/ui@0.38.0(@types/react-dom@19.2.3(@types/react@19.2.15))(@types/react@19.2.15)(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(@types/react-dom@19.2.3(@types/react@19.2.15))(@types/react@19.2.15)(hast-util-sanitize@5.0.2)(hast-util-to-jsx-runtime@2.3.7)(mdast-util-from-markdown@2.1.0)(mdast-util-gfm@3.1.0)(mdast-util-to-hast@13.2.2)(micromark-extension-gfm@3.0.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(typescript@5.9.3)(unist-util-visit-parents@6.1.0)(unist-util-visit@5.2.0)(vite@7.3.7(@types/node@25.9.1)(tsx@4.23.12)(yaml@2.9.0))(yaml@2.9.0)
+      loopzero-ui: 0.3.0(@types/react-dom@19.2.3(@types/react@19.2.15))(@types/react@19.2.15)(hast-util-sanitize@5.0.2)(hast-util-to-jsx-runtime@2.3.7)(mdast-util-from-markdown@2.1.0)(mdast-util-gfm@3.1.0)(mdast-util-to-hast@13.2.2)(micromark-extension-gfm@3.0.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(typescript@5.9.3)(unist-util-visit-parents@6.1.0)(unist-util-visit@5.2.0)(vite@7.3.7(@types/node@25.9.1)(tsx@4.23.12)(yaml@2.9.0))(yaml@2.9.0)
+      tsx: 4.23.12
+      typescript: 5.9.3
+      vite: 7.3.7(@types/node@25.9.1)(tsx@4.23.12)(yaml@2.9.0)
+      ws: 8.21.0
+    transitivePeerDependencies:
+      - '@jitl/quickjs-wasmfile-release-sync'
+      - '@lancedb/lancedb'
+      - '@opentelemetry/api'
+      - '@opentelemetry/exporter-metrics-otlp-http'
+      - '@opentelemetry/exporter-prometheus'
+      - '@opentelemetry/exporter-trace-otlp-http'
+      - '@opentelemetry/resources'
+      - '@opentelemetry/sdk-logs'
+      - '@opentelemetry/sdk-metrics'
+      - '@opentelemetry/sdk-trace-base'
+      - '@swc/core'
+      - '@types/ws'
+      - better-sqlite3
+      - csstype
+      - loopzero-di
+      - mammoth
+      - onnxruntime-node
+      - proper-lockfile
+      - quickjs-emscripten-core
+      - simple-git
+      - sqlite-vec
+      - unpdf
+      - vitest
+
+  loopzero@0.1.0(@swc/core@1.16.1)(@types/ws@8.18.1)(csstype@3.2.3)(loopzero-sdk@0.1.0(@types/ws@8.18.1)(ws@8.21.0))(react-dom@19.2.6(react@19.2.6))(react-router@7.18.2(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(react@19.2.6)(tsx@4.23.12)(typescript@5.9.3)(vite@7.3.7(@types/node@22.19.19)(tsx@4.23.12)(yaml@2.9.0))(vitest@4.1.8(@types/node@22.19.19)(@vitest/coverage-v8@4.1.11)(happy-dom@20.9.0)(jsdom@25.0.1)(tsx@4.23.12)(yaml@2.9.0))(ws@8.21.0)(zod@4.4.3):
+    dependencies:
+      busboy: 1.6.0
+      cac: 6.7.14
+      cron-parser: 5.10.0
+      devalue: 5.9.4
+      dotenv: 16.6.1
+      dotenv-expand: 11.0.7
+      goober: 2.1.19(csstype@3.2.3)
+      loopzero-agents: 0.1.0(@types/ws@8.18.1)(loopzero-http@0.1.0(@swc/core@1.16.1)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(reflect-metadata@0.2.2)(zod@4.4.3))(react@19.2.6)(vitest@4.1.8(@types/node@22.19.19)(@vitest/coverage-v8@4.1.11)(happy-dom@20.9.0)(jsdom@25.0.1)(tsx@4.23.12)(yaml@2.9.0))(ws@8.21.0)(zod@4.4.3)
+      loopzero-http: 0.1.0(@swc/core@1.16.1)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(reflect-metadata@0.2.2)(zod@4.4.3)
+      loopzero-presenter: 0.1.0(loopzero-sdk@0.1.0(@types/ws@8.18.1)(better-sqlite3@11.10.0)(ws@8.21.0))(zod@4.4.3)
+      picomatch: 4.0.4
+      react: 19.2.6
+      react-dom: 19.2.6(react@19.2.6)
+      react-router: 7.18.2(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
+      reflect-metadata: 0.2.2
+      superjson: 2.2.6
+      zod: 4.4.3
+    optionalDependencies:
+      loopzero-sdk: 0.1.0(@types/ws@8.18.1)(better-sqlite3@11.10.0)(ws@8.21.0)
+      tsx: 4.23.12
+      typescript: 5.9.3
+      vite: 7.3.7(@types/node@22.19.19)(tsx@4.23.12)(yaml@2.9.0)
+      ws: 8.21.0
+    transitivePeerDependencies:
+      - '@jitl/quickjs-wasmfile-release-sync'
+      - '@lancedb/lancedb'
+      - '@opentelemetry/api'
+      - '@opentelemetry/exporter-metrics-otlp-http'
+      - '@opentelemetry/exporter-prometheus'
+      - '@opentelemetry/exporter-trace-otlp-http'
+      - '@opentelemetry/resources'
+      - '@opentelemetry/sdk-logs'
+      - '@opentelemetry/sdk-metrics'
+      - '@opentelemetry/sdk-trace-base'
+      - '@swc/core'
+      - '@types/ws'
+      - better-sqlite3
+      - csstype
+      - loopzero-di
+      - mammoth
+      - onnxruntime-node
+      - proper-lockfile
+      - quickjs-emscripten-core
+      - simple-git
+      - sqlite-vec
+      - unpdf
+      - vitest
+
+  loopzero@0.1.0(@swc/core@1.16.1)(@types/ws@8.18.1)(csstype@3.2.3)(loopzero-sdk@0.1.0(@types/ws@8.18.1)(ws@8.21.0))(react-dom@19.2.6(react@19.2.6))(react-router@7.18.2(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(react@19.2.6)(tsx@4.23.12)(typescript@5.9.3)(vite@7.3.7(@types/node@22.19.19)(tsx@4.23.12)(yaml@2.9.0))(vitest@4.1.8(@types/node@22.19.19)(@vitest/coverage-v8@4.1.11)(happy-dom@20.9.0)(jsdom@29.1.1)(tsx@4.23.12)(yaml@2.9.0))(ws@8.21.0)(zod@4.4.3):
+    dependencies:
+      busboy: 1.6.0
+      cac: 6.7.14
+      cron-parser: 5.10.0
+      devalue: 5.9.4
+      dotenv: 16.6.1
+      dotenv-expand: 11.0.7
+      goober: 2.1.19(csstype@3.2.3)
+      loopzero-agents: 0.1.0(@types/ws@8.18.1)(loopzero-http@0.1.0(@swc/core@1.16.1)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(reflect-metadata@0.2.2)(zod@4.4.3))(react@19.2.6)(vitest@4.1.8(@types/node@22.19.19)(@vitest/coverage-v8@4.1.11)(happy-dom@20.9.0)(jsdom@29.1.1)(tsx@4.23.12)(yaml@2.9.0))(ws@8.21.0)(zod@4.4.3)
+      loopzero-http: 0.1.0(@swc/core@1.16.1)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(reflect-metadata@0.2.2)(zod@4.4.3)
+      loopzero-presenter: 0.1.0(loopzero-sdk@0.1.0(@types/ws@8.18.1)(better-sqlite3@11.10.0)(ws@8.21.0))(zod@4.4.3)
+      picomatch: 4.0.4
+      react: 19.2.6
+      react-dom: 19.2.6(react@19.2.6)
+      react-router: 7.18.2(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
+      reflect-metadata: 0.2.2
+      superjson: 2.2.6
+      zod: 4.4.3
+    optionalDependencies:
+      loopzero-sdk: 0.1.0(@types/ws@8.18.1)(better-sqlite3@11.10.0)(ws@8.21.0)
+      tsx: 4.23.12
+      typescript: 5.9.3
+      vite: 7.3.7(@types/node@22.19.19)(tsx@4.23.12)(yaml@2.9.0)
+      ws: 8.21.0
+    transitivePeerDependencies:
+      - '@jitl/quickjs-wasmfile-release-sync'
+      - '@lancedb/lancedb'
+      - '@opentelemetry/api'
+      - '@opentelemetry/exporter-metrics-otlp-http'
+      - '@opentelemetry/exporter-prometheus'
+      - '@opentelemetry/exporter-trace-otlp-http'
+      - '@opentelemetry/resources'
+      - '@opentelemetry/sdk-logs'
+      - '@opentelemetry/sdk-metrics'
+      - '@opentelemetry/sdk-trace-base'
+      - '@swc/core'
+      - '@types/ws'
+      - better-sqlite3
+      - csstype
+      - loopzero-di
+      - mammoth
+      - onnxruntime-node
+      - proper-lockfile
+      - quickjs-emscripten-core
+      - simple-git
+      - sqlite-vec
+      - unpdf
+      - vitest
+
+  loopzero@0.1.0(@swc/core@1.16.1)(@types/ws@8.18.1)(csstype@3.2.3)(loopzero-sdk@0.1.0(@types/ws@8.18.1)(ws@8.21.0))(react-dom@19.2.6(react@19.2.6))(react-router@7.18.2(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(react@19.2.6)(tsx@4.23.12)(typescript@5.9.3)(vite@7.3.7(@types/node@25.9.1)(tsx@4.23.12)(yaml@2.9.0))(vitest@4.1.8(@types/node@25.9.1)(@vitest/coverage-v8@4.1.11)(happy-dom@20.9.0)(jsdom@25.0.1)(tsx@4.23.12)(yaml@2.9.0))(ws@8.21.0)(zod@4.4.3):
+    dependencies:
+      busboy: 1.6.0
+      cac: 6.7.14
+      cron-parser: 5.10.0
+      devalue: 5.9.4
+      dotenv: 16.6.1
+      dotenv-expand: 11.0.7
+      goober: 2.1.19(csstype@3.2.3)
+      loopzero-agents: 0.1.0(@types/ws@8.18.1)(loopzero-http@0.1.0(@swc/core@1.16.1)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(reflect-metadata@0.2.2)(zod@4.4.3))(react@19.2.6)(vitest@4.1.8(@types/node@25.9.1)(@vitest/coverage-v8@4.1.11)(happy-dom@20.9.0)(jsdom@25.0.1)(tsx@4.23.12)(yaml@2.9.0))(ws@8.21.0)(zod@4.4.3)
+      loopzero-http: 0.1.0(@swc/core@1.16.1)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(reflect-metadata@0.2.2)(zod@4.4.3)
+      loopzero-presenter: 0.1.0(loopzero-sdk@0.1.0(@types/ws@8.18.1)(better-sqlite3@11.10.0)(ws@8.21.0))(zod@4.4.3)
+      picomatch: 4.0.4
+      react: 19.2.6
+      react-dom: 19.2.6(react@19.2.6)
+      react-router: 7.18.2(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
+      reflect-metadata: 0.2.2
+      superjson: 2.2.6
+      zod: 4.4.3
+    optionalDependencies:
+      loopzero-sdk: 0.1.0(@types/ws@8.18.1)(better-sqlite3@11.10.0)(ws@8.21.0)
+      tsx: 4.23.12
+      typescript: 5.9.3
+      vite: 7.3.7(@types/node@25.9.1)(tsx@4.23.12)(yaml@2.9.0)
+      ws: 8.21.0
+    transitivePeerDependencies:
+      - '@jitl/quickjs-wasmfile-release-sync'
+      - '@lancedb/lancedb'
+      - '@opentelemetry/api'
+      - '@opentelemetry/exporter-metrics-otlp-http'
+      - '@opentelemetry/exporter-prometheus'
+      - '@opentelemetry/exporter-trace-otlp-http'
+      - '@opentelemetry/resources'
+      - '@opentelemetry/sdk-logs'
+      - '@opentelemetry/sdk-metrics'
+      - '@opentelemetry/sdk-trace-base'
+      - '@swc/core'
+      - '@types/ws'
+      - better-sqlite3
+      - csstype
+      - loopzero-di
+      - mammoth
+      - onnxruntime-node
+      - proper-lockfile
+      - quickjs-emscripten-core
+      - simple-git
+      - sqlite-vec
+      - unpdf
+      - vitest
+
+  loopzero@0.1.0(@swc/core@1.16.1)(@types/ws@8.18.1)(csstype@3.2.3)(loopzero-sdk@0.1.0(@types/ws@8.18.1)(ws@8.21.0))(react-dom@19.2.6(react@19.2.6))(react-router@7.18.2(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(react@19.2.6)(tsx@4.23.12)(typescript@5.9.3)(vite@7.3.7(@types/node@25.9.1)(tsx@4.23.12)(yaml@2.9.0))(vitest@4.1.8)(ws@8.21.0)(zod@4.4.3):
+    dependencies:
+      busboy: 1.6.0
+      cac: 6.7.14
+      cron-parser: 5.10.0
+      devalue: 5.9.4
+      dotenv: 16.6.1
+      dotenv-expand: 11.0.7
+      goober: 2.1.19(csstype@3.2.3)
+      loopzero-agents: 0.1.0(@types/ws@8.18.1)(loopzero-http@0.1.0(@swc/core@1.16.1)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(reflect-metadata@0.2.2)(zod@4.4.3))(react@19.2.6)(vitest@4.1.8)(ws@8.21.0)(zod@4.4.3)
+      loopzero-http: 0.1.0(@swc/core@1.16.1)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(reflect-metadata@0.2.2)(zod@4.4.3)
+      loopzero-presenter: 0.1.0(loopzero-sdk@0.1.0(@types/ws@8.18.1)(better-sqlite3@11.10.0)(ws@8.21.0))(zod@4.4.3)
+      picomatch: 4.0.4
+      react: 19.2.6
+      react-dom: 19.2.6(react@19.2.6)
+      react-router: 7.18.2(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
+      reflect-metadata: 0.2.2
+      superjson: 2.2.6
+      zod: 4.4.3
+    optionalDependencies:
+      loopzero-sdk: 0.1.0(@types/ws@8.18.1)(better-sqlite3@11.10.0)(ws@8.21.0)
       tsx: 4.23.12
       typescript: 5.9.3
       vite: 7.3.7(@types/node@25.9.1)(tsx@4.23.12)(yaml@2.9.0)
@@ -10283,6 +10138,13 @@ snapshots:
       tslib: 2.8.1
       use-callback-ref: 1.3.3(@types/react@19.2.15)(react@19.2.6)
       use-sidecar: 1.1.3(@types/react@19.2.15)(react@19.2.6)
+    optionalDependencies:
+      '@types/react': 19.2.15
+
+  react-resizable-panels@4.27.2(@types/react@19.2.15)(react-dom@19.2.6(react@19.2.6))(react@19.2.6):
+    dependencies:
+      react: 19.2.6
+      react-dom: 19.2.6(react@19.2.6)
     optionalDependencies:
       '@types/react': 19.2.15
 

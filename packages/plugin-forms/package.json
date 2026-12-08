@@ -23,18 +23,17 @@
     "test:watch": "vitest"
   },
   "peerDependencies": {
-    "@getloopscale/ui": ">=0.37.1 <1",
     "react": ">=19.0.0",
     "react-hook-form": "^7.50.0",
     "loopzero": ">=0.1.0 <1.0.0",
-    "zod": "^4.0.0"
+    "zod": "^4.0.0",
+    "loopzero-ui": ">=0.3.0 <1.0.0"
   },
   "devDependencies": {
     "@hookform/resolvers": "^5.0.0",
     "@testing-library/react": "^16.1.0",
-    "loopzero-ui": "^0.1.0",
+    "loopzero-ui": "^0.3.0",
     "@types/react": "^19.0.0",
-    "@getloopscale/ui": "^0.38.0",
     "happy-dom": "^20.9.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",

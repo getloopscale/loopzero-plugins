@@ -17,7 +17,7 @@
  */
 
 import { render, screen } from '@testing-library/react'
-import { FormField } from '@getloopscale/ui'
+import { FormField } from 'loopzero-ui'
 import type { ReactNode } from 'react'
 import { FormProvider, useForm } from 'react-hook-form'
 import { describe, expect, it } from 'vitest'

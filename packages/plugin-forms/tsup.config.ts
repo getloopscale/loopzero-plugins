@@ -21,6 +21,5 @@ export default defineConfig({
     'loopzero',
     'loopzero-react',
     'loopzero-ui',
-    '@getloopscale/ui',
   ],
 })

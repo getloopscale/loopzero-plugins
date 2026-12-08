@@ -16,7 +16,7 @@
  */
 
 import { fireEvent, render, screen, waitFor } from '@testing-library/react'
-import { FormField } from '@getloopscale/ui'
+import { FormField } from 'loopzero-ui'
 import { z } from 'zod'
 import { describe, expect, it, vi } from 'vitest'
 

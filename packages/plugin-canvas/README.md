@@ -7,19 +7,18 @@ Render 12 artifact kinds (markdown, code, svg, diff, whiteboard-scene, slide-dec
 ## Installation
 
 ```bash
-pnpm add loopzero-plugin-canvas @getloopscale/ui loopzero-ui
+pnpm add loopzero-plugin-canvas loopzero-ui
 ```
 
 ### Required peer dependencies
 
-| Package                                                                                                                                         | Version            | Why                                                                                                           |
-| ----------------------------------------------------------------------------------------------------------------------------------------------- | ------------------ | ------------------------------------------------------------------------------------------------------------- |
-| `@getloopscale/ui`                                                                                                                              | `>= 0.14.0`        | Generic UI primitives (`Button`, `Card`, `CopyButton`, `Tooltip`, `DropdownMenu`, `Alert`, `CodeBlock`, etc.) |
-| `loopzero-ui`                                                                                                                                   | `^1.15.0`          | AI surfaces + engines (`DiffViewer`, `loopzero-ui/whiteboard`, `loopzero-ui/slide-deck`)                      |
-| `mdast-util-from-markdown`, `mdast-util-gfm`, `micromark-extension-gfm`, `mdast-util-to-hast`, `hast-util-sanitize`, `hast-util-to-jsx-runtime` | see `package.json` | Needed by the `Markdown` component of `loopzero-ui`, which renders markdown artifacts                         |
-| `loopzero-sdk`                                                                                                                                  | `>= 1.0.0`         | Agent tool runtime / schema validation                                                                        |
-| `loopzero`                                                                                                                                      | `>= 0.1.0-alpha.5` | `defineAgentTool`, `defineAgentEndpoint`, route handlers                                                      |
-| `react`                                                                                                                                         | `^18 \|\| ^19`     | UI components                                                                                                 |
+| Package                                                                                                                                         | Version            | Why                                                                                                                                                                              |
+| ----------------------------------------------------------------------------------------------------------------------------------------------- | ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `loopzero-ui`                                                                                                                                   | `>=0.3.0 <1.0.0`   | Primitives (`Button`, `CopyButton`, `Tooltip`, `DropdownMenu`, `Alert`, `CodeBlock`), AI surfaces and engines (`DiffViewer`, `loopzero-ui/whiteboard`, `loopzero-ui/slide-deck`) |
+| `mdast-util-from-markdown`, `mdast-util-gfm`, `micromark-extension-gfm`, `mdast-util-to-hast`, `hast-util-sanitize`, `hast-util-to-jsx-runtime` | see `package.json` | Needed by the `Markdown` component of `loopzero-ui`, which renders markdown artifacts                                                                                            |
+| `loopzero-sdk`                                                                                                                                  | `>= 1.0.0`         | Agent tool runtime / schema validation                                                                                                                                           |
+| `loopzero`                                                                                                                                      | `>= 0.1.0-alpha.5` | `defineAgentTool`, `defineAgentEndpoint`, route handlers                                                                                                                         |
+| `react`                                                                                                                                         | `^18 \|\| ^19`     | UI components                                                                                                                                                                    |
 
 ### Optional peer dependencies
 

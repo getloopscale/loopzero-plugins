@@ -8,7 +8,7 @@
  *
  * This file stages the layout that can: the built `dist` COPIED — never symlinked — into a fixture
  * whose `node_modules` holds React, `react-hook-form`, `zod` and `loopzero`, and deliberately not
- * `@getloopscale/ui`.
+ * `loopzero-ui`, which holds the `FormField` the styled tier renders.
  *
  * `react-router` is staged too, and only because of where `useAction` lives. `loopzero/client` is
  * the React entry, and it re-exports `Link`, which imports the router — so pulling one hook out of
@@ -105,21 +105,22 @@ async function importBarrel(
   }
 }
 
-describe('loopzero-plugin-forms without @getloopscale/ui', () => {
+describe('loopzero-plugin-forms without loopzero-ui', () => {
   it('cannot be imported at all — not "throws at first render"', async () => {
     const result = await importBarrel(consumer(PEERS_WITHOUT_UI))
 
     expect(
       result.ok,
-      'the barrel loaded without @getloopscale/ui — update this test and the README',
+      'the barrel loaded without loopzero-ui; update this test and the README',
     ).toBe(false)
     expect(result.code).toBe('ERR_MODULE_NOT_FOUND')
   }, 60_000)
 
-  it('imports once @getloopscale/ui is present, which is what makes the test above about the peer', async () => {
+  it('imports with loopzero-ui 0.3 and no @getloopscale/ui, which is what makes the test above about the peer', async () => {
     // The discriminating half. Without it, the assertion above would pass for any reason the
     // fixture failed to load — a missing React, a bad copy, a wrong path.
-    const root = consumer([...PEERS_WITHOUT_UI, ['@getloopscale+ui@', '@getloopscale/ui']])
+    // `FormField` moved from `@getloopscale/ui` into `loopzero-ui` 0.3, so the kit is not staged.
+    const root = consumer([...PEERS_WITHOUT_UI, ['loopzero-ui@0.3', 'loopzero-ui']])
 
     const result = await importBarrel(root)
 

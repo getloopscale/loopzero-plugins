@@ -1,4 +1,4 @@
-import { CodeBlock } from '@getloopscale/ui'
+import { CodeBlock } from 'loopzero-ui'
 import { useEffect, useId, useRef, useState } from 'react'
 
 import { sanitizeSvg } from './sanitize.js'

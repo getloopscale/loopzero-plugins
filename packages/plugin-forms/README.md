@@ -8,22 +8,22 @@ Declarative form binding for LoopZero. Glues `zod` + `react-hook-form` + `useAct
 
 ```bash
 pnpm add loopzero-plugin-forms react-hook-form @hookform/resolvers zod@^4
-# Required. The package has ONE entry point and it imports @getloopscale/ui at module scope,
-# so without this the import fails — see "The headless tier is not reachable" below.
-pnpm add @getloopscale/ui
+# Required. The package has ONE entry point and it imports loopzero-ui at module scope,
+# so without this the import fails. See "The headless tier is not reachable" below.
+pnpm add loopzero-ui
 ```
 
 Peer-dep matrix:
 
-| Package               | Range                 | Required?                                                      |
-| --------------------- | --------------------- | -------------------------------------------------------------- |
-| `react`               | `>=19.0.0`            | yes                                                            |
-| `react-hook-form`     | `^7.50.0`             | yes                                                            |
-| `@hookform/resolvers` | `^5.0.0`              | yes                                                            |
-| `zod`                 | `^3.25.0 \|\| ^4.0.0` | yes (matches `loopzero-sdk` peer range)                        |
-| `loopzero`            | `>=0.2.3`             | yes (G3 `__zodSchema` extension)                               |
-| `loopzero-react`      | `>=1.1.0`             | yes (`useAction` hook)                                         |
-| `@getloopscale/ui`    | `>=0.22.0 <1`         | **required** — the only entry point imports it at module scope |
+| Package               | Range                 | Required?                                                     |
+| --------------------- | --------------------- | ------------------------------------------------------------- |
+| `react`               | `>=19.0.0`            | yes                                                           |
+| `react-hook-form`     | `^7.50.0`             | yes                                                           |
+| `@hookform/resolvers` | `^5.0.0`              | yes                                                           |
+| `zod`                 | `^3.25.0 \|\| ^4.0.0` | yes (matches `loopzero-sdk` peer range)                       |
+| `loopzero`            | `>=0.2.3`             | yes (G3 `__zodSchema` extension)                              |
+| `loopzero-react`      | `>=1.1.0`             | yes (`useAction` hook)                                        |
+| `loopzero-ui`         | `>=0.3.0 <1.0.0`      | **required**: the only entry point imports it at module scope |
 
 ### `zod@^4` is required, and npm refuses without it
 
@@ -91,7 +91,7 @@ import {
   useLoopZeroFieldRegister,
   useLoopZeroFieldScope,
 } from 'loopzero-plugin-forms'
-import { FormField, Input, Button } from '@getloopscale/ui'
+import { FormField, Input, Button } from 'loopzero-ui'
 
 // `FormField.Control` clones its DIRECT child to inject `id`, `aria-invalid` and
 // `aria-describedby`. So the direct child has to be the real `<Input>`: a component of
@@ -137,7 +137,7 @@ export default function MemoryPage() {
 What's happening:
 
 - `<LoopZeroForm action={actions.saveMemory}>` wires `useAction` + RHF `useForm({resolver: zodResolver(actions.saveMemory.__zodSchema)})` + provides Context.
-- `<LoopZeroField name="content">` reads RHF state for the field; renders `<FormField invalid={hasError}>` from `@getloopscale/ui`.
+- `<LoopZeroField name="content">` reads RHF state for the field; renders `<FormField invalid={hasError}>` from `loopzero-ui`.
 - `useLoopZeroFieldRegister()` inside the descendant input pulls RHF's `register` props and spreads them onto the `<Input>`.
 - On submit failure with `ActionInputError`, `<FormField.Error/>` populates from `errors.content.message` via the internal adapter.
 
@@ -147,7 +147,7 @@ Submit buttons (and any descendant) read pending/error/data via Context:
 
 ```tsx
 import { useLoopZeroFormState } from 'loopzero-plugin-forms'
-import { Button } from '@getloopscale/ui'
+import { Button } from 'loopzero-ui'
 
 function SubmitButton() {
   const { isPending, isError, error } = useLoopZeroFormState()
@@ -162,9 +162,9 @@ function SubmitButton() {
 }
 ```
 
-## Cookbook 3 — headless `useLoopZeroField` (no `@getloopscale/ui` components)
+## Cookbook 3: headless `useLoopZeroField` (no `loopzero-ui` components)
 
-For consumers who don't use `@getloopscale/ui` (shadcn primitives, MUI, raw HTML):
+For consumers who don't use `loopzero-ui` (shadcn primitives, MUI, raw HTML):
 
 <!-- doc-example: needs="@loopzero/actions" -->
 
@@ -200,16 +200,16 @@ export default function MyForm() {
 
 ### The headless tier is not reachable
 
-`useLoopZeroField` itself needs nothing from `@getloopscale/ui`. **You cannot get to it without the package
+`useLoopZeroField` itself needs nothing from `loopzero-ui`. **You cannot get to it without the package
 installed**, and that is a packaging fact rather than a runtime one:
 
 ```
-import('loopzero-plugin-forms')        -> ERR_MODULE_NOT_FOUND: Cannot find package '@getloopscale/ui'
+import('loopzero-plugin-forms')        -> ERR_MODULE_NOT_FOUND: Cannot find package 'loopzero-ui'
 import('loopzero-plugin-forms/react')  -> ERR_PACKAGE_PATH_NOT_EXPORTED
 ```
 
 `package.json` declares exactly one export, `.`, and the barrel reaches `<LoopZeroField>` — which
-imports `@getloopscale/ui` at module scope. So the failure happens when the module graph loads, before
+imports `loopzero-ui` at module scope. So the failure happens when the module graph loads, before
 any component renders. Measured 2026-08-24 against a real consumer layout and pinned by
 `integration/tests/consumer/missing-peer.offline.test.ts`.
 
@@ -218,7 +218,7 @@ The obvious fix — a second entry point — was attempted and reverted: `<LoopZ
 `splitting: false` would duplicate `LoopZeroFormContext` and hand you two React contexts. Whether to
 build one anyway is a decision about the published surface; it has not been made.
 
-Until then: install `@getloopscale/ui`. `useLoopZeroField` still works in any React stack once you have —
+Until then: install `loopzero-ui`. `useLoopZeroField` still works in any React stack once you have it;
 what is untrue is that you can skip the dependency.
 
 ## Field-error adapter — `applyActionErrorsToForm`
@@ -302,7 +302,7 @@ reaches the field like any other server error.
   there is no client-side fix. Arrays of **files** are unaffected. Pinned by a test here so the day
   it is fixed, we find out.
 - **No form arrays / wizards.** RHF `useFieldArray` works inside `<LoopZeroForm>` but plugin sub-parts don't ship special UX for it.
-- **The package does not import at all without `@getloopscale/ui`.** Not "throws at first render" — the single entry point pulls it into the module graph, so `import('loopzero-plugin-forms')` fails with `ERR_MODULE_NOT_FOUND` before any component exists. `useLoopZeroField` is not an escape hatch from that; see "The headless tier is not reachable".
+- **The package does not import at all without `loopzero-ui`.** Not "throws at first render": the single entry point pulls it into the module graph, so `import('loopzero-plugin-forms')` fails with `ERR_MODULE_NOT_FOUND` before any component exists. `useLoopZeroField` is not an escape hatch from that; see "The headless tier is not reachable".
 - **Async zod refinements (`.refine(async)`) are stripped client-side.** RHF cannot handle async resolvers cleanly; rely on the server's `ActionInputError` for those.
 - **Shared-schema convention is required for `__zodSchema` auto-detection.** If you keep `input: z.object({...})` inline in `defineAction(...)`, `actions.X.__zodSchema` is `undefined` and `<LoopZeroForm>` falls back to no client-side validation (server-side `ActionInputError` still hydrates).
 
@@ -311,7 +311,7 @@ reaches the field like any other server error.
 | Export                                      | Kind      | Notes                                                                   |
 | ------------------------------------------- | --------- | ----------------------------------------------------------------------- |
 | `LoopZeroForm`                              | Component | Root + `Object.assign` sub-part `LoopZeroForm.Field`                    |
-| `LoopZeroField`                             | Component | Styled tier (peer `@getloopscale/ui`); same as `LoopZeroForm.Field`     |
+| `LoopZeroField`                             | Component | Styled tier (peer `loopzero-ui`); same as `LoopZeroForm.Field`          |
 | `useLoopZeroField(name)`                    | Hook      | Headless tier — returns `{value, error, isInvalid, register, setValue}` |
 | `useLoopZeroFieldRegister()`                | Hook      | Inside `<LoopZeroField>` descendants — spread onto your input           |
 | `useLoopZeroFieldScope()`                   | Hook      | Inside `<LoopZeroField>` descendants — full field state                 |

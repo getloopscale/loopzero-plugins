@@ -1,4 +1,4 @@
-import { Alert } from '@getloopscale/ui'
+import { Alert } from 'loopzero-ui'
 
 import type { Artifact } from '../schema.js'
 import { DEFAULT_RENDERERS } from './renderers/index.js'

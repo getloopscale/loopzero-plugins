@@ -7,7 +7,7 @@
  *   Previous v0.1.0 used `(globalThis as {require?...}).require?.(...)` lazy
  *   loader that ALWAYS fails in browser ESM context (globalThis.require is
  *   undefined). Switched to a static ESM import — clearer failure mode:
- *   importing <LoopZeroField> without `@getloopscale/ui` installed produces a module-
+ *   importing <LoopZeroField> without `loopzero-ui` installed produces a module-
  *   resolution error at load time, not a render-time throw — and because the public barrel
  *   re-exports this component, that error reaches ANY import from the package root, including
  *   `useLoopZeroField()`. The peer is therefore required, and `peerDependenciesMeta` no longer
@@ -15,7 +15,7 @@
  *
  *   This paragraph used to promise that headless consumers "MUST use useLoopZeroField() (still
  *   works peer-free)". That escape has never existed: the barrel has re-exported LoopZeroField
- *   since the v0.1.0 scaffold, and both published versions carry `@getloopscale/ui` in dist/index.js.
+ *   since the v0.1.0 scaffold, and every published version carries the UI package in dist/index.js.
  *   Making it real means moving this component to its own entry point, which is an API change
  *   with its own decision to make — see #104.
  *
@@ -28,17 +28,15 @@
  *     <FormField.Error />
  *   </LoopZeroField>
  */
-// `FormField` comes from `@getloopscale/ui`, not `loopzero-ui`. The v1 split of
-// `loopzero-ui` moved the 54 non-AI components — FormField among them — to
-// `@getloopscale/ui`, leaving `loopzero-ui` AI-exclusive. See that package's
-// wiki/migrations/v1-getloopscale-ui-split.md.
+// `FormField` comes from `loopzero-ui` 0.3 or newer. It lived in `@getloopscale/ui` between
+// the v1 split and 0.3, when the generic primitives moved back into `loopzero-ui`.
 //
-// IMPORTANT: import from the main barrel "@getloopscale/ui" (NOT sub-path
-// "@getloopscale/ui/form-field"). The sub-path bypasses Vite's optimizeDeps
+// IMPORTANT: import from the main barrel "loopzero-ui" (NOT sub-path
+// "loopzero-ui/form-field"). The sub-path bypasses Vite's optimizeDeps
 // bundling, while consumers typically import via main barrel; mixing
 // produces two FormFieldContext instances at runtime and useFormField()
 // reads null inside <FormField.Control>. Documented as v0.1.2 hotfix.
-import { FormField } from '@getloopscale/ui'
+import { FormField } from 'loopzero-ui'
 import { createContext, useContext, type ReactNode } from 'react'
 import { type FieldValues } from 'react-hook-form'
 import { useLoopZeroField, type UseLoopZeroFieldResult } from '../hooks/useLoopZeroField.js'

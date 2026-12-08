@@ -1,6 +1,6 @@
 {
   "name": "loopzero-plugin-canvas",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Canvas plugin for LoopZero — artifact protocol (markdown/code/svg/diff/whiteboard/slide/mermaid/html/image) + side-panel UI + agent custom tool.",
   "type": "module",
   "main": "./dist/index.js",

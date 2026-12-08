@@ -1,6 +1,6 @@
 {
   "name": "loopzero-plugin-forms",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Declarative form binding for LoopZero: zod + react-hook-form + useAction. Ships <LoopZeroForm action={actions.X}> + <LoopZeroField name> + applyActionErrorsToForm adapter.",
   "type": "module",
   "main": "./dist/index.js",

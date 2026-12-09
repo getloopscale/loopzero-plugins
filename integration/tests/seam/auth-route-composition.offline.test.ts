@@ -12,11 +12,12 @@
  * It used to call `config.handler(ctx)` directly through a hand-written shim, and the shim was
  * more permissive than the framework in ways that hid three real defects:
  *
- *   - it put the test's own body-carrying `Request` on `ctx.request`, while LoopZero puts a
- *     BODYLESS request there and delivers the parsed body as `ctx.body`. The magic-link start
- *     leg reads the body, so the assertion the file called load-bearing passed on an accident,
- *     and the composition it documented could not serve a request at all (#76, fixed in the
- *     package as #101)
+ *   - it put the test's own body-carrying `Request` on `ctx.request`, while LoopZero at the time
+ *     put a BODYLESS request there and delivered the parsed body only as `ctx.body`. The
+ *     magic-link start leg reads the body, so the assertion the file called load-bearing passed
+ *     on an accident, and the composition it documented could not serve a request at all (#76,
+ *     fixed in the package by accepting the parsed body as a second argument). LoopZero has since
+ *     given the handler's `Request` its body back as well, which the last case below pins
  *   - it never ran the CSRF stage, so a POST route with no `csrf: false` looked composable while
  *     a real consumer got 403 before the handler (#78)
  *   - it saw the handler's throw, not the response. A rejected state answers 500 with the
@@ -185,7 +186,7 @@ describe('the magic-link provider inside a LoopZero route', () => {
 
     const START = route()
       .handler(async ({ request, body }) => {
-        // `body`, not just `request`: LoopZero hands the handler a request with no body (#101).
+        // The parsed body, so the provider does not read the request stream a second time.
         const redirect = await provider.startSignIn(request, body)
         return new Response(null, { status: 303, headers: { location: redirect.href } })
       })
@@ -256,13 +257,20 @@ describe('the magic-link provider inside a LoopZero route', () => {
     })
   })
 
-  it('cannot read the address when the handler forwards only the request', async () => {
-    // Why the start handler passes `body`. LoopZero's request carries none, so a handler written
-    // the way the README used to show it finds nothing and the framework answers 500 (#76/#101).
+  it('reads the address from the request alone, because the route hands the body over', async () => {
+    // LoopZero used to give a handler a Request with no body, so `startSignIn(request)` without the
+    // parsed body found nothing and the route answered 500 (#76). The framework now builds the
+    // handler's Request over the bytes it received (its `execute.ts`, "the handler's Request
+    // carries the body it arrived with"), so the request-only composition works. Pinned here so a
+    // framework release that drops the body again fails this suite instead of a consumer's sign-in.
+    const sent: string[] = []
     const provider = magicLink({
       store: createMemoryStore(),
       callbackBaseUrl: 'https://myapp.test',
-      sendEmail: () => Promise.resolve(),
+      sendEmail: ({ to }) => {
+        sent.push(to)
+        return Promise.resolve()
+      },
     })
     const REQUEST_ONLY = route()
       .handler(async ({ request }) => {
@@ -275,11 +283,11 @@ describe('the magic-link provider inside a LoopZero route', () => {
       const response = await call({
         method: 'POST',
         headers: CSRF_HEADERS,
-        body: JSON.stringify({ email: 'seam@example.test' }),
+        body: JSON.stringify({ email: 'Seam@Example.test' }),
       })
 
-      expect(response.status).toBe(500)
-      expect(response.body).toMatch(/email/i)
+      expect(response.status).toBe(303)
+      expect(sent).toEqual(['seam@example.test'])
     })
   })
 })

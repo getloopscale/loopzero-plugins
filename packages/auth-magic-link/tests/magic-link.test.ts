@@ -433,11 +433,11 @@ describe('magicLink() input hardening (T3.2 #204/#209/#205)', () => {
     await expect(provider.startSignIn(request)).rejects.toMatchObject({ code: 'invalid_email' })
   })
 
-  it('#101: resolves the email from a pre-parsed body when the Request carries none', async () => {
-    // LoopZero hands a route handler a Request built WITHOUT a body — the parsed body arrives
-    // separately as `ctx.body`. Before this, `startSignIn(request)` inside a route could not
-    // reach the address the framework had already parsed, and threw invalid_email while the
-    // email sat in ctx.body. #68 made the type accept a Request; this makes the runtime work.
+  it('resolves the email from a pre-parsed body when the Request carries none', async () => {
+    // A framework that parsed the body may hand over a Request with no body left, and deliver the
+    // parsed value separately (LoopZero did, as `ctx.body`, until its handler Request kept the
+    // body). Without this argument the provider threw invalid_email while the address sat in the
+    // parsed body. #68 made the type accept a Request; this makes the runtime work.
     const sent: string[] = []
     const provider = magicLink({
       store: createMemoryStore(),
@@ -458,7 +458,7 @@ describe('magicLink() input hardening (T3.2 #204/#209/#205)', () => {
     expect(sent).toEqual(['seam@example.test'])
   })
 
-  it('#101: still refuses a pre-parsed body with no usable email', async () => {
+  it('still refuses a pre-parsed body with no usable email', async () => {
     const provider = magicLink({
       store: createMemoryStore(),
       sendEmail: sendEmail(),
@@ -471,7 +471,7 @@ describe('magicLink() input hardening (T3.2 #204/#209/#205)', () => {
     })
   })
 
-  it('#101: the query string still wins, so existing callers are unchanged', async () => {
+  it('the query string still wins over a pre-parsed body', async () => {
     // Order is unchanged: query string first, then the body — whether that body was pre-parsed
     // or read from the stream. A caller relying on ?email= keeps the behaviour it had.
     const sent: string[] = []

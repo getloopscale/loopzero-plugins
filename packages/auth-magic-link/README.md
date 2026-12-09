@@ -96,9 +96,11 @@ export const POST = route()
   // what tells a reader this route is open on purpose rather than by omission.
   .policy('public')
   .handler(async ({ request, body }) => {
-    // Pass `body` through. LoopZero parses the request body and hands the handler a `Request`
-    // built WITHOUT one, so `startSignIn(request)` alone finds nothing to read and throws
-    // `invalid_email` while the address sits in `body` (#101). `?email=` still wins when present.
+    // Pass `body` through. LoopZero has already parsed the request body, so the provider uses it
+    // instead of reading the stream a second time. `startSignIn(request)` alone also works: the
+    // `Request` a route handler receives carries the body it arrived with. Other frameworks may
+    // hand over a `Request` whose body is already consumed, and there `body` is the only way in.
+    // `?email=` still wins when present.
     const redirect = await magicLinkProvider.startSignIn(request, body)
     // `startSignIn` resolves to a URL object, not a string.
     return new Response(null, { status: 303, headers: { location: redirect.href } })

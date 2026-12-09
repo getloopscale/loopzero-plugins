@@ -74,9 +74,9 @@ export interface MagicLinkProviderOptions {
   /**
    * Source of email when starting sign-in. Defaults to reading `?email=` or the request body.
    *
-   * `parsedBody` is the body a framework already parsed, when there is one. LoopZero hands a route
-   * handler a `Request` built without a body and delivers the parsed value separately, so inside
-   * a route the request itself carries nothing to read (#101).
+   * `parsedBody` is the body a framework already parsed, when there is one, such as `ctx.body` in a
+   * LoopZero route. A framework may hand over a `Request` whose stream is already consumed, and
+   * then `parsedBody` is the only place the address can come from.
    */
   resolveEmail?: (req: IncomingMessage | Request, parsedBody?: unknown) => Promise<string | null>
 }

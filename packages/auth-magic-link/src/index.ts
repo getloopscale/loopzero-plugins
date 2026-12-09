@@ -149,9 +149,9 @@ async function defaultResolveEmail(
   // Try query string first
   const qs = requestUrl(req).searchParams.get('email')
   if (qs) return qs.toLowerCase().trim()
-  // A body the framework already parsed replaces reading the stream — it does not merely come
-  // first. Inside a LoopZero route the stream is already consumed and the Request carries no
-  // body, so there is nothing left to fall back to (#101).
+  // A body the framework already parsed replaces reading the stream; it does not merely come
+  // first. A framework that parsed the body may hand over a Request whose stream is already
+  // consumed, so there would be nothing left to fall back to.
   if (parsedBody !== undefined) return emailFromParsedBody(parsedBody)
   // Fall back to form-data body. Buffer raw bytes (consumer may use middleware
   // that already parsed; that's the consumer's job — we only handle the bare case).
@@ -216,10 +216,10 @@ export function magicLink(opts: MagicLinkProviderOptions): Omit<
   /**
    * Begin sign-in: validate email, persist token, send email. Returns the redirect URL.
    *
-   * `parsedBody` is for callers whose framework already read the body. LoopZero is one: its route
-   * handler receives a `Request` with no body and the parsed value as `ctx.body`, so
-   * `startSignIn(request)` alone cannot reach the address (#101). Pass it through and the
-   * composition works: `startSignIn(request, body)`.
+   * `parsedBody` is for callers whose framework already read the body. In a LoopZero route that is
+   * `ctx.body`: pass it as `startSignIn(request, body)` and the provider skips reading the stream.
+   * The `Request` a LoopZero handler receives also carries its body, so `startSignIn(request)`
+   * works there too. A framework that hands over a consumed `Request` needs `parsedBody`.
    */
   startSignIn(req: IncomingMessage | Request, parsedBody?: unknown): Promise<URL>
   /**

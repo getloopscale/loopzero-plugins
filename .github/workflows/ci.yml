@@ -17,13 +17,13 @@ name: CI
 # same three jobs twice on the same SHA.
 on:
   push:
-    branches: [main, develop]
+    branches: [develop]
   pull_request:
     branches: [main, develop]
 
 # Widening the triggers multiplies runs, so supersede in-flight ones. Never cancel on
 # `main` or `develop`: those runs are the record of what a protected branch actually
-# passed, and the Release workflow keys off main's state.
+# passed, and release.yml ships a commit only if its develop run passed.
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' && github.ref != 'refs/heads/develop' }}

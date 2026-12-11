@@ -21,4 +21,3 @@ agents
 # table columns the generator does not. Formatting it here makes `--check` report the index
 # stale on every run, so the two gates could never both be green (#111). The generator wins —
 # it is the one that knows what the table should say.
-BACKLOG.md

@@ -27,7 +27,8 @@ PRs welcome. Process:
 5. `pnpm typecheck && pnpm lint && pnpm test && pnpm build`
 6. Push + PR against `main`
 
-CI runs all gates. Changesets bot opens a release PR; merging that publishes.
+CI runs all gates. Maintainers cut versions and release them; a contributor's pull request never
+publishes anything.
 
 ## First-party gates (re-stated from README)
 

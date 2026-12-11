@@ -1,272 +1,34 @@
 name: Release
 
+# A push to `main` is a release. `main` only moves, by fast-forward, to a commit `develop` already
+# holds, and that commit ran the full gate on its push to `develop`. So this does not run the suite
+# again: the shared workflow checks that the workflows below passed on this exact commit on
+# `develop`, builds once, and STAGES on npm every public package whose version is not there yet,
+# over OIDC with provenance. Nothing is installable until a maintainer approves each version with
+# `npm stage approve` and a second factor.
+#
+# Each package's trusted publisher allows staging from this file and nothing more:
+#
+#   npm trust github <package> --repo getloopscale/loopzero-plugins --file release.yml --allow-stage-publish
+#
+# Versions are cut on `workspace` (`pnpm version-packages` or `changeset version`) and promoted
+# like any other commit; this workflow never writes to the repository.
+
 on:
   push:
     branches: [main]
+  # Rerun a release after its trusted publishers are set up, or after a partial failure. A version
+  # staged by the first run is reported as already staged, not staged twice.
+  workflow_dispatch:
 
-concurrency:
-  group: release-${{ github.ref }}
-  cancel-in-progress: false
-
-permissions:
-  contents: read # Read the tree; the publishing job below declares its own wider scope.
+permissions: {}
 
 jobs:
-  # The last line, for the path that reached a release without passing through a pull request.
-  # If the declared channel and `.changeset/pre.json` disagree, this release would publish under
-  # the wrong dist-tag — most expensively, a stable version onto `latest` after an accidental
-  # `changeset pre exit`, with the publish reporting success.
-  release-channel:
-    name: release channel
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    permissions:
-      contents: read # Read the tree; the publishing job below declares its own wider scope.
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: getloopscale/shared-workflows/actions/release-channel@v1 # zizmor: ignore[unpinned-uses]
-
   release:
-    needs: release-channel
-    name: Release via Changesets
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
+    uses: getloopscale/shared-workflows/.github/workflows/stage-release.yml@v1 # zizmor: ignore[unpinned-uses] the shared workflows are called by their release tag
     permissions:
-      contents: write # Commit the version bump and push the tag.
-      pull-requests: write # Open and update the "Version Packages" pull request.
-      id-token: write # OIDC for npm trusted publishing. This is what replaces NPM_TOKEN.
-    steps:
-      # Actions pinned by commit SHA rather than by ref, because this job publishes as this
-      # organization and a moving ref decides what runs here. `changesets/action@v1` was the
-      # sharpest edge: `v1` is not a tag in that repository, it is a BRANCH — the tag lookup
-      # returns 404 and the branch head is what resolves — so any push to it changed the code
-      # running in this job, with no release and no version bump to notice.
-      #
-      # Each pin carries the version it resolved to on 2026-08-21, read from the action's own
-      # tags rather than assumed from the ref name. Majors are deliberately unchanged: pinning
-      # freezes what already runs, upgrading is a separate decision with its own risk.
-      # Mint a short-lived token from the `loopzero-release` GitHub App. This is the
-      # "(or GitHub App token)" the note below anticipated, now that the App exists.
-      #
-      # GitHub does not start workflow runs from GITHUB_TOKEN-authored events, so a Version
-      # Packages pull request opened with that token arrives with none of its required
-      # checks running, and a required check that never reports cannot be satisfied. An
-      # App-authored event does start them. Proven on loopzero-ui: 0/3 required checks became
-      # 3/3, the pull request reached CLEAN by itself, and 1.10.1 published with no manual
-      # gesture.
-      #
-      # The token is minted per run and expires with it. What is long-lived is the App's
-      # private key, an organization secret scoped to three repository permissions. NOT used
-      # for npm — publishing stays OIDC trusted publishing, with no token at all.
-      - uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
-        id: app-token
-        with:
-          # zizmor: ignore[secrets-outside-env] -- unlike the sibling repositories, this release workflow
-          # has NO `workflow_dispatch`; its only trigger is `push: [main]`. A deployment branch policy
-          # restricted to main would therefore exclude nothing that can reach this job, and the App
-          # credentials are organization secrets whose write-only values cannot move into an environment.
-          # An environment here would silence the warning and change nothing a reader could point at.
-          app-id: ${{ secrets.RELEASE_APP_ID }}
-          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
-          # Narrow the token to what this job does rather than inheriting whatever the
-          # installation holds. zizmor flags the unrestricted form as high severity.
-          permission-contents: write
-          permission-pull-requests: write
-
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1 # zizmor: ignore[artipacked]
-        with:
-          # The one checkout in this repository that keeps its credential, and not
-          # by oversight: changesets/action pushes the version commit and the
-          # release tags with the git CLI, which authenticates from exactly this
-          # persisted token. `persist-credentials: false` breaks the release.
-          #
-          # It must be the APP's token. The push of `changeset-release/main` is what the
-          # pull request is opened against, so a push carrying the Actions bot's credential
-          # produces a bot-authored branch and the checks stay dormant even though the pull
-          # request was opened by the App. Both halves have to be the App or neither is.
-          token: ${{ steps.app-token.outputs.token }}
-          fetch-depth: 0
-      # `@v1` is a moving ref by design — a policy fix in shared-workflows must reach every
-      # caller without nine pull requests, which is the reason that repository exists. What the
-      # action RUNS stays pinned: every action inside it by digest, Node from `.nvmrc`, and pnpm
-      # from `packageManager`, so neither version is named twice.
-      #
-      # It carries the cache key this block spelled out — `package.json` beside `pnpm-lock.yaml`,
-      # because setup-node keys the pnpm store on the lockfile alone, so a pnpm 9 → 10 bump would
-      # leave the key identical and restore a store the new pnpm reads as inconsistent
-      # (`ERR_PNPM_MISSING_PACKAGE_INDEX_FILE`).
-      #
-      # It also deliberately does NOT pass `registry-url`, which is the property this file needs
-      # most: setup-node would write `_authToken=${NODE_AUTH_TOKEN}` into an npmrc unconditionally
-      # and nothing exports that token under OIDC, so the publish would run against a config
-      # naming a credential that does not exist.
-      #
-      # `install: false` — the frozen install stays where it is below, AFTER the npm upgrade,
-      # because the order is load-bearing and this change is about the toolchain block only.
-      - uses: getloopscale/shared-workflows/actions/setup@v1 # zizmor: ignore[unpinned-uses]
-        with:
-          install: 'false'
-      # `changeset publish` shells out to `npm publish`, and OIDC trusted publishing
-      # landed in npm 11.5.1. Node 22 ships npm 10.9.7, which has no OIDC code at all:
-      # measured by unpacking the tarballs and grepping lib/ for
-      # ACTIONS_ID_TOKEN_REQUEST_URL — 10.9.7 → 0 files, 11.4.1 → 0, 11.5.1 → 2.
-      #
-      # Without it the CLI never presents the OIDC token, publishes unauthenticated,
-      # and the registry answers `E404 Not Found - PUT` — it returns 404 rather than
-      # 403 so it does not reveal that a package exists to someone who cannot publish
-      # it. That reads as "package does not exist" and sends you looking for a typo or
-      # a missing trusted-publisher binding instead of a CLI too old to use one. It
-      # cost two failed publishes of an already-correct release (#29).
-      #
-      # NOT redundant with the trusted-publisher binding on npmjs.com: both halves are
-      # required — the binding authorizes this workflow, this line is what lets the CLI
-      # present the token the binding checks.
-      - name: Upgrade npm to a version that supports OIDC trusted publishing
-        uses: getloopscale/shared-workflows/actions/npm-oidc@v1 # zizmor: ignore[unpinned-uses]
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm build
-      # This job and ci.yml trigger on the SAME event (`push` to main) and run in parallel,
-      # with nothing linking them — so before this, `changeset publish` could reach npm while
-      # CI was still running on the very same SHA, or while it was failing on it. The merge of
-      # the "Version Packages" PR creates a new commit that neither branch's CI had seen.
-      #
-      # Not hypothetical here: plugin-canvas@0.3.3 and plugin-forms@0.1.4 sat broken in the
-      # registry for weeks (#9). Running the gates in this job costs a couple of minutes and
-      # makes the guarantee independent of what CI happens to be doing (#112).
-      #
-      # This is NOT a substitute for branch protection requiring a status check (#26): that
-      # protects the merge, this protects the publish.
-      - name: Typecheck the commit being released
-        run: pnpm typecheck
-      - name: Test the commit being released
-        run: pnpm test
-      - name: Create Release PR or Publish
-        id: changesets
-        uses: changesets/action@a45c4d594aa4e2c509dc14a9f2b3b67ba3780d0d # v1.9.0
-        with:
-          publish: pnpm release
-          # `pnpm run version:packages`, never `pnpm version`. `version` is a native
-          # npm/pnpm command: invoked without a semver argument it prints
-          # process.versions and exits 0 WITHOUT running the package script of the
-          # same name. That is what this input said until 2026-08-17, so
-          # `changeset version` never ran: every release pushed a
-          # changeset-release/main branch identical to main, with the changesets
-          # unconsumed and no version bumped — while the step still looked like it
-          # had worked. The script was renamed off the reserved word so the trap
-          # cannot be re-armed by someone dropping the `run`.
-          version: pnpm run version:packages
-        env:
-          # The App's token. This replaces `secrets.RELEASE_PAT || secrets.GITHUB_TOKEN`,
-          # and the analysis that line carried is preserved here because most of it still
-          # holds and one part of it is a warning that outlived its own premise.
-          #
-          # WHAT IT SAID: opening the Version Packages PR needs a token allowed to create
-          # pull requests; GITHUB_TOKEN was not, because the ORGANISATION flag "Allow GitHub
-          # Actions to create and approve pull requests" was `false` and is a ceiling a
-          # repository cannot override (measured: the API answers 409). Of the two ways out,
-          # it took the safer — a PAT scoped to this workflow — and warned that flipping the
-          # org flag would also grant Actions the ability to APPROVE pull requests across
-          # every repository, a review-bypass vector next to required reviews.
-          #
-          # WHAT CHANGED: the org flag IS now `true`. It was flipped to make the App usable
-          # at all — GitHub refuses the per-repository setting while the org forbids it — so
-          # this workflow inherits the exposure that warning names.
-          #
-          # THE WARNING STILL STANDS, and is kept rather than deleted. It is currently
-          # inert: no repository in this organisation requires approving reviews
-          # (`required_approving_review_count: 0` everywhere it was measured), so there is no
-          # review for Actions to bypass. The day any repository turns required reviews on,
-          # that flag is already granted and this paragraph is where someone should look.
-          #
-          # WHY NOT THE PAT: it was the right call when it was the only alternative. An App
-          # token is strictly better — bound to no person, three repository permissions,
-          # revocable without touching anyone's access — and it also fixes what the PAT would
-          # not have: the checks on the Version PR now run, because the event is
-          # App-authored rather than GITHUB_TOKEN-authored.
-          GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
-          # NPM_TOKEN intentionally absent — per technical-hardening-sprint plan v1.1 EC-2
-          # absorbed: NPM_TOKEN env DISABLES OIDC trusted-publisher binding silently.
-          # npm CLI prioritizes token auth over the OIDC token from id-token: write
-          # permission, so --provenance silently no-ops. Without NPM_TOKEN, npm CLI
-          # uses the GitHub Actions OIDC token automatically (requires npm dashboard
-          # trusted-publisher binding configured at npmjs.com/package/<pkg>/settings).
-          #
-          # NPM_CONFIG_PROVENANCE is gone for a related reason: it is redundant now
-          # that `publishConfig.provenance: true` sits in all eleven manifests,
-          # beside the package each one describes, and trusted publishing attaches
-          # the attestation on its own.
-      # The failure this closes is silence, not the missing permission (#16).
-      #
-      # When the token cannot open a pull request, `changesets/action` still
-      # pushes `changeset-release/main` and the job still goes GREEN. The
-      # changesets sit unconsumed, no version is bumped, and the only signal is a
-      # branch nobody is watching — which is how a broken release survived five
-      # runs over two months before anyone looked.
-      #
-      # `hasChangesets` true with an empty `pullRequestNumber` is exactly that
-      # state, and it is the only combination worth failing on: no changesets
-      # means nothing to release, and a published run has already done its job.
-      - name: Fail loudly if the release PR could not be opened
-        if: steps.changesets.outputs.hasChangesets == 'true' && steps.changesets.outputs.pullRequestNumber == '' && steps.changesets.outputs.published != 'true'
-        run: |
-          echo "::error title=Release PR was not created::changesets pushed the branch but could not open the pull request."
-          cat >> "$GITHUB_STEP_SUMMARY" <<'SUMMARY'
-          ## Release PR was not created
-
-          `changeset-release/main` was pushed and the "Version Packages" pull request was not
-          opened, so **no version was bumped and nothing was published**. The changesets are
-          still pending.
-
-          The token used cannot create pull requests. Measured: the *organisation* setting
-          `Allow GitHub Actions to create and approve pull requests` is `false`, and it is a
-          ceiling — a repository cannot override it (the API answers `409 The organization does
-          not allow GitHub Actions to create or approve pull requests`).
-
-          ### Two ways to fix it
-
-          **Recommended — a scoped token.** Create a PAT (or GitHub App token) with `repo`
-          scope and add it as the `RELEASE_PAT` secret. This workflow already prefers it over
-          `GITHUB_TOKEN`, so nothing else changes. The grant stays confined to this workflow.
-
-          **Or — flip the organisation flag**, in Settings → Actions → General. One click, and
-          it also grants Actions the ability to **approve** pull requests in *every* repository
-          of the organisation, which is a review-bypass vector next to required reviews.
-
-          ### Meanwhile
-
-          Open the pull request by hand from `changeset-release/main` into `main`; the rest of
-          the release proceeds normally.
-
-          Tracked in #16.
-          SUMMARY
-          exit 1
-
-      # The drift gate, asked at the one moment it can answer (#215).
-      #
-      # `ci.yml` already runs `pnpm quality:changelog` on push to `main` with `fetch-tags: true`,
-      # and it still missed the 2026-09-03 release. Not because the run is absent — because it is
-      # SIMULTANEOUS. Both workflows trigger on the same push, so CI compares the CHANGELOG against
-      # the tags that exist at that instant, and the tags this job is about to create are not among
-      # them. The drift becomes visible on the next unrelated pull request, which is where it was
-      # eventually found, days later, reading as that pull request's problem.
-      #
-      # Here the tags exist: the publish above created them. Same script, same exit code, minutes
-      # after the release rather than days.
-      #
-      # It cannot PREVENT an unrecorded release — by the time it runs, the packages are on the
-      # registry. That is the honest limit of this placement, and it is still the difference
-      # between knowing today and finding out by accident.
-      - name: The CHANGELOG records what was just published
-        if: steps.changesets.outputs.published == 'true'
-        run: |
-          # The publish created tags locally and pushed them; fetch is belt-and-braces for a
-          # future where the action changes how it tags. --force because a moved tag must not
-          # leave a stale local ref behind, which would make this gate compare against fiction.
-          git fetch --tags --force origin
-          # `pnpm run`, not `node …`, so the gate keeps ONE name: change the script and this
-          # follows. It works despite `install: false` above because the checker imports only
-          # node stdlib and its own `tools/lib/*.mjs` — if it ever grows a dependency, this step
-          # is where `install: false` starts to bite, and this sentence is the warning.
-          pnpm quality:changelog
+      contents: read
+      actions: read # commit-verified reads this commit's runs on develop
+      id-token: write # OIDC for trusted publishing and provenance
+    with:
+      required-workflows: ci.yml dep-check.yml secret-scan.yml workflow-lint.yml

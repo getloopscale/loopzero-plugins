@@ -17,7 +17,8 @@ name: CI
 # same three jobs twice on the same SHA.
 on:
   push:
-    branches: [develop]
+    # renovate/** gives Renovate's update branches the checks its branch automerge waits for.
+    branches: [develop, 'renovate/**']
   pull_request:
     branches: [main, develop]
 

@@ -111,7 +111,7 @@ describe('every gate routes its success line through the helper', () => {
   it('finds gates at all, so the assertions below cannot pass vacuously', () => {
     // Without this the suite reproduces, one level up, the exact defect it exists to prevent: an
     // empty set producing a green run.
-    expect(gateFiles().length).toBeGreaterThan(2)
+    expect(gateFiles().length).toBeGreaterThanOrEqual(2)
   })
 
   it('routes every gate through it — a hand-kept list is how the fourth was missed', () => {

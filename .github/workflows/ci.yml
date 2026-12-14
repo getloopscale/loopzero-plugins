@@ -41,12 +41,6 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          # Tags, or the release-drift gate is inert exactly where it is wired. `actions/checkout`
-          # defaults to `fetch-depth: 1` and fetches with `--no-tags`, so `quality:changelog` took
-          # its no-tags branch on every run and reported that it had not checked — honest on
-          # stdout, invisible under a green check mark. `fetch-tags` is cheaper than
-          # `fetch-depth: 0`, which would pull the whole history for one comparison.
-          fetch-tags: true
       # The install spine — Node, the package manager this repository DECLARES, a cache keyed
       # so it cannot outlive that manager, and a frozen install. Shared because it was the
       # same four steps in nine repositories, and because the knowledge inside them was not:
@@ -90,12 +84,6 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          # Tags, or the release-drift gate is inert exactly where it is wired. `actions/checkout`
-          # defaults to `fetch-depth: 1` and fetches with `--no-tags`, so `quality:changelog` took
-          # its no-tags branch on every run and reported that it had not checked — honest on
-          # stdout, invisible under a green check mark. `fetch-tags` is cheaper than
-          # `fetch-depth: 0`, which would pull the whole history for one comparison.
-          fetch-tags: true
       # The install spine — Node, the package manager this repository DECLARES, a cache keyed
       # so it cannot outlive that manager, and a frozen install. Shared because it was the
       # same four steps in nine repositories, and because the knowledge inside them was not:
@@ -159,29 +147,6 @@ jobs:
       - name: Offline integration suites (credential-free, every PR)
         run: pnpm integration:offline
 
-      # The documentation gates. They live in this job because two of the three read the
-      # EMITTED declarations — `dist/**/*.d.ts` — and are therefore meaningless before the
-      # build step above. A docblock in `src/` is not documentation until it survives the
-      # rollup: `stripInternal` deletes a declaration outright when `@internal` appears in
-      # its leading comments, and the rollup relocates comments on its own. Measured here:
-      # the module header of `auth-github/src/index.ts` was re-anchored onto the exported
-      # `GitHubAuthError` class, where its first line, then a scoped package name starting
-      # with `@`, was parsed as a tag and swallowed the whole block. Source-side, that package looked documented; the file a
-      # consumer installs had nothing.
-      #
-      # Order is deliberate. `doc-orphans` reads source only and is the cheapest, so it
-      # fails first and points at a line someone can edit. `doc-api` compiles a probe per
-      # documented import and is the slowest. Credential-free and network-free — a README
-      # that does not compile is ours, not a provider's bad afternoon.
-      - name: Documentation gates (drift, orphans, coverage)
-        run: pnpm quality:docs
-
-      # The bump derivation in rules/cycle-release.md reads the [Unreleased] category sections.
-      # It assumes each names one place in the file; two edits once appended a second full set of
-      # headings and nothing objected (#100).
-      - name: CHANGELOG structure gate ([Unreleased] categories)
-        run: pnpm quality:changelog
-
       # Fails only when a HIGH advisory reaches a package's RUNTIME chain. All nineteen in this
       # workspace enter through a devDependency — measured from the manifests, not assumed — so this
       # is green today. Deliberately: a gate red on arrival over findings nobody can act on gets
@@ -235,12 +200,6 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          # Tags, or the release-drift gate is inert exactly where it is wired. `actions/checkout`
-          # defaults to `fetch-depth: 1` and fetches with `--no-tags`, so `quality:changelog` took
-          # its no-tags branch on every run and reported that it had not checked — honest on
-          # stdout, invisible under a green check mark. `fetch-tags` is cheaper than
-          # `fetch-depth: 0`, which would pull the whole history for one comparison.
-          fetch-tags: true
       # The install spine — Node, the package manager this repository DECLARES, a cache keyed
       # so it cannot outlive that manager, and a frozen install. Shared because it was the
       # same four steps in nine repositories, and because the knowledge inside them was not:

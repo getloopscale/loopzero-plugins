@@ -33,6 +33,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
+- The oldest supported Node is 22.19. It was 22.12.
 - The packages in this repository are published without an npm scope as `loopzero-<name>`, following the framework's new name, LoopZero. Imports, `LOOPZERO_*` environment variables, the `.loopzero/` directory and exported symbols carry the new name, and nothing answers to the previous one. Update every import and script when upgrading.
 - **docs:** the root README's core-primitives table names what `loopzero@0.75.1` exports, and the
   doc-api gate checks it (#225). Four of its names (`usePostgres`, `useRedis`, `useStorage`,

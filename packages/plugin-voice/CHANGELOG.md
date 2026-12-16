@@ -1,5 +1,11 @@
 # loopzero-plugin-voice
 
+## 0.2.0
+
+### Minor Changes
+
+- 49e9508: The oldest supported Node is 22.19. It was 22.12.
+
 ## 0.12.0
 
 ### Minor Changes

@@ -112,6 +112,11 @@ function assertCopilotTriggers(triggers: DefineCopilotOptions['triggers']): void
         code: 'copilot_trigger_filter_missing',
       })
     }
+    if (t.action === 'execute-tool' && (typeof t.toolName !== 'string' || t.toolName === '')) {
+      throw new CopilotConfigError('defineCopilot: execute-tool trigger must include a toolName', {
+        code: 'copilot_trigger_tool_missing',
+      })
+    }
     if (t.on === 'presence:idle' && (typeof t.idleMs !== 'number' || t.idleMs <= 0)) {
       throw new CopilotConfigError('defineCopilot: presence:idle trigger must include idleMs > 0', {
         code: 'copilot_trigger_idle_invalid',

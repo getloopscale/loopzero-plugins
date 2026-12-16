@@ -1,7 +1,15 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
+
 import { ensureCanvasPeer } from '../src/internal/canvas-bridge.js'
 import { ensureVoicePeer } from '../src/internal/voice-bridge.js'
 import { CopilotConfigError } from '../src/types.js'
+
+// Both peers are installed here; a consumer who did not install them gets this from the loader.
+const missing = vi.hoisted(() => () => {
+  throw new Error('Cannot find package')
+})
+vi.mock('loopzero-plugin-voice', missing)
+vi.mock('loopzero-plugin-canvas', missing)
 
 describe('voice-bridge', () => {
   it('returns disabled when config undefined', async () => {

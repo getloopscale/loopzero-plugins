@@ -312,9 +312,15 @@ importers:
       loopzero:
         specifier: ^0.1.0
         version: 0.1.0(@swc/core@1.16.1)(@types/ws@8.18.1)(csstype@3.2.3)(loopzero-sdk@0.1.0(@types/ws@8.18.1)(ws@8.21.0))(react-dom@19.2.6(react@19.2.6))(react-router@7.18.2(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(react@19.2.6)(tsx@4.23.12)(typescript@5.9.3)(vite@7.3.7(@types/node@22.19.19)(tsx@4.23.12)(yaml@2.9.0))(vitest@4.1.8(@types/node@22.19.19)(@vitest/coverage-v8@4.1.11)(happy-dom@20.9.0)(jsdom@25.0.1)(tsx@4.23.12)(yaml@2.9.0))(ws@8.21.0)(zod@4.4.3)
+      loopzero-plugin-canvas:
+        specifier: workspace:*
+        version: link:../plugin-canvas
       loopzero-plugin-realtime:
         specifier: workspace:*
         version: link:../plugin-realtime
+      loopzero-plugin-voice:
+        specifier: workspace:*
+        version: link:../plugin-voice
       loopzero-sdk:
         specifier: ^0.1.0
         version: 0.1.0(@types/ws@8.18.1)(better-sqlite3@11.10.0)(ws@8.21.0)

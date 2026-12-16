@@ -6,6 +6,7 @@
 
 import * as React from 'react'
 import { COPILOT_CONNECTION_PREFIX } from '../agent-room-member.js'
+import type { CopilotAudio, CopilotFrame } from '../types.js'
 
 /**
  * Copilot message shape exposed to hooks/components.
@@ -20,6 +21,8 @@ export interface CopilotMessage {
   readonly senderId: string
   readonly senderName?: string
   readonly copilotId?: string
+  /** Present when the message was spoken. */
+  readonly audio?: CopilotAudio
   readonly ts: number
 }
 
@@ -57,7 +60,12 @@ export interface CopilotContextValue {
   /** Budget usage snapshot (loopzero-ui usage-meter integration). */
   readonly usage?: { dailyUsedUsd: number; monthlyUsedUsd: number }
   /** Send a user broadcast (typically "broadcast:question" or similar event). */
-  sendBroadcast(event: string, payload: Record<string, unknown>): void
+  readonly sendBroadcast: (event: string, payload: Record<string, unknown>) => void
+  /**
+   * Listen to the room's raw frames. Optional for the same reason as `userConnectionId`; without it
+   * `useCopilotTool` registers a tool that nothing can call.
+   */
+  readonly subscribe?: (listener: (frame: CopilotFrame) => void) => () => void
   /** Last error (for displaying agent-error / budget-exceeded frames). */
   readonly lastError?: { code?: string; message: string }
   /**

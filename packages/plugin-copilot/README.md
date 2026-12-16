@@ -225,6 +225,41 @@ Three declarative trigger families per ADR D3:
 
 The CopilotRuntime filters out frames originating from any connection id starting with `copilot:` BEFORE evaluating triggers (EC-4 + EC-8 — cost-runaway and copilot impersonation guards).
 
+### Tools that run in the browser
+
+`{ on: 'broadcast:order', action: 'execute-tool', toolName: 'lookupOrder' }` calls the tool the
+person registered with `useCopilotTool({ name: 'lookupOrder', ... })`. The model fills in the
+arguments from the message and the tool's description, and the copilot broadcasts a `tool-call` that
+only that person's page answers. `authorize` runs first; the page then broadcasts `tool-result` with
+the same `callId` and either `result` or `error`. If the person has no such tool, the copilot
+broadcasts `agent-error` with the code `copilot_tool_not_registered` and the model is not called.
+
+Everyone in the room sees these broadcasts, arguments and result included.
+
+## Voice and canvas
+
+Both are off until the copilot asks for them, and their package has to be installed.
+
+```ts
+import type { DefineCopilotOptions } from 'loopzero-plugin-copilot'
+
+export const extras: Pick<DefineCopilotOptions, 'voice' | 'canvas'> = {
+  voice: { transcribeWith: 'plugin-voice', speakWith: 'plugin-voice', tts: { voice: 'nova' } },
+  canvas: { emitArtifacts: true },
+}
+```
+
+- **Hearing:** a triggering broadcast may carry `audio: { data, mediaType }`, with `data` in base64.
+  Its transcript becomes the prompt.
+- **Speaking:** the copilot's `message` carries `audio` in the same shape. When the speech provider
+  fails, the text still goes out, after an `agent-error` with the code `copilot_speech_failed`.
+- **Canvas:** the model may add one artifact to a reply. It is checked and broadcast as
+  `artifact`, with the artifact under `artifact`; store it or hand it to your canvas bus. One the
+  canvas refuses is reported as `copilot_artifact_rejected`.
+
+The keys come from `stt.apiKey` and `tts.apiKey`, or from the environment (`OPENAI_API_KEY`,
+`GROQ_API_KEY`). The budget counts the model call only, not speech.
+
 ## Multi-copilot per room — dispatcher policy (ADR D6)
 
 When multiple copilots are registered in the same room, the `dispatcher` field of each `CopilotDescriptor` (or `defaultDispatcher` on the runtime) decides who responds:

@@ -74,7 +74,13 @@ export type CopilotTrigger =
   | {
       readonly on: 'custom'
       readonly filter: (frame: CopilotFrame) => boolean
-      readonly action: 'respond' | 'suggest' | 'execute-tool'
+      readonly action: 'respond' | 'suggest'
+    }
+  | {
+      readonly on: 'custom'
+      readonly filter: (frame: CopilotFrame) => boolean
+      readonly action: 'execute-tool'
+      readonly toolName: string
     }
 
 /**
@@ -206,8 +212,24 @@ export interface CopilotBudgetConfig {
  * @public
  */
 export interface CopilotVoiceConfig {
+  /** Turn the `audio` of a triggering broadcast ({@link CopilotAudio}) into the text of the prompt. */
   transcribeWith?: 'plugin-voice'
+  /** Speak the reply: its `message` broadcast carries `audio` ({@link CopilotAudio}). */
   speakWith?: 'plugin-voice'
+  /** Provider settings of `loopzero-plugin-voice`; a missing `apiKey` is read from the environment. */
+  stt?: { provider?: 'openai' | 'groq'; apiKey?: string; envVar?: string; model?: string }
+  tts?: { apiKey?: string; envVar?: string; model?: string; voice?: string }
+}
+
+/**
+ * Audio inside a room broadcast. Base64, because a realtime transport may carry frames as JSON.
+ *
+ * @public
+ */
+export interface CopilotAudio {
+  readonly data: string
+  /** e.g. `audio/webm` */
+  readonly mediaType: string
 }
 
 /**
@@ -216,6 +238,10 @@ export interface CopilotVoiceConfig {
  * @public
  */
 export interface CopilotCanvasConfig {
+  /**
+   * Let the model add one `loopzero-plugin-canvas` artifact to a reply. It is validated and then
+   * broadcast as `artifact`, with the artifact under `artifact`.
+   */
   emitArtifacts?: boolean
 }
 

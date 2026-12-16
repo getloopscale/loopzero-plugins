@@ -33,7 +33,9 @@
     "@types/react": ">=18 || >=19",
     "react": ">=18 || >=19",
     "loopzero": ">=0.1.0 <1.0.0",
-    "zod": "^3.25.0 || ^4.0.0"
+    "zod": "^3.25.0 || ^4.0.0",
+    "loopzero-plugin-canvas": ">=0.3.0 <1.0.0",
+    "loopzero-plugin-voice": ">=0.2.0 <1.0.0"
   },
   "peerDependenciesMeta": {
     "zod": {
@@ -43,6 +45,12 @@
       "optional": true
     },
     "@types/react": {
+      "optional": true
+    },
+    "loopzero-plugin-canvas": {
+      "optional": true
+    },
+    "loopzero-plugin-voice": {
       "optional": true
     }
   },
@@ -60,7 +68,9 @@
     "typescript": "^5.7.0",
     "vitest": "^4.0.0",
     "zod": "^4.0.0",
-    "loopzero-plugin-realtime": "workspace:*"
+    "loopzero-plugin-realtime": "workspace:*",
+    "loopzero-plugin-canvas": "workspace:*",
+    "loopzero-plugin-voice": "workspace:*"
   },
   "keywords": [
     "loopzero",

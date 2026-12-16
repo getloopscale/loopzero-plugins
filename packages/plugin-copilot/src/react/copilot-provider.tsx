@@ -9,6 +9,7 @@
  */
 
 import * as React from 'react'
+import { frameAudio } from '../internal/frame-audio.js'
 import type { CopilotFrame, CopilotRealtimeProvider } from '../types.js'
 import {
   CopilotContext,
@@ -81,6 +82,11 @@ export function CopilotProvider(props: CopilotProviderProps): React.ReactElement
     [provider, roomId, userConnectionId],
   )
 
+  const subscribe = React.useCallback(
+    (listener: (frame: CopilotFrame) => void) => provider.subscribeRoom(roomId, listener),
+    [provider, roomId],
+  )
+
   const isAnyCopilotTyping = React.useMemo(
     () => Object.values(presence).some((p) => p.isCopilot && p.typing === true),
     [presence],
@@ -96,6 +102,7 @@ export function CopilotProvider(props: CopilotProviderProps): React.ReactElement
       presence,
       isAnyCopilotTyping,
       sendBroadcast,
+      subscribe,
       // So a component can tell the local user apart from the room. This provider already had
       // the id — it broadcasts with it — and simply never published it (#114).
       userConnectionId,
@@ -109,6 +116,7 @@ export function CopilotProvider(props: CopilotProviderProps): React.ReactElement
       presence,
       isAnyCopilotTyping,
       sendBroadcast,
+      subscribe,
       userConnectionId,
       currentUsage,
       lastError,
@@ -177,6 +185,7 @@ function handleFrame(
         const text = typeof payload?.text === 'string' ? payload.text : ''
         if (text.length === 0) return
         messageIdRef.current++
+        const audio = frameAudio(frame)
         const msg: CopilotMessage = {
           id: `msg-${messageIdRef.current}`,
           role: isCopilot ? 'assistant' : 'user',
@@ -185,6 +194,7 @@ function handleFrame(
           senderName: typeof payload?.senderName === 'string' ? payload.senderName : undefined,
           copilotId: typeof payload?.copilotId === 'string' ? payload.copilotId : undefined,
           ts: Date.now(),
+          ...(audio !== undefined ? { audio } : {}),
         }
         setMessages((prev) => {
           const next = prev.length >= cap ? prev.slice(prev.length - cap + 1) : [...prev]

@@ -9,6 +9,7 @@
  */
 
 import * as React from 'react'
+import { COPILOT_CONNECTION_PREFIX } from '../agent-room-member.js'
 import {
   CopilotContext,
   type CopilotContextValue,
@@ -64,21 +65,26 @@ export function useCopilotPresence(
  * @public
  */
 export function useCopilotReadable<T>(opts: { description: string; value: T }): void {
-  const ctx = useCopilotContextOrThrow('useCopilotReadable')
+  const { sendBroadcast } = useCopilotContextOrThrow('useCopilotReadable')
   React.useEffect(() => {
-    ctx.sendBroadcast('register-knowledge', {
+    sendBroadcast('register-knowledge', {
       description: opts.description,
       value: opts.value,
     })
     return () => {
-      ctx.sendBroadcast('deregister-knowledge', { description: opts.description })
+      sendBroadcast('deregister-knowledge', { description: opts.description })
     }
-  }, [ctx, opts.description, opts.value])
+  }, [sendBroadcast, opts.description, opts.value])
 }
 
 /**
- * Registers a frontend tool the copilot can call. Tool is broadcast as a
- * registration; copilot triggers `execute-tool` action when matched.
+ * Registers a tool of this page that the copilot can call.
+ *
+ * An `execute-tool` trigger with this `toolName`, fired by this user, has the model fill in the
+ * arguments and sends them here as a `tool-call` broadcast. `authorize` decides whether `handler`
+ * runs, and the outcome goes to the room as `tool-result`, with the same `callId` and either
+ * `result` or `error`. The model reads only `description`, so name the arguments there; it chooses
+ * their values, so check them in `handler`.
  *
  * @public
  */
@@ -88,16 +94,46 @@ export function useCopilotTool<TArgs extends Record<string, unknown>>(opts: {
   handler: (args: TArgs) => Promise<unknown>
   authorize?: () => boolean | Promise<boolean>
 }): void {
-  const ctx = useCopilotContextOrThrow('useCopilotTool')
+  const { copilotId, sendBroadcast, subscribe, userConnectionId } =
+    useCopilotContextOrThrow('useCopilotTool')
+  const { name, description } = opts
+  // The latest callbacks, so a new closure on every render does not register the tool again.
+  const latest = React.useRef(opts)
   React.useEffect(() => {
-    ctx.sendBroadcast('register-tool', {
-      name: opts.name,
-      description: opts.description,
+    latest.current = opts
+  })
+  React.useEffect(() => {
+    const stop = subscribe?.((frame) => {
+      if (frame.type !== 'broadcast' || frame.event !== 'tool-call') return
+      if (frame.connectionId !== `${COPILOT_CONNECTION_PREFIX}${copilotId}`) return
+      const { toolName, targetConnectionId, callId, args } = frame.payload
+      if (toolName !== name || targetConnectionId !== userConnectionId) return
+      void runTool(latest.current, args as TArgs).then((outcome) => {
+        sendBroadcast('tool-result', { callId, toolName: name, ...outcome })
+      })
     })
+    sendBroadcast('register-tool', { name, description })
     return () => {
-      ctx.sendBroadcast('deregister-tool', { name: opts.name })
+      stop?.()
+      sendBroadcast('deregister-tool', { name })
     }
-  }, [ctx, opts.name, opts.description])
+  }, [copilotId, sendBroadcast, subscribe, userConnectionId, name, description])
+}
+
+async function runTool<TArgs>(
+  tool: {
+    handler: (args: TArgs) => Promise<unknown>
+    authorize?: () => boolean | Promise<boolean>
+  },
+  args: TArgs,
+): Promise<{ result: unknown } | { error: string }> {
+  try {
+    if (tool.authorize !== undefined && !(await tool.authorize()))
+      return { error: 'not authorized' }
+    return { result: await tool.handler(args) }
+  } catch (cause) {
+    return { error: cause instanceof Error ? cause.message : String(cause) }
+  }
 }
 
 /**

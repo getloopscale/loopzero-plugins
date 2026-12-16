@@ -10,6 +10,7 @@ export {
   type CopilotAgentConfig,
   type CopilotAgentLike,
   type CopilotBudgetConfig,
+  type CopilotAudio,
   type CopilotCanvasConfig,
   CopilotConfigError,
   type CopilotDescriptor,

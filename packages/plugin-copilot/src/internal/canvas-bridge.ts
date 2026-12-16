@@ -1,35 +1,60 @@
 /**
- * loopzero-plugin-copilot — Canvas bridge (P#11 internal opt-in).
- *
- * Per ADR D8 — plugin-canvas opt-in via runtime peer check.
+ * loopzero-plugin-copilot: artifacts through the optional `loopzero-plugin-canvas` peer.
  *
  * @internal
  */
+
+import type { z } from 'zod'
 
 import type { CopilotCanvasConfig } from '../types.js'
 import { CopilotConfigError } from '../types.js'
 
+export interface CanvasBridge {
+  /** What the model may add to its reply. */
+  schema: z.ZodType
+  /** The artifact, ready to broadcast. Throws when the canvas would refuse it. */
+  check: (artifact: unknown) => Record<string, unknown>
+}
+
 /**
- * Check plugin-canvas peer availability at runtime when canvas config provided.
+ * Load the peer.
  *
- * @internal
+ * @throws CopilotConfigError when artifacts are on and the package is not installed.
+ */
+export async function connectCanvas(
+  config: CopilotCanvasConfig | undefined,
+): Promise<CanvasBridge | undefined> {
+  if (config?.emitArtifacts !== true) return undefined
+  const canvas = await loadCanvas()
+  return {
+    schema: canvas.artifactSchema,
+    check: (input) => {
+      const result = canvas.validateArtifact(input)
+      if (!result.ok) throw result.error
+      canvas.enforceArtifactSecurity(result.artifact)
+      return result.artifact
+    },
+  }
+}
+
+/**
+ * Check that the peer a canvas configuration needs is installed.
+ *
+ * @throws CopilotConfigError when it is not.
  */
 export async function ensureCanvasPeer(
   config: CopilotCanvasConfig | undefined,
 ): Promise<{ enabled: boolean }> {
-  if (config === undefined || !config.emitArtifacts) {
-    return { enabled: false }
-  }
-  try {
-    // Optional peer — resolved at runtime, intentionally hidden from the
-    // type checker since the consumer may or may not have it installed.
-    // @ts-expect-error optional peer (peerDependenciesMeta.optional = true)
-    await import('loopzero-plugin-canvas')
-    return { enabled: true }
-  } catch (cause) {
+  const enabled = config?.emitArtifacts === true
+  if (enabled) await loadCanvas()
+  return { enabled }
+}
+
+function loadCanvas() {
+  return import('loopzero-plugin-canvas').catch((cause: unknown) => {
     throw new CopilotConfigError(
       'canvas configuration enabled but `loopzero-plugin-canvas` peer not installed. Run `pnpm add loopzero-plugin-canvas` to enable artifact emission, OR set `canvas.emitArtifacts: false`.',
       { code: 'plugin-canvas_missing', cause },
     )
-  }
+  })
 }

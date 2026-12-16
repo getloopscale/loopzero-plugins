@@ -44,6 +44,7 @@ import {
   type Artifact,
   type ArtifactKind,
 } from './schema.js'
+import { type VersionSource, withFreeVersion } from './store.js'
 
 export interface ArtifactToolHandlerContext {
   /** Stable id derived from the chat session, if available. */
@@ -92,6 +93,12 @@ export interface DefineArtifactToolOptions {
    * agent sees a tool_error and can recover.
    */
   onPublish: (artifact: Artifact, ctx: ArtifactToolHandlerContext) => Promise<Artifact>
+  /**
+   * The store `onPublish` inserts into. With it, an artifact whose id is already stored reaches
+   * `onPublish` with the next version, as the REST `create` handler does. Without it the version
+   * is whatever the agent sent, 1 when it sent none.
+   */
+  store?: VersionSource
   /** Override the tool name. Default `publish_artifact`. */
   name?: string
   /** Override the tool description. Default lists the allowed kinds. */
@@ -135,11 +142,14 @@ function extractArtifactCandidate(input: unknown): unknown {
   return input
 }
 
-function buildDescription(allowed: readonly ArtifactKind[]): string {
+function buildDescription(allowed: readonly ArtifactKind[], versioned: boolean): string {
   return [
     'Publish a rendered artifact into the side canvas surface so the user can see it inline.',
     `Allowed kinds: ${allowed.join(', ')}.`,
-    'Always provide a short human-readable title. The envelope `id` should be stable across versions of the same artifact (re-publishing the same id increments version).',
+    'Always provide a short human-readable title. The envelope `id` should be stable across versions of the same artifact.',
+    versioned
+      ? 'Re-publishing the same id increments version.'
+      : 'To revise an artifact, publish the same id with a higher `version`.',
   ].join(' ')
 }
 
@@ -168,7 +178,7 @@ export function defineArtifactTool(options: DefineArtifactToolOptions): Artifact
     artifact: artifactSchema,
   })
 
-  const description = options.description ?? buildDescription(allowed)
+  const description = options.description ?? buildDescription(allowed, options.store !== undefined)
 
   const handler = async (
     input: unknown,
@@ -196,6 +206,7 @@ export function defineArtifactTool(options: DefineArtifactToolOptions): Artifact
     if (ctx.sessionId !== undefined && artifact.sessionId === undefined) {
       artifact = { ...artifact, sessionId: ctx.sessionId }
     }
+    if (options.store !== undefined) artifact = await withFreeVersion(options.store, artifact)
     const stored = await options.onPublish(artifact, ctx)
     return {
       ok: true,

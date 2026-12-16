@@ -111,6 +111,10 @@ const PEER_WITHOUT_USE_EXEMPT = {
       'Needed by the `Markdown` component of loopzero-ui that renders markdown artifacts; the consumer installs it, this package never imports it (README.md:19).',
     'micromark-extension-gfm':
       'Needed by the `Markdown` component of loopzero-ui that renders markdown artifacts; the consumer installs it, this package never imports it (README.md:19).',
+    'perfect-freehand':
+      'Needed by `loopzero-ui/whiteboard`, which the panel bundles; the consumer installs it, this package never imports it.',
+    roughjs:
+      'Needed by `loopzero-ui/whiteboard`, which the panel bundles; the consumer installs it, this package never imports it.',
   },
   'plugin-email': {
     loopzero:

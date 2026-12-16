@@ -150,8 +150,10 @@ The generated config is rewritten on every run; add `.loopzero/` to `.gitignore`
 ## Devtools tab
 
 `buildDevtoolsTab(options)` returns a descriptor whose `mount(container)` appends an `<iframe>`
-pointing at `http://<studioHost>:<studioPort>` (drizzle-kit studio's default is
-`http://localhost:4983`). Nothing registers it for you; mount it in an overlay you own:
+pointing at `https://local.drizzle.studio/?host=<studioHost>&port=<studioPort>`. That page is hosted
+by Drizzle and talks to the `drizzle-kit studio` you are running, so start it first; Chrome asks for
+permission to reach your local network. Nothing registers the tab for you; mount it in an overlay
+you own:
 
 ```ts
 import { buildDevtoolsTab, drizzleDb } from 'loopzero-plugin-db-drizzle'

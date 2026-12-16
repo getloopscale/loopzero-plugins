@@ -390,3 +390,24 @@ describe('github() — callback state check', () => {
     await reject('?code=c&state=', { ...TX, state: '' })
   })
 })
+
+describe('github() — an exchange GitHub rejects with HTTP 200', () => {
+  it.each([
+    [
+      { error: 'bad_verification_code', error_description: 'The code has expired.' },
+      'token_exchange_failed',
+      'bad_verification_code: The code has expired.',
+    ],
+    [{ error: 'incorrect_client_credentials' }, 'token_exchange_failed', 'incorrect_client'],
+    [{}, 'missing_access_token', 'access_token'],
+  ])('%j → %s', async (body, code, text) => {
+    const fetchSpy = vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(jsonResponse(body))
+
+    const error: unknown = await github(OPTS)
+      .handleCallback(mockReq(`?code=c&state=${TX.state}`), TX)
+      .catch((e: unknown) => e)
+
+    expect(error).toMatchObject({ code, message: expect.stringContaining(text) as string })
+    fetchSpy.mockRestore()
+  })
+})

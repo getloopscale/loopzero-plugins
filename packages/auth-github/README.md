@@ -201,13 +201,14 @@ github({ /* ... */ timeoutMs: 5_000 })
 
 ## Troubleshooting
 
-| Error code                     | Meaning                                  | Likely cause                                                 |
-| ------------------------------ | ---------------------------------------- | ------------------------------------------------------------ |
-| `state_mismatch`               | Callback state doesn't match transaction | CSRF attempt OR stale callback. Restart sign-in              |
-| `token_exchange_failed`        | GitHub rejected the code exchange        | Wrong `clientSecret`, expired code, mismatched `redirectUri` |
-| `userinfo_fetch_failed`        | `/user` returned non-OK                  | Most often a 403 rate limit — check `X-RateLimit-Remaining`  |
-| `upstream_timeout`             | GitHub did not answer in time            | Upstream incident; raise `timeoutMs` if your network is slow |
-| `missing_id` / `missing_login` | Userinfo response malformed              | GitHub API contract violation; check service status          |
+| Error code                     | Meaning                                           | Likely cause                                                 |
+| ------------------------------ | ------------------------------------------------- | ------------------------------------------------------------ |
+| `state_mismatch`               | Callback state doesn't match transaction          | CSRF attempt OR stale callback. Restart sign-in              |
+| `token_exchange_failed`        | GitHub rejected the code exchange                 | Wrong `clientSecret`, expired code, mismatched `redirectUri` |
+| `missing_access_token`         | GitHub answered with neither a token nor an error | GitHub API contract violation; check service status          |
+| `userinfo_fetch_failed`        | `/user` returned non-OK                           | Most often a 403 rate limit — check `X-RateLimit-Remaining`  |
+| `upstream_timeout`             | GitHub did not answer in time                     | Upstream incident; raise `timeoutMs` if your network is slow |
+| `missing_id` / `missing_login` | Userinfo response malformed                       | GitHub API contract violation; check service status          |
 
 ## License
 

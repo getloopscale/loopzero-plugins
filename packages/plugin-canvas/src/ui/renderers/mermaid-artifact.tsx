@@ -14,16 +14,11 @@ let pending: Promise<MermaidApi | null> | null = null
 function loadMermaid(): Promise<MermaidApi | null> {
   if (!pending) {
     pending = (async () => {
-      // Optional peer dep. The specifier MUST be a string literal so Vite
-      // can statically analyse the dynamic import and pre-bundle the dep
-      // when the consumer installs it — `const s='mermaid'; import(s)`
-      // works for tsup but Vite fails with "Failed to resolve module
-      // specifier 'mermaid'" because dev-mode resolution requires a
-      // literal it can trace. tsup keeps the import as `import('mermaid')`
-      // because `mermaid` is listed in tsup external.
-      // @ts-expect-error optional peer dep — types resolve only when the
-      // consumer installs `mermaid`; absent it, we fall back gracefully.
-      const mod = (await import('mermaid')) as unknown as { default: MermaidApi }
+      // Optional peer dep, as a literal that bundlers can resolve. The `.catch` sits on the import
+      // itself because that is what lets esbuild build without the package instead of failing.
+      // @ts-expect-error types resolve only when `mermaid` is installed.
+      const mod = (await import('mermaid').catch(() => null)) as { default: MermaidApi } | null
+      if (mod === null) return null
       const instance = mod.default
       instance.initialize({ startOnLoad: false, securityLevel: 'strict', theme: 'dark' })
       return instance

@@ -28,7 +28,7 @@ import {
 } from './errors.js'
 import { ARTIFACT_KINDS, enforceArtifactSecurity, validateArtifact } from './schema.js'
 import type { Artifact } from './schema.js'
-import type { ArtifactListFilter, ArtifactStore } from './store.js'
+import { type ArtifactListFilter, type ArtifactStore, withFreeVersion } from './store.js'
 
 export interface ArtifactRouteHandlerOptions {
   store: ArtifactStore
@@ -144,15 +144,7 @@ export function createArtifactRouteHandlers(
         // inside the same try so a non-security error still routes through
         // errorToResponse (500) rather than escaping unhandled.
         enforceArtifactSecurity(validation.artifact)
-        let toInsert = validation.artifact
-        // Auto-version: if the caller omitted `version` (always defaulted
-        // to 1 by Zod) AND the id already has a row, bump to next.
-        const existing = await store.get(toInsert.id)
-        if (existing !== null && existing.version >= toInsert.version) {
-          const next = await store.nextVersion(toInsert.id)
-          toInsert = { ...toInsert, version: next }
-        }
-        const stored = await store.insert(toInsert)
+        const stored = await store.insert(await withFreeVersion(store, validation.artifact))
         if (onAfterInsert !== undefined) {
           try {
             await onAfterInsert(stored)

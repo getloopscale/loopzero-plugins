@@ -52,6 +52,20 @@ export interface ArtifactStore {
   delete(id: string, version?: number): Promise<void>
 }
 
+/** What {@link withFreeVersion} reads; an {@link ArtifactStore} satisfies it. */
+export type VersionSource = Pick<ArtifactStore, 'get' | 'nextVersion'>
+
+/**
+ * The artifact with the next version when its own is already taken.
+ *
+ * The schema defaults an omitted `version` to 1, so a republished id arrives as version 1 again.
+ */
+export async function withFreeVersion(store: VersionSource, artifact: Artifact): Promise<Artifact> {
+  const latest = await store.get(artifact.id)
+  if (latest === null || latest.version < artifact.version) return artifact
+  return { ...artifact, version: await store.nextVersion(artifact.id) }
+}
+
 // ───── In-memory ─────
 
 /**

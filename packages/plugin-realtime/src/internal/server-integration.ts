@@ -11,7 +11,6 @@
  * @internal
  */
 
-import { randomUUID } from 'node:crypto'
 import type { SubscriptionCtx } from 'loopzero-sdk/subscription'
 import {
   type BroadcastPayload,
@@ -173,7 +172,7 @@ export function mountRealtime(opts: MountRealtimeOptions): MountedRealtime {
 
     const handler: RealtimeSubscriptionHandler = async function* (input, ctx) {
       const connection: ConnectionInfo = {
-        connectionId: ctx.connectionId ?? randomUUID(),
+        connectionId: ctx.connectionId ?? globalThis.crypto.randomUUID(),
       }
       const queue: RealtimeSubscriptionOutput[] = []
       let waiter: ((v: void) => void) | null = null

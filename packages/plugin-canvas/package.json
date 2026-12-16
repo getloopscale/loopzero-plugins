@@ -45,7 +45,9 @@
     "micromark-extension-gfm": "^3.0.0",
     "react": "^18.0.0 || ^19.0.0",
     "loopzero": ">=0.1.0 <1.0.0",
-    "zod": "^4.0.0"
+    "zod": "^4.0.0",
+    "perfect-freehand": "^1.2.0",
+    "roughjs": "^4.6.0"
   },
   "peerDependenciesMeta": {
     "react": {
@@ -81,7 +83,9 @@
     "loopzero": "^0.1.0",
     "vite": "^7.3.5",
     "vitest": "^4.1.8",
-    "zod": "^4.0.0"
+    "zod": "^4.0.0",
+    "perfect-freehand": "^1.2.0",
+    "roughjs": "^4.6.0"
   },
   "publishConfig": {
     "access": "public",

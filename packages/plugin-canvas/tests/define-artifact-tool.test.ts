@@ -4,6 +4,7 @@ import {
   CanvasArtifactSecurityError,
   CanvasArtifactValidationError,
   CanvasPluginError,
+  createInMemoryArtifactStore,
   defineArtifactTool,
 } from '../src/index.js'
 import type { Artifact } from '../src/schema.js'
@@ -159,5 +160,27 @@ describe('defineArtifactTool', () => {
     expect(r.ok).toBe(true)
     expect(r.artifact.kind).toBe('markdown')
     expect(onPublish).toHaveBeenCalledOnce()
+  })
+
+  it('gives a republished id its next version when it knows the store', async () => {
+    const store = createInMemoryArtifactStore()
+    const { handler } = defineArtifactTool({ store, onPublish: (a) => store.insert(a) })
+    const { version: _, ...draft } = { ...env, kind: 'markdown' as const, content: '# a' }
+
+    const versions: number[] = []
+    for (const input of [draft, draft, { ...draft, version: 7 }, draft]) {
+      versions.push((await handler(input)).version)
+    }
+
+    expect(versions).toEqual([1, 2, 7, 8])
+  })
+
+  it('promises automatic versions only when it knows the store', () => {
+    const onPublish = (a: Artifact) => Promise.resolve(a)
+
+    expect(defineArtifactTool({ onPublish }).description).not.toContain('increments version')
+    expect(
+      defineArtifactTool({ onPublish, store: createInMemoryArtifactStore() }).description,
+    ).toContain('increments version')
   })
 })

@@ -17,8 +17,10 @@ type SlideDeckComponent = React.ComponentType<{
   'aria-label'?: string
 }>
 const SlideDeck = lazy(async () => {
-  const specifier = 'loopzero-ui/slide-deck'
-  const mod = (await import(specifier)) as unknown as { SlideDeck: SlideDeckComponent }
+  // A literal, so the consumer's bundler resolves it.
+  const mod = (await import('loopzero-ui/slide-deck')) as unknown as {
+    SlideDeck: SlideDeckComponent
+  }
   return { default: mod.SlideDeck }
 })
 

@@ -22,7 +22,7 @@ describe('buildDevtoolsTab (P#5 T2.2)', () => {
     expect(tab.label).toBe('Database')
   })
 
-  it("returns descriptor with studioUrl pointing at drizzle-kit's default port", () => {
+  it('returns descriptor with studioUrl of the Studio page, not of the API', () => {
     // Given: any resolved opts
     const opts = resolveOptions({ driver: 'sqlite', url: ':memory:' })
 
@@ -30,7 +30,7 @@ describe('buildDevtoolsTab (P#5 T2.2)', () => {
     const tab = buildDevtoolsTab(opts)
 
     // Then: studio URL is the drizzle-kit default
-    expect(tab.studioUrl).toBe('http://localhost:4983')
+    expect(tab.studioUrl).toBe('https://local.drizzle.studio/?host=localhost&port=4983')
   })
 
   it('mount() creates an IFRAME pointing at studioUrl inside the container', () => {
@@ -72,11 +72,11 @@ describe('buildDevtoolsTab (P#5 T2.2)', () => {
 
     // Then: one IFRAME created with correct src + title
     expect(iframes).toHaveLength(1)
-    expect(iframes[0]?.src).toBe('http://localhost:4983')
+    expect(iframes[0]?.src).toBe('https://local.drizzle.studio/?host=localhost&port=4983')
     expect(iframes[0]?.title).toBe('Drizzle Studio')
   })
 
-  it('test_iframe_sandbox_is_safe', () => {
+  it('lets the Studio page keep its storage and reach the API on localhost', () => {
     const iframes: { getAttribute: (k: string) => string | null }[] = []
     const container = {
       ownerDocument: {
@@ -100,14 +100,11 @@ describe('buildDevtoolsTab (P#5 T2.2)', () => {
     } as unknown as HTMLElement
 
     buildDevtoolsTab(resolveOptions({ driver: 'sqlite', url: ':memory:' })).mount(container)
-    const sandbox = iframes[0]?.getAttribute('sandbox') ?? ''
-    // Combining allow-scripts + allow-same-origin lets framed content
-    // remove its own sandbox → escape. The pair must NOT both be present.
-    const escapePair = sandbox.includes('allow-scripts') && sandbox.includes('allow-same-origin')
-    expect(escapePair).toBe(false)
+    expect(iframes[0]?.getAttribute('sandbox')).toBe('allow-scripts allow-same-origin')
+    expect(iframes[0]?.getAttribute('allow')).toBe('local-network-access')
   })
 
-  it('test_studio_url_from_resolved_options', () => {
+  it('tells the Studio page the configured host and port', () => {
     const opts = resolveOptions({
       driver: 'sqlite',
       url: ':memory:',
@@ -115,7 +112,7 @@ describe('buildDevtoolsTab (P#5 T2.2)', () => {
       studioPort: 5555,
     })
     const tab = buildDevtoolsTab(opts)
-    expect(tab.studioUrl).toBe('http://127.0.0.1:5555')
+    expect(tab.studioUrl).toBe('https://local.drizzle.studio/?host=127.0.0.1&port=5555')
   })
 
   it('returns a fresh descriptor on each call (independent mount closures)', () => {

@@ -16,6 +16,7 @@ pnpm add loopzero-plugin-canvas loopzero-ui
 | ----------------------------------------------------------------------------------------------------------------------------------------------- | ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `loopzero-ui`                                                                                                                                   | `>=0.3.0 <1.0.0`   | Primitives (`Button`, `CopyButton`, `Tooltip`, `DropdownMenu`, `Alert`, `CodeBlock`), AI surfaces and engines (`DiffViewer`, `loopzero-ui/whiteboard`, `loopzero-ui/slide-deck`) |
 | `mdast-util-from-markdown`, `mdast-util-gfm`, `micromark-extension-gfm`, `mdast-util-to-hast`, `hast-util-sanitize`, `hast-util-to-jsx-runtime` | see `package.json` | Needed by the `Markdown` component of `loopzero-ui`, which renders markdown artifacts                                                                                            |
+| `roughjs`, `perfect-freehand`                                                                                                                   | see `package.json` | Needed by `loopzero-ui/whiteboard`, which draws whiteboard artifacts                                                                                                             |
 | `loopzero-sdk`                                                                                                                                  | `>= 1.0.0`         | Agent tool runtime / schema validation                                                                                                                                           |
 | `loopzero`                                                                                                                                      | `>= 0.1.0-alpha.5` | `defineAgentTool`, `defineAgentEndpoint`, route handlers                                                                                                                         |
 | `react`                                                                                                                                         | `^18 \|\| ^19`     | UI components                                                                                                                                                                    |
@@ -42,6 +43,7 @@ const bus = createArtifactBus()
 
 export const publishArtifact = (conversationId: string) => {
   const cfg = defineArtifactTool({
+    store, // an id already stored gets its next version
     onPublish: async (artifact) => {
       const stored = await store.insert(artifact)
       bus.emit(conversationId, stored)

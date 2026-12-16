@@ -50,6 +50,7 @@ export {
   type ArtifactListFilter,
   type CreateSqliteArtifactStoreOptions,
   type SqliteDb,
+  type VersionSource,
 } from './store.js'
 
 export {

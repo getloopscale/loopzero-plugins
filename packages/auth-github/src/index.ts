@@ -66,6 +66,9 @@ async function fetchWithTimeout(
 }
 
 interface TokenResponse {
+  /** GitHub answers a rejected exchange with HTTP 200 and this field. */
+  error?: string
+  error_description?: string
   access_token?: string
   token_type?: string
   scope?: string
@@ -269,6 +272,12 @@ async function githubExchangeToken(
     )
   }
   const tokens = (await tokenRes.json()) as TokenResponse
+  if (tokens.error) {
+    throw new GitHubAuthError(
+      'token_exchange_failed',
+      `GitHub token exchange failed: ${[tokens.error, tokens.error_description].filter(Boolean).join(': ')}`,
+    )
+  }
   if (!tokens.access_token) {
     throw new GitHubAuthError(
       'missing_access_token',

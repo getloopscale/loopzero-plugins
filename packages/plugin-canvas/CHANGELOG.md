@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.4.0
+
+### Minor Changes
+
+- 9fa2458: The panel builds with esbuild when `mermaid` is not installed, and slide decks and whiteboards load in a bundled app. `roughjs` and `perfect-freehand`, which the whiteboard draws with, are now peer dependencies ([#7](https://github.com/getloopscale/loopzero-plugins/issues/7), [#9](https://github.com/getloopscale/loopzero-plugins/issues/9)).
+- 9fa2458: `defineArtifactTool` takes `store`. With it, publishing an id that is already stored reaches `onPublish` with the next version. Without it the second publish failed as a duplicate, and the tool's description no longer promises otherwise ([#6](https://github.com/getloopscale/loopzero-plugins/issues/6)).
+
+### Patch Changes
+
+- 9fa2458: The `/ui` components render in an app with no global `React`. The published files called `React.createElement` without importing it, so the first render threw `React is not defined` ([#8](https://github.com/getloopscale/loopzero-plugins/issues/8)).
+
 ## 0.3.0
 
 ### Minor Changes

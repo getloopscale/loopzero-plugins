@@ -1,5 +1,11 @@
 # loopzero-plugin-voice
 
+## 0.2.1
+
+### Patch Changes
+
+- 9fa2458: The `/ui` components render in an app with no global `React`. The published files called `React.createElement` without importing it, so the first render threw `React is not defined` ([#15](https://github.com/getloopscale/loopzero-plugins/issues/15)).
+
 ## 0.2.0
 
 ### Minor Changes

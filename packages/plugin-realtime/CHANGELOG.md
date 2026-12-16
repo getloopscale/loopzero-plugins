@@ -1,5 +1,11 @@
 # loopzero-plugin-realtime
 
+## 0.2.1
+
+### Patch Changes
+
+- 9fa2458: The package bundles for runtimes without Node's built-in modules: it no longer imports `node:crypto` ([#14](https://github.com/getloopscale/loopzero-plugins/issues/14)).
+
 ## 0.2.0
 
 ### Minor Changes

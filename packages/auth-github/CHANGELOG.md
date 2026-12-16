@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.1
+
+### Patch Changes
+
+- 9fa2458: An exchange GitHub rejects with HTTP 200 throws `token_exchange_failed` with GitHub's own error. It was reported as `missing_access_token` ([#13](https://github.com/getloopscale/loopzero-plugins/issues/13)).
+
 ## 0.2.0
 
 ### Minor Changes

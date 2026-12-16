@@ -1,5 +1,12 @@
 # loopzero-plugin-copilot
 
+## 0.3.0
+
+### Minor Changes
+
+- 850d164: An `execute-tool` trigger calls the tool: the model fills in the arguments and the page that registered it with `useCopilotTool` runs it, `authorize` included. Before, `toolName` was ignored and the room got an ordinary reply. A `custom` trigger with this action now needs a `toolName` too ([#10](https://github.com/getloopscale/loopzero-plugins/issues/10)).
+- 850d164: `voice` and `canvas` do what they say: audio in a broadcast is transcribed, replies carry speech, and the model can add an artifact, broadcast as `artifact`. Before, activation only checked that the packages were installed. `voice.stt` and `voice.tts` take the provider settings, and activation fails when a key is missing ([#11](https://github.com/getloopscale/loopzero-plugins/issues/11)).
+
 ## 0.2.0
 
 ### Minor Changes

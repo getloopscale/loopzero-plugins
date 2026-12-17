@@ -1,6 +1,6 @@
-// loopzero-auth-google v0.1.0 — Google OAuth (OIDC) provider for defineAuth.
+// loopzero-auth-google: Google OAuth (OIDC) provider for defineAuth.
 //
-// Implements OIDC discovery + PKCE + authorization-code flow + userinfo fetch
+// Implements OIDC discovery + PKCE + authorization-code flow + ID token validation
 // per RFC 6749 (OAuth 2.0), RFC 7636 (PKCE), and OpenID Connect Core 1.0.
 //
 // Composes loopzero/server/auth primitives — does NOT reinvent crypto.
@@ -17,13 +17,28 @@ import {
   discoverOidcProvider,
   pkceChallengeFromVerifier,
   verifyOAuthState,
+  type OidcMetadata,
 } from 'loopzero/server/auth'
+import { createLocalJWKSet, errors as joseErrors, jwtVerify, type JSONWebKeySet } from 'jose'
 import type { GoogleProfile, GoogleProviderOptions } from './types.js'
 
 export type { GoogleProfile, GoogleProviderOptions } from './types.js'
 
 const DEFAULT_GOOGLE_OIDC_BASE = 'https://accounts.google.com'
 const GOOGLE_SCOPES = 'openid profile email'
+// Google signs ID tokens with RS256 only. Pinning it closes algorithm confusion (`none`, or an HMAC
+// keyed with the public key) whatever the discovery document advertises.
+const ID_TOKEN_ALGORITHMS = ['RS256']
+
+/**
+ * The transaction as this provider reads it. `nonce` is not in the `OAuthTransaction` published by
+ * every supported `loopzero-sdk`, so it is optional here: present, it goes on the authorization URL
+ * and the ID token must echo it; absent, the URL carries no nonce and every other check still runs.
+ */
+type TransactionWithNonce = OAuthTransaction & { nonce?: string }
+
+/** Which ID token check failed, on `GoogleAuthError.reason` when `code` is `id_token_invalid`. */
+export type IdTokenFailure = 'signature' | 'iss' | 'aud' | 'exp' | 'nonce' | 'malformed'
 
 /**
  * Raised when the OIDC exchange completes but does not yield a usable identity.
@@ -33,10 +48,13 @@ const GOOGLE_SCOPES = 'openid profile email'
  */
 export class GoogleAuthError extends Error {
   readonly code: string
-  constructor(code: string, message: string) {
+  /** Set when `code` is `id_token_invalid`: which check the ID token failed. */
+  readonly reason?: IdTokenFailure
+  constructor(code: string, message: string, reason?: IdTokenFailure) {
     super(message)
     this.name = 'GoogleAuthError'
     this.code = code
+    if (reason !== undefined) this.reason = reason
   }
 }
 
@@ -146,6 +164,128 @@ function resolveOidcBaseUrl(opts: GoogleProviderOptions): string {
 }
 
 /**
+ * Discovery for `baseUrl`, refused unless the document names that same issuer.
+ *
+ * OIDC Discovery 1.0 section 4.3: the `issuer` in the document must be identical to the issuer the
+ * document was fetched for. A document naming another issuer means the base URL does not lead to
+ * the provider it claims, so nothing it lists (endpoints, keys) can be trusted.
+ */
+async function discoverIssuer(baseUrl: string): Promise<OidcMetadata & { issuer: string }> {
+  const metadata = await discoverOidcProvider(baseUrl)
+  const expected = baseUrl.replace(/\/$/, '')
+  if (metadata.issuer !== expected) {
+    throw new GoogleAuthError(
+      'issuer_mismatch',
+      `OIDC discovery for "${expected}" names issuer "${String(metadata.issuer)}"`,
+    )
+  }
+  return metadata
+}
+
+/** The `iss` values a token from `issuer` may carry. Google also signs with the bare host name. */
+function acceptedIssuers(issuer: string): string[] {
+  return issuer === DEFAULT_GOOGLE_OIDC_BASE ? [issuer, 'accounts.google.com'] : [issuer]
+}
+
+/** Maps a jose failure to the ID token check it represents. */
+function idTokenFailure(err: unknown): IdTokenFailure {
+  if (err instanceof joseErrors.JWTExpired) return 'exp'
+  if (err instanceof joseErrors.JWTClaimValidationFailed) {
+    if (err.claim === 'iss') return 'iss'
+    if (err.claim === 'aud') return 'aud'
+    if (err.claim === 'exp' || err.claim === 'nbf' || err.claim === 'iat') return 'exp'
+    return 'malformed'
+  }
+  if (
+    err instanceof joseErrors.JWSSignatureVerificationFailed ||
+    err instanceof joseErrors.JWKSNoMatchingKey ||
+    err instanceof joseErrors.JOSEAlgNotAllowed
+  ) {
+    return 'signature'
+  }
+  return 'malformed'
+}
+
+interface IdTokenClaims {
+  sub?: unknown
+  email?: unknown
+  email_verified?: unknown
+  name?: unknown
+  picture?: unknown
+  locale?: unknown
+  nonce?: unknown
+}
+
+/**
+ * Verifies the ID token and returns its claims.
+ *
+ * The signature is checked against the keys published at the discovery `jwks_uri`, then `iss`,
+ * `aud` (must contain `clientId`) and `exp`, then `nonce` when the transaction carries one. OIDC
+ * Core 3.1.3.7 (6) would allow skipping the signature for a token read straight from the token
+ * endpoint over TLS; it is checked anyway, so a compromised or misdirected token endpoint cannot
+ * mint an identity.
+ */
+async function verifyIdToken(
+  idToken: string,
+  metadata: OidcMetadata & { issuer: string },
+  clientId: string,
+  nonce: string | undefined,
+  timeoutMs: number,
+): Promise<IdTokenClaims> {
+  if (!metadata.jwks_uri) {
+    throw new GoogleAuthError(
+      'missing_jwks_uri',
+      'OIDC discovery metadata lacks jwks_uri, so the ID token signature cannot be checked',
+    )
+  }
+  assertSafeOidcUrl(metadata.jwks_uri, 'discovered jwks_uri')
+  const jwksRes = await fetch(metadata.jwks_uri, {
+    headers: { accept: 'application/json' },
+    signal: AbortSignal.timeout(timeoutMs),
+  }).catch((err: unknown) => {
+    throw asUpstreamError(err, 'JWKS endpoint', timeoutMs)
+  })
+  if (!jwksRes.ok) {
+    throw new GoogleAuthError(
+      'jwks_fetch_failed',
+      `Google JWKS fetch failed: HTTP ${jwksRes.status}`,
+    )
+  }
+  const jwks = (await jwksRes.json()) as JSONWebKeySet
+
+  let claims: IdTokenClaims
+  try {
+    const verified = await jwtVerify(idToken, createLocalJWKSet(jwks), {
+      issuer: acceptedIssuers(metadata.issuer),
+      audience: clientId,
+      algorithms: ID_TOKEN_ALGORITHMS,
+      requiredClaims: ['exp'],
+    })
+    claims = verified.payload
+  } catch (err) {
+    const reason = idTokenFailure(err)
+    throw new GoogleAuthError(
+      'id_token_invalid',
+      `Google ID token failed the ${reason} check`,
+      reason,
+    )
+  }
+
+  if (nonce !== undefined) {
+    const echoed = typeof claims.nonce === 'string' ? claims.nonce : ''
+    // verifyOAuthState compares in constant time and refuses empty values on either side.
+    if (!verifyOAuthState(echoed, nonce)) {
+      throw new GoogleAuthError(
+        'id_token_invalid',
+        'Google ID token nonce does not match the transaction nonce',
+        'nonce',
+      )
+    }
+  }
+  return claims
+}
+
+/**
  * True when the request is a Web `Request` rather than Node's `IncomingMessage`.
  *
  * Duck-typed on `headers.get` instead of `instanceof Request`: the global is absent on some
@@ -198,7 +338,7 @@ export function google(opts: GoogleProviderOptions): Omit<
   return {
     name: 'google',
 
-    async createAuthorizationURL(tx: OAuthTransaction): Promise<URL> {
+    async createAuthorizationURL(tx: TransactionWithNonce): Promise<URL> {
       if (!tx.pkceVerifier) {
         throw new GoogleAuthError(
           'missing_pkce_verifier',
@@ -206,7 +346,7 @@ export function google(opts: GoogleProviderOptions): Omit<
         )
       }
       const baseUrl = resolveOidcBaseUrl(opts)
-      const metadata = await discoverOidcProvider(baseUrl)
+      const metadata = await discoverIssuer(baseUrl)
       // #192: a poisoned discovery doc could point the redirect target at an
       // attacker (open-redirect / phishing of state + client_id). Reject a
       // non-https authorization_endpoint before building the redirect URL.
@@ -221,12 +361,14 @@ export function google(opts: GoogleProviderOptions): Omit<
       url.searchParams.set('state', tx.state)
       url.searchParams.set('code_challenge', codeChallenge)
       url.searchParams.set('code_challenge_method', 'S256')
+      url.searchParams.set('prompt', opts.prompt ?? 'select_account')
+      if (tx.nonce) url.searchParams.set('nonce', tx.nonce)
       return url
     },
 
     async handleCallback(
       req: IncomingMessage | Request,
-      tx: OAuthTransaction,
+      tx: TransactionWithNonce,
     ): Promise<AuthResult<GoogleProfile, 'google'>> {
       const url = parseCallbackUrl(req)
       const code = url.searchParams.get('code')
@@ -249,7 +391,7 @@ export function google(opts: GoogleProviderOptions): Omit<
       }
 
       const baseUrl = resolveOidcBaseUrl(opts)
-      const metadata = await discoverOidcProvider(baseUrl)
+      const metadata = await discoverIssuer(baseUrl)
       // #192: validate the token endpoint BEFORE the client_secret-bearing POST
       // fires — a poisoned http token_endpoint would exfiltrate the secret +
       // auth code in plaintext.
@@ -287,50 +429,43 @@ export function google(opts: GoogleProviderOptions): Omit<
         )
       }
 
-      // Userinfo fetch
-      if (!metadata.userinfo_endpoint) {
+      if (!tokens.id_token) {
         throw new GoogleAuthError(
-          'no_userinfo_endpoint',
-          'OIDC discovery metadata lacks userinfo_endpoint — cannot fetch profile',
+          'missing_id_token',
+          'Google token response did not include id_token, so the identity cannot be verified',
         )
       }
-      // #192: validate the userinfo endpoint before sending the access token to
-      // it — a poisoned http userinfo_endpoint would leak the bearer token.
-      assertSafeOidcUrl(metadata.userinfo_endpoint, 'discovered userinfo_endpoint')
-      const userRes = await fetch(metadata.userinfo_endpoint, {
-        headers: { authorization: `Bearer ${tokens.access_token}` },
-        signal: AbortSignal.timeout(timeoutMs),
-      }).catch((err: unknown) => {
-        throw asUpstreamError(err, 'userinfo endpoint', timeoutMs)
-      })
-      if (!userRes.ok) {
-        throw new GoogleAuthError(
-          'userinfo_fetch_failed',
-          `Google userinfo fetch failed: HTTP ${userRes.status}`,
-        )
+      const claims = await verifyIdToken(
+        tokens.id_token,
+        metadata,
+        opts.clientId,
+        tx.nonce,
+        timeoutMs,
+      )
+      // The profile comes from the verified claims; userinfo is not called. Its answer is not
+      // signed, and every field read here is in the ID token for the `openid profile email` scope.
+      if (typeof claims.sub !== 'string' || claims.sub === '') {
+        throw new GoogleAuthError('missing_sub', 'Google ID token missing required sub claim')
       }
-      const raw = (await userRes.json()) as Partial<GoogleProfile>
-      if (!raw.sub) {
-        throw new GoogleAuthError(
-          'missing_sub',
-          'Google userinfo response missing required sub field',
-        )
+      if (typeof claims.email !== 'string' || claims.email === '') {
+        throw new GoogleAuthError('missing_email', 'Google ID token missing required email claim')
       }
-      if (!raw.email) {
+      const emailVerified = claims.email_verified === true
+      if (!emailVerified && opts.requireVerifiedEmail !== false) {
         throw new GoogleAuthError(
-          'missing_email',
-          'Google userinfo response missing required email field',
+          'email_not_verified',
+          'Google reports the account email as not verified',
         )
       }
 
       // Wasp incident lesson (ADR D9): preserve sub verbatim, no normalization
       const profile: GoogleProfile = {
-        sub: raw.sub,
-        email: raw.email,
-        email_verified: raw.email_verified ?? false,
-        name: raw.name,
-        picture: raw.picture,
-        locale: raw.locale,
+        sub: claims.sub,
+        email: claims.email,
+        email_verified: emailVerified,
+        name: typeof claims.name === 'string' ? claims.name : undefined,
+        picture: typeof claims.picture === 'string' ? claims.picture : undefined,
+        locale: typeof claims.locale === 'string' ? claims.locale : undefined,
       }
 
       return {

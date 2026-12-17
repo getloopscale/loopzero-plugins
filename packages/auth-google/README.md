@@ -2,7 +2,7 @@
 
 Google OAuth (OIDC) provider for [`loopzero-sdk`](https://www.npmjs.com/package/loopzero-sdk) auth orchestrator (`Auth.create`).
 
-Composes OIDC discovery + PKCE (S256) + authorization-code flow + userinfo fetch using `loopzero/server/auth` primitives. Zero runtime dependencies; ~5 KB ESM bundle.
+Composes OIDC discovery + PKCE (S256) + authorization-code flow + ID token validation using `loopzero/server/auth` primitives. One runtime dependency, [`jose`](https://www.npmjs.com/package/jose), which checks the ID token signature.
 
 ## Install
 
@@ -10,7 +10,7 @@ Composes OIDC discovery + PKCE (S256) + authorization-code flow + userinfo fetch
 pnpm add loopzero-auth-google loopzero-sdk loopzero
 ```
 
-Peer dependencies: `loopzero-sdk >= 1.5.0`, `loopzero >= 0.2.4`.
+Peer dependencies: `loopzero-sdk` and `loopzero`, both `>=0.1.0 <1.0.0`.
 
 ## Usage
 
@@ -34,7 +34,7 @@ export const auth = Auth.create({
     }),
   ],
   onSignIn: async ({ profile }) => {
-    // `onSignIn` is typed `<TProfile>(args: { profile: TProfile; … })` — TProfile is unbound, so
+    // `onSignIn` is typed `<TProfile>(args: { profile: TProfile; … })`. TProfile is unbound, so
     // the callback cannot annotate it and the cast is what a consumer actually writes.
     const p = profile as GoogleProfile // { sub, email, email_verified, name?, picture?, locale? }
     return { userId: p.sub, email: p.email }
@@ -47,7 +47,7 @@ Wire into your routes:
 > **Two ways in, and they differ by request shape.** `Auth.create`'s orchestrator
 > (`startSignIn` / `finishSignIn`) takes Node's `IncomingMessage` / `ServerResponse`, so it
 > needs a Node server. The provider itself also accepts a Web `Request`, which is what
-> LoopZero's `route()` handler hands you — so inside LoopZero you drive the provider directly
+> LoopZero's `route()` handler hands you, so inside LoopZero you drive the provider directly
 > and own the session, as below.
 
 <!-- doc-example: needs="../../../auth/index.js" -->
@@ -101,7 +101,7 @@ export const GET = route()
   .build()
 ```
 
-`sessions` is a `createSessionManagerWeb(...)` from `loopzero/server/auth` — it writes the
+`sessions` is a `createSessionManagerWeb(...)` from `loopzero/server/auth`, which writes the
 session cookie into a `Headers` you own, which is what lets the whole flow stay on the Web
 shapes LoopZero gives you. The transaction (state + PKCE verifier) is yours to carry across
 the redirect; `handleCallback` rejects a callback whose `state` does not match it.
@@ -111,11 +111,11 @@ the redirect; `handleCallback` rejects a callback whose `state` does not match i
 **Set this, or the OAuth transaction cookie is encrypted with a constant published inside
 `loopzero-sdk`.**
 
-That cookie carries `state` and `pkceVerifier` — the two values that make an authorization-code flow
+That cookie carries `state` and `pkceVerifier`, the two values that make an authorization-code flow
 safe against CSRF and against an intercepted code. Measured 2026-08-24 in `loopzero-sdk@2.18.0`, its
 encryption key is resolved as:
 
-1. `opts.session.secret` — **unreachable**: `DefineAuthOptions.session` is typed
+1. `opts.session.secret`: **unreachable**: `DefineAuthOptions.session` is typed
    `SessionManager<TSession>`, which declares four methods and no `secret`.
 2. `process.env.LOOPZERO_OAUTH_TX_SECRET`
 3. a literal that ships in the package.
@@ -134,7 +134,7 @@ there is no seam here to guard. The defect is tracked against `loopzero-sdk` and
 
 **Related, and worth knowing:** in that same version the transaction cookie is written as
 `loopzero_oauth_tx` while its store reads `__Host-loopzero_oauth_tx`. The missing prefix drops the
-`__Host-` guarantee — a sibling subdomain can set the cookie — and it is also why the callback
+`__Host-` guarantee (a sibling subdomain can set the cookie), and it is also why the callback
 currently cannot complete. Fixing the name makes the secret defect reachable, so the two want fixing
 in that order.
 
@@ -166,7 +166,36 @@ interface GoogleProfile {
 
 Per plan ADR D9 (Wasp incident lesson): `sub` is the canonical Google user identifier and is preserved verbatim. **Never lowercase, normalize, or trim it.** Different `sub` casings refer to different Google accounts.
 
-Per plan v1.1 EC-13 (Accepted Risk): the `email_verified` boolean comes directly from Google's userinfo response. Consumers MUST decide whether to gate user creation on `email_verified === true`. The provider does not enforce this — it surfaces the field for application-level policy.
+The profile is read from the claims of the ID token, after it passes every check below. The userinfo endpoint is not called.
+
+## What the provider checks
+
+| Check                                                                   | When                                            | Error `code`                              |
+| ----------------------------------------------------------------------- | ----------------------------------------------- | ----------------------------------------- |
+| Discovery document names the issuer it was fetched for                  | Before redirecting and before the code exchange | `issuer_mismatch`                         |
+| PKCE S256 challenge on the URL, verifier on the exchange                | Always                                          | `missing_pkce_verifier`                   |
+| `state` from the callback equals the transaction state (constant time)  | Callback                                        | `state_mismatch`                          |
+| Token response carries an `id_token`                                    | Callback                                        | `missing_id_token`                        |
+| ID token signature, RS256, against the keys at the discovery `jwks_uri` | Callback                                        | `id_token_invalid`, `reason: 'signature'` |
+| `iss` is the issuer (or `accounts.google.com` for Google itself)        | Callback                                        | `id_token_invalid`, `reason: 'iss'`       |
+| `aud` contains `clientId`                                               | Callback                                        | `id_token_invalid`, `reason: 'aud'`       |
+| `exp` is in the future                                                  | Callback                                        | `id_token_invalid`, `reason: 'exp'`       |
+| `nonce` equals the transaction nonce (constant time)                    | Callback, when the transaction has a `nonce`    | `id_token_invalid`, `reason: 'nonce'`     |
+| `email_verified` is `true`                                              | Callback, unless `requireVerifiedEmail: false`  | `email_not_verified`                      |
+
+The nonce is sent on the authorization URL and required in the ID token when the `OAuthTransaction` carries one. A `loopzero-sdk` whose transactions have no `nonce` still gets every other check.
+
+The authorization URL also carries `prompt=select_account`, so a browser signed in to several Google accounts asks which one to use. Pass `prompt: 'consent'` or `prompt: 'none'` to change it.
+
+```ts
+google({
+  clientId: process.env.GOOGLE_CLIENT_ID!,
+  clientSecret: process.env.GOOGLE_CLIENT_SECRET!,
+  redirectUri: 'https://myapp.example/api/auth/google/callback',
+  prompt: 'select_account', // the default
+  requireVerifiedEmail: true, // the default
+})
+```
 
 ## Custom scopes (advanced)
 
@@ -204,11 +233,11 @@ NODE_ENV=test
 MOCK_GOOGLE_OIDC_BASE_URL=http://localhost:9999
 ```
 
-The provider will route OIDC discovery to the local sidecar instead of `accounts.google.com`. Production builds (`NODE_ENV !== 'test'`) **ignore** this env var — it is a test-only escape hatch (security pattern mirrors `LOOPZERO_TEST_RESPONSE_OVERRIDE`).
+The provider will route OIDC discovery to the local sidecar instead of `accounts.google.com`. Production builds (`NODE_ENV !== 'test'`) **ignore** this env var: it is a test-only escape hatch (security pattern mirrors `LOOPZERO_TEST_RESPONSE_OVERRIDE`).
 
 ## Timeouts
 
-Every call to Google's token and userinfo endpoints is bounded by `timeoutMs` (default `10000`). A call that does not answer in time rejects with a `GoogleAuthError` whose `code` is `upstream_timeout`. Other network errors propagate unchanged.
+Every call to Google's token and JWKS endpoints is bounded by `timeoutMs` (default `10000`). A call that does not answer in time rejects with a `GoogleAuthError` whose `code` is `upstream_timeout`. Other network errors propagate unchanged.
 
 <!-- doc-example: partial -->
 
@@ -224,9 +253,12 @@ google({ /* ... */ timeoutMs: 5_000 })
 | `state_mismatch`                | Callback `state` doesn't match transaction state | Either CSRF attempt OR user resubmitted a stale callback. Restart sign-in                      |
 | `token_exchange_failed`         | Google rejected the code exchange                | Wrong `clientSecret`, expired code, mismatched `redirectUri`                                   |
 | `upstream_timeout`              | Google did not answer in time                    | Upstream incident; raise `timeoutMs` if your network is slow                                   |
-| `missing_sub` / `missing_email` | Userinfo response lacks required fields          | OAuth scopes didn't grant `email` permission; double-check Google Cloud Console consent screen |
+| `missing_sub` / `missing_email` | ID token lacks required claims                   | OAuth scopes didn't grant `email` permission; double-check Google Cloud Console consent screen |
+| `issuer_mismatch`               | Discovery names another issuer                   | `oidcBaseUrl` does not lead to the provider it claims; check the URL                           |
+| `id_token_invalid`              | The ID token failed a check; see `reason`        | Clock skew (`exp`), wrong `clientId` (`aud`), or a token that did not come from Google         |
+| `email_not_verified`            | Google has not verified the account email        | Ask the user to verify the address with Google, or set `requireVerifiedEmail: false`           |
 | OIDC discovery `403` / `404`    | `oidcBaseUrl` wrong                              | If overriding, ensure the URL serves `/.well-known/openid-configuration`                       |
 
 ## License
 
-MIT — see [LICENSE](./LICENSE).
+Apache-2.0, see [LICENSE](./LICENSE).

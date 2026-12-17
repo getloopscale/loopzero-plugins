@@ -59,7 +59,7 @@
  * NARROWED 2026-08-24. The success leg itself is no longer unexercised:
  * `integration/tests/seam/google-success-leg.offline.test.ts` drives `handleCallback` end-to-end
  * across a real socket against a loopback OIDC sidecar — discovery, the PKCE form body as a server
- * actually decodes it, the bearer credential on `/userinfo`, and the claims mapping. It is
+ * actually decodes it, the ID token signature checked against the sidecar JWKS, and the claims mapping. It is
  * mutation-verified: emptying `code_verifier` in the provider turns it red.
  *
  * So what remains unproven is narrower than it was, and is exactly the part a machine cannot reach:

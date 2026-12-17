@@ -7,7 +7,7 @@
  *   - test_google_handle_callback_exchanges_code_for_tokens
  *   - test_google_handle_callback_returns_profile_with_case_sensitive_sub  (Wasp lesson regression)
  *   - test_google_handle_callback_throws_on_401_token_exchange
- *   - test_google_handle_callback_throws_on_missing_sub_in_userinfo
+ *   - test_google_handle_callback_throws_on_missing_sub_in_id_token
  *   - test_google_respects_oidc_base_url_opts_override                     (v1.1 EC-3)
  *   - test_google_respects_mock_env_in_test_mode_only                      (v1.1 EC-3)
  */
@@ -16,6 +16,7 @@ import type { IncomingMessage } from 'node:http'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { clearOidcCache } from 'loopzero/server/auth'
 import { google } from '../src/index.js'
+import { startFakeOidc } from './fake-oidc.js'
 import type { OAuthTransaction } from 'loopzero-sdk/server/auth'
 
 // An insecure endpoint is refused by whichever layer sees it first: the framework's OIDC discovery
@@ -104,27 +105,9 @@ describe('google() — createAuthorizationURL', () => {
 })
 
 describe('google() — handleCallback', () => {
-  it('exchanges code for tokens then fetches userinfo', async () => {
-    fetchSpy
-      .mockResolvedValueOnce(jsonResponse(DISCOVERY_DOC))
-      .mockResolvedValueOnce(
-        jsonResponse({
-          access_token: 'ya29.test-access',
-          id_token: 'eyJ.test.idtoken',
-          refresh_token: '1//test-refresh',
-          expires_in: 3600,
-        }),
-      )
-      .mockResolvedValueOnce(
-        jsonResponse({
-          sub: '108374928174928374928',
-          email: 'user@example.com',
-          email_verified: true,
-          name: 'Test User',
-          picture: 'https://lh3.test/photo.jpg',
-          locale: 'en',
-        }),
-      )
+  it('exchanges code for tokens then reads the profile from the verified ID token', async () => {
+    const idp = await startFakeOidc({ base: MOCK_BASE, clientId: OPTS.clientId })
+    idp.claims.locale = 'en'
 
     const provider = google(OPTS)
     const result = await provider.handleCallback(
@@ -133,15 +116,22 @@ describe('google() — handleCallback', () => {
     )
 
     expect(result.providerName).toBe('google')
-    expect(result.profile.sub).toBe('108374928174928374928')
-    expect(result.profile.email).toBe('user@example.com')
+    expect(result.profile).toEqual({
+      sub: '108374928174928374928',
+      email: 'owner@example.com',
+      email_verified: true,
+      name: 'Test Owner',
+      picture: 'https://lh3.example.test/photo.jpg',
+      locale: 'en',
+    })
     expect(result.rawTokens?.accessToken).toBe('ya29.test-access')
-    expect(result.rawTokens?.idToken).toBe('eyJ.test.idtoken')
+    expect(result.rawTokens?.idToken?.split('.')).toHaveLength(3)
     expect(result.rawTokens?.refreshToken).toBe('1//test-refresh')
 
     // Token endpoint POST shape
-    const tokenCall = fetchSpy.mock.calls[1] as [string | URL, RequestInit]
-    expect(tokenCall[0]).toBe(DISCOVERY_DOC.token_endpoint)
+    const tokenCall = idp.fetch.mock.calls.find(
+      (call) => String(call[0]) === DISCOVERY_DOC.token_endpoint,
+    ) as [string | URL, RequestInit]
     expect(tokenCall[1].method).toBe('POST')
     const tokenBody = new URLSearchParams(tokenCall[1].body as string)
     expect(tokenBody.get('grant_type')).toBe('authorization_code')
@@ -152,16 +142,8 @@ describe('google() — handleCallback', () => {
 
   it('preserves case-sensitive sub field (Wasp incident lesson regression)', async () => {
     const caseSensitiveSub = 'AbCdEf1234567890XYZ'
-    fetchSpy
-      .mockResolvedValueOnce(jsonResponse(DISCOVERY_DOC))
-      .mockResolvedValueOnce(jsonResponse({ access_token: 'tk' }))
-      .mockResolvedValueOnce(
-        jsonResponse({
-          sub: caseSensitiveSub,
-          email: 'x@example.com',
-          email_verified: false,
-        }),
-      )
+    const idp = await startFakeOidc({ base: MOCK_BASE, clientId: OPTS.clientId })
+    idp.claims.sub = caseSensitiveSub
 
     const provider = google(OPTS)
     const result = await provider.handleCallback(mockReq(`?code=c&state=${TX.state}`), TX)
@@ -185,11 +167,9 @@ describe('google() — handleCallback', () => {
     })
   })
 
-  it('throws when userinfo response lacks sub', async () => {
-    fetchSpy
-      .mockResolvedValueOnce(jsonResponse(DISCOVERY_DOC))
-      .mockResolvedValueOnce(jsonResponse({ access_token: 'tk' }))
-      .mockResolvedValueOnce(jsonResponse({ email: 'no-sub@example.com', email_verified: true }))
+  it('throws when the ID token lacks sub', async () => {
+    const idp = await startFakeOidc({ base: MOCK_BASE, clientId: OPTS.clientId })
+    delete idp.claims.sub
 
     const provider = google(OPTS)
     await expect(
@@ -428,20 +408,8 @@ describe('#192 — OIDC base-URL SSRF hardening', () => {
     // Positive: a localhost sidecar serving http endpoints must still work —
     // the https rule must not over-block loopback (guards the carve-out).
     const sidecar = 'http://localhost:7777'
-    fetchSpy
-      .mockResolvedValueOnce(
-        jsonResponse({
-          issuer: sidecar,
-          authorization_endpoint: `${sidecar}/o/oauth2/v2/auth`,
-          token_endpoint: `${sidecar}/token`,
-          userinfo_endpoint: `${sidecar}/v1/userinfo`,
-          jwks_uri: `${sidecar}/jwks`,
-        }),
-      )
-      .mockResolvedValueOnce(jsonResponse({ access_token: 'ya29.tk' }))
-      .mockResolvedValueOnce(
-        jsonResponse({ sub: 'S123', email: 'u@example.com', email_verified: true }),
-      )
+    const idp = await startFakeOidc({ base: sidecar, clientId: OPTS.clientId })
+    idp.claims.sub = 'S123'
     const provider = google({ ...OPTS, oidcBaseUrl: sidecar })
     const result = await provider.handleCallback(mockReq(`?code=c&state=${TX.state}`), TX)
     expect(result.profile.sub).toBe('S123')
@@ -453,16 +421,9 @@ describe('google() — accepts a Web Request', () => {
   // parameter as Node's `IncomingMessage`. Accepting only the Node shape is what made these
   // providers impossible to wire into a LoopZero route (#68).
   it('reads code and state from a Web Request exactly as from an IncomingMessage', async () => {
-    fetchSpy
-      .mockResolvedValueOnce(jsonResponse(DISCOVERY_DOC))
-      .mockResolvedValueOnce(jsonResponse({ access_token: 'ya29.web', expires_in: 3600 }))
-      .mockResolvedValueOnce(
-        jsonResponse({
-          sub: 'sub-from-web-request',
-          email: 'web@example.com',
-          email_verified: true,
-        }),
-      )
+    const idp = await startFakeOidc({ base: MOCK_BASE, clientId: OPTS.clientId })
+    idp.claims.sub = 'sub-from-web-request'
+    idp.claims.email = 'web@example.com'
 
     const request = new Request(
       `https://myapp.test/api/auth/google/callback?code=auth-code-xyz&state=${TX.state}`,
@@ -494,10 +455,9 @@ describe('google() — upstream timeout', () => {
     })
   })
 
-  it('maps a timed-out userinfo call to upstream_timeout', async () => {
-    fetchSpy.mockResolvedValueOnce(jsonResponse(DISCOVERY_DOC))
-    fetchSpy.mockResolvedValueOnce(jsonResponse({ access_token: 'at' }))
-    fetchSpy.mockRejectedValueOnce(timeoutError())
+  it('maps a timed-out JWKS call to upstream_timeout', async () => {
+    const idp = await startFakeOidc({ base: MOCK_BASE, clientId: OPTS.clientId })
+    idp.jwksError = timeoutError()
     await expect(callback()).rejects.toMatchObject({ code: 'upstream_timeout' })
   })
 
@@ -507,13 +467,12 @@ describe('google() — upstream timeout', () => {
     await expect(callback()).rejects.toBeInstanceOf(TypeError)
   })
 
-  it('passes an AbortSignal to the token and userinfo requests', async () => {
-    fetchSpy.mockResolvedValueOnce(jsonResponse(DISCOVERY_DOC))
-    fetchSpy.mockResolvedValueOnce(jsonResponse({ access_token: 'at' }))
-    fetchSpy.mockResolvedValueOnce(jsonResponse({ error: 'x' }, { status: 400 }))
-    await callback().catch(() => undefined)
-    for (const i of [1, 2]) {
-      expect((fetchSpy.mock.calls[i]![1] as RequestInit).signal).toBeInstanceOf(AbortSignal)
+  it('passes an AbortSignal to the token and JWKS requests', async () => {
+    const idp = await startFakeOidc({ base: MOCK_BASE, clientId: OPTS.clientId })
+    await callback()
+    for (const url of [DISCOVERY_DOC.token_endpoint, DISCOVERY_DOC.jwks_uri]) {
+      const call = idp.fetch.mock.calls.find((c) => String(c[0]) === url)!
+      expect((call[1] as RequestInit).signal).toBeInstanceOf(AbortSignal)
     }
   })
 })

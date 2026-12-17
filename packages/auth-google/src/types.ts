@@ -4,8 +4,8 @@
 // `sub` is OIDC subject — CASE-SENSITIVE (Wasp incident lesson).
 
 /**
- * The Google identity as this provider hands it to `defineAuth`, taken from the OIDC userinfo
- * response.
+ * The Google identity as this provider hands it to `defineAuth`, taken from the claims of the
+ * verified ID token.
  *
  * `sub` is the OIDC subject and is the only stable key here — `email` can change owner over the
  * life of a Google Workspace account. It is case-sensitive and must never be lowercased on the way
@@ -38,8 +38,19 @@ export interface GoogleProviderOptions {
    */
   oidcBaseUrl?: string
   /**
-   * Upper bound, in milliseconds, on each call to the provider's token and userinfo endpoints (not OIDC discovery) (default `10000`).
+   * Upper bound, in milliseconds, on each call to the provider's token and JWKS endpoints (not OIDC discovery) (default `10000`).
    * A call that does not answer in time rejects with `GoogleAuthError` and `code: 'upstream_timeout'`.
    */
   timeoutMs?: number
+  /**
+   * The `prompt` sent to Google (default `'select_account'`), so a browser signed in to several
+   * Google accounts asks which one to use instead of picking the last one used.
+   */
+  prompt?: 'none' | 'consent' | 'select_account'
+  /**
+   * Refuse an ID token whose `email_verified` is not `true` with
+   * `GoogleAuthError('email_not_verified')` (default `true`). Turn it off only when the app checks
+   * the flag itself.
+   */
+  requireVerifiedEmail?: boolean
 }

@@ -8,11 +8,12 @@
  * a real Google account is a person's decision about their own identity.
  *
  * This closes as much of that as a machine can. A loopback sidecar serves discovery, `/token` and
- * `/userinfo`, and `google().handleCallback()` runs against it across a real socket:
+ * the JWKS at `/certs`, and `google().handleCallback()` runs against it across a real socket:
  *
  *   discovery      the provider reaches a live document and uses ITS endpoints, not configured ones
  *   code -> tokens the PKCE exchange, over HTTP, with the form body a server actually parses
- *   id_token -> profile   the OIDC claims this provider maps
+ *   id_token -> profile   an RS256 token signed here with node:crypto, verified by the provider
+ *                  against the key it fetched from the sidecar, then mapped from its claims
  *
  * WHAT IT STILL DOES NOT PROVE, and the distinction is the whole reason the script survives:
  * Google's REAL response shapes and its consent screen. A sidecar answers what we told it to
@@ -25,6 +26,7 @@
  * Credential-free by construction — `*.offline.test.ts`, so it runs on every pull request.
  */
 
+import { generateKeyPairSync, sign, type JsonWebKey } from 'node:crypto'
 import { createServer, type Server } from 'node:http'
 import type { AddressInfo } from 'node:net'
 import type { IncomingMessage } from 'node:http'
@@ -36,11 +38,31 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 interface Seen {
   tokenBody?: URLSearchParams
   tokenContentType?: string
-  userinfoAuth?: string
+  jwksHits: number
   discoveryHits: number
 }
 
-const seen: Seen = { discoveryHits: 0 }
+const seen: Seen = { discoveryHits: 0, jwksHits: 0 }
+
+const CLIENT_ID = 'test-client-id.apps.googleusercontent.com'
+
+// Signed with node:crypto rather than with the library the provider verifies with, so a bug shared
+// by the signer and the verifier cannot hide here.
+const signingKey = generateKeyPairSync('rsa', { modulusLength: 2048 })
+const publicJwk: JsonWebKey = {
+  ...signingKey.publicKey.export({ format: 'jwk' }),
+  kid: 'sidecar',
+  alg: 'RS256',
+  use: 'sig',
+}
+
+function signIdToken(claims: Record<string, unknown>): string {
+  const encode = (part: unknown) => Buffer.from(JSON.stringify(part)).toString('base64url')
+  const input = `${encode({ alg: 'RS256', typ: 'JWT', kid: 'sidecar' })}.${encode(claims)}`
+  return `${input}.${sign('sha256', Buffer.from(input), signingKey.privateKey).toString('base64url')}`
+}
+
+let issuedIdToken = ''
 
 let server: Server
 let baseUrl: string
@@ -90,9 +112,17 @@ beforeAll(async () => {
         // content type, this yields nothing usable — which is the class of bug a `fetch` spy
         // asserting on `calls[1]` cannot reach.
         seen.tokenBody = new URLSearchParams(raw)
+        const now = Math.floor(Date.now() / 1000)
+        issuedIdToken = signIdToken({
+          ...PROFILE,
+          iss: baseUrl,
+          aud: CLIENT_ID,
+          iat: now,
+          exp: now + 3600,
+        })
         json({
           access_token: 'ya29.sidecar-access',
-          id_token: 'eyJ.sidecar.idtoken',
+          id_token: issuedIdToken,
           refresh_token: '1//sidecar-refresh',
           expires_in: 3600,
           token_type: 'Bearer',
@@ -101,9 +131,9 @@ beforeAll(async () => {
       return
     }
 
-    if (req.url === '/userinfo') {
-      seen.userinfoAuth = req.headers.authorization
-      json(PROFILE)
+    if (req.url === '/certs') {
+      seen.jwksHits += 1
+      json({ keys: [publicJwk] })
       return
     }
 
@@ -147,7 +177,7 @@ function callbackReq(query: string): IncomingMessage {
 
 function provider() {
   return google({
-    clientId: 'test-client-id.apps.googleusercontent.com',
+    clientId: CLIENT_ID,
     clientSecret: 'GOCSPX-test-secret',
     redirectUri: 'https://myapp.test/api/auth/google/callback',
   })
@@ -164,7 +194,7 @@ describe('the success leg completes across a socket', () => {
     expect(result.profile.sub).toBe(PROFILE.sub)
     expect(result.profile.email).toBe(PROFILE.email)
     expect(result.rawTokens?.accessToken).toBe('ya29.sidecar-access')
-    expect(result.rawTokens?.idToken).toBe('eyJ.sidecar.idtoken')
+    expect(result.rawTokens?.idToken).toBe(issuedIdToken)
     expect(result.rawTokens?.refreshToken).toBe('1//sidecar-refresh')
   })
 
@@ -178,8 +208,8 @@ describe('the success leg completes across a socket', () => {
     expect(seen.tokenBody?.get('redirect_uri')).toBe('https://myapp.test/api/auth/google/callback')
   })
 
-  it('carried the access token to userinfo as a bearer credential', () => {
-    expect(seen.userinfoAuth).toBe('Bearer ya29.sidecar-access')
+  it('fetched the signing keys from the discovered jwks_uri', () => {
+    expect(seen.jwksHits).toBeGreaterThan(0)
   })
 
   it('used the DISCOVERED endpoints, not configured ones', () => {

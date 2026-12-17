@@ -132,7 +132,7 @@ const DIRS = packageDirs()
 const PRIVATE_BY_DESIGN: readonly string[] = []
 
 /** How many publishable packages this contract is expected to cover. */
-const EXPECTED_PUBLISHABLE = 11
+const EXPECTED_PUBLISHABLE = 12
 
 const PRIVATE = DIRS.filter((dir) => manifestOf(dir).private === true)
 const PUBLISHABLE = DIRS.filter((dir) => manifestOf(dir).private !== true)

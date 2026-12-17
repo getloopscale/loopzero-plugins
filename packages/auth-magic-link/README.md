@@ -287,4 +287,4 @@ Per plan v1.1 EC-12 (SHOULD TEST absorbed): email is validated at the start-sign
 
 ## License
 
-MIT — see [LICENSE](./LICENSE).
+Apache-2.0, see [LICENSE](./LICENSE).

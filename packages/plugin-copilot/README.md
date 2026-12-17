@@ -346,4 +346,4 @@ The helper validates that all 6 required methods are present at construction.
 
 ## License
 
-MIT.
+Apache-2.0, see [LICENSE](./LICENSE).

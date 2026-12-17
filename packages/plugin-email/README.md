@@ -211,4 +211,4 @@ For magic-link, the default builder derives the key from the unique token:
 
 ## License
 
-MIT
+Apache-2.0, see [LICENSE](./LICENSE).

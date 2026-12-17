@@ -549,4 +549,4 @@ In the webhook handler, read `event.data.object.metadata.userId` to correlate ba
 
 ## License
 
-MIT
+Apache-2.0, see [LICENSE](./LICENSE).

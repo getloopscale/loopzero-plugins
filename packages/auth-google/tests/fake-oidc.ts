@@ -4,6 +4,7 @@
 import {
   exportJWK,
   generateKeyPair,
+  type GenerateKeyPairResult,
   SignJWT,
   type CryptoKey,
   type JWK,
@@ -46,9 +47,17 @@ function json(body: unknown, status = 200): Response {
   })
 }
 
+// RSA key generation costs tens of milliseconds and far more on a loaded machine, so the two key
+// pairs are made once per test file and shared. Each test still gets its own discovery, claims
+// and fetch stub.
+let keyPairs: Promise<[GenerateKeyPairResult, GenerateKeyPairResult]> | undefined
+
 export async function startFakeOidc(opts: FakeOidcOptions): Promise<FakeOidc> {
-  const trusted = await generateKeyPair('RS256', { extractable: true })
-  const foreign = await generateKeyPair('RS256', { extractable: true })
+  keyPairs ??= Promise.all([
+    generateKeyPair('RS256', { extractable: true }),
+    generateKeyPair('RS256', { extractable: true }),
+  ])
+  const [trusted, foreign] = await keyPairs
   const publicJwk: JWK = { ...(await exportJWK(trusted.publicKey)), kid: 'trusted', alg: 'RS256' }
 
   const now = Math.floor(Date.now() / 1000)

@@ -26,7 +26,7 @@
  * Credential-free by construction — `*.offline.test.ts`, so it runs on every pull request.
  */
 
-import { generateKeyPairSync, sign, type JsonWebKey } from 'node:crypto'
+import { generateKeyPairSync, sign } from 'node:crypto'
 import { createServer, type Server } from 'node:http'
 import type { AddressInfo } from 'node:net'
 import type { IncomingMessage } from 'node:http'
@@ -49,7 +49,7 @@ const CLIENT_ID = 'test-client-id.apps.googleusercontent.com'
 // Signed with node:crypto rather than with the library the provider verifies with, so a bug shared
 // by the signer and the verifier cannot hide here.
 const signingKey = generateKeyPairSync('rsa', { modulusLength: 2048 })
-const publicJwk: JsonWebKey = {
+const publicJwk = {
   ...signingKey.publicKey.export({ format: 'jwk' }),
   kid: 'sidecar',
   alg: 'RS256',

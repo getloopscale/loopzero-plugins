@@ -100,7 +100,7 @@ export const GET = route()
 
 `handleCallback` accepts the Web `Request` a LoopZero route hands you as well as Node's
 `IncomingMessage`, and `sessions` is a `createSessionManagerWeb(...)` from
-`loopzero/server/auth` — it writes the session cookie into a `Headers` you own, so the whole
+`loopzero/server/auth`, which writes the session cookie into a `Headers` you own, so the whole
 flow stays on Web shapes. `Auth.create`'s orchestrator is the other way in and is
 Node-shaped, so it needs a Node server rather than a route.
 
@@ -109,11 +109,11 @@ Node-shaped, so it needs a Node server rather than a route.
 **Set this, or the OAuth transaction cookie is encrypted with a constant published inside
 `loopzero-sdk`.**
 
-That cookie carries `state` and `pkceVerifier` — the two values that make an authorization-code flow
+That cookie carries `state` and `pkceVerifier`, the two values that make an authorization-code flow
 safe against CSRF and against an intercepted code. Measured 2026-08-24 in `loopzero-sdk@2.18.0`, its
 encryption key is resolved as:
 
-1. `opts.session.secret` — **unreachable**: `DefineAuthOptions.session` is typed
+1. `opts.session.secret` is **unreachable**: `DefineAuthOptions.session` is typed
    `SessionManager<TSession>`, which declares four methods and no `secret`.
 2. `process.env.LOOPZERO_OAUTH_TX_SECRET`
 3. a literal that ships in the package.
@@ -132,7 +132,7 @@ there is no seam here to guard. The defect is tracked against `loopzero-sdk` and
 
 **Related, and worth knowing:** in that same version the transaction cookie is written as
 `loopzero_oauth_tx` while its store reads `__Host-loopzero_oauth_tx`. The missing prefix drops the
-`__Host-` guarantee — a sibling subdomain can set the cookie — and it is also why the callback
+`__Host-` guarantee (a sibling subdomain can set the cookie), and it is also why the callback
 currently cannot complete. Fixing the name makes the secret defect reachable, so the two want fixing
 in that order.
 
@@ -146,6 +146,21 @@ in that order.
    GITHUB_CLIENT_SECRET=ghsec_...
    ```
 4. Default scopes: `read:user user:email` (override via `opts.scopes`).
+
+### Turning sign-up off
+
+GitHub offers to create an account on the consent screen. An app that only admits people already on a list can turn that off:
+
+```ts
+github({
+  clientId: process.env.GITHUB_CLIENT_ID!,
+  clientSecret: process.env.GITHUB_CLIENT_SECRET!,
+  redirectUri: 'https://myapp.example/api/auth/github/callback',
+  allowSignup: false, // sends allow_signup=false
+})
+```
+
+Left out, or set to `true`, the parameter is not sent and GitHub keeps its default.
 
 ### GitHub Enterprise Server
 
@@ -177,7 +192,7 @@ interface GitHubProfile {
 }
 ```
 
-Per plan v1.1 EC-8 (SHOULD TEST): when scope omits `user:email`, `email` may be `null` even for active users. Handle that in your `onSignIn` callback — do not assume `email` is always present.
+Per plan v1.1 EC-8 (SHOULD TEST): when scope omits `user:email`, `email` may be `null` even for active users. Handle that in your `onSignIn` callback; do not assume `email` is always present.
 
 ## Email resolution
 
@@ -206,10 +221,10 @@ github({ /* ... */ timeoutMs: 5_000 })
 | `state_mismatch`               | Callback state doesn't match transaction          | CSRF attempt OR stale callback. Restart sign-in              |
 | `token_exchange_failed`        | GitHub rejected the code exchange                 | Wrong `clientSecret`, expired code, mismatched `redirectUri` |
 | `missing_access_token`         | GitHub answered with neither a token nor an error | GitHub API contract violation; check service status          |
-| `userinfo_fetch_failed`        | `/user` returned non-OK                           | Most often a 403 rate limit — check `X-RateLimit-Remaining`  |
+| `userinfo_fetch_failed`        | `/user` returned non-OK                           | Most often a 403 rate limit; check `X-RateLimit-Remaining`   |
 | `upstream_timeout`             | GitHub did not answer in time                     | Upstream incident; raise `timeoutMs` if your network is slow |
 | `missing_id` / `missing_login` | Userinfo response malformed                       | GitHub API contract violation; check service status          |
 
 ## License
 
-MIT — see [LICENSE](./LICENSE).
+Apache-2.0, see [LICENSE](./LICENSE).

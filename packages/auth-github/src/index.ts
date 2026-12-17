@@ -170,6 +170,8 @@ export function github(opts: GitHubProviderOptions): Omit<
       url.searchParams.set('state', tx.state)
       // GitHub allows response_type omission; include for RFC 6749 compliance
       url.searchParams.set('response_type', 'code')
+      // Sent only to turn sign-up off: GitHub already offers it when the parameter is absent.
+      if (opts.allowSignup === false) url.searchParams.set('allow_signup', 'false')
 
       // PKCE when the caller supplied a verifier, and only then. GitHub accepts S256 since July
       // 2025 but does not require it, so demanding one here would break every consumer calling

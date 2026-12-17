@@ -47,4 +47,10 @@ export interface GitHubProviderOptions {
   userinfoEndpoint?: string
   /** Override emails endpoint (default https://api.github.com/user/emails). */
   userEmailsEndpoint?: string
+  /**
+   * Whether GitHub offers to create an account on the consent screen (default `true`, GitHub's own
+   * default, so the parameter is not sent). `false` sends `allow_signup=false`, which suits an app
+   * that only admits people already on a list.
+   */
+  allowSignup?: boolean
 }

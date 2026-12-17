@@ -1,0 +1,64 @@
+{
+  "name": "loopzero-auth-access",
+  "version": "0.0.0",
+  "description": "Who may sign in to a LoopZero app and what they may reach: one owner, invited members with roles per scope, and scoped service tokens. Plugs into defineAuth({ onSignIn }) and route policies.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "loopzero-sdk": ">=0.1.0 <1.0.0",
+    "loopzero": ">=0.1.0 <1.0.0"
+  },
+  "devDependencies": {
+    "loopzero-sdk": "^0.1.0",
+    "loopzero": "^0.1.0",
+    "tsup": "^8.5.0",
+    "typescript": "^5.8.0",
+    "vitest": "^4.1.8"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "keywords": [
+    "loopzero",
+    "loopzero-plugin",
+    "auth",
+    "authorization",
+    "access-control",
+    "service-token"
+  ],
+  "author": "@getloopscale",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/getloopscale/loopzero-plugins.git",
+    "directory": "packages/auth-access"
+  },
+  "homepage": "https://github.com/getloopscale/loopzero-plugins/tree/main/packages/auth-access#readme",
+  "bugs": {
+    "url": "https://github.com/getloopscale/loopzero-plugins/issues"
+  },
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "sideEffects": false
+}

@@ -24,7 +24,7 @@
 
 <table>
   <tr>
-    <td align="center"><strong>11</strong><br>packages</td>
+    <td align="center"><strong>12</strong><br>packages</td>
     <td align="center"><strong>3</strong><br>sign-in providers</td>
     <td align="center"><strong>8</strong><br>capability plugins</td>
     <td align="center"><strong>Apache-2.0</strong><br>open source</td>
@@ -44,13 +44,14 @@ the SDK's README explains why `agent.pluginsManager` can read empty while a plug
 
 ## Status
 
-**11 first-party plugins shipped.** Three auth providers (`auth-github`, `auth-google`,
-`auth-magic-link`) plus eight capability plugins (`plugin-canvas`, `plugin-copilot`,
+**12 first-party plugins.** Three auth providers (`auth-github`, `auth-google`,
+`auth-magic-link`), the access rules that sit behind them (`auth-access`: owner, invited members
+with roles per scope, scoped service tokens) and eight capability plugins (`plugin-canvas`, `plugin-copilot`,
 `plugin-realtime`, `plugin-db-drizzle`, `plugin-email`, `plugin-forms`, `plugin-payments`,
 `plugin-voice`). The four that consume `loopzero-sdk` build against `^2.18.0`; the rest
 integrate through `loopzero` or through React alone.
 
-The demand gates that govern **future** plugins beyond these 11 are below, under
+The demand gates that govern **future** plugins beyond these 12 are below, under
 [How to propose a plugin](#how-to-propose-a-plugin).
 
 ## What's already in LoopZero core (don't propose these as plugins)

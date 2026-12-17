@@ -71,6 +71,12 @@ export const INTEGRATING_PACKAGES: readonly IntegratingPackage[] = Object.freeze
 
   // --- neither: declared, not omitted ---
   {
+    pkg: 'auth-access',
+    seam: 'none',
+    reason:
+      'Supplies the onSignIn callback and route policies that sit behind defineAuth, not a provider or a plugin object. packages/auth-access/tests/sign-in-callback.test.ts drives the real orchestrator with it.',
+  },
+  {
     pkg: 'plugin-canvas',
     seam: 'none',
     reason:

@@ -1,4 +1,4 @@
-import { defineConfig } from 'tsup'
+import { defineConfig, type Options } from 'tsup'
 
 // Two entry points so the server-side plugin and the UI components live in
 // separate dist trees and consumers can `import "loopzero-plugin-voice"`
@@ -15,6 +15,9 @@ export default defineConfig({
   clean: true,
   sourcemap: true,
   target: 'es2022',
+  // emitDecoratorMetadata makes tsup run SWC before esbuild, including for TSX.
+  // tsup supplies the logger at runtime but requires it in the SWC options type.
+  swc: { jsc: { transform: { react: { runtime: 'automatic' } } } } as Options['swc'],
   // tsup 8 strips the `node:` prefix by default (`removeNodeProtocol`), so
   // `node:crypto` would ship as bare `crypto` — which Deno, Bun and
   // Workers-style runtimes do not resolve (#38). The default flips in tsup 9.

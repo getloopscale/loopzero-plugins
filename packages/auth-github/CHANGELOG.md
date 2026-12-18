@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.0
+
+### Minor Changes
+
+- 058daef: New `allowSignup` option. `allowSignup: false` sends `allow_signup=false`, so the GitHub consent screen stops offering to create an account. Left out, nothing changes.
+
 ## 0.2.1
 
 ### Patch Changes

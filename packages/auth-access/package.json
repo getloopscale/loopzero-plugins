@@ -1,6 +1,6 @@
 {
   "name": "loopzero-auth-access",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Who may sign in to a LoopZero app and what they may reach: one owner, invited members with roles per scope, and scoped service tokens. Plugs into defineAuth({ onSignIn }) and route policies.",
   "type": "module",
   "main": "./dist/index.js",

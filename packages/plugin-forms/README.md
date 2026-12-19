@@ -210,8 +210,7 @@ import('loopzero-plugin-forms/react')  -> ERR_PACKAGE_PATH_NOT_EXPORTED
 
 `package.json` declares exactly one export, `.`, and the barrel reaches `<LoopZeroField>` — which
 imports `loopzero-ui` at module scope. So the failure happens when the module graph loads, before
-any component renders. Measured 2026-08-24 against a real consumer layout and pinned by
-`integration/tests/consumer/missing-peer.offline.test.ts`.
+any component renders. Measured 2026-08-24 against a real consumer layout.
 
 The obvious fix — a second entry point — was attempted and reverted: `<LoopZeroForm>` imports
 `<LoopZeroField>` to build the `LoopZeroForm.Field` compound, so the barrel reaches it either way, and

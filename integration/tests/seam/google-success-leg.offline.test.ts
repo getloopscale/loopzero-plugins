@@ -1,9 +1,7 @@
 /**
  * The Google OAuth SUCCESS leg, driven end-to-end over real HTTP.
  *
- * `integration/scripts/full-flow-google.mjs` exists because this provider's success path was
- * exercised by neither CI nor a documented procedure, and its header still says the honest thing:
- * **the exchange has never completed there.** It cannot, unattended — Google issues an
+ * The exchange has never completed against the real Google. It cannot, unattended — Google issues an
  * authorization code only to a request carrying an authenticated session, and consenting an app on
  * a real Google account is a person's decision about their own identity.
  *

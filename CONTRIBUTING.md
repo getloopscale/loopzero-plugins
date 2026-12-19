@@ -1,6 +1,6 @@
 # Contributing to loopzero-plugins
 
-This repo is the **first-party plugin monorepo** for [LoopZero](https://github.com/getloopscale/loopzero). It is intentionally empty until the first plugin clears the gates below (per [ADR-0008](https://github.com/getloopscale/loopzero/blob/main/docs/adr/0008-loopzeroplugin-is-the-canonical-sdk.md) + CLAUDE.md macro-roadmap R0.6.5).
+This repo is the **first-party plugin monorepo** for [LoopZero](https://github.com/getloopscale/loopzero). It is intentionally empty until the first plugin clears the gates below.
 
 ## Two contribution paths
 
@@ -54,10 +54,10 @@ product with its own repository — it is a dependency, not source. The conseque
 plainly, because it is invisible from a working tree where those files are sitting right in front of
 you:
 
-|                                                   | Present on your disk          | Present in a fresh clone | Checked by this CI |
-| ------------------------------------------------- | ----------------------------- | ------------------------ | ------------------ |
-| `packages/`, `tools/`, `scripts/`, `integration/` | yes                           | yes                      | yes                |
-| `.claude/**`                                      | yes, if you installed the kit | **no**                   | **no**             |
+|                             | Present on your disk          | Present in a fresh clone | Checked by this CI |
+| --------------------------- | ----------------------------- | ------------------------ | ------------------ |
+| `packages/`, `integration/` | yes                           | yes                      | yes                |
+| `.claude/**`                | yes, if you installed the kit | **no**                   | **no**             |
 
 Measured 2026-08-24: `git ls-files '*.py'` returns **0**, and no versioned file in this repository
 invokes Python. So a Python check under `.claude/scripts/` cannot run here — not because a workflow

@@ -29,10 +29,7 @@ export interface IntegratingPackage {
   /**
    * The exported function whose result goes into the seam — `copilot()`, not `defineCopilot()`.
    *
-   * Required when `seam` is not `'none'`, and absent when it is. `pnpm check:manifests` looks for
-   * this name in the package's README: a package that declares a seam and never documents the
-   * function that reaches it leaves a consumer with an integration that looks wired and is not.
-   * Measured on `plugin-copilot`, whose README contained zero occurrences of `copilot(`.
+   * Required when `seam` is not `'none'`, and absent when it is.
    */
   readonly factory?: string
   /**

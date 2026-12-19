@@ -92,10 +92,6 @@ const sessions = storage.useStorage('sessions', () => new Map<string, string>())
 export { pool, redis, sessions }
 ```
 
-`pnpm quality:doc-api` type-checks every import in the table and the example above against the
-`loopzero` release pinned in the root `package.json`, so a rename in LoopZero fails this repository's
-CI instead of reaching a reader.
-
 ## Realistic plugin candidates (NOT shipping yet)
 
 The list below is **hypothetical**. Each item will only become a real package when it passes the gates above.

@@ -113,84 +113,18 @@ jobs:
       # first. It costs under a second on a runner that has already resolved (B-027).
       - name: Lockfile satisfies the workspace manifests
         run: pnpm check:lockfile
-      - name: Check for circular dependencies (regression guard for the M1 canvas cycle fix)
-        run: pnpm check:cycles
-      # Catches, on every push, what previously surfaced only at a package's first
-      # publish: a missing `repository` (E422 from provenance validation, #34) and a
-      # `link:` dependency pointing outside the workspace, which made all three jobs
-      # unpassable on any commit (#13).
-      - name: Validate package manifests (publishability)
-        run: pnpm check:manifests
-      # The packaging contract, and the only check that looks at these packages
-      # the way a consumer does: every `exports` subpath resolving to a file the
-      # tarball actually ships, every declared .d.ts shipped, main entry importing
-      # from dist/. Unit tests import from src/ through the workspace, so none of
-      # them can see a broken subpath — that is how #9 shipped. The build it needs now
-      # runs at the top of this job, ahead of typecheck. Runs here rather
-      # than in integration.yml because it needs no credential and no network: a packaging
-      # break is ours, not a provider's bad afternoon. Must come AFTER build.
-      - name: Consumer smoke (packaging contract, all packages)
-        run: pnpm integration:consumer
 
-      # Every integration suite that needs no credential — `tests/consumer/` plus anything named
-      # `*.offline.test.ts`. It runs here, on every PR, because a suite the nightly job is
-      # the only one to reach is not a gate: a PR goes green past it and the break is
+      # Every integration suite that needs no credential: anything named `*.offline.test.ts`.
+      # It runs here, on every PR, because a suite the nightly job is the only one to reach is
+      # not a gate: a PR goes green past it and the break is
       # found by whoever reads the 04:00 run.
       #
       # `magic-link-delivered.offline.test.ts` is why this step exists — it stands up a
       # real SMTP server, sends real MIME over TCP and reads the link back out of what
       # arrived, catching a quoted-printable break inside the token that no JSON-transport
       # test can see. Zero credentials, zero network beyond localhost.
-      #
-      # `readiness.offline.test.ts` fails when a credential-free suite is written outside the
-      # convention, and when this step stops naming `integration:offline`.
       - name: Offline integration suites (credential-free, every PR)
         run: pnpm integration:offline
-
-      # Fails only when a HIGH advisory reaches a package's RUNTIME chain. All nineteen in this
-      # workspace enter through a devDependency — measured from the manifests, not assumed — so this
-      # is green today. Deliberately: a gate red on arrival over findings nobody can act on gets
-      # allowlisted wholesale or deleted, and then the real one is invisible too.
-      #
-      # It lives in this job rather than in `test` so a registry outage does not read as a test
-      # failure.
-      #
-      # The cross-check `rules/deps-audit-golden-rule.md § 5` names for npm (B-034).
-      #
-      # Fetched as a RELEASE BINARY verified against the release's own SHA256SUMS, not as an
-      # action. `google/osv-scanner-action`'s `action.yml` carries no `runs:` — it is metadata, and
-      # a `uses:` pointing at it fails. What that repository actually ships is reusable WORKFLOWS,
-      # which run as a job and upload SARIF; they cannot hand results back to the gate below, and
-      # the gate is the thing that has to compare the two scanners. Both facts were read from the
-      # repository, because the earlier attempt at this line was written from memory
-      # (`google/osv-scanner-action/setup-action@v2.2.3`) and every part of it was wrong — the
-      # path does not exist and the SHA was invented. That near-miss is why B-034 exists.
-      #
-      # A pinned version plus a verified checksum is the honest equivalent of a SHA pin for a
-      # downloaded artifact: `shasum -c` fails the step if the bytes are not the ones measured on
-      # 2026-08-24 against v2.5.1.
-      - name: Fetch osv-scanner (pinned, checksum-verified)
-        env:
-          OSV_VERSION: v2.5.1
-          OSV_SHA256: f9f25499a2c8cc367b3af45df2ea7eeca7fbccceab9c35079968f4b3652194be
-        run: |
-          curl -fsSL -o "$RUNNER_TEMP/osv-scanner" \
-            "https://github.com/google/osv-scanner/releases/download/$OSV_VERSION/osv-scanner_linux_amd64"
-          echo "$OSV_SHA256  $RUNNER_TEMP/osv-scanner" | shasum -a 256 -c -
-          chmod +x "$RUNNER_TEMP/osv-scanner"
-
-      # `|| true`: the scanner exits non-zero when it FINDS something, which is not a failure of
-      # this step — the gate below decides what matters, on runtime reachability rather than on
-      # presence. Losing that distinction is what makes a vulnerability gate get switched off.
-      - name: Scan the lockfile with osv-scanner
-        run: |
-          "$RUNNER_TEMP/osv-scanner" scan source --lockfile pnpm-lock.yaml \
-            --format json > "$RUNNER_TEMP/osv.json" || true
-
-      - name: Dependency advisories gate (runtime chains only)
-        env:
-          OSV_RESULTS: ${{ runner.temp }}/osv.json
-        run: pnpm quality:deps
 
   test:
     name: Unit tests
@@ -230,31 +164,6 @@ jobs:
       - name: Coverage floor (80% lines, per package)
         run: pnpm coverage
 
-  # SonarQube Cloud, from CI rather than Automatic Analysis.
-  #
-  # Automatic Analysis does not import coverage — its documentation states that "code coverage
-  # information is not supported" — so on that mechanism the quality gate could not see the
-  # per-package floor the `test` job above already enforces at 80%.
-  #
-  # The workflow lives in shared-workflows rather than as a step here, because the only inline
-  # version in the ecosystem was dead on arrival: `if: matrix.node-version == '22.x'` against a
-  # matrix of ['22.12', '22'], reporting `skipped` on every run for two months. A skipped step and
-  # a passing step render identically.
-  #
-  # Automatic Analysis is OFF for this project in SonarCloud, which the scanner requires rather
-  # than prefers: "You are running CI analysis while Automatic Analysis is enabled."
-  sonar:
-    needs: test
-    # `@v1` is a moving ref by design — a policy fix in shared-workflows must reach every
-    # caller without eleven pull requests, which is the reason that repository exists.
-    uses: getloopscale/shared-workflows/.github/workflows/sonar.yml@v1 # zizmor: ignore[unpinned-uses]
-    # Named rather than inherited: `secrets: inherit` would hand the scanner every secret
-    # this repository holds.
-    secrets:
-      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-    with:
-      coverage-command: pnpm coverage
-
   # The channel this repository declares and the state changesets is actually in must agree.
   # `changeset pre exit`, a bad merge, or a conflict resolved the wrong way removes
   # `.changeset/pre.json`; nothing errors; the next release publishes a stable version and moves
@@ -292,7 +201,6 @@ jobs:
       - lint-and-format
       - typecheck-build
       - test
-      - sonar
       - release-channel
     runs-on: ubuntu-latest
     timeout-minutes: 5

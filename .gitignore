@@ -50,3 +50,4 @@ tmp/
 .claude/
 .pytest_cache/
 .doc-probes/
+test-results/

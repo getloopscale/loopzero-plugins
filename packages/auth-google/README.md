@@ -129,8 +129,7 @@ export LOOPZERO_OAUTH_TX_SECRET="$(node -e 'console.log(require("node:crypto").r
 ```
 
 This package cannot fix it: it implements a type contract and never constructs the orchestrator, so
-there is no seam here to guard. The defect is tracked against `loopzero-sdk` and pinned by
-`integration/tests/seam/sdk-tx-cookie-defects.offline.test.ts`, which goes red when it is fixed.
+there is no seam here to guard. The defect is tracked against `loopzero-sdk`.
 
 **Related, and worth knowing:** in that same version the transaction cookie is written as
 `loopzero_oauth_tx` while its store reads `__Host-loopzero_oauth_tx`. The missing prefix drops the

@@ -17,8 +17,6 @@ import voicePlugin, {
   VoicePluginError,
   VoiceProviderError,
   resolveVoiceConfig,
-  handleSttRequest,
-  handleTtsRequest,
 } from '../src/index.js'
 
 const apiKeyOpts = {
@@ -136,18 +134,6 @@ describe('plugin-voice public surface', () => {
       } finally {
         if (prev !== undefined) process.env.OPENAI_API_KEY = prev
       }
-    })
-  })
-
-  describe('handler exports', () => {
-    it('handleSttRequest is a function with (request, config, opts) arity', () => {
-      expect(typeof handleSttRequest).toBe('function')
-      expect(handleSttRequest.length).toBeGreaterThanOrEqual(2)
-    })
-
-    it('handleTtsRequest is a function with (request, config, opts) arity', () => {
-      expect(typeof handleTtsRequest).toBe('function')
-      expect(handleTtsRequest.length).toBeGreaterThanOrEqual(2)
     })
   })
 

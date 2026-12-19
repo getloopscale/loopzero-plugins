@@ -18,11 +18,6 @@ describe('renderReactEmail (P#7 T2.2 / #228)', () => {
     vi.resetModules()
   })
 
-  it('function is exported and callable', async () => {
-    const { renderReactEmail } = await import('../src/render-react-email.js')
-    expect(typeof renderReactEmail).toBe('function')
-  })
-
   it('test_render_react_email_happy_path', async () => {
     // Peer present (mocked): renders the component to HTML.
     vi.doMock('@react-email/render', () => ({

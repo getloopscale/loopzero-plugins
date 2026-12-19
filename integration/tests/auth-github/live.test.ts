@@ -115,19 +115,10 @@ describeManualOAuth(GH, 'full consent round trip', () => {
     // Not "impossible" — impossible in CI. The distinction matters and the first
     // version of this file got it wrong. An authorization code is issued to a
     // browser redirect after a consent click, so a runner with no session cannot
-    // obtain one; a workstation with a logged-in browser can, and does:
+    // obtain one. The SUCCESS path of the exchange, githubFetchUser and
+    // githubResolveEmail are not executed by any test in this repository.
     //
-    //   pnpm --filter loopzero-plugins-integration flow:github
-    //
-    // That script covers what this suite cannot — the SUCCESS path of the
-    // exchange, plus githubFetchUser and githubResolveEmail, which no other test
-    // in this repository executes. Run on 2026-08-17 against the real API it
-    // returned a complete profile: numeric id, login, name, an email resolved
-    // from /user/emails, and an https avatar — confirming GitHub still accepts
-    // the legacy `Authorization: token X` header this plugin sends.
-    //
-    // Left declared so the gap shows in the report with a pointer to the script,
-    // rather than being absent from it.
+    // Left declared so the gap shows in the report rather than being absent from it.
     expect(true).toBe(true)
   })
 })

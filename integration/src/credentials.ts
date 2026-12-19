@@ -14,8 +14,7 @@
  * credential is missing the suite SKIPS, naming the variable and where to get
  * it.
  *
- * Values are never logged. Only variable NAMES ever reach test output, and
- * `readiness.offline.test.ts` asserts that.
+ * Values are never logged. Only variable NAMES ever reach test output.
  */
 
 import { readFileSync } from 'node:fs'

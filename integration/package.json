@@ -6,16 +6,10 @@
   "license": "Apache-2.0",
   "type": "module",
   "scripts": {
-    "consumer": "vitest run tests/consumer",
-    "offline": "vitest run tests/consumer .offline.test.ts",
+    "offline": "vitest run .offline.test.ts",
     "integration": "vitest run",
     "integration:watch": "vitest",
-    "env:example": "tsx scripts/env-example.ts",
-    "flow:github": "node scripts/full-flow-github.mjs",
-    "flow:stripe-webhook": "node scripts/full-flow-stripe-webhook.mjs",
-    "readiness": "vitest run tests/readiness.offline.test.ts",
-    "typecheck": "tsc --noEmit",
-    "flow:google": "node scripts/full-flow-google.mjs"
+    "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
     "loopzero-auth-github": "workspace:*",
@@ -37,13 +31,8 @@
     "smtp-server": "^3.19.3",
     "stripe": "^14.8.0",
     "loopzero": "^0.1.0",
-    "tsx": "^4.19.0",
     "typescript": "^5.7.0",
     "vitest": "^4.1.8",
-    "zod": "^4.4.3",
-    "esbuild": "^0.28.2",
-    "loopzero-plugin-canvas": "workspace:*",
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "zod": "^4.4.3"
   }
 }

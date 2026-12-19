@@ -99,17 +99,14 @@ export function describeLive(
  * Declare a suite that cannot pass in CI, because it needs a browser session.
  *
  * An OAuth round trip needs somebody to click "allow": the authorization code is
- * issued to a redirect, not to an API caller. That rules it out on a runner —
- * but NOT on a workstation with a logged-in browser, which is why the message
- * points at the script that does run it (`flow:github`) instead of implying the
- * path is untestable anywhere.
+ * issued to a redirect, not to an API caller. That rules it out on a runner.
  *
  * The server half — how a real refusal is mapped — runs unattended and lives in
  * the normal {@link describeLive} suites.
  */
 export function describeManualOAuth(spec: ServiceSpec, name: string, body: () => void): void {
   describe.skip(
-    `${spec.label} — ${name} [skipped: needs a browser session, so it cannot run in CI — run it locally with the flow:* script for this service]`,
+    `${spec.label} — ${name} [skipped: needs a browser session, so it cannot run in CI]`,
     body,
   )
 }

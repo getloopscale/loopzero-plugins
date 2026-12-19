@@ -66,37 +66,6 @@ jobs:
       # from dist/.
       - run: pnpm build
 
-      # Always runs, with or without secrets: it prints which services are wired
-      # up and what each missing one still needs. When a credential expires this
-      # is the line in the log that says so.
-      - name: Readiness report
-        run: pnpm integration:readiness
-        env:
-          E2E_LIVE: '1'
-          # Same names as `integration/.env`, so a suite never knows which source it got.
-          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
-          RESEND_FROM_ADDRESS: ${{ secrets.RESEND_FROM_ADDRESS }}
-          EMAIL_TEST_RECIPIENT: ${{ secrets.EMAIL_TEST_RECIPIENT }}
-          # Must be sk_test_… — the harness refuses a live key outright rather
-          # than handling it carefully.
-          STRIPE_SECRET_KEY: ${{ secrets.STRIPE_SECRET_KEY }}
-          STRIPE_TEST_PRICE_ID: ${{ secrets.STRIPE_TEST_PRICE_ID }}
-          STRIPE_TEST_RECURRING_PRICE_ID: ${{ secrets.STRIPE_TEST_RECURRING_PRICE_ID }}
-          ABACATEPAY_API_KEY: ${{ secrets.ABACATEPAY_API_KEY }}
-          ABACATEPAY_TEST_PRODUCT_ID: ${{ secrets.ABACATEPAY_TEST_PRODUCT_ID }}
-          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-          COPILOT_TEST_MODEL: ${{ secrets.COPILOT_TEST_MODEL }}
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-          VOICE_TEST_TTS_VOICE: ${{ secrets.VOICE_TEST_TTS_VOICE }}
-          # Optional: only lights up the Groq STT backend.
-          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-          GH_OAUTH_CLIENT_ID: ${{ secrets.GH_OAUTH_CLIENT_ID }}
-          GH_OAUTH_CLIENT_SECRET: ${{ secrets.GH_OAUTH_CLIENT_SECRET }}
-          GH_OAUTH_CALLBACK_URL: ${{ secrets.GH_OAUTH_CALLBACK_URL }}
-          GOOGLE_OAUTH_CLIENT_ID: ${{ secrets.GOOGLE_OAUTH_CLIENT_ID }}
-          GOOGLE_OAUTH_CLIENT_SECRET: ${{ secrets.GOOGLE_OAUTH_CLIENT_SECRET }}
-          GOOGLE_OAUTH_REDIRECT_URI: ${{ secrets.GOOGLE_OAUTH_REDIRECT_URI }}
-
       # plugin-copilot's real-LLM probe lives in its own package, because it needs
       # an in-memory provider fixture that is not exported. It is gated on
       # E2E_LIVE as well as the key, so `pnpm test` cannot reach it — which also

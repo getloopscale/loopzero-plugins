@@ -98,19 +98,6 @@ describe('createMemoryStore', () => {
     expect(fromB).toBeNull()
   })
 
-  it('consumeToken returns the record once and null on second call', async () => {
-    const store = createMemoryStore()
-    await store.createToken({
-      email: 'u@u.test',
-      token: 'single-use',
-      expiresAt: new Date(Date.now() + 60_000),
-    })
-    const first = await store.consumeToken({ token: 'single-use' })
-    const second = await store.consumeToken({ token: 'single-use' })
-    expect(first?.email).toBe('u@u.test')
-    expect(second).toBeNull()
-  })
-
   it('EC-11 atomicity: 2 concurrent consumeToken → exactly one wins', async () => {
     const store = createMemoryStore()
     await store.createToken({

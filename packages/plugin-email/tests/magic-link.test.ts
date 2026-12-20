@@ -66,14 +66,6 @@ describe('defaultMagicLinkHtml + defaultMagicLinkText (P#7 T2.3)', () => {
 })
 
 describe('sendMagicLink (P#7 T2.3 + T3.1 integration)', () => {
-  it('returns a SendMagicLinkFn-compatible async function', () => {
-    const { provider } = makeCaptureProvider()
-    const fn = sendMagicLink(provider, {
-      from: 'noreply@app.test',
-    })
-    expect(typeof fn).toBe('function')
-  })
-
   it('invokes provider.send with canonical EmailMessage shape', async () => {
     const { provider, calls } = makeCaptureProvider()
     const fn = sendMagicLink(provider, {

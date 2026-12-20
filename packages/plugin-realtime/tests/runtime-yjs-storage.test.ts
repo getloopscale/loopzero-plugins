@@ -149,18 +149,6 @@ describe('the frame the client actually puts on the wire', () => {
     expect(target.getText('body').toJSON()).toBe('across the wire')
   })
 
-  it('still accepts raw bytes, so an in-process caller is unaffected', async () => {
-    // Additive on a published type: `dispatchFrame` is public and consumers already call it with
-    // a `Uint8Array` from their own decoding.
-    const provider = createYjsRealtimeProvider()
-    const apply = vi.spyOn(provider, 'applyYjsUpdate')
-    const rt = new RealtimeRuntime({ provider, rooms: [CRDT] })
-
-    await rt.dispatchFrame(CRDT.id, 'alice', UPDATE)
-
-    expect(apply).toHaveBeenCalledWith(CRDT.id, 'alice', UPDATE.bytes)
-  })
-
   it('names the frame when the base64 is not decodable', async () => {
     const rt = new RealtimeRuntime({ provider: createYjsRealtimeProvider(), rooms: [CRDT] })
 

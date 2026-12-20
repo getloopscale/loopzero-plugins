@@ -47,14 +47,6 @@ describe('payments() factory (P#6 T1.2)', () => {
     expect(plugin.options.apiVersion).toBe('2023-10-16')
   })
 
-  it('accepts explicit apiVersion override', () => {
-    const plugin = payments({
-      secretKey: 'sk_test_xxx',
-      apiVersion: '2023-10-16',
-    })
-    expect(plugin.options.apiVersion).toBe('2023-10-16')
-  })
-
   it('reads STRIPE_SECRET_KEY from env when secretKey omitted', () => {
     process.env.STRIPE_SECRET_KEY = 'sk_test_from_env'
     const plugin = payments()

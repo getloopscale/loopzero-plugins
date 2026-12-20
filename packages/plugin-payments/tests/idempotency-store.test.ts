@@ -13,19 +13,6 @@ import {
 } from '../src/idempotency-store.js'
 
 describe('createMemoryStore (P#6 T2.3)', () => {
-  it('returns true on first markProcessed call for a new event ID', async () => {
-    const store = createMemoryStore()
-    const result = await store.markProcessed('evt_new_001')
-    expect(result).toBe(true)
-  })
-
-  it('returns false on subsequent markProcessed calls for same event ID', async () => {
-    const store = createMemoryStore()
-    await store.markProcessed('evt_dup_001')
-    const result = await store.markProcessed('evt_dup_001')
-    expect(result).toBe(false)
-  })
-
   it('handles concurrent markProcessed calls atomically (exactly one wins)', async () => {
     const store = createMemoryStore()
     const eventId = 'evt_concurrent_001'

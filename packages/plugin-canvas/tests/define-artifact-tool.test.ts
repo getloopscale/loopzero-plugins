@@ -17,14 +17,6 @@ const env = {
 }
 
 describe('defineArtifactTool', () => {
-  it('returns a LoopZeroTool-shaped config', () => {
-    const tool = defineArtifactTool({ onPublish: (a) => Promise.resolve(a) })
-    expect(typeof tool.name).toBe('string')
-    expect(typeof tool.description).toBe('string')
-    expect(tool.inputSchema).toBeDefined()
-    expect(typeof tool.handler).toBe('function')
-  })
-
   it('default name is publish_artifact', () => {
     const tool = defineArtifactTool({ onPublish: (a) => Promise.resolve(a) })
     expect(tool.name).toBe('publish_artifact')

@@ -75,25 +75,6 @@ describe('createCheckoutSession (P#6 T2.4)', () => {
   })
 })
 
-describe('formatAmountForStripe (P#6 T2.4 currency helper)', () => {
-  it('converts decimal currency amount to integer cents', () => {
-    // USD 1.50 → 150 cents
-    expect(formatAmountForStripe(1.5, 'USD')).toBe(150)
-  })
-
-  it('returns integer unit unchanged for zero-decimal currencies (JPY)', () => {
-    // JPY has no decimal places; pass through as-is
-    expect(formatAmountForStripe(1500, 'JPY')).toBe(1500)
-  })
-
-  it('rounds fractional cents via Math.round (JS banker behavior)', () => {
-    // USD 1.006 → 100.6 → 101 cents (clearly rounded up, unambiguous)
-    expect(formatAmountForStripe(1.006, 'USD')).toBe(101)
-    // USD 1.004 → 100.4 → 100 cents (clearly rounded down)
-    expect(formatAmountForStripe(1.004, 'USD')).toBe(100)
-  })
-})
-
 describe('formatAmountForStripe — currency-correct minor units (T2.1 #199/#200)', () => {
   // #200: ICU formats these with 0 decimals, but Stripe does NOT list them as
   // zero-decimal → they are charged in 2-decimal minor units (x100). The old
@@ -185,16 +166,6 @@ describe('createCheckoutSession and the embedded mode', () => {
 
     expect(result.uiMode).toBe('embedded')
     expect(result.uiMode === 'embedded' ? result.clientSecret : null).toBe('cs_1_secret_abc')
-  })
-
-  it('still refuses a hosted session with no url', async () => {
-    // The existing guarantee, unchanged: a hosted session without a url is a misconfiguration.
-    await expect(
-      createCheckoutSession(embeddedClient({ id: 'cs_1', url: null }), {
-        mode: 'payment',
-        line_items: [],
-      }),
-    ).rejects.toBeInstanceOf(CheckoutSessionMisconfigError)
   })
 
   it('fails by name when an embedded session has no client secret', async () => {

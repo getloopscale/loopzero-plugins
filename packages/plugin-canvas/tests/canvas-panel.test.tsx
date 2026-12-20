@@ -73,13 +73,6 @@ describe('CanvasPanel — open / close behaviour', () => {
     expect(screen.queryByTestId('artifact-renderer')).toBeNull()
   })
 
-  it('Close button calls onOpenChange(false)', () => {
-    const onOpenChange = vi.fn()
-    render(<CanvasPanel open onOpenChange={onOpenChange} artifact={md} />)
-    fireEvent.click(screen.getByTestId('canvas-toolbar-close'))
-    expect(onOpenChange).toHaveBeenCalledWith(false)
-  })
-
   it('Esc keydown closes', () => {
     const onOpenChange = vi.fn()
     render(<CanvasPanel open onOpenChange={onOpenChange} artifact={md} />)
@@ -103,7 +96,7 @@ describe('CanvasPanel — toolbar actions', () => {
     expect(writeText).toHaveBeenCalledWith('const x = 1')
   })
 
-  it('Download button creates a blob URL + revokes it', async () => {
+  it('Download button creates a blob URL + revokes it, inside the Tooltip wrapper (EC-8)', async () => {
     render(<CanvasPanel open onOpenChange={() => undefined} artifact={code} />)
     fireEvent.click(screen.getByTestId('canvas-toolbar-download'))
     // microtasks: artifactToBlob is async
@@ -146,14 +139,6 @@ describe('CanvasPanel — toolbar actions', () => {
     render(<CanvasPanel open onOpenChange={onOpenChange} artifact={md} />)
     fireEvent.click(screen.getByTestId('canvas-toolbar-close'))
     expect(onOpenChange).toHaveBeenCalledWith(false)
-  })
-
-  it('Download button fires inside Tooltip wrapper (EC-8)', async () => {
-    render(<CanvasPanel open onOpenChange={() => undefined} artifact={code} />)
-    fireEvent.click(screen.getByTestId('canvas-toolbar-download'))
-    await Promise.resolve()
-    await Promise.resolve()
-    expect(createObjectURL).toHaveBeenCalled()
   })
 })
 

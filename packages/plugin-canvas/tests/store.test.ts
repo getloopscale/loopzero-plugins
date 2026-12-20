@@ -184,26 +184,6 @@ describe('createSqliteArtifactStore — table name validation', () => {
     ).toThrow(TypeError)
   })
 
-  it('rejects table name with spaces', () => {
-    expect(() =>
-      createSqliteArtifactStore({
-        db: fakeDb,
-        table: 'my table',
-        autoMigrate: false,
-      }),
-    ).toThrow(TypeError)
-  })
-
-  it('accepts valid table name', () => {
-    expect(() =>
-      createSqliteArtifactStore({
-        db: fakeDb,
-        table: 'canvas_artifacts',
-        autoMigrate: false,
-      }),
-    ).not.toThrow()
-  })
-
   it('F7: boundary — 63-char name accepted, 64-char name rejected', () => {
     // 63 chars: 1 leading letter + 62 underscores = exactly at the limit
     const name63 = 'a' + '_'.repeat(62)

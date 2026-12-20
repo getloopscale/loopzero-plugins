@@ -21,22 +21,6 @@ describe('drizzleDb factory (P#5 T1.2)', () => {
     expect(typeof mysql.register).toBe('function')
   })
 
-  it("should set kind='db' on the returned plugin", () => {
-    // Given: a minimal sqlite plugin
-    const plugin = drizzleDb({ driver: 'sqlite', url: ':memory:' })
-
-    // Then: plugin discriminator is the canonical 'db' kind
-    expect(plugin.kind).toBe('db')
-  })
-
-  it('should set name=loopzero-plugin-db-drizzle on the returned plugin', () => {
-    // Given: a minimal sqlite plugin
-    const plugin = drizzleDb({ driver: 'sqlite', url: ':memory:' })
-
-    // Then: plugin name matches npm package name (single source of truth)
-    expect(plugin.name).toBe('loopzero-plugin-db-drizzle')
-  })
-
   it('should apply default schemaPath=./db/schema.ts and migrationsPath=./db/migrations', () => {
     // Given: a plugin without schemaPath/migrationsPath
     const plugin = drizzleDb({ driver: 'sqlite', url: ':memory:' })

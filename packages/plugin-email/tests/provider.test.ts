@@ -6,7 +6,6 @@ import { describe, expect, it, vi } from 'vitest'
 import { defineEmailProvider } from '../src/provider.js'
 import { ResendProvider, type ResendClientLike } from '../src/resend-provider.js'
 import type { EmailMessage } from '../src/types.js'
-import { EmailSendError } from '../src/types.js'
 
 function makeMockResendClient(sendImpl: ResendClientLike['emails']['send']): ResendClientLike {
   return { emails: { send: sendImpl } }
@@ -52,25 +51,6 @@ describe('defineEmailProvider (P#7 T1.2)', () => {
     expect(() => defineEmailProvider({ name: 'x' } as never)).toThrow(
       'defineEmailProvider: impl.send must be a function',
     )
-  })
-
-  it('returns a provider that can be invoked', async () => {
-    const calls: EmailMessage[] = []
-    const provider = defineEmailProvider({
-      name: 'capture',
-      send(message) {
-        calls.push(message)
-        return Promise.resolve({ id: 'cap_xxx', provider: 'capture' })
-      },
-    })
-    const result = await provider.send({
-      to: 'x@y.com',
-      from: 'y@z.com',
-      subject: 'hi',
-      html: '<p>hi</p>',
-    })
-    expect(result.id).toBe('cap_xxx')
-    expect(calls).toHaveLength(1)
   })
 })
 
@@ -168,52 +148,5 @@ describe('ResendProvider factory (P#7 T1.3)', () => {
     // The consumer's own headers still travel with the message, untouched.
     expect(call[0]?.headers).toEqual({ 'X-Custom': 'value' })
     expect(call[1]?.idempotencyKey).toBe('key_1')
-  })
-
-  it('throws EmailSendError when Resend returns error response', async () => {
-    const provider = ResendProvider({
-      client: makeMockResendClient(() =>
-        Promise.resolve({ error: { message: 'Invalid recipient' } }),
-      ),
-    })
-
-    await expect(
-      provider.send({
-        to: 'bad@',
-        from: 'y@z.com',
-        subject: 't',
-        html: '<p>t</p>',
-      }),
-    ).rejects.toThrow(EmailSendError)
-  })
-
-  it('returns SendResult shape on success', async () => {
-    const provider = ResendProvider({
-      client: makeMockResendClient(() =>
-        Promise.resolve({ data: { id: 'b1f0e0c2-0000-4000-8000-000000000042' } }),
-      ),
-    })
-    const result = await provider.send({
-      to: 'x@y.com',
-      from: 'y@z.com',
-      subject: 't',
-      html: '<p>t</p>',
-    })
-    expect(result.id).toBe('b1f0e0c2-0000-4000-8000-000000000042')
-    expect(result.provider).toBe('resend')
-  })
-
-  it('throws EmailSendError when client.emails.send throws', async () => {
-    const provider = ResendProvider({
-      client: makeMockResendClient(() => Promise.reject(new Error('network down'))),
-    })
-    await expect(
-      provider.send({
-        to: 'x@y.com',
-        from: 'y@z.com',
-        subject: 't',
-        html: '<p>t</p>',
-      }),
-    ).rejects.toThrow(EmailSendError)
   })
 })

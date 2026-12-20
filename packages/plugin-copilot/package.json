@@ -57,7 +57,7 @@
   "devDependencies": {
     "@testing-library/dom": "^10.0.0",
     "@testing-library/react": "^16.0.0",
-    "loopzero-sdk": "^0.1.0",
+    "loopzero-sdk": "^0.18.1",
     "@types/node": "^22.10.5",
     "@types/react": "^19.0.0",
     "jsdom": "^25.0.0",

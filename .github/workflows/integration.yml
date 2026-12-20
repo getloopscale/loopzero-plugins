@@ -66,15 +66,27 @@ jobs:
       # from dist/.
       - run: pnpm build
 
+      # The owner's ChatGPT login, without its refresh token (.github/actions/chatgpt-login).
+      # The OpenRouter key the copilot probe ran on reached its monthly limit on 2026-12-19.
+      - name: Write the ChatGPT login for this job
+        id: chatgpt
+        uses: ./.github/actions/chatgpt-login
+        with:
+          auth-json: ${{ secrets.CHATGPT_AUTH_JSON }}
+
       # plugin-copilot's real-LLM probe lives in its own package, because it needs
       # an in-memory provider fixture that is not exported. It is gated on
-      # E2E_LIVE as well as the key, so `pnpm test` cannot reach it — which also
+      # E2E_LIVE as well as a credential, so `pnpm test` cannot reach it, which also
       # means the nightly has to invoke it explicitly or it never runs at all.
       - name: Live suite that lives in its package (copilot real LLM)
         run: pnpm --filter loopzero-plugin-copilot exec vitest run tests/integration/copilot-real-llm.test.ts
         env:
           E2E_LIVE: '1'
-          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          # The subscription route (packages/plugin-copilot/tests/integration/_helpers/
+          # live-credential.ts). gpt-5.6-luna answers on this account; gpt-5.4 and gpt-5.5
+          # answer model_not_found (measured 2026-12-19 in getloopscale/loopzero).
+          LIVE_MODEL: openai-chatgpt/gpt-5.6-luna
+          LOOPZERO_AUTH_HOME: ${{ steps.chatgpt.outputs.dir }}
 
       - name: Live suites
         # The dispatch input reaches the shell as an environment variable, never as

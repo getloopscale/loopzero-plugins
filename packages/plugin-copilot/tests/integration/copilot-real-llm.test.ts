@@ -1,23 +1,26 @@
 /**
  * P#11 T4.2 — REAL LLM end-to-end.
  *
- * Env-gated by OPENROUTER_API_KEY. Without it the suite emits honest SKIP
- * (per `.claude/rules/real-llm-validation.md`). When the key is set, this
- * boots the SDK 1.6.0 `Agent.streamObject` against `openrouter/openai/
- * gpt-4o-mini`, registers a single copilot in an in-process Room, has a
- * "user" broadcast a question, and asserts that the copilot's broadcasted
- * message contains a non-empty natural-language response.
+ * Env-gated by a live credential (`./_helpers/live-credential.ts`): the owner's
+ * ChatGPT login when the job selects `LIVE_MODEL=openai-chatgpt/...`, the
+ * OpenRouter key otherwise. Without one the suite emits honest SKIP. With one,
+ * this registers a single copilot in an in-process Room, has a "user"
+ * broadcast a question, and asserts that the copilot's broadcasted message
+ * contains a non-empty natural-language response.
  *
  * NOTE: this is the only test in the package that hits the network. All
  * other tests rely on deterministic mocked agents (T4.1 fixture) — keeps CI
- * fast and zero-cost without OPENROUTER_API_KEY.
+ * fast and zero-cost without a live credential.
  *
- * Cost ceiling: ~$0.001 USD per run (1 short question + short answer; gpt-4o-mini).
+ * Cost ceiling on OpenRouter: ~$0.001 USD per run (1 short question + short
+ * answer; gpt-4o-mini). On the ChatGPT login it spends subscription quota.
  */
 import { describe, expect, it } from 'vitest'
+
 import { defineCopilot } from '../../src/define-copilot.js'
 import { CopilotRuntime } from '../../src/internal/runtime.js'
 import type { CopilotAgentLike, CopilotFrame, CopilotRealtimeProvider } from '../../src/types.js'
+import { liveCredential } from './_helpers/live-credential.js'
 
 /**
  * Gated on E2E_LIVE as well as on the key, added 2026-08-17 alongside `e2e/`.
@@ -32,12 +35,7 @@ import type { CopilotAgentLike, CopilotFrame, CopilotRealtimeProvider } from '..
  * in-memory CopilotRealtimeProvider fixture that is not exported. The gate is
  * the same one `e2e/` uses, so `E2E_LIVE=1` opts into both together.
  */
-const LIVE_OPTED_IN = process.env.E2E_LIVE !== undefined && process.env.E2E_LIVE !== '0'
-
-const HAS_OPENROUTER =
-  LIVE_OPTED_IN &&
-  typeof process.env.OPENROUTER_API_KEY === 'string' &&
-  process.env.OPENROUTER_API_KEY.length > 0
+const LIVE = liveCredential()
 
 const passthroughSchema = {
   safeParse: (v: unknown) => ({ success: true as const, data: v }),
@@ -108,10 +106,11 @@ function makeProvider(): InMemoryProvider {
   return provider
 }
 
-describe.skipIf(!HAS_OPENROUTER)(
-  'P#11 T4.2 — real LLM end-to-end (OPENROUTER_API_KEY required)',
+describe.skipIf(LIVE === undefined)(
+  'P#11 T4.2 — real LLM end-to-end (live credential required)',
   () => {
-    it('copilot answers a real question via Agent.streamObject (openrouter/openai/gpt-4o-mini)', async () => {
+    it('copilot answers a real question through the SDK agent', async () => {
+      if (LIVE === undefined) throw new Error('no live credential')
       // Dynamic import to avoid pulling SDK into the bundle path when key absent.
       const { Agent } = await import('loopzero-sdk')
 
@@ -137,12 +136,16 @@ describe.skipIf(!HAS_OPENROUTER)(
           const modelSel = typeof opts.model === 'string' ? { id: opts.model } : opts.model
           const result = await Agent.prompt(fullPrompt, {
             model: modelSel,
-            apiKey: process.env.OPENROUTER_API_KEY ?? '',
+            apiKey: LIVE.apiKey,
             local: { settingSources: [] },
-            providers: {
-              routes: [{ capability: 'chat', provider: 'openrouter' }],
-              fallback: ['openrouter'],
-            },
+            ...(LIVE.pinOpenRouter
+              ? {
+                  providers: {
+                    routes: [{ capability: 'chat' as const, provider: 'openrouter' }],
+                    fallback: ['openrouter'],
+                  },
+                }
+              : {}),
           })
           if (result.status !== 'finished') {
             throw new Error(
@@ -166,9 +169,10 @@ describe.skipIf(!HAS_OPENROUTER)(
         },
         agent: {
           name: 'HaikuBot',
-          // When provider is pinned to "openrouter" via providers.routes, the
-          // model id is forwarded raw to OpenRouter (no "openrouter/" prefix).
-          model: 'openai/gpt-4o-mini',
+          // With the call pinned to "openrouter" via providers.routes, the model id
+          // is forwarded raw to OpenRouter (no "openrouter/" prefix); on the ChatGPT
+          // login it is the `openai-chatgpt/` id the job selected.
+          model: LIVE.model,
           systemPrompt: 'You are HaikuBot. Always reply with a single 3-line haiku — nothing else.',
         },
         identity: { name: 'Haiku Bot', color: '#C4E34F' },
@@ -229,8 +233,8 @@ describe.skipIf(!HAS_OPENROUTER)(
   },
 )
 
-describe.skipIf(HAS_OPENROUTER)('P#11 T4.2 — real LLM SKIPPED (no OPENROUTER_API_KEY)', () => {
-  it('honest SKIP — set OPENROUTER_API_KEY to enable real-LLM validation', () => {
-    expect(HAS_OPENROUTER).toBe(false)
+describe.skipIf(LIVE !== undefined)('P#11 T4.2 — real LLM SKIPPED (no live credential)', () => {
+  it('honest SKIP — set E2E_LIVE with the ChatGPT login or OPENROUTER_API_KEY to enable it', () => {
+    expect(LIVE).toBeUndefined()
   })
 })

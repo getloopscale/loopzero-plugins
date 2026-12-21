@@ -1,6 +1,6 @@
 {
   "name": "loopzero-auth-jwt",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Bearer JWT verification for a LoopZero app: checks a token against the identity provider's key set and turns it into ctx.subject, with presets for Auth0, Clerk, Supabase, Firebase, WorkOS, Okta, Cognito and Better Auth.",
   "type": "module",
   "main": "./dist/index.js",

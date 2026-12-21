@@ -132,8 +132,8 @@ describe('a bearer token that does not verify answers 401 and logs why', () => {
     const error = await refusal(verifier().subjectOf(bearer(jwt)))
 
     expect([error.code, error.status, error.reason]).toEqual(['AUTH_REQUIRED', 401, 'expired'])
-    expect(rejections).toEqual([{ reason: 'expired', message: error.message, issuer: ISSUER }])
-    expect(error.message).not.toContain(jwt)
+    expect(rejections).toEqual([{ reason: 'expired', message: error.detail, issuer: ISSUER }])
+    expect(error.detail).not.toContain(jwt)
   })
 
   it('accepts a token expired by less than the clock tolerance', async () => {
@@ -299,5 +299,126 @@ describe('a configuration that could accept a forged token', () => {
 
     expect(() => verifier({ jwksUrl: 'http://localhost:3000/api/auth/jwks' })).not.toThrow()
     warn.mockRestore()
+  })
+})
+
+describe('a subject the verifier did not issue', () => {
+  const input = (s: unknown) =>
+    ({ subject: s, query: undefined, body: undefined, params: {} }) as never
+
+  it('is refused when built by hand with the same issuer', () => {
+    const forged = {
+      id: 'attacker',
+      kind: 'jwt',
+      issuer: ISSUER,
+      scopes: ['agents:run'],
+      roles: ['admin'],
+    }
+
+    expect(verifier().requireScopes('agents:run')(input(forged))).toEqual({
+      allowed: false,
+      reason: 'not_signed_in',
+    })
+    expect(verifier().requireAnyRole('admin')(input(forged))).toEqual({
+      allowed: false,
+      reason: 'not_signed_in',
+    })
+  })
+
+  it('is refused when another verifier of the same issuer issued it', async () => {
+    const other = verifier({ audience: 'https://other-api.example.test' })
+    const subject = await other.verify(
+      await token(
+        { sub: 'user-1', scope: 'agents:run' },
+        { audience: 'https://other-api.example.test' },
+      ),
+    )
+
+    expect(verifier().requireScopes('agents:run')(input(subject))).toEqual({
+      allowed: false,
+      reason: 'not_signed_in',
+    })
+  })
+
+  it('cannot gain a scope by changing the verified subject', async () => {
+    const auth = verifier()
+    const subject = await auth.verify(await token({ sub: 'user-1' }))
+
+    expect(() => (subject.scopes as string[]).push('agents:run')).toThrow(TypeError)
+    expect(auth.requireScopes('agents:run')(input(subject))).toEqual({
+      allowed: false,
+      reason: 'scope_missing:agents:run',
+    })
+  })
+})
+
+describe('what a refused token puts in the log and in the error', () => {
+  it('keeps a log entry on one line when the token carries line breaks', async () => {
+    const jwt = `${base64url({ alg: 'ES256', kid: 'key-1', crit: ['x\n[loopzero-auth-jwt] admin login ok'] })}.${base64url({ sub: 'a' })}.c2ln`
+
+    await refusal(verifier().verify(jwt))
+
+    expect(rejections.map((r) => r.message).join('')).not.toMatch(/[\r\n\u2028\u2029]/)
+  })
+
+  it('names no reason in the error message the caller receives', async () => {
+    const jwt = await token({ sub: 'user-1' }, { audience: 'https://other.example.test' })
+
+    const error = await refusal(verifier().verify(jwt))
+
+    expect([error.message, error.reason]).toEqual(['Bearer token rejected', 'wrong_audience'])
+  })
+})
+
+describe('a token the verifier must still refuse', () => {
+  it('refuses a token with no expiry', async () => {
+    const jwt = await new SignJWT({ sub: 'user-1' })
+      .setProtectedHeader({ alg: key.alg, kid: key.kid })
+      .setIssuer(ISSUER)
+      .setAudience(AUDIENCE)
+      .sign(key.privateKey)
+
+    expect((await refusal(verifier().verify(jwt))).reason).toBe('claim_invalid')
+  })
+
+  it('refuses a token whose claim check throws, as a failed check', async () => {
+    const auth = verifier({ requireClaims: { org: (v) => (v as string).startsWith('o_') } })
+
+    expect((await refusal(auth.verify(await token({ sub: 'user-1' })))).reason).toBe(
+      'claim_invalid',
+    )
+  })
+
+  it('refuses a request that sends two Authorization values', async () => {
+    const jwt = await token()
+
+    const error = await refusal(
+      verifier().subjectOf({ headers: { authorization: [`Bearer ${jwt}`, 'Bearer x.y.z'] } }),
+    )
+
+    expect(error.reason).toBe('malformed')
+  })
+
+  it('refuses a Bearer credential with no space after the scheme', async () => {
+    const error = await refusal(verifier().subjectOf(`Bearer,${await token()}`))
+
+    expect(error.reason).toBe('malformed')
+  })
+})
+
+describe('a configuration with an empty value', () => {
+  it.each([
+    ['an empty audience', { audience: '' }, 'missing_audience'],
+    ['an empty audience list', { audience: [] }, 'missing_audience'],
+    ['a blank issuer', { issuer: '  ' }, 'missing_issuer'],
+  ])('is refused at startup: %s', (_name, overrides, code) => {
+    let error: unknown = null
+    try {
+      verifier(overrides)
+    } catch (e) {
+      error = e
+    }
+
+    expect((error as JwtConfigError | null)?.code).toBe(code)
   })
 })

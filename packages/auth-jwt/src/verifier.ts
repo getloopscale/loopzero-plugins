@@ -64,6 +64,7 @@ export interface JwtSubject extends RouteSubject {
 /** A token the verifier refused, as handed to {@link JwtAuthOptions.onReject}. */
 export interface JwtRejection {
   reason: JwtRejectReason
+  /** What failed and why, on one line, without the token. */
   message: string
   issuer: string
 }
@@ -213,29 +214,37 @@ export type BearerSource =
   | null
   | undefined
 
-function authorizationOf(input: BearerSource): string | null | undefined {
+/** Two Authorization values: no single credential to verify. */
+const AMBIGUOUS = Symbol('ambiguous authorization')
+
+function authorizationOf(input: BearerSource): string | null | undefined | typeof AMBIGUOUS {
   if (typeof input === 'string' || input === null || input === undefined) return input
   const headers = input instanceof Headers ? input : input.headers
   if (headers instanceof Headers) return headers.get('authorization')
   const value = headers.authorization
-  // Node joins repeated headers into an array only for a few names; a second Authorization header
-  // is ambiguous, so it is read as no single credential at all.
-  return typeof value === 'string'
-    ? value
-    : value === undefined
-      ? null
-      : value.length === 1
-        ? value[0]
-        : ''
+  if (typeof value === 'string' || value === undefined) return value ?? null
+  return value.length === 1 ? (value[0] ?? null) : AMBIGUOUS
 }
 
-function bearerOf(input: BearerSource): string | null {
+/** The token, `null` for no bearer credential, or `undefined` for one that cannot be read. */
+function bearerOf(input: BearerSource): string | null | undefined {
   const header = authorizationOf(input)
   if (header === null || header === undefined) return null
-  const match = /^Bearer[ \t]+(.*)$/i.exec(header.trim())
+  if (header === AMBIGUOUS) return undefined
+  const value = header.trim()
   // Another scheme (Basic, a service token scheme) is someone else's credential, not a bad one.
-  if (match === null) return /^Bearer$/i.test(header.trim()) ? '' : null
-  return match[1]?.trim() ?? ''
+  if (!/^Bearer(?![A-Za-z0-9_-])/i.test(value)) return null
+  const match = /^Bearer[ \t]+([^\s,]+)$/i.exec(value)
+  return match?.[1] ?? undefined
+}
+
+/** A claim check that throws has failed: the token is refused, not the request. */
+function passes(check: (value: unknown) => boolean, value: unknown): boolean {
+  try {
+    return check(value)
+  } catch {
+    return false
+  }
 }
 
 function deny(reason: string): AccessDecision {
@@ -249,10 +258,15 @@ function deny(reason: string): AccessDecision {
  * token: no issuer, no audience decision, a key set over plain http, or a symmetric algorithm.
  */
 export function defineJwtAuth(options: JwtAuthOptions): JwtAuth {
-  if (typeof options.issuer !== 'string' || options.issuer === '') {
+  if (typeof options.issuer !== 'string' || options.issuer.trim() === '') {
     throw new JwtConfigError('missing_issuer', 'issuer is required')
   }
-  if (options.audience === undefined) {
+  if (
+    options.audience === undefined ||
+    options.audience === '' ||
+    (Array.isArray(options.audience) &&
+      (options.audience.length === 0 || options.audience.includes('')))
+  ) {
     throw new JwtConfigError(
       'missing_audience',
       'audience is required: the audience your API expects, or null for a provider whose tokens ' +
@@ -271,7 +285,9 @@ export function defineJwtAuth(options: JwtAuthOptions): JwtAuth {
   const onReject =
     options.onReject ??
     ((r: JwtRejection) => {
-      console.warn(`[loopzero-auth-jwt] ${r.message} (issuer ${r.issuer})`)
+      console.warn(
+        `[loopzero-auth-jwt] Bearer token rejected (${r.reason}): ${r.message} (issuer ${r.issuer})`,
+      )
     })
   const keys = createRemoteJWKSet(jwksUrl, {
     ...(options.jwks?.cooldownMs === undefined
@@ -284,7 +300,7 @@ export function defineJwtAuth(options: JwtAuthOptions): JwtAuth {
   })
 
   function refuse(rejection: JwtRejectedError): never {
-    onReject({ reason: rejection.reason, message: rejection.message, issuer })
+    onReject({ reason: rejection.reason, message: rejection.detail, issuer })
     throw rejection
   }
 
@@ -295,6 +311,8 @@ export function defineJwtAuth(options: JwtAuthOptions): JwtAuth {
         issuer,
         algorithms,
         clockTolerance,
+        // A token with no expiry would be valid forever.
+        requiredClaims: ['exp'],
         ...(audience === undefined ? {} : { audience }),
       }))
     } catch (error) {
@@ -306,30 +324,42 @@ export function defineJwtAuth(options: JwtAuthOptions): JwtAuth {
       refuse(new JwtRejectedError('missing_subject', 'the token has no "sub" claim'))
     }
     for (const [claim, check] of requireClaims) {
-      if (!check(payload[claim])) {
+      if (!passes(check, payload[claim])) {
         refuse(new JwtRejectedError('claim_invalid', `the "${claim}" claim failed its check`))
       }
     }
     const mapped = mapClaims(payload)
-    return {
+    const subject: JwtSubject = Object.freeze({
       id: payload.sub,
       kind: 'jwt',
       issuer,
       ...(mapped.tenant === undefined ? {} : { tenant: mapped.tenant }),
-      roles: mapped.roles ?? [],
-      scopes: mapped.scopes ?? [],
-      claims: payload,
-    }
+      roles: Object.freeze([...(mapped.roles ?? [])]),
+      scopes: Object.freeze([...(mapped.scopes ?? [])]),
+      claims: Object.freeze(payload),
+    })
+    issued.add(subject)
+    return subject
   }
 
+  // The subjects this verifier made. A policy admits only those: a subject with the same issuer
+  // that another verifier, a plugin or the app built is refused, whatever claims it carries.
+  const issued = new WeakSet<object>()
   const ours = (subject: RouteSubject | null): JwtSubject | null =>
-    subject?.kind === 'jwt' && subject.issuer === issuer ? (subject as JwtSubject) : null
+    subject !== null && issued.has(subject) ? (subject as JwtSubject) : null
 
   return {
     async subjectOf(input) {
       const token = bearerOf(input)
       if (token === null) return null
-      if (token === '') refuse(new JwtRejectedError('malformed', 'the Bearer credential is empty'))
+      if (token === undefined) {
+        refuse(
+          new JwtRejectedError(
+            'malformed',
+            'the Authorization header is not one Bearer credential followed by a token',
+          ),
+        )
+      }
       return verify(token)
     },
     verify,

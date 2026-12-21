@@ -92,6 +92,9 @@ export function supabase(opts: { url: string; audience?: string }): JwtAuthOptio
   }
 }
 
+/** Seconds of clock skew allowed on Firebase's `auth_time`. */
+const FIREBASE_CLOCK_SKEW_SECONDS = 60
+
 /** Firebase Authentication ID tokens. Tenant from `firebase.tenant` (Identity Platform). */
 export function firebase(opts: { projectId: string }): JwtAuthOptions {
   return {
@@ -100,6 +103,11 @@ export function firebase(opts: { projectId: string }): JwtAuthOptions {
     jwksUrl:
       'https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com',
     algorithms: ['RS256'],
+    // Firebase documents that auth_time must be in the past.
+    requireClaims: {
+      auth_time: (t) =>
+        typeof t === 'number' && t <= Date.now() / 1000 + FIREBASE_CLOCK_SKEW_SECONDS,
+    },
     mapClaims: (claims) =>
       withTenant(claims, (claims.firebase as { tenant?: unknown } | undefined)?.tenant),
   }

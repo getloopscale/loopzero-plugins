@@ -45,6 +45,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   `integration/`, which its seam tests hold at 0.48.x. Against 0.48.x the gate would have reported
   `parseRequestBody` missing from `loopzero/server/http`, where 0.75.1 does export it.
 
+### Fixed
+
+- `loopzero-auth-jwt`: a token without `exp`, a request with two `Authorization` values, a Bearer credential that is not one token after the scheme, and a Firebase token whose `auth_time` is missing or in the future are refused. A `requireClaims` check that throws counts as a failed check, and `defineJwtAuth` refuses an empty audience or a blank issuer at startup. (#19)
+- `loopzero-auth-jwt`: the message of `JwtRejectedError` is `Bearer token rejected` for every reason, because the caller sees it; the reason stays on the error and in the log, and text from the token cannot add a line to the log. (#19)
+
+### Security
+
+- `loopzero-auth-jwt`: `requireScopes` and `requireAnyRole` admit only a subject this verifier returned. In 0.1.0 a subject built by hand, or issued by another verifier for the same issuer, passed them when it carried `kind: 'jwt'` and the issuer, and a verified subject could gain a scope by changing its list. (#20)
+
 ## 2026-11-14 (nineteenth cut)
 
 One package: `loopzero-plugin-voice@0.13.0`.

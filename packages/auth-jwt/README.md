@@ -41,10 +41,16 @@ import { jwt } from '../server/auth/jwt.js'
 export const policy = jwt.requireScopes('agents:run')
 ```
 
-A refused token throws `JwtRejectedError` (`code: 'AUTH_REQUIRED'`, `status: 401`) and logs one line
-with the reason: `expired`, `not_yet_valid`, `wrong_issuer`, `wrong_audience`, `unknown_key`,
-`bad_signature`, `algorithm_not_allowed`, `malformed`, `missing_subject` or `claim_invalid`. The
-token itself is never logged. Pass `onReject` to send the reason somewhere else.
+A refused token throws `JwtRejectedError` (`code: 'AUTH_REQUIRED'`, `status: 401`). Its message is
+`Bearer token rejected` whatever failed, because the caller sees it. The server logs one line with
+the reason: `expired`, `not_yet_valid`, `wrong_issuer`, `wrong_audience`, `unknown_key`,
+`bad_signature`, `algorithm_not_allowed`, `malformed`, `missing_subject` or `claim_invalid`, and the
+error carries it as `reason` and `detail`. The token itself is never logged, and text from the token
+cannot add a line to the log. Pass `onReject` to send the reason somewhere else.
+
+A token without `exp` is refused. So is a request with two `Authorization` values, or a Bearer
+credential that is not one token after the scheme. A `requireClaims` check that throws counts as a
+failed check.
 
 A key set that cannot be read throws `JwksUnavailableError`. That is an outage on your side, so it
 answers 500, not 401: a client told 401 would throw its token away while the provider is down.
@@ -57,9 +63,9 @@ Each preset returns the options for `defineJwtAuth`. Spread it to change one:
 | Preset       | Arguments                                      | What it checks besides signature, `iss` and `exp`         | Subject                                              |
 | ------------ | ---------------------------------------------- | --------------------------------------------------------- | ---------------------------------------------------- |
 | `auth0`      | `domain`, `audience`                           | `aud`                                                     | tenant `org_id`, scopes `scope` and `permissions`    |
-| `clerk`      | `frontendApiUrl`, `authorizedParties`          | `azp` among `authorizedParties` (tokens carry no `aud`)   | tenant `o.id`, role `o.rol`, scopes `o.per`          |
+| `clerk`      | `frontendApiUrl`, `authorizedParties`          | `azp`, when present, among `authorizedParties` (no `aud`) | tenant `o.id`, role `o.rol`, scopes `o.per`          |
 | `supabase`   | `url`                                          | `aud` is `authenticated`                                  | no roles: `role` is the Postgres role                |
-| `firebase`   | `projectId`                                    | `aud` is the project id, RS256 only                       | tenant `firebase.tenant`                             |
+| `firebase`   | `projectId`                                    | `aud` is the project id, `auth_time` in the past, RS256   | tenant `firebase.tenant`                             |
 | `workos`     | `clientId`                                     | `client_id` (tokens carry no `aud`)                       | tenant `org_id`, roles `roles`, scopes `permissions` |
 | `okta`       | `issuer`, `audience` (default `api://default`) | `aud`, RS256 only                                         | roles `groups`, scopes `scp`                         |
 | `cognito`    | `region`, `userPoolId`, `clientId`, `tokenUse` | `token_use`, and `client_id` (access) or `aud` (ID token) | roles `cognito:groups`                               |
@@ -97,8 +103,10 @@ cache, a 5 second timeout. Change them with `jwks: { cooldownMs, cacheMaxAgeMs, 
 ## Policies
 
 `requireScopes(...scopes)` admits a subject from this verifier that holds every scope.
-`requireAnyRole(...roles)` admits one that holds at least one role. A subject from a session or
-from another verifier is refused, so a claim cannot be carried in from elsewhere.
+`requireAnyRole(...roles)` admits one that holds at least one role. Only a subject this verifier
+returned is admitted: one from a session, from another verifier (even for the same issuer) or built
+by hand is refused, so a claim cannot be carried in from elsewhere. The subject and its lists are
+frozen.
 
 ## License
 

@@ -11,22 +11,39 @@ export type JwtRejectReason =
   | 'missing_subject'
   | 'claim_invalid'
 
+/** Text from a token header or payload, made safe for one log line. */
+function oneLine(text: string): string {
+  let line = ''
+  for (const char of text) {
+    const code = char.codePointAt(0) ?? 0
+    const breaks =
+      code < 0x20 || (code >= 0x7f && code <= 0x9f) || code === 0x2028 || code === 0x2029
+    line += breaks ? ' ' : char
+  }
+  return line
+}
+
 /**
  * Thrown for a token the caller sent that does not verify.
  *
  * It carries `code: 'AUTH_REQUIRED'` and `status: 401`, the shape LoopZero answers with a 401 on
  * routes, actions and agent endpoints, so throwing it from `server/context.ts` is all an app does.
- * The message names the reason and never the token.
+ * The message is the same for every reason, because LoopZero hands it to the caller, and telling a
+ * caller which check failed helps whoever forges tokens. `reason` and `detail` are for the server
+ * log, and never hold the token.
  */
 export class JwtRejectedError extends Error {
   readonly code = 'AUTH_REQUIRED' as const
   readonly status = 401
   readonly reason: JwtRejectReason
+  /** What failed, on one line. */
+  readonly detail: string
 
   constructor(reason: JwtRejectReason, detail: string) {
-    super(`Bearer token rejected (${reason}): ${detail}`)
+    super('Bearer token rejected')
     this.name = 'JwtRejectedError'
     this.reason = reason
+    this.detail = oneLine(detail)
   }
 }
 

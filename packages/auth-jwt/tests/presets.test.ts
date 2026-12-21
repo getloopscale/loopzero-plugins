@@ -136,7 +136,11 @@ describe('firebase', () => {
   it('expects the project as audience and maps the Identity Platform tenant', async () => {
     const token = await sign(
       rsa,
-      { sub: 'uid-1', firebase: { tenant: 'tenant-7' } },
+      {
+        sub: 'uid-1',
+        auth_time: Math.floor(Date.now() / 1000) - 60,
+        firebase: { tenant: 'tenant-7' },
+      },
       {
         issuer: 'https://securetoken.google.com/acme-prod',
         audience: 'acme-prod',
@@ -157,6 +161,19 @@ describe('firebase', () => {
     )
 
     expect(await reasonOf(local(preset).verify(token))).toBe('wrong_audience')
+  })
+
+  it.each([
+    ['in the future', { auth_time: Math.floor(Date.now() / 1000) + 3600 }],
+    ['missing', {}],
+  ])('refuses a token whose auth_time is %s, as Firebase documents', async (_name, claims) => {
+    const token = await sign(
+      rsa,
+      { sub: 'uid-1', ...claims },
+      { issuer: 'https://securetoken.google.com/acme-prod', audience: 'acme-prod' },
+    )
+
+    expect(await reasonOf(local(preset).verify(token))).toBe('claim_invalid')
   })
 })
 

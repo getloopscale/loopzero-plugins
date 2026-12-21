@@ -74,6 +74,12 @@ export const INTEGRATING_PACKAGES: readonly IntegratingPackage[] = Object.freeze
       'Supplies the onSignIn callback and route policies that sit behind defineAuth, not a provider or a plugin object. packages/auth-access/tests/sign-in-callback.test.ts drives the real orchestrator with it.',
   },
   {
+    pkg: 'auth-jwt',
+    seam: 'none',
+    reason:
+      'Turns a bearer token into ctx.subject from server/context.ts and supplies route policies; it is neither a sign-in provider nor a plugin object. integration/tests/auth-jwt/ verifies a token from a real Supabase Auth server with it.',
+  },
+  {
     pkg: 'plugin-canvas',
     seam: 'none',
     reason:

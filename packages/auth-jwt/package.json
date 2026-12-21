@@ -1,0 +1,67 @@
+{
+  "name": "loopzero-auth-jwt",
+  "version": "0.0.1",
+  "description": "Bearer JWT verification for a LoopZero app: checks a token against the identity provider's key set and turns it into ctx.subject, with presets for Auth0, Clerk, Supabase, Firebase, WorkOS, Okta, Cognito and Better Auth.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "jose": "^6.3.1"
+  },
+  "peerDependencies": {
+    "loopzero": ">=0.1.0 <1.0.0"
+  },
+  "devDependencies": {
+    "better-auth": "^1.7.31",
+    "loopzero": "^0.1.0",
+    "tsup": "^8.5.0",
+    "typescript": "^5.8.0",
+    "vitest": "^4.1.8"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "keywords": [
+    "loopzero",
+    "loopzero-plugin",
+    "auth",
+    "jwt",
+    "jwks",
+    "bearer",
+    "oidc"
+  ],
+  "author": "@getloopscale",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/getloopscale/loopzero-plugins.git",
+    "directory": "packages/auth-jwt"
+  },
+  "homepage": "https://github.com/getloopscale/loopzero-plugins/tree/main/packages/auth-jwt#readme",
+  "bugs": {
+    "url": "https://github.com/getloopscale/loopzero-plugins/issues"
+  },
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "sideEffects": false
+}

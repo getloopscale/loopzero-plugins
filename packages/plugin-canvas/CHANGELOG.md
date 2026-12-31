@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.5.0
+
+### Minor Changes
+
+- Two artifact kinds. `chart` draws one series as bars or as a line. `app` is a page with scripts of its own, which `createAppResponse` serves with no origin and no network and `AppFrame` runs, with `app.load()` and `app.save(value)` to keep data. The kind `html` removes scripts, so it could not hold an app. `defineArtifactTool` now puts only the kinds in `allowedKinds` in the schema of the tool, where the model used to be offered all of them.
+
+  The package has a `styles.css` to import after the kit's. Without it, an app that builds with Tailwind CSS 4 left out the classes only these components use, and parts of the panel had no size.
+
 ## 0.4.0
 
 ### Minor Changes

@@ -1,3 +1,5 @@
+import { copyFile } from 'node:fs/promises'
+
 import { defineConfig } from 'tsup'
 
 export default defineConfig({
@@ -18,5 +20,6 @@ export default defineConfig({
   // `emitDecoratorMetadata` makes tsup compile with SWC, which ignores `jsx` from tsconfig.json and
   // would emit `React.createElement` in modules that do not import React.
   swc: { jsc: { transform: { react: { runtime: 'automatic' } } } },
+  onSuccess: () => copyFile('src/styles.css', 'dist/styles.css'),
   external: ['react', 'react-dom', 'loopzero-ui', 'loopzero-sdk', 'mermaid', 'loopzero'],
 })

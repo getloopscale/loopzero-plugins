@@ -1,0 +1,2 @@
+/* Import this in the stylesheet that imports Tailwind CSS 4, so it finds the classes used here. */
+@source './**/*.js';

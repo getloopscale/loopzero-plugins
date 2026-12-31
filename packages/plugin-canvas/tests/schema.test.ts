@@ -39,8 +39,8 @@ describe('ARTIFACT_KINDS', () => {
     ])
   })
 
-  it('appends list, table and metric after the v0.1.0 kinds', () => {
-    expect(ARTIFACT_KINDS.slice(9)).toEqual(['list', 'table', 'metric'])
+  it('appends each new kind after the v0.1.0 kinds', () => {
+    expect(ARTIFACT_KINDS.slice(9)).toEqual(['list', 'table', 'metric', 'chart', 'app'])
   })
 })
 

@@ -1,13 +1,20 @@
 # `loopzero-plugin-canvas`
 
-Canvas plugin for LoopZero — agent artifact protocol + side panel UI + agent custom tool.
+Canvas plugin for LoopZero: agent artifact protocol + side panel UI + agent custom tool.
 
-Render 12 artifact kinds (markdown, code, svg, diff, whiteboard-scene, slide-deck, mermaid, html, image, list, table, metric) inside an auto-opening side panel. Agents publish via the `publish_artifact` tool; the panel reacts in real time via SSE.
+Render 14 artifact kinds (markdown, code, svg, diff, whiteboard-scene, slide-deck, mermaid, html, image, list, table, metric, chart, app) inside an auto-opening side panel. Agents publish via the `publish_artifact` tool; the panel reacts in real time via SSE.
 
 ## Installation
 
 ```bash
 pnpm add loopzero-plugin-canvas loopzero-ui
+```
+
+The components use Tailwind CSS 4 classes. Import their source list in the stylesheet that already imports the kit, or parts of them come out with no size and no color:
+
+```css
+@import 'loopzero-ui/styles.css';
+@import 'loopzero-plugin-canvas/styles.css';
 ```
 
 ### Required peer dependencies
@@ -23,7 +30,7 @@ pnpm add loopzero-plugin-canvas loopzero-ui
 
 ### Optional peer dependencies
 
-- `mermaid >= 11.0.0` — install if you want SVG rendering of `mermaid` artifacts. Without it, the renderer falls back to `<CodeBlock language="mermaid">`. **Important:** add `viteOptimizeDeps: ['mermaid']` to your `loopzero.config.ts` so Vite pre-bundles the dynamic import in dev mode.
+- `mermaid >= 11.0.0`: install if you want SVG rendering of `mermaid` artifacts. Without it, the renderer falls back to `<CodeBlock language="mermaid">`. **Important:** add `viteOptimizeDeps: ['mermaid']` to your `loopzero.config.ts` so Vite pre-bundles the dynamic import in dev mode.
 
 ## Quick start
 
@@ -63,7 +70,7 @@ export const publishArtifact = (conversationId: string) => {
 validation runs before `onPublish`, so a model that invents an artifact shape gets a
 tool error it can recover from instead of writing a malformed row.
 
-LoopZero serves the agent itself — an agent under `agentsDir` (default `agents/`) is
+LoopZero serves the agent itself: an agent under `agentsDir` (default `agents/`) is
 discovered and exposed at `/api/agents/<name>`, which is what the panel binds to below.
 This package does not mount a route: a plugin cannot register one.
 
@@ -127,7 +134,7 @@ bus.emit('conversation-123', artifact)
 
 - **Module-scope singleton.** `createArtifactBus()` creates in-memory state. Call it **once per process** (module top-level). Calling it inside factories or per-request creates isolated buses and emit/subscribe never meet.
 - **Process-local.** Bus state lives in this process only. In **multi-instance deployments** (Vercel Functions, multi-pod K8s), subscribers in one pod do **not** see emits from another. A future `createRedisArtifactBus()` adapter will address this. Single-instance apps (Node server, single Docker, dev) work fine.
-- **Handler isolation.** A handler that throws does **not** affect other handlers — `emit` wraps each handler call in `try/catch` and logs failures to `console.error`.
+- **Handler isolation.** A handler that throws does **not** affect other handlers, `emit` wraps each handler call in `try/catch` and logs failures to `console.error`.
 
 ## Artifact kinds & security caps
 
@@ -172,6 +179,48 @@ const artifact = {
   ],
 }
 ```
+
+### Charts: `chart`
+
+One series. `bar` compares things and takes no negative value. `line` shows one thing over time. `points` holds 1 to 100 `{ label, value }`, and `unit` is optional.
+
+```ts
+const artifact = {
+  id: 'orders-week',
+  title: 'Orders this week',
+  kind: 'chart',
+  chart: 'line',
+  points: [
+    { label: 'Mon', value: 12 },
+    { label: 'Tue', value: 19 },
+  ],
+}
+```
+
+### Apps: `app`
+
+A page with scripts of its own, up to 256 KB, in one `html` string. Its text is not cleaned. What holds it is the response it is served in: no origin, no network, and `app.load()` and `app.save(value)` to keep data. Return that response from a route of yours, and show the route with `AppFrame`.
+
+<!-- doc-example: partial -->
+
+```tsx
+import { createAppResponse } from 'loopzero-plugin-canvas'
+import { AppFrame } from 'loopzero-plugin-canvas/ui'
+
+// In the route: the artifact comes from your store
+return createAppResponse(artifact)
+
+// On the page
+<AppFrame
+  src={`/api/apps/${artifact.id}/page?v=${artifact.version}`}
+  title={artifact.title}
+  load={() => readData(artifact.id)}
+  save={(value) => writeData(artifact.id, value)}
+  onError={(message) => setProblem(message)}
+/>
+```
+
+Two limits. The page around the app needs a Content Security Policy whose `frame-src` (or `default-src`) is `'self'`: without it, a script in the app can leave for another site and take along what it read. And no policy that browsers follow stops WebRTC. The app starts without it, which a script written to get around that can undo, so keep out of an app what must never leave.
 
 ## License
 

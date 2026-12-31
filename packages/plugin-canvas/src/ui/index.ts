@@ -7,6 +7,7 @@
  *   - schema + error re-exports so consumers don't need both subpaths
  */
 export { ArtifactRenderer, type ArtifactRendererProps } from './artifact-renderer.js'
+export { AppFrame, type AppFrameProps } from './app-frame.js'
 export { CanvasPanel, type CanvasPanelProps } from './canvas-panel.js'
 export type { CanvasPanelToolbarAction } from './canvas-panel-actions.js'
 export { ArtifactVersionRail, type ArtifactVersionRailProps } from './artifact-version-rail.js'
@@ -27,6 +28,8 @@ export {
 
 export {
   DEFAULT_RENDERERS,
+  AppArtifact,
+  ChartArtifact,
   CodeArtifact,
   DiffArtifact,
   HtmlArtifact,

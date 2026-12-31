@@ -41,6 +41,7 @@ import {
   ARTIFACT_KINDS,
   artifactSchema,
   enforceArtifactSecurity,
+  schemaOfKinds,
   type Artifact,
   type ArtifactKind,
 } from './schema.js'
@@ -78,14 +79,12 @@ export interface ArtifactToolResult {
  * `onPublish` is required and must throw on storage failure: a persistence error swallowed here
  * would report success to the agent, which then reasons about an artifact nobody can load.
  *
- * `allowedKinds` narrows the closed set. Narrowing it is only half the job — the agent's prompt has
- * to agree, or the model will keep proposing kinds the tool now rejects.
+ * `allowedKinds` narrows the closed set, for the schema the model gets and for what is accepted.
  */
 export interface DefineArtifactToolOptions {
   /**
-   * Closed allow-list of kinds. When omitted, all 12 kinds are
-   * accepted. Apps that restrict this should also update their agent
-   * prompt so the model knows which kinds are usable.
+   * Closed allow-list of kinds. When omitted, every kind is accepted. The
+   * schema of the tool holds only these, so the model is not offered another.
    */
   allowedKinds?: readonly ArtifactKind[]
   /**
@@ -175,7 +174,7 @@ export function defineArtifactTool(options: DefineArtifactToolOptions): Artifact
   // (`{ artifact: {…} }`) AND a flat artifact directly — apps that wire
   // through the SDK's `defineCustomTool` may send either shape.
   const inputSchema = z.object({
-    artifact: artifactSchema,
+    artifact: schemaOfKinds(allowed),
   })
 
   const description = options.description ?? buildDescription(allowed, options.store !== undefined)

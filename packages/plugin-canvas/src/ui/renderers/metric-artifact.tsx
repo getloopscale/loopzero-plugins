@@ -2,12 +2,15 @@ import type { ArtifactRendererProps } from './types.js'
 
 /**
  * MetricArtifact — one number with a label, an optional unit and an
- * optional delta. All fields are plain text rendered as text nodes.
+ * optional delta. The label is left out when the title, which the host
+ * shows, says the same. All fields are plain text rendered as text nodes.
  */
 export function MetricArtifact({ artifact }: ArtifactRendererProps<'metric'>) {
   return (
-    <div data-testid="metric-artifact" className="grid gap-1 p-3">
-      <div className="text-muted-foreground text-sm">{artifact.label}</div>
+    <div data-testid="metric-artifact" className="grid content-start gap-1 p-3">
+      {artifact.label !== artifact.title && (
+        <div className="text-muted-foreground text-sm">{artifact.label}</div>
+      )}
       <div className="flex items-baseline gap-1">
         <span className="text-3xl font-semibold" data-testid="metric-value">
           {artifact.value}

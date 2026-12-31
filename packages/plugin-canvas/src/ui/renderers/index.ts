@@ -16,6 +16,8 @@
  * (`whiteboard`, `slide-deck`) lazy-load their loopzero-ui subpaths
  * internally so the registry itself stays cheap.
  */
+import { AppArtifact } from './app-artifact.js'
+import { ChartArtifact } from './chart-artifact.js'
 import { CodeArtifact } from './code-artifact.js'
 import { DiffArtifact } from './diff-artifact.js'
 import { HtmlArtifact } from './html-artifact.js'
@@ -50,8 +52,12 @@ export const DEFAULT_RENDERERS: Required<ArtifactRendererRegistry> = {
   list: ListArtifact,
   table: TableArtifact,
   metric: MetricArtifact,
+  chart: ChartArtifact,
+  app: AppArtifact,
 }
 
+export { AppArtifact } from './app-artifact.js'
+export { ChartArtifact } from './chart-artifact.js'
 export { CodeArtifact } from './code-artifact.js'
 export { DiffArtifact } from './diff-artifact.js'
 export { HtmlArtifact } from './html-artifact.js'

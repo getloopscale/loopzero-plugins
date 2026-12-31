@@ -227,22 +227,43 @@ const metricArtifactSchema = artifactEnvelopeSchema.extend({
   delta: z.string().max(32).optional(),
 })
 
+const MAX_POINTS = 100
+
+const chartArtifactSchema = artifactEnvelopeSchema
+  .extend({
+    kind: z.literal('chart'),
+    /** `bar` compares things. `line` shows one thing over time. */
+    chart: z.enum(['bar', 'line']),
+    points: z
+      .array(z.object({ label: z.string().max(80), value: z.number() }))
+      .min(1)
+      .max(MAX_POINTS),
+    unit: z.string().max(32).optional(),
+  })
+  .refine((c) => c.chart === 'line' || c.points.every((one) => one.value >= 0), {
+    message: 'a bar chart takes no negative value: use a line or a table',
+    path: ['points'],
+  })
+
+/**
+ * A page with scripts of its own. Its text is not cleaned: what holds it is the response it is
+ * served in, which `createAppResponse` makes.
+ */
+const appArtifactSchema = artifactEnvelopeSchema.extend({
+  kind: z.literal('app'),
+  html: sized(MAX_HTML_BYTES, 'app html').refine((s) => s.trim() !== '', {
+    message: 'app html is empty.',
+  }),
+})
+
 // ───── Union ─────
 // Outer schema uses `z.union` (not `z.discriminatedUnion`) so the image
 // variant can carry a NESTED discriminator on `source` without
 // colliding with the outer `kind` literal. The cost of the looser
-// dispatch is a `safeParse` fan-out across 13 variants, which is
+// dispatch is a `safeParse` fan-out across the variants, which is
 // negligible — agent emits at most a handful per turn.
 
-/**
- * The artifact contract: a discriminated union over every kind this plugin renders.
- *
- * A union rather than one open shape, because each kind carries different fields and different size
- * limits — validating `content` as "some string" would let a 10 MB whiteboard scene through the same
- * gate as a one-line diff. Parsing an unknown value against this is what makes agent output safe to
- * store and render.
- */
-export const artifactSchema = z.union([
+const KIND_SCHEMAS = [
   markdownArtifactSchema,
   codeArtifactSchema,
   diffArtifactSchema,
@@ -254,9 +275,28 @@ export const artifactSchema = z.union([
   listArtifactSchema,
   tableArtifactSchema,
   metricArtifactSchema,
+  chartArtifactSchema,
+  appArtifactSchema,
   imageDataSchema,
   imageUrlSchema,
-])
+] as const
+
+/**
+ * The artifact contract: a discriminated union over every kind this plugin renders.
+ *
+ * A union rather than one open shape, because each kind carries different fields and different size
+ * limits — validating `content` as "some string" would let a 10 MB whiteboard scene through the same
+ * gate as a one-line diff. Parsing an unknown value against this is what makes agent output safe to
+ * store and render.
+ */
+export const artifactSchema = z.union(KIND_SCHEMAS)
+
+/** The schemas of `kinds` alone, so that a model is offered only what will be accepted. */
+export function schemaOfKinds(kinds: readonly ArtifactKind[]): z.ZodType<Artifact> {
+  const wanted = KIND_SCHEMAS.filter((one) => kinds.includes(one.shape.kind.value))
+  const [first] = wanted
+  return first !== undefined && wanted.length === 1 ? first : z.union(wanted)
+}
 
 /** One validated artifact — the inferred type of {@link artifactSchema}, never widened by hand. */
 export type Artifact = z.infer<typeof artifactSchema>
@@ -282,6 +322,8 @@ export const ARTIFACT_KINDS: readonly ArtifactKind[] = [
   'list',
   'table',
   'metric',
+  'chart',
+  'app',
 ] as const
 
 // ───── Validation helpers ─────

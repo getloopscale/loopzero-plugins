@@ -40,6 +40,18 @@ describe('defineArtifactTool', () => {
     )
   })
 
+  it('offers the model only the kinds it accepts', () => {
+    const { inputSchema } = defineArtifactTool({
+      allowedKinds: ['metric', 'app'],
+      onPublish: (a) => Promise.resolve(a),
+    })
+    const accepts = (artifact: object) =>
+      inputSchema.safeParse({ artifact: { ...env, ...artifact } }).success
+    expect(accepts({ kind: 'metric', label: 'Orders', value: '4' })).toBe(true)
+    expect(accepts({ kind: 'app', html: '<p>Hi</p>' })).toBe(true)
+    expect(accepts({ kind: 'markdown', content: 'hi' })).toBe(false)
+  })
+
   it('honors allowedKinds restriction', async () => {
     const tool = defineArtifactTool({
       allowedKinds: ['code', 'svg'],

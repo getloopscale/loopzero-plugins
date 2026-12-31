@@ -58,6 +58,8 @@ const EXT_BY_KIND: Record<ArtifactKind, string> = {
   list: 'txt',
   table: 'tsv',
   metric: 'txt',
+  chart: 'tsv',
+  app: 'html',
 }
 
 /**
@@ -113,6 +115,10 @@ export function serializeArtifactForCopy(artifact: Artifact): string {
       return artifact.content
     case 'html':
       return artifact.srcdoc
+    case 'app':
+      return artifact.html
+    case 'chart':
+      return artifact.points.map((one) => `${one.label}\t${one.value}`).join('\n')
     case 'whiteboard-scene':
       return JSON.stringify(artifact.scene, null, 2)
     case 'slide-deck':
@@ -185,6 +191,7 @@ export function artifactToBlob(artifact: Artifact): Promise<Blob> {
     svg: 'image/svg+xml',
     mermaid: 'text/plain',
     html: 'text/html',
+    app: 'text/html',
     'whiteboard-scene': 'application/json',
     'slide-deck': 'text/markdown',
     diff: 'text/plain',

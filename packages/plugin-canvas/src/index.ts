@@ -28,6 +28,8 @@ export {
   type ValidateOptions,
 } from './schema.js'
 
+export { APP_POLICY, createAppResponse, type AppArtifact } from './app-document.js'
+
 export {
   CanvasPluginError,
   CanvasArtifactValidationError,
